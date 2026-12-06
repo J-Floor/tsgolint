@@ -1,0 +1,21 @@
+# Copied to the root of the `dist` branch by jos-release.yml, next to the
+# binaries. J-OS uses it as `J-Floor/tsgolint@<dist commit sha>`.
+name: tsgolint for J-OS
+description: Gives the path of the tsgolint binary (with the J-OS rules) for this runner.
+outputs:
+  path:
+    description: Absolute path of the binary.
+    value: ${{ steps.pick.outputs.path }}
+runs:
+  using: composite
+  steps:
+    - id: pick
+      shell: bash
+      run: |
+        case "$RUNNER_OS-$RUNNER_ARCH" in
+          Linux-X64) file=tsgolint-linux-amd64 ;;
+          macOS-ARM64) file=tsgolint-darwin-arm64 ;;
+          *) echo "::error::No tsgolint build for $RUNNER_OS-$RUNNER_ARCH"; exit 1 ;;
+        esac
+        chmod +x "$GITHUB_ACTION_PATH/$file"
+        echo "path=$GITHUB_ACTION_PATH/$file" >> "$GITHUB_OUTPUT"
