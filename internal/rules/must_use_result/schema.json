@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "must_use_result_options": {
+      "type": "object",
+      "properties": {
+        "consumers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "resolverFile": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,164 @@
+
+[TestMustUseResult/invalid-0 - 1]
+Diagnostic 1: mustUseResult (19:28 - 19:40)
+Message: This Result is dropped. Return it, unwrap() it at the handler edge, or check isErr() / match(). Never _unsafeUnwrap.
+  18 | 
+  19 | export function f() { void asyncResult(); }
+     |                            ~~~~~~~~~~~~~
+---
+
+[TestMustUseResult/invalid-1 - 1]
+Diagnostic 1: mustUseResult (19:23 - 19:35)
+Message: This Result is dropped. Return it, unwrap() it at the handler edge, or check isErr() / match(). Never _unsafeUnwrap.
+  18 | 
+  19 | export function f() { asyncResult(); }
+     |                       ~~~~~~~~~~~~~
+---
+
+[TestMustUseResult/invalid-2 - 1]
+Diagnostic 1: mustUseResult (20:9 - 20:74)
+Message: This Result is dropped. Return it, unwrap() it at the handler edge, or check isErr() / match(). Never _unsafeUnwrap.
+  19 | export async function f(values: number[]) {
+  20 |         await Promise.all(values.map(async (value) => plainResult(value)));
+     |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  21 |       }
+---
+
+[TestMustUseResult/invalid-3 - 1]
+Diagnostic 1: mustUseResult (20:14 - 20:63)
+Message: This Result is dropped. Return it, unwrap() it at the handler edge, or check isErr() / match(). Never _unsafeUnwrap.
+  19 | export function f(values: number[]) {
+  20 |         void Promise.all(values.map(async () => asyncResult()));
+     |              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  21 |       }
+---
+
+[TestMustUseResult/invalid-4 - 1]
+Diagnostic 1: mustUseResult (19:35 - 19:47)
+Message: This Result is dropped. Return it, unwrap() it at the handler edge, or check isErr() / match(). Never _unsafeUnwrap.
+  18 | 
+  19 | export async function f() { await resultAsync().then(() => null); }
+     |                                   ~~~~~~~~~~~~~
+---
+
+[TestMustUseResult/invalid-5 - 1]
+Diagnostic 1: mustUseResult (19:40 - 19:53)
+Message: This Result is dropped. Return it, unwrap() it at the handler edge, or check isErr() / match(). Never _unsafeUnwrap.
+  18 | 
+  19 | export function f() { setTimeout(() => plainResult(1), 0); }
+     |                                        ~~~~~~~~~~~~~~
+---
+
+[TestMustUseResult/invalid-6 - 1]
+Diagnostic 1: mustUseResult (19:61 - 19:73)
+Message: This Result is dropped. Return it, unwrap() it at the handler edge, or check isErr() / match(). Never _unsafeUnwrap.
+  18 | 
+  19 | export const f = () => <button type="button" onClick={() => asyncResult()} />;
+     |                                                             ~~~~~~~~~~~~~
+---
+
+[TestMustUseResult/invalid-7 - 1]
+Diagnostic 1: mustUseResult (19:66 - 19:78)
+Message: This Result is dropped. Return it, unwrap() it at the handler edge, or check isErr() / match(). Never _unsafeUnwrap.
+  18 | 
+  19 | export const f = () => <button type="button" onClick={() => void asyncResult()} />;
+     |                                                                  ~~~~~~~~~~~~~
+---
+
+[TestMustUseResult/invalid-8 - 1]
+Diagnostic 1: mustUseResult (19:66 - 19:79)
+Message: This Result is dropped. Return it, unwrap() it at the handler edge, or check isErr() / match(). Never _unsafeUnwrap.
+  18 | 
+  19 | export const f = () => <button type="button" onClick={() => void plainResult(1)} />;
+     |                                                                  ~~~~~~~~~~~~~~
+---
+
+[TestMustUseResult/invalid-9 - 1]
+Diagnostic 1: mustUseResult (23:20 - 23:33)
+Message: This Result is dropped. Return it, unwrap() it at the handler edge, or check isErr() / match(). Never _unsafeUnwrap.
+  22 |           onClick={() => {
+  23 |             return plainResult(2);
+     |                    ~~~~~~~~~~~~~~
+  24 |           }}
+---
+
+[TestMustUseResult/invalid-10 - 1]
+Diagnostic 1: mustUseResult (21:16 - 21:29)
+Message: This Result is dropped. Return it, unwrap() it at the handler edge, or check isErr() / match(). Never _unsafeUnwrap.
+  20 |       export function f(): void {
+  21 |         unwrap(plainResult(1));
+     |                ~~~~~~~~~~~~~~
+  22 |       }
+---
+
+[TestMustUseResult/invalid-11 - 1]
+Diagnostic 1: mustUseResult (21:16 - 21:29)
+Message: This Result is dropped. Return it, unwrap() it at the handler edge, or check isErr() / match(). Never _unsafeUnwrap.
+  20 |       export function f(): void {
+  21 |         ignore(plainResult(1));
+     |                ~~~~~~~~~~~~~~
+  22 |       }
+---
+
+[TestMustUseResult/invalid-12 - 1]
+Diagnostic 1: mustUseResult (21:21 - 21:34)
+Message: This Result is dropped. Return it, unwrap() it at the handler edge, or check isErr() / match(). Never _unsafeUnwrap.
+  20 |       export function f(): void {
+  21 |         trackResult(plainResult(1));
+     |                     ~~~~~~~~~~~~~~
+  22 |       }
+---
+
+[TestMustUseResult/invalid-13 - 1]
+Diagnostic 1: mustUseResult (21:19 - 21:29)
+Message: This Result is dropped. Return it, unwrap() it at the handler edge, or check isErr() / match(). Never _unsafeUnwrap.
+  20 |         return new Promise<Result<number, string>>((resolve) => {
+  21 |           resolve(err("late"));
+     |                   ~~~~~~~~~~~
+  22 |         });
+---
+
+[TestMustUseResult/invalid-14 - 1]
+Diagnostic 1: mustUseResult (23:24 - 23:36)
+Message: This Result is dropped. Return it, unwrap() it at the handler edge, or check isErr() / match(). Never _unsafeUnwrap.
+  22 |       export function f() {
+  23 |         onCommit(() => asyncResult());
+     |                        ~~~~~~~~~~~~~
+  24 |       }
+---
+
+[TestMustUseResult/invalid-15 - 1]
+Diagnostic 1: mustUseResult (21:16 - 21:24)
+Message: This Result is dropped. Return it, unwrap() it at the handler edge, or check isErr() / match(). Never _unsafeUnwrap.
+  20 |       export function f(): void {
+  21 |         unwrap(refusal());
+     |                ~~~~~~~~~
+  22 |       }
+---
+
+[TestMustUseResult/invalid-16 - 1]
+Diagnostic 1: mustUseResult (23:15 - 23:27)
+Message: This Result is dropped. Return it, unwrap() it at the handler edge, or check isErr() / match(). Never _unsafeUnwrap.
+  22 |       export async function f() {
+  23 |         await resultAsync().then(ignore);
+     |               ~~~~~~~~~~~~~
+  24 |       }
+---
+
+[TestMustUseResult/invalid-17 - 1]
+Diagnostic 1: mustUseResult (20:48 - 20:61)
+Message: This Result is dropped. Return it, unwrap() it at the handler edge, or check isErr() / match(). Never _unsafeUnwrap.
+  19 | export function f(flag: boolean) {
+  20 |         var a: Result<number, string> = flag ? plainResult(1) : b;
+     |                                                ~~~~~~~~~~~~~~
+  21 |         var b: Result<number, string> = a;
+---
+
+[TestMustUseResult/invalid-18 - 1]
+Diagnostic 1: mustUseResult (22:28 - 22:41)
+Message: This Result is dropped. Return it, unwrap() it at the handler edge, or check isErr() / match(). Never _unsafeUnwrap.
+  21 |         await using body = (function* () {
+  22 |           const v = yield* plainResult(1);
+     |                            ~~~~~~~~~~~~~~
+  23 |           return ok(v);
+---
