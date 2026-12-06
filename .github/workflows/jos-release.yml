@@ -16,6 +16,7 @@ jobs:
     permissions:
       contents: read # private repo: checkout needs it
     strategy:
+      fail-fast: false
       matrix:
         target: [linux-amd64, darwin-arm64]
     steps:
@@ -25,7 +26,21 @@ jobs:
           submodules: true
           persist-credentials: false
 
-      - uses: ./.github/actions/setup
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+
+      # The same steps as upstream's `just init`, without fetching `just`.
+      - name: Apply typescript-go patches
+        run: |
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions"
+          cd typescript-go && git am --3way --no-gpg-sign ../patches/*.patch
+
+      - name: Expose typescript-go collections package
+        run: |
+          mkdir -p internal/collections
+          find ./typescript-go/internal/collections -type f ! -name '*_test.go' -exec cp {} internal/collections/ \;
 
       - name: Build
         env:
