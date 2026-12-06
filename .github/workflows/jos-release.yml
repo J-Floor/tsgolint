@@ -1,0 +1,60 @@
+# J-Floor fork: builds the linter with the J-OS rules on a jos-v* tag and
+# attaches the binaries and their sha256 sums to a GitHub Release. J-OS CI
+# downloads a pinned binary from there; nothing is published to npm.
+name: J-OS release
+
+permissions: {}
+
+on:
+  push:
+    tags: ["jos-v*"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        target: [linux-amd64, darwin-arm64]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # required for git am --3way to work properly
+          submodules: true
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup
+
+      - name: Build
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          export GOOS="${TARGET%-*}" GOARCH="${TARGET#*-}"
+          go build -ldflags="-s -w" -trimpath -o "dist/tsgolint-$TARGET" ./cmd/tsgolint
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tsgolint-${{ matrix.target }}
+          path: dist/
+
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: build
+    permissions:
+      contents: write # to create the release
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: tsgolint-*
+          merge-multiple: true
+          path: dist
+
+      - name: Checksums
+        run: cd dist && sha256sum tsgolint-* > SHA256SUMS && cat SHA256SUMS
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --title "$TAG" --notes "Built from $GITHUB_SHA."
