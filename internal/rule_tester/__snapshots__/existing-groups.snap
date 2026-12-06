@@ -1,0 +1,72 @@
+
+[TestExistingGroups/invalid-0 - 1]
+Diagnostic 1: nonExistingGroup (1:26 - 1:29)
+Message: Referencing non-existing group: $0.
+   1 | 'str'.replaceAll(/(d+)/, '$0')
+     |                          ~~~~
+---
+
+[TestExistingGroups/invalid-1 - 1]
+Diagnostic 1: nonExistingGroup (1:23 - 1:26)
+Message: Referencing non-existing group: $0.
+   1 | 'str'.replace(/(d+)/, '$0')
+     |                       ~~~~
+---
+
+[TestExistingGroups/invalid-2 - 1]
+Diagnostic 1: nonExistingGroup (1:23 - 1:26)
+Message: Referencing non-existing group: $2.
+   1 | 'str'.replace(/(d+)/, '$2')
+     |                       ~~~~
+---
+
+[TestExistingGroups/invalid-3 - 1]
+Diagnostic 1: nonExistingGroup (1:28 - 1:40)
+Message: Referencing non-existing groups: $0, $3.
+   1 | 'str'.replace(/(d+)s(d+)/, '$0 $1 $2 $3')
+     |                            ~~~~~~~~~~~~~
+---
+
+[TestExistingGroups/invalid-4 - 1]
+Diagnostic 1: nonExistingGroup (1:31 - 1:41)
+Message: Referencing non-existing group: $<second>.
+   1 | 'str'.replace(/(?<first>w+)/, '$<second>')
+     |                               ~~~~~~~~~~~
+---
+
+[TestExistingGroups/invalid-5 - 1]
+Diagnostic 1: nonExistingGroup (1:45 - 1:83)
+Message: Referencing non-existing groups: $<third>, $<fourth>.
+   1 | 'str'.replace(/(?<first>w+)s(?<second>w+)/, '$<first> $<third> $<second> $<fourth>')
+     |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestExistingGroups/invalid-6 - 1]
+Diagnostic 1: nonExistingGroup (1:31 - 1:53)
+Message: Referencing non-existing groups: $0, $<second>.
+   1 | 'str'.replace(/(?<first>w+)/, '$0 $<first> $<second>')
+     |                               ~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestExistingGroups/invalid-7 - 1]
+Diagnostic 1: nonExistingGroup (1:38 - 1:41)
+Message: Referencing non-existing group: $0.
+   1 | 'str'.replaceAll(new RegExp('(d+)'), '$0')
+     |                                      ~~~~
+---
+
+[TestExistingGroups/invalid-8 - 1]
+Diagnostic 1: nonExistingGroup (3:47 - 3:50)
+Message: Referencing non-existing group: $0.
+   2 |         const pattern = '(d+)';
+   3 |         'str'.replaceAll(new RegExp(pattern), '$0')
+     |                                               ~~~~
+---
+
+[TestExistingGroups/invalid-9 - 1]
+Diagnostic 1: nonExistingGroup (3:35 - 3:38)
+Message: Referencing non-existing group: $0.
+   2 |         const pattern = /(d+)/;
+   3 |         'str'.replaceAll(pattern, '$0')
+     |                                   ~~~~
+---

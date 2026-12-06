@@ -1,0 +1,243 @@
+
+[TestFunctionReturnTypeRule/invalid-0 - 1]
+Diagnostic 1: differentReturnTypes (2:18 - 2:20)
+Message: Refactor this function to always return the same type.
+   1 | 
+   2 |         function foo() {
+     |                  ~~~
+   3 |           if (condition) {
+  Label: Returns number (4:13 - 4:22)
+   3 |           if (condition) {
+   4 |             return 42;
+     |             ^^^^^^^^^^ Returns number
+   5 |           }
+  Label: Returns string (6:11 - 6:23)
+   5 |           }
+   6 |           return 'str';
+     |           ^^^^^^^^^^^^^ Returns string
+   7 |         }
+---
+
+[TestFunctionReturnTypeRule/invalid-1 - 1]
+Diagnostic 1: differentReturnTypes (2:18 - 2:20)
+Message: Refactor this function to always return the same type.
+   1 | 
+   2 |         function foo() {
+     |                  ~~~
+   3 |           if (condition) {
+  Label: Returns number (4:13 - 4:22)
+   3 |           if (condition) {
+   4 |             return 42;
+     |             ^^^^^^^^^^ Returns number
+   5 |           }
+  Label: Returns object (6:11 - 6:32)
+   5 |           }
+   6 |           return { foo: 'bar' };
+     |           ^^^^^^^^^^^^^^^^^^^^^^ Returns object
+   7 |         }
+---
+
+[TestFunctionReturnTypeRule/invalid-2 - 1]
+Diagnostic 1: differentReturnTypes (2:18 - 2:20)
+Message: Refactor this function to always return the same type.
+   1 | 
+   2 |         function foo() {
+     |                  ~~~
+   3 |           if (condition1) {
+  Label: Returns number (10:13 - 10:22)
+   9 |           } else if (condition4) {
+  10 |             return 42;
+     |             ^^^^^^^^^^ Returns number
+  11 |           } else {
+  Label: Returns string (12:13 - 12:25)
+  11 |           } else {
+  12 |             return 'str';
+     |             ^^^^^^^^^^^^^ Returns string
+  13 |           }
+---
+
+[TestFunctionReturnTypeRule/invalid-3 - 1]
+Diagnostic 1: differentReturnTypes (3:18 - 3:20)
+Message: Refactor this function to always return the same type.
+   2 |         function fn() { return 'str'; }
+   3 |         function foo() {
+     |                  ~~~
+   4 |           if (condition) {
+  Label: Returns number (5:13 - 5:22)
+   4 |           if (condition) {
+   5 |             return 42;
+     |             ^^^^^^^^^^ Returns number
+   6 |           } else {
+  Label: Returns function (7:13 - 7:22)
+   6 |           } else {
+   7 |             return fn;
+     |             ^^^^^^^^^^ Returns function
+   8 |           }
+---
+
+[TestFunctionReturnTypeRule/invalid-4 - 1]
+Diagnostic 1: differentReturnTypes (2:18 - 2:20)
+Message: Refactor this function to always return the same type.
+   1 | 
+   2 |         function foo() {
+     |                  ~~~
+   3 |           if (condition1) {
+  Label: Returns number (4:13 - 4:22)
+   3 |           if (condition1) {
+   4 |             return 42;
+     |             ^^^^^^^^^^ Returns number
+   5 |           } else if (condition2) {
+  Label: Returns array (6:13 - 6:26)
+   5 |           } else if (condition2) {
+   6 |             return [ 42 ];
+     |             ^^^^^^^^^^^^^^ Returns array
+   7 |           } else if (condition3) {
+  Label: Returns array (8:13 - 8:29)
+   7 |           } else if (condition3) {
+   8 |             return [ 'str' ];
+     |             ^^^^^^^^^^^^^^^^^ Returns array
+   9 |           } else if (condition4) {
+  Label: Returns array (10:13 - 10:28)
+   9 |           } else if (condition4) {
+  10 |             return [ true ];
+     |             ^^^^^^^^^^^^^^^^ Returns array
+  11 |           } else {
+  Label: Returns array (12:13 - 12:38)
+  11 |           } else {
+  12 |             return [ { foo: 'bar' } ];
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^ Returns array
+  13 |           }
+---
+
+[TestFunctionReturnTypeRule/invalid-5 - 1]
+Diagnostic 1: differentReturnTypes (3:11 - 3:11)
+Message: Refactor this function to always return the same type.
+   2 |         class C {
+   3 |           m() {
+     |           ~
+   4 |             if (condition) {
+  Label: Returns number (5:15 - 5:24)
+   4 |             if (condition) {
+   5 |               return 42;
+     |               ^^^^^^^^^^ Returns number
+   6 |             } else {
+  Label: Returns string (7:15 - 7:27)
+   6 |             } else {
+   7 |               return 'str';
+     |               ^^^^^^^^^^^^^ Returns string
+   8 |             }
+---
+
+[TestFunctionReturnTypeRule/invalid-6 - 1]
+Diagnostic 1: differentReturnTypes (3:18 - 3:20)
+Message: Refactor this function to always return the same type.
+   2 |         /** @param {(number|string)} - a union of number and string */
+   3 |         function foo() {
+     |                  ~~~
+   4 |           if (condition) {
+  Label: Returns number (5:13 - 5:22)
+   4 |           if (condition) {
+   5 |             return 42;
+     |             ^^^^^^^^^^ Returns number
+   6 |           }
+  Label: Returns string (7:11 - 7:23)
+   6 |           }
+   7 |           return 'str';
+     |           ^^^^^^^^^^^^^ Returns string
+   8 |         }
+---
+
+[TestFunctionReturnTypeRule/invalid-7 - 1]
+Diagnostic 1: differentReturnTypes (2:10 - 2:17)
+Message: Refactor this function to always return the same type.
+   1 | 
+   2 |         (function () {
+     |          ~~~~~~~~
+   3 |           if (condition) {
+  Label: Returns number (4:13 - 4:22)
+   3 |           if (condition) {
+   4 |             return 42;
+     |             ^^^^^^^^^^ Returns number
+   5 |           }
+  Label: Returns string (6:11 - 6:23)
+   5 |           }
+   6 |           return 'str';
+     |           ^^^^^^^^^^^^^ Returns string
+   7 |         })
+---
+
+[TestFunctionReturnTypeRule/invalid-8 - 1]
+Diagnostic 1: differentReturnTypes (2:12 - 2:13)
+Message: Refactor this function to always return the same type.
+   1 | 
+   2 |         () => {
+     |            ~~
+   3 |           if (condition) {
+  Label: Returns number (4:13 - 4:22)
+   3 |           if (condition) {
+   4 |             return 42;
+     |             ^^^^^^^^^^ Returns number
+   5 |           }
+  Label: Returns string (6:11 - 6:23)
+   5 |           }
+   6 |           return 'str';
+     |           ^^^^^^^^^^^^^ Returns string
+   7 |         }
+---
+
+[TestFunctionReturnTypeRule/invalid-9 - 1]
+Diagnostic 1: differentReturnTypes (2:10 - 2:18)
+Message: Refactor this function to always return the same type.
+   1 | 
+   2 | function getConfig() {
+     |          ~~~~~~~~~
+   3 |   if (condition) {
+  Label: Returns object (4:5 - 4:45)
+   3 |   if (condition) {
+   4 |     return { host: 'localhost', port: 8080 };
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Returns object
+   5 |   }
+  Label: Returns boolean (6:3 - 6:15)
+   5 |   }
+   6 |   return false;
+     |   ^^^^^^^^^^^^^ Returns boolean
+   7 | }
+---
+
+[TestFunctionReturnTypeRule/invalid-10 - 1]
+Diagnostic 1: differentReturnTypes (2:10 - 2:17)
+Message: Refactor this function to always return the same type.
+   1 | 
+   2 | function validate() {
+     |          ~~~~~~~~
+   3 |   if (!this.validators) {
+  Label: Returns boolean (4:5 - 4:16)
+   3 |   if (!this.validators) {
+   4 |     return true;
+     |     ^^^^^^^^^^^^ Returns boolean
+   5 |   }
+  Label: Returns array (7:3 - 7:17)
+   6 |   var invalid = [];
+   7 |   return invalid;
+     |   ^^^^^^^^^^^^^^^ Returns array
+   8 | }
+---
+
+[TestFunctionReturnTypeRule/invalid-11 - 1]
+Diagnostic 1: differentReturnTypes (8:10 - 8:12)
+Message: Refactor this function to always return the same type.
+   7 | // necessary example to have at least 1 noncompliant case
+   8 | function foo() { // Noncompliant {{Refactor this function to always return the same type.}}
+     |          ~~~
+   9 |     if (condition) {
+  Label: Returns number (10:7 - 10:16)
+   9 |     if (condition) {
+  10 |       return 42;
+     |       ^^^^^^^^^^ Returns number
+  11 |     //^^^^^^^^^^< {{Returns number}}
+  Label: Returns string (13:5 - 13:17)
+  12 |     }
+  13 |     return 'str';
+     |     ^^^^^^^^^^^^^ Returns string
+  14 |   //^^^^^^^^^^^^^< {{Returns string}}
+---

@@ -1,0 +1,131 @@
+
+[TestNoSelectorParameterRule/invalid-0 - 1]
+Diagnostic 1: message (2:10 - 2:13)
+Message: Provide multiple methods instead of using "flag" to determine which action to take.
+   1 | function createInstance(flag: boolean) {
+   2 |   return flag ? new Foo() : new Bar();
+     |          ~~~~
+   3 | }
+  Label: Parameter "flag" was declared here (1:25 - 1:37)
+   1 | function createInstance(flag: boolean) {
+     |                         ^^^^^^^^^^^^^ Parameter "flag" was declared here
+   2 |   return flag ? new Foo() : new Bar();
+---
+
+[TestNoSelectorParameterRule/invalid-1 - 1]
+Diagnostic 1: message (2:10 - 2:13)
+Message: Provide multiple methods instead of using "flag" to determine which action to take.
+   1 | function getArray(flag: boolean) {
+   2 |   return flag ? [doA()] : [doB()];
+     |          ~~~~
+   3 | }
+  Label: Parameter "flag" was declared here (1:19 - 1:31)
+   1 | function getArray(flag: boolean) {
+     |                   ^^^^^^^^^^^^^ Parameter "flag" was declared here
+   2 |   return flag ? [doA()] : [doB()];
+---
+
+[TestNoSelectorParameterRule/invalid-2 - 1]
+Diagnostic 1: message (2:10 - 2:13)
+Message: Provide multiple methods instead of using "flag" to determine which action to take.
+   1 | function getObject(flag: boolean) {
+   2 |   return flag ? { a: doA() } : { b: doB() };
+     |          ~~~~
+   3 | }
+  Label: Parameter "flag" was declared here (1:20 - 1:32)
+   1 | function getObject(flag: boolean) {
+     |                    ^^^^^^^^^^^^^ Parameter "flag" was declared here
+   2 |   return flag ? { a: doA() } : { b: doB() };
+---
+
+[TestNoSelectorParameterRule/invalid-3 - 1]
+Diagnostic 1: message (2:10 - 2:13)
+Message: Provide multiple methods instead of using "flag" to determine which action to take.
+   1 | function nested(flag: boolean, other: boolean) {
+   2 |   return flag ? (other ? doA() : doB()) : doC();
+     |          ~~~~
+   3 | }
+  Label: Parameter "flag" was declared here (1:17 - 1:29)
+   1 | function nested(flag: boolean, other: boolean) {
+     |                 ^^^^^^^^^^^^^ Parameter "flag" was declared here
+   2 |   return flag ? (other ? doA() : doB()) : doC();
+---
+
+[TestNoSelectorParameterRule/invalid-4 - 1]
+Diagnostic 1: message (3:7 - 3:12)
+Message: Provide multiple methods instead of using "result" to determine which action to take.
+   2 | const onCopy = (text: string, result: boolean) => {
+   3 |   if (result) {
+     |       ~~~~~~
+   4 |     onSuccess(text);
+  Label: Parameter "result" was declared here (2:31 - 2:45)
+   1 | 
+   2 | const onCopy = (text: string, result: boolean) => {
+     |                               ^^^^^^^^^^^^^^^ Parameter "result" was declared here
+   3 |   if (result) {
+---
+
+[TestNoSelectorParameterRule/invalid-5 - 1]
+Diagnostic 1: message (4:9 - 4:15)
+Message: Provide multiple methods instead of using "playing" to determine which action to take.
+   3 |   set playing(playing: boolean) {
+   4 |     if (playing) {
+     |         ~~~~~~~
+   5 |       this.play();
+  Label: Parameter "playing" was declared here (3:15 - 3:30)
+   2 | class Player {
+   3 |   set playing(playing: boolean) {
+     |               ^^^^^^^^^^^^^^^^ Parameter "playing" was declared here
+   4 |     if (playing) {
+---
+
+[TestNoSelectorParameterRule/invalid-6 - 1]
+Diagnostic 1: message (5:9 - 5:14)
+Message: Provide multiple methods instead of using "result" to determine which action to take.
+   4 |   [onChange]: (result: boolean) => {
+   5 |     if (result) {
+     |         ~~~~~~
+   6 |       onSuccess();
+  Label: Parameter "result" was declared here (4:16 - 4:30)
+   3 | const handler = {
+   4 |   [onChange]: (result: boolean) => {
+     |                ^^^^^^^^^^^^^^^ Parameter "result" was declared here
+   5 |     if (result) {
+---
+
+[TestNoSelectorParameterRule/invalid-7 - 1]
+Diagnostic 1: message (2:7 - 2:11)
+Message: Provide multiple methods instead of using "ofAge" to determine which action to take.
+   1 | function tempt1(name: string, ofAge: boolean) {
+   2 |   if (ofAge) {
+     |       ~~~~~
+   3 |     offerLiquor(name);
+  Label: Parameter "ofAge" was declared here (1:31 - 1:44)
+   1 | function tempt1(name: string, ofAge: boolean) {
+     |                               ^^^^^^^^^^^^^^ Parameter "ofAge" was declared here
+   2 |   if (ofAge) {
+
+Diagnostic 2: message (10:3 - 10:7)
+Message: Provide multiple methods instead of using "ofAge" to determine which action to take.
+   9 | function tempt2(name: string, ofAge: boolean) {
+  10 |   ofAge ? offerLiquor(name) : offerCandy(name);
+     |   ~~~~~
+  11 | }
+  Label: Parameter "ofAge" was declared here (9:31 - 9:44)
+   8 | 
+   9 | function tempt2(name: string, ofAge: boolean) {
+     |                               ^^^^^^^^^^^^^^ Parameter "ofAge" was declared here
+  10 |   ofAge ? offerLiquor(name) : offerCandy(name);
+
+Diagnostic 3: message (14:10 - 14:14)
+Message: Provide multiple methods instead of using "ofAge" to determine which action to take.
+  13 | function tempt3(name: string, ofAge: boolean) {
+  14 |   return ofAge ? offerLiquor(name) : offerCandy(name);
+     |          ~~~~~
+  15 | }
+  Label: Parameter "ofAge" was declared here (13:31 - 13:44)
+  12 | 
+  13 | function tempt3(name: string, ofAge: boolean) {
+     |                               ^^^^^^^^^^^^^^ Parameter "ofAge" was declared here
+  14 |   return ofAge ? offerLiquor(name) : offerCandy(name);
+---

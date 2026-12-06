@@ -1,0 +1,834 @@
+
+[TestArgumentsOrderJavaScript/invalid-0 - 1]
+Diagnostic 1: argumentsOrder (5:29 - 5:32)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   4 |         let n = b.length;
+   5 |         if (m < n) return f(b, a);
+     |                             ~~~~
+   6 |         return [a, b];
+  Label: Formal parameters (2:18 - 2:21)
+   1 | 
+   2 |       function f(a, b) {
+     |                  ^^^^ Formal parameters
+   3 |         let m = a.length;
+---
+
+[TestArgumentsOrderJavaScript/invalid-1 - 1]
+Diagnostic 1: argumentsOrder (4:27 - 4:30)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   3 |       function f(a, b) {
+   4 |         if (m < n) target(b, a);
+     |                           ~~~~
+   5 |         var m = a.length;
+  Label: Formal parameters (2:23 - 2:26)
+   1 | 
+   2 |       function target(a, b) {}
+     |                       ^^^^ Formal parameters
+   3 |       function f(a, b) {
+---
+
+[TestArgumentsOrderJavaScript/invalid-2 - 1]
+Diagnostic 1: argumentsOrder (6:29 - 6:32)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   5 |         function inner(a, b) {
+   6 |           if (m < n) target(b, a);
+     |                             ~~~~
+   7 |         }
+  Label: Formal parameters (2:23 - 2:26)
+   1 | 
+   2 |       function target(a, b) {}
+     |                       ^^^^ Formal parameters
+   3 |       function outer(a, b) {
+---
+
+[TestArgumentsOrderJavaScript/invalid-3 - 1]
+Diagnostic 1: argumentsOrder (5:29 - 5:32)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   4 |         const { n } = b.length;
+   5 |         if (m < n) return f(b, a);
+     |                             ~~~~
+   6 |       }
+  Label: Formal parameters (2:18 - 2:21)
+   1 | 
+   2 |       function f(a, b) {
+     |                  ^^^^ Formal parameters
+   3 |         const { m } = a.length;
+---
+
+[TestArgumentsOrderJavaScript/invalid-4 - 1]
+Diagnostic 1: argumentsOrder (5:29 - 5:32)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   4 |         const n = a.byteLength;
+   5 |         if (m < n) return f(b, a);
+     |                             ~~~~
+   6 |       }
+  Label: Formal parameters (2:18 - 2:21)
+   1 | 
+   2 |       function f(a, b) {
+     |                  ^^^^ Formal parameters
+   3 |         const m = a.length;
+---
+
+[TestArgumentsOrderJavaScript/invalid-5 - 1]
+Diagnostic 1: argumentsOrder (6:25 - 6:28)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   5 |     const n = other.length;
+   6 |     if (m < n) return f(b, a);
+     |                         ~~~~
+   7 |     return [a, b];
+  Label: Formal parameters (3:14 - 3:17)
+   2 |   const other = 'x';
+   3 |   function f(a, b) {
+     |              ^^^^ Formal parameters
+   4 |     const m = a.length;
+---
+
+[TestArgumentsOrderJavaScript/invalid-6 - 1]
+Diagnostic 1: argumentsOrder (6:25 - 6:28)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   5 |     m = 0;
+   6 |     if (m < n) return f(b, a);
+     |                         ~~~~
+   7 |     return [a, b];
+  Label: Formal parameters (2:14 - 2:17)
+   1 | 
+   2 |   function f(a, b) {
+     |              ^^^^ Formal parameters
+   3 |     const m = a.length;
+---
+
+[TestArgumentsOrderJavaScript/invalid-7 - 1]
+Diagnostic 1: argumentsOrder (7:27 - 7:30)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   6 |       const m = 0;
+   7 |       if (m < n) return f(b, a);
+     |                           ~~~~
+   8 |     }
+  Label: Formal parameters (2:14 - 2:17)
+   1 | 
+   2 |   function f(a, b) {
+     |              ^^^^ Formal parameters
+   3 |     const m = a.length;
+---
+
+[TestArgumentsOrderJavaScript/invalid-8 - 1]
+Diagnostic 1: argumentsOrder (6:25 - 6:28)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   5 |     const x = m;
+   6 |     if (x < n) return f(b, a);
+     |                         ~~~~
+   7 |     return [a, b];
+  Label: Formal parameters (2:14 - 2:17)
+   1 | 
+   2 |   function f(a, b) {
+     |              ^^^^ Formal parameters
+   3 |     const m = a.length;
+---
+
+[TestArgumentsOrderJavaScript/invalid-9 - 1]
+Diagnostic 1: argumentsOrder (5:25 - 5:28)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   4 |     const n = b.length;
+   5 |     if (m < n) return f(b, a);
+     |                         ~~~~
+   6 |     return [a, b];
+  Label: Formal parameters (2:14 - 2:17)
+   1 | 
+   2 |   function f(a, b) {
+     |              ^^^^ Formal parameters
+   3 |     const m = null;
+---
+
+[TestArgumentsOrderJavaScript/invalid-10 - 1]
+Diagnostic 1: argumentsOrder (5:25 - 5:28)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   4 |     const n = b?.length;
+   5 |     if (m < n) return f(b, a);
+     |                         ~~~~
+   6 |     return [a, b];
+  Label: Formal parameters (2:14 - 2:17)
+   1 | 
+   2 |   function f(a, b) {
+     |              ^^^^ Formal parameters
+   3 |     const m = a?.length;
+---
+
+[TestArgumentsOrderJavaScript/invalid-11 - 1]
+Diagnostic 1: argumentsOrder (5:21 - 5:24)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   4 |     const n = b.length;
+   5 |     if (m) return f(b, a);
+     |                     ~~~~
+   6 |     return [a, b];
+  Label: Formal parameters (2:14 - 2:17)
+   1 | 
+   2 |   function f(a, b) {
+     |              ^^^^ Formal parameters
+   3 |     const m = a.length;
+---
+
+[TestArgumentsOrderJavaScript/invalid-12 - 1]
+Diagnostic 1: argumentsOrder (5:14 - 5:17)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   4 |     const n = b.length;
+   5 |     return f(b, a);
+     |              ~~~~
+   6 |   }
+  Label: Formal parameters (2:14 - 2:17)
+   1 | 
+   2 |   function f(a, b) {
+     |              ^^^^ Formal parameters
+   3 |     const m = a.length;
+---
+
+[TestArgumentsOrderJavaScript/invalid-13 - 1]
+Diagnostic 1: argumentsOrder (6:14 - 6:17)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   5 |     if (m < n) return f(b, a);
+   6 |     return f(b, a);
+     |              ~~~~
+   7 |   }
+  Label: Formal parameters (2:14 - 2:17)
+   1 | 
+   2 |   function f(a, b) {
+     |              ^^^^ Formal parameters
+   3 |     const m = a.length;
+---
+
+[TestArgumentsOrderJavaScript/invalid-14 - 1]
+Diagnostic 1: argumentsOrder (18:14 - 18:23)
+Message: Arguments 'p3' and 'p2' have the same names but not the same order as the function parameters.
+  17 |           unknown(p1, p3, p2);
+  18 |           f2(p1, p3, p2);
+     |              ~~~~~~~~~~
+  19 |           (function(p1, p2) {})(p1, p2);
+  Label: Formal parameters (3:21 - 3:30)
+   2 |         function f1(p1, p2, p3) {}
+   3 |         function f2(p1, p2, p3) {}
+     |                     ^^^^^^^^^^ Formal parameters
+   4 |         function f2() {}
+
+Diagnostic 2: argumentsOrder (22:22 - 22:27)
+Message: Arguments 'p2' and 'p1' have the same names but not the same order as the function parameters.
+  21 |           a1.method1(p1, p2);
+  22 |           a1.method1(p2, p1); // FN - since we cannot resolve type in pure JS analysis
+     |                      ~~~~~~
+  23 |           withInitializer(p1, p2);
+---
+
+[TestArgumentsOrderJavaScript/invalid-15 - 1]
+Diagnostic 1: argumentsOrder (3:12 - 3:21)
+Message: Arguments 'p2' and 'p1' have the same names but not the same order as the function parameters.
+   2 |         function f1(p1, p2, p3) {}
+   3 |         f1(p2, p1, p3);
+     |            ~~~~~~~~~~
+  Label: Formal parameters (2:21 - 2:30)
+   1 | 
+   2 |         function f1(p1, p2, p3) {}
+     |                     ^^^^^^^^^^ Formal parameters
+   3 |         f1(p2, p1, p3);
+---
+
+[TestArgumentsOrderJavaScript/invalid-16 - 1]
+Diagnostic 1: argumentsOrder (2:31 - 2:36)
+Message: Arguments 'p2' and 'p1' have the same names but not the same order as the function parameters.
+   1 | 
+   2 |         (function(p1, p2) {})(p2, p1);
+     |                               ~~~~~~
+  Label: Formal parameters (2:19 - 2:24)
+   1 | 
+   2 |         (function(p1, p2) {})(p2, p1);
+     |                   ^^^^^^ Formal parameters
+---
+
+[TestArgumentsOrderJavaScript/invalid-17 - 1]
+Diagnostic 1: argumentsOrder (3:25 - 3:30)
+Message: Arguments 'p2' and 'p1' have the same names but not the same order as the function parameters.
+   2 |         function withInitializer(p1="", p2="") {}
+   3 |         withInitializer(p2, p1);
+     |                         ~~~~~~
+  Label: Formal parameters (2:34 - 2:45)
+   1 | 
+   2 |         function withInitializer(p1="", p2="") {}
+     |                                  ^^^^^^^^^^^^ Formal parameters
+   3 |         withInitializer(p2, p1);
+---
+
+[TestArgumentsOrderJavaScript/invalid-18 - 1]
+Diagnostic 1: argumentsOrder (4:11 - 4:16)
+Message: Arguments 'p2' and 'p1' have the same names but not the same order as the function parameters.
+   3 |       if (p1 = p2) {
+   4 |         f(p2, p1);
+     |           ~~~~~~
+   5 |       }
+  Label: Formal parameters (2:18 - 2:23)
+   1 | 
+   2 |       function f(p1, p2) {}
+     |                  ^^^^^^ Formal parameters
+   3 |       if (p1 = p2) {
+
+Diagnostic 2: argumentsOrder (7:11 - 7:16)
+Message: Arguments 'p2' and 'p1' have the same names but not the same order as the function parameters.
+   6 |       if (p1 << p2) {
+   7 |         f(p2, p1);
+     |           ~~~~~~
+   8 |       }
+  Label: Formal parameters (2:18 - 2:23)
+   1 | 
+   2 |       function f(p1, p2) {}
+     |                  ^^^^^^ Formal parameters
+   3 |       if (p1 = p2) {
+
+Diagnostic 3: argumentsOrder (10:11 - 10:16)
+Message: Arguments 'p2' and 'p1' have the same names but not the same order as the function parameters.
+   9 |       if ([].doesSomething(p2)) {
+  10 |         f(p2, p1);
+     |           ~~~~~~
+  11 |       }
+  Label: Formal parameters (2:18 - 2:23)
+   1 | 
+   2 |       function f(p1, p2) {}
+     |                  ^^^^^^ Formal parameters
+   3 |       if (p1 = p2) {
+
+Diagnostic 4: argumentsOrder (13:11 - 13:16)
+Message: Arguments 'p2' and 'p1' have the same names but not the same order as the function parameters.
+  12 |       if (p1.doesSomething(p2, p3)) {
+  13 |         f(p2, p1);
+     |           ~~~~~~
+  14 |       }
+  Label: Formal parameters (2:18 - 2:23)
+   1 | 
+   2 |       function f(p1, p2) {}
+     |                  ^^^^^^ Formal parameters
+   3 |       if (p1 = p2) {
+
+Diagnostic 5: argumentsOrder (16:11 - 16:16)
+Message: Arguments 'p2' and 'p1' have the same names but not the same order as the function parameters.
+  15 |       if (doesSomething(p1, p2)) {
+  16 |         f(p2, p1);
+     |           ~~~~~~
+  17 |       }
+  Label: Formal parameters (2:18 - 2:23)
+   1 | 
+   2 |       function f(p1, p2) {}
+     |                  ^^^^^^ Formal parameters
+   3 |       if (p1 = p2) {
+---
+
+[TestArgumentsOrderJavaScript/invalid-19 - 1]
+Diagnostic 1: argumentsOrder (4:15 - 4:33)
+Message: Arguments 'c' and 'a' have the same names but not the same order as the function parameters.
+   3 |         var a = 1, b = 2, c = 3, d = 4;
+   4 |         other(c, d, a, b, 0, 0, 0);
+     |               ~~~~~~~~~~~~~~~~~~~
+  Label: Formal parameters (2:24 - 2:42)
+   1 | 
+   2 |         function other(a, b, c, d, x, s, t) {}
+     |                        ^^^^^^^^^^^^^^^^^^^ Formal parameters
+   3 |         var a = 1, b = 2, c = 3, d = 4;
+---
+
+[TestArgumentsOrderJavaScript/invalid-20 - 1]
+Diagnostic 1: argumentsOrder (3:41 - 3:44)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   2 |         function compare(a, b) { return a - b; }
+   3 |         const fn = (a, b, c) => compare(b, a);
+     |                                         ~~~~
+  Label: Formal parameters (2:26 - 2:29)
+   1 | 
+   2 |         function compare(a, b) { return a - b; }
+     |                          ^^^^ Formal parameters
+   3 |         const fn = (a, b, c) => compare(b, a);
+---
+
+[TestArgumentsOrderJavaScript/invalid-21 - 1]
+Diagnostic 1: argumentsOrder (3:66 - 3:69)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   2 |         function compare(a, b) { return a - b; }
+   3 |         const fn = (a, b) => { console.log(a, b); return compare(b, a); };
+     |                                                                  ~~~~
+  Label: Formal parameters (2:26 - 2:29)
+   1 | 
+   2 |         function compare(a, b) { return a - b; }
+     |                          ^^^^ Formal parameters
+   3 |         const fn = (a, b) => { console.log(a, b); return compare(b, a); };
+---
+
+[TestArgumentsOrderJavaScript/invalid-22 - 1]
+Diagnostic 1: argumentsOrder (5:45 - 5:48)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   4 |         var obj = {
+   5 |           forwardRef: function () { process(b, a); },
+     |                                             ~~~~
+   6 |         };
+  Label: Formal parameters (2:26 - 2:29)
+   1 | 
+   2 |         function process(a, b) {}
+     |                          ^^^^ Formal parameters
+   3 |         var a = 1, b = 2;
+---
+
+[TestArgumentsOrderJavaScript/invalid-23 - 1]
+Diagnostic 1: argumentsOrder (3:58 - 3:68)
+Message: Arguments 'month' and 'year' have the same names but not the same order as the function parameters.
+   2 |         function formatDate(year, month) { return year + '-' + month; }
+   3 |         const wrongWrapper = (year, month) => formatDate(month, year);
+     |                                                          ~~~~~~~~~~~
+  Label: Formal parameters (2:29 - 2:39)
+   1 | 
+   2 |         function formatDate(year, month) { return year + '-' + month; }
+     |                             ^^^^^^^^^^^ Formal parameters
+   3 |         const wrongWrapper = (year, month) => formatDate(month, year);
+---
+
+[TestArgumentsOrderJavaScript/invalid-24 - 1]
+Diagnostic 1: argumentsOrder (4:39 - 4:49)
+Message: Arguments 'month' and 'year' have the same names but not the same order as the function parameters.
+   3 |         var year = 2024, month = 6, legacy = true;
+   4 |         const d = legacy ? formatDate(month, year) : formatDate(year, month);
+     |                                       ~~~~~~~~~~~
+  Label: Formal parameters (2:29 - 2:39)
+   1 | 
+   2 |         function formatDate(year, month) {}
+     |                             ^^^^^^^^^^^ Formal parameters
+   3 |         var year = 2024, month = 6, legacy = true;
+---
+
+[TestArgumentsOrderJavaScript/invalid-25 - 1]
+Diagnostic 1: argumentsOrder (6:29 - 6:46)
+Message: Arguments 'stop' and 'start' have the same names but not the same order as the function parameters.
+   5 |           const inc = reverse
+   6 |             ? tickIncrement(stop, start, count)
+     |                             ~~~~~~~~~~~~~~~~~~
+   7 |             : tickIncrement(start, stop, count);
+  Label: Formal parameters (2:32 - 2:49)
+   1 | 
+   2 |         function tickIncrement(start, stop, count) { return Math.ceil((stop - start) / count); }
+     |                                ^^^^^^^^^^^^^^^^^^ Formal parameters
+   3 |         function computeTick(start, stop, count) {
+---
+
+[TestArgumentsOrderJavaScript/invalid-26 - 1]
+Diagnostic 1: argumentsOrder (4:25 - 4:35)
+Message: Arguments 'stop' and 'start' have the same names but not the same order as the function parameters.
+   3 |         var start = 0, stop = 10, x = null;
+   4 |         const r = x ? f(stop, start) : null;
+     |                         ~~~~~~~~~~~
+  Label: Formal parameters (2:20 - 2:30)
+   1 | 
+   2 |         function f(start, stop) {}
+     |                    ^^^^^^^^^^^ Formal parameters
+   3 |         var start = 0, stop = 10, x = null;
+---
+
+[TestArgumentsOrderJavaScript/invalid-27 - 1]
+Diagnostic 1: argumentsOrder (5:25 - 5:35)
+Message: Arguments 'stop' and 'start' have the same names but not the same order as the function parameters.
+   4 |         var start = 0, stop = 10, x = null;
+   5 |         const r = x ? f(stop, start) : g(start, stop);
+     |                         ~~~~~~~~~~~
+  Label: Formal parameters (2:20 - 2:30)
+   1 | 
+   2 |         function f(start, stop) {}
+     |                    ^^^^^^^^^^^ Formal parameters
+   3 |         function g(start, stop) {}
+---
+
+[TestArgumentsOrderJavaScript/invalid-28 - 1]
+Diagnostic 1: argumentsOrder (4:25 - 4:35)
+Message: Arguments 'stop' and 'start' have the same names but not the same order as the function parameters.
+   3 |         var start = 0, stop = 10, x = null;
+   4 |         const r = x ? f(stop, start) : f(stop, start);
+     |                         ~~~~~~~~~~~
+  Label: Formal parameters (2:20 - 2:30)
+   1 | 
+   2 |         function f(start, stop) {}
+     |                    ^^^^^^^^^^^ Formal parameters
+   3 |         var start = 0, stop = 10, x = null;
+
+Diagnostic 2: argumentsOrder (4:42 - 4:52)
+Message: Arguments 'stop' and 'start' have the same names but not the same order as the function parameters.
+   3 |         var start = 0, stop = 10, x = null;
+   4 |         const r = x ? f(stop, start) : f(stop, start);
+     |                                          ~~~~~~~~~~~
+  Label: Formal parameters (2:20 - 2:30)
+   1 | 
+   2 |         function f(start, stop) {}
+     |                    ^^^^^^^^^^^ Formal parameters
+   3 |         var start = 0, stop = 10, x = null;
+---
+
+[TestArgumentsOrderTypeScript/invalid-0 - 1]
+Diagnostic 1: argumentsOrder (5:29 - 5:32)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   4 |         let n = b.length;
+   5 |         if (m < n) return f(b, a);
+     |                             ~~~~
+   6 |         return [a, b];
+  Label: Formal parameters (2:18 - 2:21)
+   1 | 
+   2 |       function f(a, b) {
+     |                  ^^^^ Formal parameters
+   3 |         let m = a.length;
+---
+
+[TestArgumentsOrderTypeScript/invalid-1 - 1]
+Diagnostic 1: argumentsOrder (4:27 - 4:30)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   3 |       function f(a, b) {
+   4 |         if (m < n) target(b, a);
+     |                           ~~~~
+   5 |         var m = a.length;
+  Label: Formal parameters (2:23 - 2:26)
+   1 | 
+   2 |       function target(a, b) {}
+     |                       ^^^^ Formal parameters
+   3 |       function f(a, b) {
+---
+
+[TestArgumentsOrderTypeScript/invalid-2 - 1]
+Diagnostic 1: argumentsOrder (6:29 - 6:32)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   5 |         function inner(a, b) {
+   6 |           if (m < n) target(b, a);
+     |                             ~~~~
+   7 |         }
+  Label: Formal parameters (2:23 - 2:26)
+   1 | 
+   2 |       function target(a, b) {}
+     |                       ^^^^ Formal parameters
+   3 |       function outer(a, b) {
+---
+
+[TestArgumentsOrderTypeScript/invalid-3 - 1]
+Diagnostic 1: argumentsOrder (5:29 - 5:32)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   4 |         const { n } = b.length;
+   5 |         if (m < n) return f(b, a);
+     |                             ~~~~
+   6 |       }
+  Label: Formal parameters (2:18 - 2:21)
+   1 | 
+   2 |       function f(a, b) {
+     |                  ^^^^ Formal parameters
+   3 |         const { m } = a.length;
+---
+
+[TestArgumentsOrderTypeScript/invalid-4 - 1]
+Diagnostic 1: argumentsOrder (5:29 - 5:32)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   4 |         const n = a.byteLength;
+   5 |         if (m < n) return f(b, a);
+     |                             ~~~~
+   6 |       }
+  Label: Formal parameters (2:18 - 2:21)
+   1 | 
+   2 |       function f(a, b) {
+     |                  ^^^^ Formal parameters
+   3 |         const m = a.length;
+---
+
+[TestArgumentsOrderTypeScript/invalid-5 - 1]
+Diagnostic 1: argumentsOrder (6:25 - 6:28)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   5 |     const n = other.length;
+   6 |     if (m < n) return f(b, a);
+     |                         ~~~~
+   7 |     return [a, b];
+  Label: Formal parameters (3:14 - 3:17)
+   2 |   const other = 'x';
+   3 |   function f(a, b) {
+     |              ^^^^ Formal parameters
+   4 |     const m = a.length;
+---
+
+[TestArgumentsOrderTypeScript/invalid-6 - 1]
+Diagnostic 1: argumentsOrder (6:25 - 6:28)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   5 |     m = 0;
+   6 |     if (m < n) return f(b, a);
+     |                         ~~~~
+   7 |     return [a, b];
+  Label: Formal parameters (2:14 - 2:17)
+   1 | 
+   2 |   function f(a, b) {
+     |              ^^^^ Formal parameters
+   3 |     const m = a.length;
+---
+
+[TestArgumentsOrderTypeScript/invalid-7 - 1]
+Diagnostic 1: argumentsOrder (7:27 - 7:30)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   6 |       const m = 0;
+   7 |       if (m < n) return f(b, a);
+     |                           ~~~~
+   8 |     }
+  Label: Formal parameters (2:14 - 2:17)
+   1 | 
+   2 |   function f(a, b) {
+     |              ^^^^ Formal parameters
+   3 |     const m = a.length;
+---
+
+[TestArgumentsOrderTypeScript/invalid-8 - 1]
+Diagnostic 1: argumentsOrder (6:25 - 6:28)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   5 |     const x = m;
+   6 |     if (x < n) return f(b, a);
+     |                         ~~~~
+   7 |     return [a, b];
+  Label: Formal parameters (2:14 - 2:17)
+   1 | 
+   2 |   function f(a, b) {
+     |              ^^^^ Formal parameters
+   3 |     const m = a.length;
+---
+
+[TestArgumentsOrderTypeScript/invalid-9 - 1]
+Diagnostic 1: argumentsOrder (5:25 - 5:28)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   4 |     const n = b.length;
+   5 |     if (m < n) return f(b, a);
+     |                         ~~~~
+   6 |     return [a, b];
+  Label: Formal parameters (2:14 - 2:17)
+   1 | 
+   2 |   function f(a, b) {
+     |              ^^^^ Formal parameters
+   3 |     const m = null;
+---
+
+[TestArgumentsOrderTypeScript/invalid-10 - 1]
+Diagnostic 1: argumentsOrder (5:25 - 5:28)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   4 |     const n = b?.length;
+   5 |     if (m < n) return f(b, a);
+     |                         ~~~~
+   6 |     return [a, b];
+  Label: Formal parameters (2:14 - 2:17)
+   1 | 
+   2 |   function f(a, b) {
+     |              ^^^^ Formal parameters
+   3 |     const m = a?.length;
+---
+
+[TestArgumentsOrderTypeScript/invalid-11 - 1]
+Diagnostic 1: argumentsOrder (5:21 - 5:24)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   4 |     const n = b.length;
+   5 |     if (m) return f(b, a);
+     |                     ~~~~
+   6 |     return [a, b];
+  Label: Formal parameters (2:14 - 2:17)
+   1 | 
+   2 |   function f(a, b) {
+     |              ^^^^ Formal parameters
+   3 |     const m = a.length;
+---
+
+[TestArgumentsOrderTypeScript/invalid-12 - 1]
+Diagnostic 1: argumentsOrder (5:14 - 5:17)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   4 |     const n = b.length;
+   5 |     return f(b, a);
+     |              ~~~~
+   6 |   }
+  Label: Formal parameters (2:14 - 2:17)
+   1 | 
+   2 |   function f(a, b) {
+     |              ^^^^ Formal parameters
+   3 |     const m = a.length;
+---
+
+[TestArgumentsOrderTypeScript/invalid-13 - 1]
+Diagnostic 1: argumentsOrder (6:14 - 6:17)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   5 |     if (m < n) return f(b, a);
+   6 |     return f(b, a);
+     |              ~~~~
+   7 |   }
+  Label: Formal parameters (2:14 - 2:17)
+   1 | 
+   2 |   function f(a, b) {
+     |              ^^^^ Formal parameters
+   3 |     const m = a.length;
+---
+
+[TestArgumentsOrderTypeScript/invalid-14 - 1]
+Diagnostic 1: argumentsOrder (4:26 - 4:38)
+Message: Arguments 'z' and 'y' have the same names but not the same order as the function parameters.
+   3 |         function nokForSameType(z: number, y: number) {
+   4 |           differentTypes("hello", z, y); // Noncompliant
+     |                          ~~~~~~~~~~~~~
+   5 |         }
+  Label: Formal parameters (2:33 - 2:60)
+   1 | 
+   2 |         function differentTypes(x: string, y: number, z = 42) {}
+     |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Formal parameters
+   3 |         function nokForSameType(z: number, y: number) {
+---
+
+[TestArgumentsOrderTypeScript/invalid-15 - 1]
+Diagnostic 1: argumentsOrder (7:34 - 7:39)
+Message: Arguments 'a2' and 'a1' have the same names but not the same order as the function parameters.
+   6 |           ((a1: A, a2: A) => {})
+   7 |                                 (a2, a1); // Noncompliant
+     |                                  ~~~~~~
+   8 |         }
+  Label: Formal parameters (6:13 - 6:24)
+   5 |         function objectType(a1: A, a2: A) {
+   6 |           ((a1: A, a2: A) => {})
+     |             ^^^^^^^^^^^^ Formal parameters
+   7 |                                 (a2, a1); // Noncompliant
+---
+
+[TestArgumentsOrderTypeScript/invalid-16 - 1]
+Diagnostic 1: argumentsOrder (3:45 - 3:56)
+Message: Arguments 'length' and 'from' have the same names but not the same order as the function parameters.
+   2 |         const from = 1, length = 2;
+   3 |         const standardMethod = "str".substr(length, from); // Noncompliant
+     |                                             ~~~~~~~~~~~~
+   4 |         
+---
+
+[TestArgumentsOrderTypeScript/invalid-17 - 1]
+Diagnostic 1: argumentsOrder (6:18 - 6:24)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   5 |         
+   6 |         sameType(b, a, d); // Noncompliant
+     |                  ~~~~~~~
+   7 |         sameType(b, a, c); // Noncompliant
+  Label: Formal parameters (2:34 - 2:60)
+   1 | 
+   2 |         export function sameType(a: Number, b: number, c = 3) {}
+     |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ Formal parameters
+   3 |         const a = 1, c = 3, d = 4;
+
+Diagnostic 2: argumentsOrder (7:18 - 7:24)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   6 |         sameType(b, a, d); // Noncompliant
+   7 |         sameType(b, a, c); // Noncompliant
+     |                  ~~~~~~~
+   8 |         sameType(c, 2, a); // Noncompliant
+  Label: Formal parameters (2:34 - 2:60)
+   1 | 
+   2 |         export function sameType(a: Number, b: number, c = 3) {}
+     |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ Formal parameters
+   3 |         const a = 1, c = 3, d = 4;
+
+Diagnostic 3: argumentsOrder (8:18 - 8:24)
+Message: Arguments 'c' and 'a' have the same names but not the same order as the function parameters.
+   7 |         sameType(b, a, c); // Noncompliant
+   8 |         sameType(c, 2, a); // Noncompliant
+     |                  ~~~~~~~
+   9 |         sameType(b, a); // Noncompliant
+  Label: Formal parameters (2:34 - 2:60)
+   1 | 
+   2 |         export function sameType(a: Number, b: number, c = 3) {}
+     |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ Formal parameters
+   3 |         const a = 1, c = 3, d = 4;
+
+Diagnostic 4: argumentsOrder (9:18 - 9:21)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   8 |         sameType(c, 2, a); // Noncompliant
+   9 |         sameType(b, a); // Noncompliant
+     |                  ~~~~
+  10 |         sameType(42, c, b); // Noncompliant
+  Label: Formal parameters (2:34 - 2:60)
+   1 | 
+   2 |         export function sameType(a: Number, b: number, c = 3) {}
+     |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ Formal parameters
+   3 |         const a = 1, c = 3, d = 4;
+
+Diagnostic 5: argumentsOrder (10:18 - 10:25)
+Message: Arguments 'c' and 'b' have the same names but not the same order as the function parameters.
+   9 |         sameType(b, a); // Noncompliant
+  10 |         sameType(42, c, b); // Noncompliant
+     |                  ~~~~~~~~
+  11 |         
+  Label: Formal parameters (2:34 - 2:60)
+   1 | 
+   2 |         export function sameType(a: Number, b: number, c = 3) {}
+     |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ Formal parameters
+   3 |         const a = 1, c = 3, d = 4;
+---
+
+[TestArgumentsOrderTypeScript/invalid-18 - 1]
+Diagnostic 1: argumentsOrder (7:17 - 7:20)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+   6 |       function withJsDoc(a, b){}
+   7 |       withJsDoc(b, a); // Noncompliant
+     |                 ~~~~
+   8 |       
+  Label: Formal parameters (6:26 - 6:29)
+   5 |        */
+   6 |       function withJsDoc(a, b){}
+     |                          ^^^^ Formal parameters
+   7 |       withJsDoc(b, a); // Noncompliant
+---
+
+[TestArgumentsOrderTypeScript/invalid-19 - 1]
+Diagnostic 1: argumentsOrder (10:25 - 10:31)
+Message: Arguments 'z' and 'y' have the same names but not the same order as the function parameters.
+   9 |               constructor(x: string, y: number, z = 42) {
+  10 |                   super(x, z, y); // Noncompliant
+     |                         ~~~~~~~
+  11 |               };
+
+Diagnostic 2: argumentsOrder (14:15 - 14:21)
+Message: Arguments 'z' and 'y' have the same names but not the same order as the function parameters.
+  13 |         
+  14 |         new A(a, z, y); // Noncompliant
+     |               ~~~~~~~
+  15 |         new B("", z, y); // Noncompliant
+
+Diagnostic 3: argumentsOrder (15:15 - 15:22)
+Message: Arguments 'z' and 'y' have the same names but not the same order as the function parameters.
+  14 |         new A(a, z, y); // Noncompliant
+  15 |         new B("", z, y); // Noncompliant
+     |               ~~~~~~~~
+  16 |         new A().sameType(b, a, d); // Noncompliant
+
+Diagnostic 4: argumentsOrder (16:26 - 16:32)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+  15 |         new B("", z, y); // Noncompliant
+  16 |         new A().sameType(b, a, d); // Noncompliant
+     |                          ~~~~~~~
+  17 |         new A().sameType(b, a, c); // Noncompliant
+
+Diagnostic 5: argumentsOrder (17:26 - 17:32)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+  16 |         new A().sameType(b, a, d); // Noncompliant
+  17 |         new A().sameType(b, a, c); // Noncompliant
+     |                          ~~~~~~~
+  18 |         new A().sameType(c, 2, a); // Noncompliant
+
+Diagnostic 6: argumentsOrder (18:26 - 18:32)
+Message: Arguments 'c' and 'a' have the same names but not the same order as the function parameters.
+  17 |         new A().sameType(b, a, c); // Noncompliant
+  18 |         new A().sameType(c, 2, a); // Noncompliant
+     |                          ~~~~~~~
+  19 |         new A().sameType(b, a); // Noncompliant
+
+Diagnostic 7: argumentsOrder (19:26 - 19:29)
+Message: Arguments 'b' and 'a' have the same names but not the same order as the function parameters.
+  18 |         new A().sameType(c, 2, a); // Noncompliant
+  19 |         new A().sameType(b, a); // Noncompliant
+     |                          ~~~~
+  20 |         new A().sameType(42, c, b) // Noncompliant
+
+Diagnostic 8: argumentsOrder (20:26 - 20:33)
+Message: Arguments 'c' and 'b' have the same names but not the same order as the function parameters.
+  19 |         new A().sameType(b, a); // Noncompliant
+  20 |         new A().sameType(42, c, b) // Noncompliant
+     |                          ~~~~~~~~
+  21 |         new A().differentTypes("hello", z, y); // Noncompliant
+
+Diagnostic 9: argumentsOrder (21:32 - 21:44)
+Message: Arguments 'z' and 'y' have the same names but not the same order as the function parameters.
+  20 |         new A().sameType(42, c, b) // Noncompliant
+  21 |         new A().differentTypes("hello", z, y); // Noncompliant
+     |                                ~~~~~~~~~~~~~
+  22 |         
+---

@@ -1,0 +1,225 @@
+
+[TestPostMessageRule/invalid-0 - 1]
+Diagnostic 1: specifyTarget (3:7 - 3:29)
+Message: Specify a target origin for this message.
+   2 |       var someWindow1 = window.open("url", "name");
+   3 |       someWindow1.postMessage("message", "*");
+     |       ~~~~~~~~~~~~~~~~~~~~~~~
+   4 |             
+---
+
+[TestPostMessageRule/invalid-1 - 1]
+Diagnostic 1: specifyTarget (4:7 - 4:23)
+Message: Specify a target origin for this message.
+   3 |       declare const frame: Frame;
+   4 |       frame.postMessage("message", "*");
+     |       ~~~~~~~~~~~~~~~~~
+   5 |             
+---
+
+[TestPostMessageRule/invalid-2 - 1]
+Diagnostic 1: specifyTarget (4:7 - 4:24)
+Message: Specify a target origin for this message.
+   3 |       declare const target: W;
+   4 |       target.postMessage("message", "*");
+     |       ~~~~~~~~~~~~~~~~~~
+   5 |             
+---
+
+[TestPostMessageRule/invalid-3 - 1]
+Diagnostic 1: specifyTarget (3:9 - 3:26)
+Message: Specify a target origin for this message.
+   2 |       function sendTo<T extends Window>(target: T) {
+   3 |         target.postMessage("message", "*");
+     |         ~~~~~~~~~~~~~~~~~~
+   4 |       }
+---
+
+[TestPostMessageRule/invalid-4 - 1]
+Diagnostic 1: specifyTarget (4:7 - 4:24)
+Message: Specify a target origin for this message.
+   3 |       declare const target: Frame | Worker;
+   4 |       target.postMessage("message", "*");
+     |       ~~~~~~~~~~~~~~~~~~
+   5 |             
+---
+
+[TestPostMessageRule/invalid-5 - 1]
+Diagnostic 1: specifyTarget (5:7 - 5:24)
+Message: Specify a target origin for this message.
+   4 |       declare const target: Frame & Tagged;
+   5 |       target.postMessage("message", "*");
+     |       ~~~~~~~~~~~~~~~~~~
+   6 |             
+---
+
+[TestPostMessageRule/invalid-6 - 1]
+Diagnostic 1: verifyOrigin (4:7 - 4:28)
+Message: Verify the origin of the received message.
+   3 |       declare const frame: Frame;
+   4 |       frame.addEventListener("message", function(event) {
+     |       ~~~~~~~~~~~~~~~~~~~~~~
+   5 |         console.log(event.data);
+---
+
+[TestPostMessageRule/invalid-7 - 1]
+Diagnostic 1: specifyTarget (4:7 - 4:22)
+Message: Specify a target origin for this message.
+   3 |       declare const fake: FakeWindow;
+   4 |       fake.postMessage("message", "*");
+     |       ~~~~~~~~~~~~~~~~
+   5 |             
+---
+
+[TestPostMessageRule/invalid-8 - 1]
+Diagnostic 1: specifyTarget (2:7 - 2:17)
+Message: Specify a target origin for this message.
+   1 | 
+   2 |       postMessage("message", "*");
+     |       ~~~~~~~~~~~
+   3 |             
+---
+
+[TestPostMessageRule/invalid-9 - 1]
+Diagnostic 1: specifyTarget (2:7 - 2:22)
+Message: Specify a target origin for this message.
+   1 | 
+   2 |       this.postMessage("message", "*");
+     |       ~~~~~~~~~~~~~~~~
+   3 |             
+---
+
+[TestPostMessageRule/invalid-10 - 1]
+Diagnostic 1: specifyTarget (3:7 - 3:29)
+Message: Specify a target origin for this message.
+   2 |       var someWindow2 = document.getElementById("frameId").contentWindow;
+   3 |       someWindow2.postMessage("message", "*");
+     |       ~~~~~~~~~~~~~~~~~~~~~~~
+   4 |             
+---
+
+[TestPostMessageRule/invalid-11 - 1]
+Diagnostic 1: specifyTarget (3:7 - 3:29)
+Message: Specify a target origin for this message.
+   2 |       var someWindow3 = window.frames[1];
+   3 |       someWindow3.postMessage("message", "*");
+     |       ~~~~~~~~~~~~~~~~~~~~~~~
+   4 |             
+---
+
+[TestPostMessageRule/invalid-12 - 1]
+Diagnostic 1: specifyTarget (2:7 - 2:29)
+Message: Specify a target origin for this message.
+   1 | 
+   2 |       getWindow().postMessage("message", "*");
+     |       ~~~~~~~~~~~~~~~~~~~~~~~
+   3 |             
+---
+
+[TestPostMessageRule/invalid-13 - 1]
+Diagnostic 1: verifyOrigin (2:7 - 2:29)
+Message: Verify the origin of the received message.
+   1 | 
+   2 |       window.addEventListener("message", function(event) {
+     |       ~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         console.log(event.data);
+---
+
+[TestPostMessageRule/invalid-14 - 1]
+Diagnostic 1: verifyOrigin (2:7 - 2:22)
+Message: Verify the origin of the received message.
+   1 | 
+   2 |       window.onmessage = function(event) {
+     |       ~~~~~~~~~~~~~~~~
+   3 |         console.log(event.data);
+---
+
+[TestPostMessageRule/invalid-15 - 1]
+Diagnostic 1: verifyOrigin (5:7 - 5:26)
+Message: Verify the origin of the received message.
+   4 |       }
+   5 |       globalThis.onmessage = handleMessage;
+     |       ~~~~~~~~~~~~~~~~~~~~
+   6 |             
+---
+
+[TestPostMessageRule/invalid-16 - 1]
+Diagnostic 1: verifyOrigin (3:7 - 3:26)
+Message: Verify the origin of the received message.
+   2 |       const window = self;
+   3 |       globalThis.onmessage = event => {
+     |       ~~~~~~~~~~~~~~~~~~~~
+   4 |         console.log(event.data);
+---
+
+[TestPostMessageRule/invalid-17 - 1]
+Diagnostic 1: verifyOrigin (6:7 - 6:22)
+Message: Verify the origin of the received message.
+   5 |       };
+   6 |       target.onmessage = handleMessage;
+     |       ~~~~~~~~~~~~~~~~
+   7 |             
+---
+
+[TestPostMessageRule/invalid-18 - 1]
+Diagnostic 1: verifyOrigin (5:7 - 5:29)
+Message: Verify the origin of the received message.
+   4 |       };
+   5 |       window.addEventListener("message", handleMessage);
+     |       ~~~~~~~~~~~~~~~~~~~~~~~
+   6 |             
+---
+
+[TestPostMessageRule/invalid-19 - 1]
+Diagnostic 1: verifyOrigin (3:7 - 3:29)
+Message: Verify the origin of the received message.
+   2 |       const window = self;
+   3 |       window.addEventListener("message", function(event) {
+     |       ~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         console.log(event.data);
+---
+
+[TestPostMessageRule/invalid-20 - 1]
+Diagnostic 1: verifyOrigin (5:7 - 5:29)
+Message: Verify the origin of the received message.
+   4 |       }
+   5 |       window.addEventListener("message", eventHandler);
+     |       ~~~~~~~~~~~~~~~~~~~~~~~
+   6 |             
+---
+
+[TestPostMessageRule/invalid-21 - 1]
+Diagnostic 1: verifyOrigin (2:7 - 2:29)
+Message: Verify the origin of the received message.
+   1 | 
+   2 |       window.addEventListener("message", function(event) {
+     |       ~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         if (event.data !== "http://example.org")
+---
+
+[TestPostMessageRule/invalid-22 - 1]
+Diagnostic 1: verifyOrigin (3:7 - 3:29)
+Message: Verify the origin of the received message.
+   2 |       const eventType = "message";
+   3 |       window.addEventListener(eventType, function(event) {
+     |       ~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         if (event.data !== "http://example.org")
+---
+
+[TestPostMessageRule/invalid-23 - 1]
+Diagnostic 1: verifyOrigin (2:7 - 2:29)
+Message: Verify the origin of the received message.
+   1 | 
+   2 |       window.addEventListener("message", function(event) {
+     |       ~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         var origin =  event.originalEvent.origin || event.origin; // coverage: must be tested
+---
+
+[TestPostMessageRule/invalid-24 - 1]
+Diagnostic 1: verifyOrigin (2:7 - 2:29)
+Message: Verify the origin of the received message.
+   1 | 
+   2 |       window.addEventListener("message", function(event) {
+     |       ~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         event.originalEvent.origin || event.origin; // coverage: we don't assign this anywhere
+---

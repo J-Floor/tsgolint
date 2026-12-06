@@ -1,0 +1,220 @@
+
+[TestSynchronousExceptionAssertions/invalid-0 - 1]
+Diagnostic 1: nonCallable (4:20 - 4:24)
+Message: `toThrow` can only test exceptions thrown by a function it invokes. Wrap the code that may throw in a function.
+   3 |             declare const value: object;
+   4 |             expect(value, 'must throw').toThrow();
+     |                    ~~~~~
+   5 |           
+---
+
+[TestSynchronousExceptionAssertions/invalid-1 - 1]
+Diagnostic 1: nonCallable (4:20 - 4:39)
+Message: `toThrow` can only test exceptions thrown by a function it invokes. Wrap the code that may throw in a function.
+   3 |             function parseConfig(input: string): object { return {}; }
+   4 |             expect(parseConfig('input')).toThrow(SyntaxError);
+     |                    ~~~~~~~~~~~~~~~~~~~~
+   5 |           
+  Suggestion 1: [wrapInCallback] Wrap the asserted operation in a synchronous callback.
+---
+
+[TestSynchronousExceptionAssertions/invalid-2 - 1]
+Diagnostic 1: nonCallable (4:20 - 4:39)
+Message: `toThrowError` can only test exceptions thrown by a function it invokes. Wrap the code that may throw in a function.
+   3 |             function parseConfig(input: string): object { return {}; }
+   4 |             expect(parseConfig('input')).toThrowError(SyntaxError);
+     |                    ~~~~~~~~~~~~~~~~~~~~
+   5 |           
+  Suggestion 1: [wrapInCallback] Wrap the asserted operation in a synchronous callback.
+---
+
+[TestSynchronousExceptionAssertions/invalid-3 - 1]
+Diagnostic 1: nonCallable (4:20 - 4:39)
+Message: `toThrowError` can only test exceptions thrown by a function it invokes. Wrap the code that may throw in a function.
+   3 |             function parseConfig(input: string): object { return {}; }
+   4 |             expect(parseConfig('input')).toThrowError(SyntaxError);
+     |                    ~~~~~~~~~~~~~~~~~~~~
+   5 |           
+  Suggestion 1: [wrapInCallback] Wrap the asserted operation in a synchronous callback.
+---
+
+[TestSynchronousExceptionAssertions/invalid-4 - 1]
+Diagnostic 1: nonCallable (4:19 - 4:31)
+Message: `toThrow` can only test exceptions thrown by a function it invokes. Wrap the code that may throw in a function.
+   3 |             function parseConfig(): object { return {}; }
+   4 |             check(parseConfig()).toThrow();
+     |                   ~~~~~~~~~~~~~
+   5 |           
+  Suggestion 1: [wrapInCallback] Wrap the asserted operation in a synchronous callback.
+---
+
+[TestSynchronousExceptionAssertions/invalid-5 - 1]
+Diagnostic 1: nonCallable (4:27 - 4:31)
+Message: `toThrow` can only test exceptions thrown by a function it invokes. Wrap the code that may throw in a function.
+   3 |             declare const value: object;
+   4 |             vitest.expect(value).toThrow();
+     |                           ~~~~~
+   5 |           
+---
+
+[TestSynchronousExceptionAssertions/invalid-6 - 1]
+Diagnostic 1: nonCallable (4:20 - 4:24)
+Message: `toThrow` can only test exceptions thrown by a function it invokes. Wrap the code that may throw in a function.
+   3 |             declare const value: object;
+   4 |             expect(value).toThrow();
+     |                    ~~~~~
+   5 |           
+---
+
+[TestSynchronousExceptionAssertions/invalid-7 - 1]
+Diagnostic 1: nonCallable (3:38 - 3:42)
+Message: `toThrow` can only test exceptions thrown by a function it invokes. Wrap the code that may throw in a function.
+   2 |             declare const value: object;
+   3 |             require('vitest').expect(value).toThrow();
+     |                                      ~~~~~
+   4 |           
+---
+
+[TestSynchronousExceptionAssertions/invalid-8 - 1]
+Diagnostic 1: nonCallable (4:20 - 4:32)
+Message: `toThrow` can only test exceptions thrown by a function it invokes. Wrap the code that may throw in a function.
+   3 |             function parseConfig(): string | number { return ''; }
+   4 |             expect(parseConfig()).toThrow();
+     |                    ~~~~~~~~~~~~~
+   5 |           
+  Suggestion 1: [wrapInCallback] Wrap the asserted operation in a synchronous callback.
+---
+
+[TestSynchronousExceptionAssertions/invalid-9 - 1]
+Diagnostic 1: nonCallable (4:20 - 4:29)
+Message: `toThrow` can only test exceptions thrown by a function it invokes. Wrap the code that may throw in a function.
+   3 |             function loadUser(): Promise<void> { return Promise.resolve(); }
+   4 |             expect(loadUser()).toThrow();
+     |                    ~~~~~~~~~~
+   5 |           
+---
+
+[TestSynchronousExceptionAssertions/invalid-10 - 1]
+Diagnostic 1: nonCallable (4:20 - 4:29)
+Message: `toThrow` can only test exceptions thrown by a function it invokes. Wrap the code that may throw in a function.
+   3 |             function loadUser(): Promise<void> | object { return Promise.resolve(); }
+   4 |             expect(loadUser()).toThrow();
+     |                    ~~~~~~~~~~
+   5 |           
+---
+
+[TestSynchronousExceptionAssertions/invalid-11 - 1]
+Diagnostic 1: nonCallable (4:20 - 4:39)
+Message: `toThrow` can only test exceptions thrown by a function it invokes. Wrap the code that may throw in a function.
+   3 |             function parseConfig(input: string): object { return {}; }
+   4 |             expect(parseConfig('input')).not.toThrow();
+     |                    ~~~~~~~~~~~~~~~~~~~~
+   5 |           
+  Suggestion 1: [wrapInCallback] Wrap the asserted operation in a synchronous callback.
+---
+
+[TestSynchronousExceptionAssertions/invalid-12 - 1]
+Diagnostic 1: nonCallable (4:20 - 4:31)
+Message: `toThrow` can only test exceptions thrown by a function it invokes. Wrap the code that may throw in a function.
+   3 |             class Config {}
+   4 |             expect(new Config()).toThrow();
+     |                    ~~~~~~~~~~~~
+   5 |           
+  Suggestion 1: [wrapInCallback] Wrap the asserted operation in a synchronous callback.
+---
+
+[TestSynchronousExceptionAssertions/invalid-13 - 1]
+Diagnostic 1: asyncCallback (3:20 - 3:62)
+Message: This exception assertion only catches synchronous throws; use a rejection assertion for the async callback.
+   2 |             import { expect } from 'bun:test';
+   3 |             expect(async () => { throw new Error('failure'); }).toThrow();
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |           
+---
+
+[TestSynchronousExceptionAssertions/invalid-14 - 1]
+Diagnostic 1: asyncCallback (4:22 - 4:64)
+Message: This exception assertion only catches synchronous throws; use a rejection assertion for the async callback.
+   3 |             test('rejects', async () => {
+   4 |               expect(async () => { throw new Error('failure'); }).toThrow('failure');
+     |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |             });
+  Suggestion 1: [useRejectionAssertion] Use a rejection assertion for the async callback.
+---
+
+[TestSynchronousExceptionAssertions/invalid-15 - 1]
+Diagnostic 1: asyncCallback (4:22 - 4:64)
+Message: This exception assertion only catches synchronous throws; use a rejection assertion for the async callback.
+   3 |             test('rejects', async () => {
+   4 |               expect(async () => { throw new Error('failure'); }).toThrowError('failure');
+     |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |             });
+  Suggestion 1: [useRejectionAssertion] Use a rejection assertion for the async callback.
+---
+
+[TestSynchronousExceptionAssertions/invalid-16 - 1]
+Diagnostic 1: asyncCallback (4:22 - 4:64)
+Message: This exception assertion only catches synchronous throws; use a rejection assertion for the async callback.
+   3 |             test('rejects', async () => {
+   4 |               expect(async () => { throw new Error('failure'); }).not.toThrow(Error);
+     |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |             });
+  Suggestion 1: [useRejectionAssertion] Use a rejection assertion for the async callback.
+---
+
+[TestSynchronousExceptionAssertions/invalid-17 - 1]
+Diagnostic 1: asyncCallback (4:22 - 4:78)
+Message: This exception assertion only catches synchronous throws; use a rejection assertion for the async callback.
+   3 |             beforeEach(async () => {
+   4 |               expect(async function loadUser() { throw new Error('failure'); }).not.toThrow(Error);
+     |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |             });
+  Suggestion 1: [useRejectionAssertion] Use a rejection assertion for the async callback.
+---
+
+[TestSynchronousExceptionAssertions/invalid-18 - 1]
+Diagnostic 1: asyncCallback (4:22 - 4:64)
+Message: This exception assertion only catches synchronous throws; use a rejection assertion for the async callback.
+   3 |             test.skip('rejects', async () => {
+   4 |               expect(async () => { throw new Error('failure'); }).toThrow('failure');
+     |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |             });
+  Suggestion 1: [useRejectionAssertion] Use a rejection assertion for the async callback.
+---
+
+[TestSynchronousExceptionAssertions/invalid-19 - 1]
+Diagnostic 1: asyncCallback (4:22 - 4:64)
+Message: This exception assertion only catches synchronous throws; use a rejection assertion for the async callback.
+   3 |             it.skip('rejects', async () => {
+   4 |               expect(async () => { throw new Error('failure'); }).toThrow('failure');
+     |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |             });
+  Suggestion 1: [useRejectionAssertion] Use a rejection assertion for the async callback.
+---
+
+[TestSynchronousExceptionAssertions/invalid-20 - 1]
+Diagnostic 1: asyncCallback (5:24 - 5:66)
+Message: This exception assertion only catches synchronous throws; use a rejection assertion for the async callback.
+   4 |               function check() {
+   5 |                 expect(async () => { throw new Error('failure'); }).toThrow();
+     |                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |               }
+---
+
+[TestSynchronousExceptionAssertions/invalid-21 - 1]
+Diagnostic 1: asyncCallback (4:22 - 4:64)
+Message: This exception assertion only catches synchronous throws; use a rejection assertion for the async callback.
+   3 |             test('rejects', () => {
+   4 |               expect(async () => { throw new Error('failure'); }).toThrow();
+     |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |             });
+---
+
+[TestSynchronousExceptionAssertions/invalid-22 - 1]
+Diagnostic 1: asyncCallback (7:22 - 7:64)
+Message: This exception assertion only catches synchronous throws; use a rejection assertion for the async callback.
+   6 |             test('rejects', async () => {
+   7 |               expect(async () => { throw new Error('failure'); }).toThrow();
+     |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   8 |             });
+---

@@ -1,0 +1,23 @@
+
+[TestReduceInitialValue/invalid-0 - 1]
+Diagnostic 1: message (1:9 - 1:14)
+Message: Add an initial value to this "reduce()" call.
+   1 | [1,2,3].reduce((acc, x) => acc + x);
+     |         ~~~~~~
+---
+
+[TestReduceInitialValue/invalid-1 - 1]
+Diagnostic 1: message (1:24 - 1:29)
+Message: Add an initial value to this "reduce()" call.
+   1 | const xs = [1,2,3]; xs.reduce((acc, x) => acc + x);
+     |                        ~~~~~~
+---
+
+[TestReduceInitialValue/invalid-2 - 1]
+Diagnostic 1: message (2:15 - 2:20)
+Message: Add an initial value to this "reduce()" call.
+   1 | function noncompliant(xs: number[]) {
+   2 |     return xs.reduce((acc, x) => acc + x); // Noncompliant {{Add an initial value to this "reduce()" call.}}
+     |               ~~~~~~
+   3 | //            ^^^^^^
+---

@@ -1,0 +1,421 @@
+
+[TestUnusedNamedGroups/invalid-0 - 1]
+Diagnostic 1: useGroupName (5:19 - 5:19)
+Message: Directly use 'foo' instead of its group number.
+   4 |         if (matched) {
+   5 |           matched[1]; // Noncompliant: 'foo' referenced by index
+     |                   ~
+   6 |           matched[2]; // ignored as it doesn't exist
+  Label: Group 'foo' (2:26 - 2:35)
+   1 | 
+   2 |         const pattern = /(?<foo>\w)/;
+     |                          ^^^^^^^^^^ Group 'foo'
+   3 |         const matched = 'str'.matchAll(pattern);
+---
+
+[TestUnusedNamedGroups/invalid-1 - 1]
+Diagnostic 1: useGroupName (6:19 - 6:19)
+Message: Directly use 'foo' instead of its group number.
+   5 |         if (matched) {
+   6 |           matched[1]; // Noncompliant: 'foo' referenced by index
+     |                   ~
+   7 |                // ^
+  Label: Group 'foo' (2:26 - 2:35)
+   1 | 
+   2 |         const pattern = /(?<foo>\w)/;
+     |                          ^^^^^^^^^^ Group 'foo'
+   3 |                       // ^^^^^^^^^^^
+---
+
+[TestUnusedNamedGroups/invalid-2 - 1]
+Diagnostic 1: useGroupName (6:19 - 6:25)
+Message: Directly use 'foo' instead of its group number.
+   5 |         if (matched) {
+   6 |           matched[FOO_IDX]; // Noncompliant: 'foo' referenced by index
+     |                   ~~~~~~~
+   7 |         }
+  Label: Group 'foo' (3:26 - 3:35)
+   2 |         const FOO_IDX = 1;
+   3 |         const pattern = /(?<foo>\w)/;
+     |                          ^^^^^^^^^^ Group 'foo'
+   4 |         const matched = 'str'.match(pattern);
+---
+
+[TestUnusedNamedGroups/invalid-3 - 1]
+Diagnostic 1: useGroupName (6:19 - 6:19)
+Message: Directly use 'foo' instead of its group number.
+   5 |           matched[1]; // unnamed capturing group
+   6 |           matched[2]; // Noncompliant: 'foo' referenced by index
+     |                   ~
+   7 |         }
+  Label: Group 'foo' (2:31 - 2:40)
+   1 | 
+   2 |         const pattern = /(abc)(?<foo>\w)/;
+     |                               ^^^^^^^^^^ Group 'foo'
+   3 |         const matched = 'str'.match(pattern);
+---
+
+[TestUnusedNamedGroups/invalid-4 - 1]
+Diagnostic 1: unusedNamedGroups (2:25 - 2:46)
+Message: Use the named groups of this regex or remove the names.
+   1 | 
+   2 |         const pattern = /(?<foo>\w)(?<bar>\w)/; // Noncompliant: unused 'foo'
+     |                         ~~~~~~~~~~~~~~~~~~~~~~
+   3 |                       // ^^^^^^^^^^^
+  Label: Named group 'foo' (2:26 - 2:35)
+   1 | 
+   2 |         const pattern = /(?<foo>\w)(?<bar>\w)/; // Noncompliant: unused 'foo'
+     |                          ^^^^^^^^^^ Named group 'foo'
+   3 |                       // ^^^^^^^^^^^
+---
+
+[TestUnusedNamedGroups/invalid-5 - 1]
+Diagnostic 1: unusedNamedGroups (2:25 - 2:36)
+Message: Use the named groups of this regex or remove the names.
+   1 | 
+   2 |         const pattern = /(?<foo>\w)/; // Noncompliant: unused 'foo'
+     |                         ~~~~~~~~~~~~
+   3 |         const matched = 'str'.match(pattern);
+  Label: Named group 'foo' (2:26 - 2:35)
+   1 | 
+   2 |         const pattern = /(?<foo>\w)/; // Noncompliant: unused 'foo'
+     |                          ^^^^^^^^^^ Named group 'foo'
+   3 |         const matched = 'str'.match(pattern);
+---
+
+[TestUnusedNamedGroups/invalid-6 - 1]
+Diagnostic 1: unusedNamedGroups (2:25 - 2:36)
+Message: Use the named groups of this regex or remove the names.
+   1 | 
+   2 |         const pattern = /(?<foo>\w)/; // Noncompliant: unused 'foo'
+     |                         ~~~~~~~~~~~~
+   3 |         const matched = 'str'.match(pattern);
+  Label: Named group 'foo' (2:26 - 2:35)
+   1 | 
+   2 |         const pattern = /(?<foo>\w)/; // Noncompliant: unused 'foo'
+     |                          ^^^^^^^^^^ Named group 'foo'
+   3 |         const matched = 'str'.match(pattern);
+---
+
+[TestUnusedNamedGroups/invalid-7 - 1]
+Diagnostic 1: nonExistingGroup (7:26 - 7:28)
+Message: There is no group named 'bar' in the regular expression.
+   6 |           matched.groups.foo;
+   7 |           matched.groups.bar; // Noncompliant: 'bar' doesn't exist
+     |                          ~~~
+   8 |                       // ^^^
+  Label: Named group 'foo' (2:26 - 2:35)
+   1 | 
+   2 |         const pattern = /(?<foo>\w)/;
+     |                          ^^^^^^^^^^ Named group 'foo'
+   3 |                       // ^^^^^^^^^^^
+---
+
+[TestUnusedNamedGroups/invalid-8 - 1]
+Diagnostic 1: unusedNamedGroups (2:25 - 2:56)
+Message: Use the named groups of this regex or remove the names.
+   1 | 
+   2 |         const pattern = /(?<foo>\w)(?<bar>\w)(?<baz>\w)/; // Noncompliant: unused 'foo', 'baz'
+     |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         const matched = 'str'.match(pattern);
+  Label: Named group 'foo' (2:26 - 2:35)
+   1 | 
+   2 |         const pattern = /(?<foo>\w)(?<bar>\w)(?<baz>\w)/; // Noncompliant: unused 'foo', 'baz'
+     |                          ^^^^^^^^^^ Named group 'foo'
+   3 |         const matched = 'str'.match(pattern);
+  Label: Named group 'baz' (2:46 - 2:55)
+   1 | 
+   2 |         const pattern = /(?<foo>\w)(?<bar>\w)(?<baz>\w)/; // Noncompliant: unused 'foo', 'baz'
+     |                                              ^^^^^^^^^^ Named group 'baz'
+   3 |         const matched = 'str'.match(pattern);
+---
+
+[TestUnusedNamedGroups/invalid-9 - 1]
+Diagnostic 1: unusedNamedGroups (2:25 - 2:36)
+Message: Use the named groups of this regex or remove the names.
+   1 | 
+   2 |         const pattern = /(?<foo>\w)/; // Noncompliant: unused 'foo'
+     |                         ~~~~~~~~~~~~
+   3 |         const matched = pattern.exec('str');
+  Label: Named group 'foo' (2:26 - 2:35)
+   1 | 
+   2 |         const pattern = /(?<foo>\w)/; // Noncompliant: unused 'foo'
+     |                          ^^^^^^^^^^ Named group 'foo'
+   3 |         const matched = pattern.exec('str');
+---
+
+[TestUnusedNamedGroups/invalid-10 - 1]
+Diagnostic 1: unusedNamedGroups (2:25 - 2:36)
+Message: Use the named groups of this regex or remove the names.
+   1 | 
+   2 |         const pattern = /(?<foo>\w)/; // Noncompliant: unused 'foo'
+     |                         ~~~~~~~~~~~~
+   3 |         const matched = 'str'.match(pattern);
+  Label: Named group 'foo' (2:26 - 2:35)
+   1 | 
+   2 |         const pattern = /(?<foo>\w)/; // Noncompliant: unused 'foo'
+     |                          ^^^^^^^^^^ Named group 'foo'
+   3 |         const matched = 'str'.match(pattern);
+---
+
+[TestUnusedNamedGroups/invalid-11 - 1]
+Diagnostic 1: unusedNamedGroups (2:25 - 2:36)
+Message: Use the named groups of this regex or remove the names.
+   1 | 
+   2 |         const pattern = /(?<foo>\w)/; // Noncompliant: unused 'foo'
+     |                         ~~~~~~~~~~~~
+   3 |         const matched = pattern.exec('str');
+  Label: Named group 'foo' (2:26 - 2:35)
+   1 | 
+   2 |         const pattern = /(?<foo>\w)/; // Noncompliant: unused 'foo'
+     |                          ^^^^^^^^^^ Named group 'foo'
+   3 |         const matched = pattern.exec('str');
+---
+
+[TestUnusedNamedGroups/invalid-12 - 1]
+Diagnostic 1: useGroupName (5:19 - 5:19)
+Message: Directly use 'foo' instead of its group number.
+   4 |         if (matched) {
+   5 |           matched[1]; // Noncompliant: 'foo' referenced by index
+     |                   ~
+   6 |           matched[2];
+  Label: Group 'foo' (2:26 - 2:35)
+   1 | 
+   2 |         const pattern = /(?<foo>\w)/;
+     |                          ^^^^^^^^^^ Group 'foo'
+   3 |         const matched = pattern.exec('str');
+---
+
+[TestUnusedNamedGroups/invalid-13 - 1]
+Diagnostic 1: nonExistingGroup (7:34 - 7:36)
+Message: There is no group named 'bar' in the regular expression.
+   6 |           matched.indices.groups.foo;
+   7 |           matched.indices.groups.bar; // Noncompliant: 'bar' doesn't exist
+     |                                  ~~~
+   8 |                               // ^^^
+  Label: Named group 'foo' (2:26 - 2:35)
+   1 | 
+   2 |         const pattern = /(?<foo>\w)/;
+     |                          ^^^^^^^^^^ Named group 'foo'
+   3 |                       // ^^^^^^^^^^^
+---
+
+[TestUnusedNamedGroups/invalid-14 - 1]
+Diagnostic 1: unusedNamedGroups (2:25 - 2:36)
+Message: Use the named groups of this regex or remove the names.
+   1 | 
+   2 |         const pattern = /(?<foo>\w)/; // Noncompliant: unused 'foo'
+     |                         ~~~~~~~~~~~~
+   3 |         const matched = pattern.exec('str');
+  Label: Named group 'foo' (2:26 - 2:35)
+   1 | 
+   2 |         const pattern = /(?<foo>\w)/; // Noncompliant: unused 'foo'
+     |                          ^^^^^^^^^^ Named group 'foo'
+   3 |         const matched = pattern.exec('str');
+---
+
+[TestUnusedNamedGroups/invalid-15 - 1]
+Diagnostic 1: useGroupNames (3:47 - 3:53)
+Message: Directly use the group names instead of their numbers.
+   2 |         const pattern = /(?<foo>\w)(?<bar>\w)/;
+   3 |         const result = 'str'.replace(pattern, '$2 $3'); // Noncompliant: 'foo' referenced by index
+     |                                               ~~~~~~~
+   4 |       
+  Label: Group 'bar' (2:36 - 2:45)
+   1 | 
+   2 |         const pattern = /(?<foo>\w)(?<bar>\w)/;
+     |                                    ^^^^^^^^^^ Group 'bar'
+   3 |         const result = 'str'.replace(pattern, '$2 $3'); // Noncompliant: 'foo' referenced by index
+---
+
+[TestUnusedNamedGroups/invalid-16 - 1]
+Diagnostic 1: useGroupNames (4:47 - 4:50)
+Message: Directly use the group names instead of their numbers.
+   3 |                       // ^^^^^^^^^^
+   4 |         const result = 'str'.replace(pattern, '$1'); // Noncompliant: 'foo' referenced by index
+     |                                               ~~~~
+   5 |                                            // ^^^^
+  Label: Group 'foo' (2:26 - 2:35)
+   1 | 
+   2 |         const pattern = /(?<foo>\w)/;
+     |                          ^^^^^^^^^^ Group 'foo'
+   3 |                       // ^^^^^^^^^^
+---
+
+[TestUnusedNamedGroups/invalid-17 - 1]
+Diagnostic 1: useGroupName (6:25 - 6:25)
+Message: Directly use 'foo' instead of its group number.
+   5 |         if (matched) {
+   6 |           declaredMatch[1]; // Noncompliant: 'foo' referenced by index
+     |                         ~
+   7 |         }
+  Label: Group 'foo' (2:26 - 2:35)
+   1 | 
+   2 |         const pattern = /(?<foo>\w)/;
+     |                          ^^^^^^^^^^ Group 'foo'
+   3 |         let declaredMatch;
+---
+
+[TestUnusedNamedGroups/invalid-18 - 1]
+Diagnostic 1: useGroupName (5:19 - 5:19)
+Message: Directly use 'foo' instead of its group number.
+   4 |         if (matched) {
+   5 |           matched[1]; // Noncompliant: 'foo' referenced by index
+     |                   ~
+   6 |           matched.indices.groups.bar;
+  Label: Group 'foo' (3:37 - 3:43)
+   2 |         const pattern = '(?<foo>\w)(?<bar>\w)(?<baz>\w)'; // Noncompliant: unused 'baz'
+   3 |         const matched = 'str'.match(pattern);
+     |                                     ^^^^^^^ Group 'foo'
+   4 |         if (matched) {
+
+Diagnostic 2: nonExistingGroup (7:34 - 7:36)
+Message: There is no group named 'qux' in the regular expression.
+   6 |           matched.indices.groups.bar;
+   7 |           matched.indices.groups.qux; // Noncompliant: 'qux' doesn't exist
+     |                                  ~~~
+   8 |         }
+  Label: Named group 'foo' (3:37 - 3:43)
+   2 |         const pattern = '(?<foo>\w)(?<bar>\w)(?<baz>\w)'; // Noncompliant: unused 'baz'
+   3 |         const matched = 'str'.match(pattern);
+     |                                     ^^^^^^^ Named group 'foo'
+   4 |         if (matched) {
+  Label: Named group 'bar' (3:37 - 3:43)
+   2 |         const pattern = '(?<foo>\w)(?<bar>\w)(?<baz>\w)'; // Noncompliant: unused 'baz'
+   3 |         const matched = 'str'.match(pattern);
+     |                                     ^^^^^^^ Named group 'bar'
+   4 |         if (matched) {
+  Label: Named group 'baz' (3:37 - 3:43)
+   2 |         const pattern = '(?<foo>\w)(?<bar>\w)(?<baz>\w)'; // Noncompliant: unused 'baz'
+   3 |         const matched = 'str'.match(pattern);
+     |                                     ^^^^^^^ Named group 'baz'
+   4 |         if (matched) {
+
+Diagnostic 3: unusedNamedGroups (3:37 - 3:43)
+Message: Use the named groups of this regex or remove the names.
+   2 |         const pattern = '(?<foo>\w)(?<bar>\w)(?<baz>\w)'; // Noncompliant: unused 'baz'
+   3 |         const matched = 'str'.match(pattern);
+     |                                     ~~~~~~~
+   4 |         if (matched) {
+  Label: Named group 'baz' (3:37 - 3:43)
+   2 |         const pattern = '(?<foo>\w)(?<bar>\w)(?<baz>\w)'; // Noncompliant: unused 'baz'
+   3 |         const matched = 'str'.match(pattern);
+     |                                     ^^^^^^^ Named group 'baz'
+   4 |         if (matched) {
+---
+
+[TestUnusedNamedGroups/invalid-19 - 1]
+Diagnostic 1: useGroupName (2:20 - 2:21)
+Message: Directly use 'foo' instead of its group number.
+   1 | 
+   2 |         /(?<foo>\w)\1(?<bar>\w)\k<bar>(?<baz>\w)/; // Noncompliant: 'foo' referenced by index
+     |                    ~~
+   3 |                  // ^^^
+  Label: Group 'foo' (2:10 - 2:19)
+   1 | 
+   2 |         /(?<foo>\w)\1(?<bar>\w)\k<bar>(?<baz>\w)/; // Noncompliant: 'foo' referenced by index
+     |          ^^^^^^^^^^ Group 'foo'
+   3 |                  // ^^^
+---
+
+[TestUnusedNamedGroups/invalid-20 - 1]
+Diagnostic 1: useGroupName (1:25 - 1:27)
+Message: Directly use 'foo' instead of its group number.
+   1 | 'str'.search('(?<foo>\w)\\1(?<bar>\w)\\k<bar>(?<baz>\w)'); // Noncompliant: 'foo' referenced by index
+     |                         ~~~
+  Label: Group 'foo' (1:15 - 1:24)
+   1 | 'str'.search('(?<foo>\w)\\1(?<bar>\w)\\k<bar>(?<baz>\w)'); // Noncompliant: 'foo' referenced by index
+     |               ^^^^^^^^^^ Group 'foo'
+---
+
+[TestUnusedNamedGroups/invalid-21 - 1]
+Diagnostic 1: unusedNamedGroups (2:25 - 2:46)
+Message: Use the named groups of this regex or remove the names.
+   1 | 
+   2 |         const pattern = /(?<foo>\w)(?<bar>\w)/; // Noncompliant: unused 'foo'
+     |                         ~~~~~~~~~~~~~~~~~~~~~~
+   3 |                         // ^^^^^^^^^^^
+  Label: Named group 'foo' (2:26 - 2:35)
+   1 | 
+   2 |         const pattern = /(?<foo>\w)(?<bar>\w)/; // Noncompliant: unused 'foo'
+     |                          ^^^^^^^^^^ Named group 'foo'
+   3 |                         // ^^^^^^^^^^^
+---
+
+[TestUnusedNamedGroups/invalid-22 - 1]
+Diagnostic 1: unusedNamedGroups (2:25 - 2:46)
+Message: Use the named groups of this regex or remove the names.
+   1 | 
+   2 |         const pattern = /(?<foo>\w)(?<bar>\w)/; // Noncompliant: unused 'foo'
+     |                         ~~~~~~~~~~~~~~~~~~~~~~
+   3 |                         // ^^^^^^^^^^^
+  Label: Named group 'foo' (2:26 - 2:35)
+   1 | 
+   2 |         const pattern = /(?<foo>\w)(?<bar>\w)/; // Noncompliant: unused 'foo'
+     |                          ^^^^^^^^^^ Named group 'foo'
+   3 |                         // ^^^^^^^^^^^
+---
+
+[TestUnusedNamedGroups/invalid-23 - 1]
+Diagnostic 1: nonExistingGroup (5:13 - 5:15)
+Message: There is no group named 'abc' in the regular expression.
+   4 |       if (matched) {
+   5 |         ({ [abc]: def, ...hij} = matched.groups);
+     |             ~~~
+   6 |       }
+  Label: Named group 'foo' (2:24 - 2:33)
+   1 | 
+   2 |       const pattern = /(?<foo>\w)(?<bar>\w)/; // Noncompliant: unused 'foo', 'bar'
+     |                        ^^^^^^^^^^ Named group 'foo'
+   3 |       const matched = 'str'.match(pattern);
+  Label: Named group 'bar' (2:34 - 2:43)
+   1 | 
+   2 |       const pattern = /(?<foo>\w)(?<bar>\w)/; // Noncompliant: unused 'foo', 'bar'
+     |                                  ^^^^^^^^^^ Named group 'bar'
+   3 |       const matched = 'str'.match(pattern);
+
+Diagnostic 2: unusedNamedGroups (2:23 - 2:44)
+Message: Use the named groups of this regex or remove the names.
+   1 | 
+   2 |       const pattern = /(?<foo>\w)(?<bar>\w)/; // Noncompliant: unused 'foo', 'bar'
+     |                       ~~~~~~~~~~~~~~~~~~~~~~
+   3 |       const matched = 'str'.match(pattern);
+  Label: Named group 'foo' (2:24 - 2:33)
+   1 | 
+   2 |       const pattern = /(?<foo>\w)(?<bar>\w)/; // Noncompliant: unused 'foo', 'bar'
+     |                        ^^^^^^^^^^ Named group 'foo'
+   3 |       const matched = 'str'.match(pattern);
+  Label: Named group 'bar' (2:34 - 2:43)
+   1 | 
+   2 |       const pattern = /(?<foo>\w)(?<bar>\w)/; // Noncompliant: unused 'foo', 'bar'
+     |                                  ^^^^^^^^^^ Named group 'bar'
+   3 |       const matched = 'str'.match(pattern);
+---
+
+[TestUnusedNamedGroups/invalid-24 - 1]
+Diagnostic 1: unusedNamedGroups (2:25 - 2:46)
+Message: Use the named groups of this regex or remove the names.
+   1 | 
+   2 |         const pattern = /(?<foo>\w)(?<bar>\w)/; // Noncompliant: unused 'foo'
+     |                         ~~~~~~~~~~~~~~~~~~~~~~
+   3 |         const matched = 'str'.match(pattern);
+  Label: Named group 'foo' (2:26 - 2:35)
+   1 | 
+   2 |         const pattern = /(?<foo>\w)(?<bar>\w)/; // Noncompliant: unused 'foo'
+     |                          ^^^^^^^^^^ Named group 'foo'
+   3 |         const matched = 'str'.match(pattern);
+---
+
+[TestUnusedNamedGroups/invalid-25 - 1]
+Diagnostic 1: unusedNamedGroups (2:25 - 2:46)
+Message: Use the named groups of this regex or remove the names.
+   1 | 
+   2 |         const pattern = /(?<foo>\w)(?<bar>\w)/; // Noncompliant: unused 'foo'
+     |                         ~~~~~~~~~~~~~~~~~~~~~~
+   3 |         const matched = pattern.exec('str');
+  Label: Named group 'foo' (2:26 - 2:35)
+   1 | 
+   2 |         const pattern = /(?<foo>\w)(?<bar>\w)/; // Noncompliant: unused 'foo'
+     |                          ^^^^^^^^^^ Named group 'foo'
+   3 |         const matched = pattern.exec('str');
+---

@@ -1,0 +1,136 @@
+
+[TestJsxNoLeakedRender/invalid-0 - 1]
+Diagnostic 1: nonBooleanMightRender (5:16 - 5:20)
+Message: Convert the conditional to a boolean to avoid leaked value
+   4 |             <div>
+   5 |               {count && <List elements={collection} />}
+     |                ~~~~~
+   6 |             </div>
+  Suggestion 1: [suggestConversion] Convert the conditional to a boolean
+---
+
+[TestJsxNoLeakedRender/invalid-1 - 1]
+Diagnostic 1: nonBooleanMightRender (6:16 - 6:20)
+Message: Convert the conditional to a boolean to avoid leaked value
+   5 |             <div>
+   6 |               {count && <List elements={collection} />}
+     |                ~~~~~
+   7 |             </div>
+  Suggestion 1: [suggestConversion] Convert the conditional to a boolean
+---
+
+[TestJsxNoLeakedRender/invalid-2 - 1]
+Diagnostic 1: nonBooleanMightRender (5:16 - 5:32)
+Message: Convert the conditional to a boolean to avoid leaked value
+   4 |             <div>
+   5 |               {collection.length && <List elements={collection} />}
+     |                ~~~~~~~~~~~~~~~~~
+   6 |             </div>
+  Suggestion 1: [suggestConversion] Convert the conditional to a boolean
+---
+
+[TestJsxNoLeakedRender/invalid-3 - 1]
+Diagnostic 1: nonBooleanMightRender (5:17 - 5:20)
+Message: Convert the conditional to a boolean to avoid leaked value
+   4 |             <div>
+   5 |               {(test || (count)) && <List elements={collection} />}
+     |                 ~~~~
+   6 |             </div>
+  Suggestion 1: [suggestConversion] Convert the conditional to a boolean
+
+Diagnostic 2: nonBooleanMightRender (5:26 - 5:30)
+Message: Convert the conditional to a boolean to avoid leaked value
+   4 |             <div>
+   5 |               {(test || (count)) && <List elements={collection} />}
+     |                          ~~~~~
+   6 |             </div>
+  Suggestion 1: [suggestConversion] Convert the conditional to a boolean
+---
+
+[TestJsxNoLeakedRender/invalid-4 - 1]
+Diagnostic 1: nonBooleanMightRender (7:16 - 7:19)
+Message: Convert the conditional to a boolean to avoid leaked value
+   6 |             <div>
+   7 |               {test && <List elements={collection} />}
+     |                ~~~~
+   8 |             </div>
+  Suggestion 1: [suggestConversion] Convert the conditional to a boolean
+---
+
+[TestJsxNoLeakedRender/invalid-5 - 1]
+Diagnostic 1: nonBooleanMightRender (7:16 - 7:19)
+Message: Convert the conditional to a boolean to avoid leaked value
+   6 |             <div>
+   7 |               {test && <List elements={collection} />}
+     |                ~~~~
+   8 |             </div>
+  Suggestion 1: [suggestConversion] Convert the conditional to a boolean
+---
+
+[TestJsxNoLeakedRender/invalid-6 - 1]
+Diagnostic 1: nonBooleanMightRender (35:10 - 35:14)
+Message: Convert the conditional to a boolean to avoid leaked value
+  34 |       <div>
+  35 |         {count && <List elements={collection} />} {/* Noncompliant [[qf3]] {{Convert the conditional to a boolean to avoid leaked value}} */}
+     |          ~~~~~
+  36 |      {/* ^^^^^ */}
+  Suggestion 1: [suggestConversion] Convert the conditional to a boolean
+
+Diagnostic 2: nonBooleanMightRender (47:10 - 47:14)
+Message: Convert the conditional to a boolean to avoid leaked value
+  46 |       <div>
+  47 |         {count && <List elements={collection} />} {/* Noncompliant [[qf5]] {{Convert the conditional to a boolean to avoid leaked value}} */}
+     |          ~~~~~
+  48 |         {/* fix@qf5 {{Convert the conditional to a boolean}} */}
+  Suggestion 1: [suggestConversion] Convert the conditional to a boolean
+
+Diagnostic 3: nonBooleanMightRender (57:10 - 57:26)
+Message: Convert the conditional to a boolean to avoid leaked value
+  56 |       <div>
+  57 |         {collection.length && <List elements={collection} />} {/* Noncompliant [[qf7]] {{Convert the conditional to a boolean to avoid leaked value}} */}
+     |          ~~~~~~~~~~~~~~~~~
+  58 |         {/* fix@qf7 {{Convert the conditional to a boolean}} */}
+  Suggestion 1: [suggestConversion] Convert the conditional to a boolean
+
+Diagnostic 4: nonBooleanMightRender (67:11 - 67:14)
+Message: Convert the conditional to a boolean to avoid leaked value
+  66 |       <div>
+  67 |         {(test || (count)) && <List elements={collection} />} {/* Noncompliant [[qf9,qf10]] {{Convert the conditional to a boolean to avoid leaked value}} {{Convert the conditional to a boolean to avoid leaked value}} */}
+     |           ~~~~
+  68 |         {/* fix@qf9 {{Convert the conditional to a boolean}} */}
+  Suggestion 1: [suggestConversion] Convert the conditional to a boolean
+
+Diagnostic 5: nonBooleanMightRender (67:20 - 67:24)
+Message: Convert the conditional to a boolean to avoid leaked value
+  66 |       <div>
+  67 |         {(test || (count)) && <List elements={collection} />} {/* Noncompliant [[qf9,qf10]] {{Convert the conditional to a boolean to avoid leaked value}} {{Convert the conditional to a boolean to avoid leaked value}} */}
+     |                    ~~~~~
+  68 |         {/* fix@qf9 {{Convert the conditional to a boolean}} */}
+  Suggestion 1: [suggestConversion] Convert the conditional to a boolean
+
+Diagnostic 6: nonBooleanMightRender (78:11 - 78:14)
+Message: Convert the conditional to a boolean to avoid leaked value
+  77 |       <div>
+  78 |         {(test || (count)) && <List elements={collection} />} {/* Noncompliant [[qf1,qf2]] {{Convert the conditional to a boolean to avoid leaked value}} {{Convert the conditional to a boolean to avoid leaked value}}*/}
+     |           ~~~~
+  79 |         {/* fix@qf1 {{Convert the conditional to a boolean}} */}
+  Suggestion 1: [suggestConversion] Convert the conditional to a boolean
+
+Diagnostic 7: nonBooleanMightRender (78:20 - 78:24)
+Message: Convert the conditional to a boolean to avoid leaked value
+  77 |       <div>
+  78 |         {(test || (count)) && <List elements={collection} />} {/* Noncompliant [[qf1,qf2]] {{Convert the conditional to a boolean to avoid leaked value}} {{Convert the conditional to a boolean to avoid leaked value}}*/}
+     |                    ~~~~~
+  79 |         {/* fix@qf1 {{Convert the conditional to a boolean}} */}
+  Suggestion 1: [suggestConversion] Convert the conditional to a boolean
+---
+
+[TestJsxNoLeakedRenderWithoutTypeInformation/invalid-0 - 1]
+Diagnostic 1: nonBooleanMightRender (6:16 - 6:20)
+Message: Convert the conditional to a boolean to avoid leaked value
+   5 |             <div>
+   6 |               {count && <List elements={collection} />  /*OK, no type information available*/ }
+     |                ~~~~~
+   7 |             </div>
+  Suggestion 1: [suggestConversion] Convert the conditional to a boolean
+---

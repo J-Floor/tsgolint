@@ -1,0 +1,114 @@
+
+[TestNoIgnoredReturn/invalid-0 - 1]
+Diagnostic 1: returnValueMustBeUsed (4:9 - 4:19)
+Message: The return value of "abs" must be used.
+   3 |         let x = -42;
+   4 |         Math.abs(x);
+     |         ~~~~~~~~~~~
+   5 |       }
+---
+
+[TestNoIgnoredReturn/invalid-1 - 1]
+Diagnostic 1: useForEach (4:9 - 4:31)
+Message: Consider using "forEach" instead of "map" as its return value is not being used here.
+   3 |         let arr = [1, 2, 3];
+   4 |         arr.map(function(x){ });
+     |         ~~~~~~~~~~~~~~~~~~~~~~~
+   5 |       }
+---
+
+[TestNoIgnoredReturn/invalid-2 - 1]
+Diagnostic 1: returnValueMustBeUsed (5:9 - 5:23)
+Message: The return value of "slice" must be used.
+   4 | 
+   5 |         arr.slice(0, 2);
+     |         ~~~~~~~~~~~~~~~
+   6 | 
+
+Diagnostic 2: returnValueMustBeUsed (7:9 - 7:22)
+Message: The return value of "join" must be used.
+   6 | 
+   7 |         arr1.join(",");
+     |         ~~~~~~~~~~~~~~
+   8 |       }
+---
+
+[TestNoIgnoredReturn/invalid-3 - 1]
+Diagnostic 1: returnValueMustBeUsed (4:9 - 4:23)
+Message: The return value of "concat" must be used.
+   3 |         let x = "abc";
+   4 |         x.concat("abc");
+     |         ~~~~~~~~~~~~~~~
+   5 |         "abc".concat("bcd");
+
+Diagnostic 2: returnValueMustBeUsed (5:9 - 5:27)
+Message: The return value of "concat" must be used.
+   4 |         x.concat("abc");
+   5 |         "abc".concat("bcd");
+     |         ~~~~~~~~~~~~~~~~~~~
+   6 |         "abc".concat("bcd").charCodeAt(2);
+
+Diagnostic 3: returnValueMustBeUsed (6:9 - 6:41)
+Message: The return value of "charCodeAt" must be used.
+   5 |         "abc".concat("bcd");
+   6 |         "abc".concat("bcd").charCodeAt(2);
+     |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   7 |         "abc".replace(/ab/, "d");
+
+Diagnostic 4: returnValueMustBeUsed (7:9 - 7:32)
+Message: The return value of "replace" must be used.
+   6 |         "abc".concat("bcd").charCodeAt(2);
+   7 |         "abc".replace(/ab/, "d");
+     |         ~~~~~~~~~~~~~~~~~~~~~~~~
+   8 |       }
+---
+
+[TestNoIgnoredReturn/invalid-4 - 1]
+Diagnostic 1: returnValueMustBeUsed (4:9 - 4:27)
+Message: The return value of "toExponential" must be used.
+   3 |         var num = 43 * 53;
+   4 |         num.toExponential();
+     |         ~~~~~~~~~~~~~~~~~~~
+   5 |       }
+---
+
+[TestNoIgnoredReturn/invalid-5 - 1]
+Diagnostic 1: returnValueMustBeUsed (4:9 - 4:32)
+Message: The return value of "test" must be used.
+   3 |         var regexp = /abc/;
+   4 |         regexp.test("my string");
+     |         ~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |       }
+---
+
+[TestNoIgnoredReturn/invalid-6 - 1]
+Diagnostic 1: returnValueMustBeUsed (3:7 - 3:26)
+Message: The return value of "find" must be used.
+   2 |       const arr: number[] = [1, 2, 3];
+   3 |       arr.find(x => x > 2);
+     |       ~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoIgnoredReturn/invalid-7 - 1]
+Diagnostic 1: returnValueMustBeUsed (3:7 - 3:31)
+Message: The return value of "findIndex" must be used.
+   2 |       const arr: number[] = [1, 2, 3];
+   3 |       arr.findIndex(x => x > 2);
+     |       ~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoIgnoredReturn/invalid-8 - 1]
+Diagnostic 1: returnValueMustBeUsed (3:7 - 3:30)
+Message: The return value of "findLast" must be used.
+   2 |       const arr: number[] = [1, 2, 3];
+   3 |       arr.findLast(x => x > 2);
+     |       ~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoIgnoredReturn/invalid-9 - 1]
+Diagnostic 1: returnValueMustBeUsed (3:7 - 3:35)
+Message: The return value of "findLastIndex" must be used.
+   2 |       const arr: number[] = [1, 2, 3];
+   3 |       arr.findLastIndex(x => x > 2);
+     |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---

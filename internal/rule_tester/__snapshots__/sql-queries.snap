@@ -1,0 +1,306 @@
+
+[TestSqlQueriesRule/invalid-0 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:16)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const conn = mysql.createConnection();
+   4 |       conn.query('SELECT * FROM users WHERE id = ' + userId, (err, res) => {});
+     |       ~~~~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-3 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:16)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const conn = mysql2.createConnection();
+   4 |       conn.query('SELECT * FROM users WHERE id = ' + userId, (err, res => {}));
+     |       ~~~~~~~~~~
+   5 |       
+---
+
+[TestSqlQueriesRule/invalid-5 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:16)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const conn = mysql.createConnection();
+   4 |       conn.query('a' + 'b' + x);
+     |       ~~~~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-6 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:16)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const conn = mysql.createConnection();
+   4 |       conn.query('a' + x + 'b');
+     |       ~~~~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-7 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:16)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const conn = mysql.createConnection();
+   4 |       conn.query(x + 'a' + 'b');
+     |       ~~~~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-8 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:16)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const conn = mysql.createConnection();
+   4 |       conn.query(`a ${x} b`);
+     |       ~~~~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-9 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:16)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const conn = mysql.createConnection();
+   4 |       conn.query(x.concat());
+     |       ~~~~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-10 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:16)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const conn = mysql.createConnection();
+   4 |       conn.query(x.replace());
+     |       ~~~~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-22 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:18)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const conn = mysql2.createConnection();
+   4 |       conn.execute('SELECT * FROM users WHERE id = ' + userId);
+     |       ~~~~~~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-23 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:18)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const conn = oracledb.getConnection();
+   4 |       conn.execute('SELECT * FROM users WHERE id = ' + userId);
+     |       ~~~~~~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-24 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:22)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const conn = oracledb.getConnection();
+   4 |       conn.executeMany(`INSERT INTO users VALUES (${userId})`);
+     |       ~~~~~~~~~~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-25 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:22)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const conn = oracledb.getConnection();
+   4 |       conn.queryStream('SELECT * FROM users WHERE id = ' + userId);
+     |       ~~~~~~~~~~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-26 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:14)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const db = pgp()(config);
+   4 |       db.query('SELECT * FROM users WHERE id = ' + userId);
+     |       ~~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-27 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:12)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const db = pgp()(config);
+   4 |       db.any(`SELECT * FROM users WHERE id = ${userId}`);
+     |       ~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-28 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:12)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const db = pgp()(config);
+   4 |       db.one('SELECT * FROM users WHERE id = ' + userId);
+     |       ~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-29 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:13)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const db = pgp()(config);
+   4 |       db.none('DELETE FROM users WHERE id = ' + userId);
+     |       ~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-30 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:18)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const db = pgp()(config);
+   4 |       db.oneOrNone('SELECT * FROM users WHERE id = ' + userId);
+     |       ~~~~~~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-31 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:13)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const db = pgp()(config);
+   4 |       db.many('SELECT * FROM users WHERE name = ' + name);
+     |       ~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-32 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:19)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const db = pgp()(config);
+   4 |       db.manyOrNone('SELECT * FROM users WHERE name = ' + name);
+     |       ~~~~~~~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-33 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:13)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const db = pgp()(config);
+   4 |       db.each('SELECT * FROM users WHERE id = ' + userId);
+     |       ~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-34 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:12)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const db = pgp()(config);
+   4 |       db.map('SELECT * FROM users WHERE id = ' + userId);
+     |       ~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-35 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:15)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const db = pgp()(config);
+   4 |       db.result('SELECT * FROM users WHERE id = ' + userId);
+     |       ~~~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-36 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:14)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const db = pgp()(config);
+   4 |       db.multi('SELECT 1; SELECT ' + userId);
+     |       ~~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-37 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:20)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const db = pgp()(config);
+   4 |       db.multiResult('SELECT 1; SELECT ' + userId);
+     |       ~~~~~~~~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-38 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:13)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const db = pgp()(config);
+   4 |       db.func('my_func_' + name);
+     |       ~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-39 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:13)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const db = pgp()(config);
+   4 |       db.proc('my_proc_' + name);
+     |       ~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-40 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:12)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const db = knex(config);
+   4 |       db.raw('SELECT * FROM users WHERE id = ' + userId);
+     |       ~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-41 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:12)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const db = knex(config);
+   4 |       db.raw(`SELECT * FROM users WHERE id = ${userId}`);
+     |       ~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-42 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:17)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const db = knex(config);
+   4 |       db.whereRaw('id = ' + userId);
+     |       ~~~~~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-43 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:18)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const db = knex(config);
+   4 |       db.havingRaw('count > ' + minCount);
+     |       ~~~~~~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-44 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:19)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const db = knex(config);
+   4 |       db.groupByRaw('category_' + col);
+     |       ~~~~~~~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-45 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:19)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const db = knex(config);
+   4 |       db.orderByRaw(col + ' DESC');
+     |       ~~~~~~~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-46 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:16)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const db = knex(config);
+   4 |       db.joinRaw('NATURAL JOIN ' + tableName);
+     |       ~~~~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-47 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:16)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const conn = typeorm.createConnection();
+   4 |       conn.query('SELECT * FROM users WHERE id = ' + userId);
+     |       ~~~~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-48 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:16)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const conn = typeorm.getConnection();
+   4 |       conn.query(`SELECT * FROM users WHERE id = ${userId}`);
+     |       ~~~~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-49 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:19)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const manager = typeorm.getManager();
+   4 |       manager.query('SELECT * FROM users WHERE id = ' + userId);
+     |       ~~~~~~~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-50 - 1]
+Diagnostic 1: safeQuery (4:7 - 4:16)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       const repo = typeorm.getRepository();
+   4 |       repo.query('SELECT * FROM users WHERE id = ' + userId);
+     |       ~~~~~~~~~~
+---
+
+[TestSqlQueriesRule/invalid-51 - 1]
+Diagnostic 1: safeQuery (4:9 - 4:19)
+Message: Make sure that executing SQL queries is safe here.
+   3 |       mycon.connect(function(error) {
+   4 |         mycon.query('SELECT * FROM users WHERE id = ' + userinput, (err, res) => {}); // Noncompliant
+     |         ~~~~~~~~~~~
+   5 |       });
+---
