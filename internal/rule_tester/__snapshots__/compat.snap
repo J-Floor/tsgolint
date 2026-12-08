@@ -1,0 +1,342 @@
+
+[TestCompatRule/invalid-0 - 1]
+Diagnostic 1: notSupported (1:1 - 1:15)
+Message: WeakRef is not supported in Chrome 76
+   1 | new WeakRef({});
+     | ~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-1 - 1]
+Diagnostic 1: notSupported (1:1 - 1:8)
+Message: WeakRef.deref() is not supported in Chrome 76
+   1 | WeakRef;
+     | ~~~~~~~~
+---
+
+[TestCompatRule/invalid-2 - 1]
+Diagnostic 1: notSupported (1:1 - 1:14)
+Message: WeakRef is not supported in Chrome 76
+   1 | window.WeakRef;
+     | ~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-3 - 1]
+Diagnostic 1: notSupported (1:1 - 1:18)
+Message: WeakRef is not supported in Chrome 76
+   1 | globalThis.WeakRef;
+     | ~~~~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-4 - 1]
+Diagnostic 1: notSupported (1:1 - 1:17)
+Message: Crypto.randomUUID() is not supported in Chrome 76
+   1 | crypto.randomUUID();
+     | ~~~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-5 - 1]
+Diagnostic 1: notSupported (1:1 - 1:19)
+Message: Crypto.randomUUID() is not supported in Chrome 76
+   1 | (crypto).randomUUID();
+     | ~~~~~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-6 - 1]
+Diagnostic 1: notSupported (1:5 - 1:18)
+Message: Intl.Segmenter() is not supported in Chrome 76
+   1 | new Intl.Segmenter();
+     |     ~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-7 - 1]
+Diagnostic 1: notSupported (1:1 - 1:17)
+Message: WeakRef is not supported in Chrome 76
+   1 | new (WeakRef)({});
+     | ~~~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-8 - 1]
+Diagnostic 1: notSupported (1:36 - 1:50)
+Message: WeakRef is not supported in Chrome 76
+   1 | export const lazy = () => { return new WeakRef({}); };
+     |                                    ~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-9 - 1]
+Diagnostic 1: notSupported (1:1 - 1:11)
+Message: WeakRef is not supported in Chrome 76
+   1 | new WeakRef;
+     | ~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-10 - 1]
+Diagnostic 1: notSupported (1:5 - 1:18)
+Message: Intl.Segmenter() is not supported in Chrome 76
+   1 | new Intl.Segmenter();
+     |     ~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-11 - 1]
+Diagnostic 1: notSupported (1:1 - 1:18)
+Message: AnimationEvent is not supported in Chrome 40
+   1 | new AnimationEvent
+     | ~~~~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-12 - 1]
+Diagnostic 1: notSupported (1:1 - 1:19)
+Message: ServiceWorker is not supported in Chrome 31
+   1 | new ServiceWorker()
+     | ~~~~~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-13 - 1]
+Diagnostic 1: notSupported (1:1 - 1:38)
+Message: IntersectionObserver is not supported in Chrome 49
+   1 | new IntersectionObserver(() => {}, {});
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-14 - 1]
+Diagnostic 1: notSupported (1:1 - 1:48)
+Message: PaymentRequest is not supported in Chrome 57
+   1 | new PaymentRequest(methodData, details, options)
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-15 - 1]
+Diagnostic 1: notSupported (1:1 - 1:15)
+Message: Array.flatMap() is not supported in Chrome 68
+   1 | [1,2,3].flatMap(x => [x, x])
+     | ~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-16 - 1]
+Diagnostic 1: notSupported (1:1 - 1:18)
+Message: Object.fromEntries() is not supported in Chrome 72
+   1 | Object.fromEntries([])
+     | ~~~~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-17 - 1]
+Diagnostic 1: notSupported (1:1 - 1:17)
+Message: String.replaceAll() is not supported in Chrome 84
+   1 | 'text'.replaceAll('x', 's')
+     | ~~~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-18 - 1]
+Diagnostic 1: notSupported (1:1 - 1:23)
+Message: navigator.serviceWorker() is not supported in Chrome 39
+   1 | navigator.serviceWorker.register("/service_worker.js");
+     | ~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-19 - 1]
+Diagnostic 1: notSupported (1:25 - 1:45)
+Message: AbortController is not supported in Chrome 65
+   1 | const abortController = new AbortController();
+     |                         ~~~~~~~~~~~~~~~~~~~~~
+   2 | abortController.abort();
+---
+
+[TestCompatRule/invalid-20 - 1]
+Diagnostic 1: notSupported (1:26 - 1:55)
+Message: MutationObserver is not supported in Chrome 25
+   1 | const mutationObserver = new MutationObserver(() => {});
+     |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   2 | mutationObserver.observe(document.body, { childList: true });
+---
+
+[TestCompatRule/invalid-21 - 1]
+Diagnostic 1: notSupported (1:30 - 1:63)
+Message: IntersectionObserver is not supported in Chrome 50
+   1 | const intersectionObserver = new IntersectionObserver(() => {});
+     |                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   2 | intersectionObserver.observe(document.body);
+---
+
+[TestCompatRule/invalid-22 - 1]
+Diagnostic 1: notSupported (1:1 - 1:21)
+Message: navigator.permissions() is not supported in Chrome 41
+   1 | navigator.permissions
+     | ~~~~~~~~~~~~~~~~~~~~~
+   2 |   .query({ name: 'local-network-access' })
+---
+
+[TestCompatRule/invalid-23 - 1]
+Diagnostic 1: notSupported (1:6 - 1:18)
+Message: WeakRef is not supported in Chrome 76
+   1 | void new WeakRef();
+     |      ~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-24 - 1]
+Diagnostic 1: notSupported (2:1 - 2:15)
+Message: WeakRef is not supported in Chrome 76
+   1 | const { a: WeakRef = 1 } = {} as any;
+   2 | new WeakRef({});
+     | ~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-25 - 1]
+Diagnostic 1: notSupported (2:1 - 2:15)
+Message: WeakRef is not supported in Chrome 76
+   1 | const { ...WeakRef } = {} as any;
+   2 | new WeakRef({});
+     | ~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-26 - 1]
+Diagnostic 1: notSupported (2:1 - 2:15)
+Message: WeakRef is not supported in Chrome 76
+   1 | function f(WeakRef = 1) {}
+   2 | new WeakRef({});
+     | ~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-27 - 1]
+Diagnostic 1: notSupported (2:1 - 2:15)
+Message: WeakRef is not supported in Chrome 76
+   1 | function f(...WeakRef: any[]) {}
+   2 | new WeakRef({});
+     | ~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-28 - 1]
+Diagnostic 1: notSupported (2:1 - 2:15)
+Message: WeakRef is not supported in Chrome 76
+   1 | declare function WeakRef(): void;
+   2 | new WeakRef({});
+     | ~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-29 - 1]
+Diagnostic 1: notSupported (2:1 - 2:15)
+Message: WeakRef is not supported in Chrome 76
+   1 | declare module "m" { function WeakRef(): void; }
+   2 | new WeakRef({});
+     | ~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-30 - 1]
+Diagnostic 1: notSupported (2:1 - 2:15)
+Message: WeakRef is not supported in Chrome 76
+   1 | try {} catch (WeakRef) {}
+   2 | new WeakRef({});
+     | ~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-31 - 1]
+Diagnostic 1: notSupported (2:1 - 2:15)
+Message: WeakRef is not supported in Chrome 76
+   1 | const [WeakRef] = [] as any;
+   2 | new WeakRef({});
+     | ~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-32 - 1]
+Diagnostic 1: notSupported (2:1 - 2:15)
+Message: WeakRef is not supported in Chrome 76
+   1 | class A { [WeakRef]() {} }
+   2 | new WeakRef({});
+     | ~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-33 - 1]
+Diagnostic 1: notSupported (2:1 - 2:15)
+Message: WeakRef is not supported in Chrome 76
+   1 | class A extends (WeakRef as any) {}
+   2 | new WeakRef({});
+     | ~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-34 - 1]
+Diagnostic 1: notSupported (2:1 - 2:15)
+Message: WeakRef is not supported in Chrome 76
+   1 | const x = class WeakRef {};
+   2 | new WeakRef({});
+     | ~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-35 - 1]
+Diagnostic 1: notSupported (2:1 - 2:15)
+Message: WeakRef is not supported in Chrome 76
+   1 | import * as WeakRef from "x";
+   2 | new WeakRef({});
+     | ~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-36 - 1]
+Diagnostic 1: notSupported (2:1 - 2:15)
+Message: WeakRef is not supported in Chrome 76
+   1 | function f(a = WeakRef) {}
+   2 | new WeakRef({});
+     | ~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-37 - 1]
+Diagnostic 1: notSupported (2:1 - 2:15)
+Message: WeakRef is not supported in Chrome 76
+   1 | class A { [WeakRef] = 1 }
+   2 | new WeakRef({});
+     | ~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-38 - 1]
+Diagnostic 1: notSupported (2:1 - 2:15)
+Message: WeakRef is not supported in Chrome 76
+   1 | function f<WeakRef>() {}
+   2 | new WeakRef({});
+     | ~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-39 - 1]
+Diagnostic 1: notSupported (1:32 - 1:40)
+Message: Lookbehind is not supported in Chrome 60
+   1 | if (Math.random()) { const d = /(?<=a)b/; }
+     |                                ~~~~~~~~~
+---
+
+[TestCompatRule/invalid-40 - 1]
+Diagnostic 1: notSupported (1:33 - 1:40)
+Message: Lookbehind is not supported in Chrome 60
+   1 | if (Math.random()) { new RegExp("(?<=a)"); }
+     |                                 ~~~~~~~~
+---
+
+[TestCompatRule/invalid-41 - 1]
+Diagnostic 1: invalidOptions
+Message: compat: invalid options: targets must be {"chrome": <version>}; no other browser is supported
+---
+
+[TestCompatRule/invalid-42 - 1]
+Diagnostic 1: invalidOptions
+Message: compat: invalid options: targets must be {"chrome": <version>}; no other browser is supported
+---
+
+[TestCompatRule/invalid-43 - 1]
+Diagnostic 1: invalidOptions
+Message: compat: invalid options: chrome target "latest" is not a version
+---
+
+[TestCompatRule/invalid-44 - 1]
+Diagnostic 1: notSupported (1:1 - 1:48)
+Message: PaymentRequest is not supported in Chrome 57
+   1 | new PaymentRequest(methodData, details, options);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-45 - 1]
+Diagnostic 1: notSupported (1:1 - 1:48)
+Message: PaymentRequest is not supported in Chrome 76
+   1 | new PaymentRequest(methodData, details, options);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestCompatRule/invalid-46 - 1]
+Diagnostic 1: notSupported (1:1 - 1:48)
+Message: PaymentRequest is not supported in Chrome 76
+   1 | new PaymentRequest(methodData, details, options);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
