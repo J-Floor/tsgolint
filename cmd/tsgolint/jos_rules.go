@@ -11,6 +11,7 @@ import (
 	"github.com/typescript-eslint/tsgolint/internal/rules/solid_no_innerhtml"
 	"github.com/typescript-eslint/tsgolint/internal/rules/solid_prefer_for"
 	"github.com/typescript-eslint/tsgolint/internal/rules/solid_prefer_show"
+	"github.com/typescript-eslint/tsgolint/internal/rules/solid_reactivity"
 	"github.com/typescript-eslint/tsgolint/internal/rules/solid_validate_jsx_nesting"
 )
 
@@ -27,6 +28,7 @@ func init() {
 		require_disable_reason.RequireDisableReasonRule,
 		solid_prefer_for.SolidPreferForRule,
 		solid_prefer_show.SolidPreferShowRule,
+		solid_reactivity.SolidReactivityRule,
 		solid_validate_jsx_nesting.SolidValidateJsxNestingRule,
 	}
 	for _, r := range josRules {

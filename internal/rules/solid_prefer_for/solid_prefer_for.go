@@ -5,11 +5,6 @@
 package solid_prefer_for
 
 import (
-	"encoding/json"
-	"math"
-	"strconv"
-	"strings"
-
 	"github.com/microsoft/typescript-go/shim/ast"
 	"github.com/microsoft/typescript-go/shim/core"
 	"github.com/typescript-eslint/tsgolint/internal/rule"
@@ -26,33 +21,7 @@ const (
 // SolidPreferForOptions mirrors schema.json.
 type SolidPreferForOptions struct {
 	// SolidVersion is the targeted Solid major version: 2 has no <Index>.
-	SolidVersion SolidVersion `json:"solidVersion,omitempty"`
-}
-
-// SolidVersion is a Solid major version, given as a number or as a string
-// such as "2.0", which is read by its leading digits as parseInt does.
-// Anything else is 0, which is no version.
-type SolidVersion int
-
-// UnmarshalJSON implements json.Unmarshaler.
-func (v *SolidVersion) UnmarshalJSON(value []byte) error {
-	*v = 0
-	var number float64
-	if err := json.Unmarshal(value, &number); err == nil {
-		if number == math.Trunc(number) && number > 0 {
-			*v = SolidVersion(number)
-		}
-		return nil
-	}
-	var text string
-	if err := json.Unmarshal(value, &text); err != nil {
-		return err
-	}
-	digits := text[:len(text)-len(strings.TrimLeft(text, "0123456789"))]
-	if major, err := strconv.Atoi(digits); err == nil && major > 0 {
-		*v = SolidVersion(major)
-	}
-	return nil
+	SolidVersion solid_shared.SolidVersion `json:"solidVersion,omitempty"`
 }
 
 var SolidPreferForRule = rule.Rule{

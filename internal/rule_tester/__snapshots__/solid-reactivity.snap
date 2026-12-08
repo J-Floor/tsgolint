@@ -1,0 +1,766 @@
+
+[TestSolidReactivity/invalid-0 - 1]
+Diagnostic 1: untrackedReactive (4:21 - 4:28)
+Message: The reactive variable 'signal' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   3 |         const [signal] = createSignal(5);
+   4 |         console.log(signal());
+     |                     ~~~~~~~~
+   5 |         return null;
+---
+
+[TestSolidReactivity/invalid-1 - 1]
+Diagnostic 1: untrackedReactive (4:21 - 4:28)
+Message: The reactive variable 'signal' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   3 |         const [signal] = createSignal(5);
+   4 |         console.log(signal());
+     |                     ~~~~~~~~
+   5 |         return <div>{signal()}</div>
+---
+
+[TestSolidReactivity/invalid-2 - 1]
+Diagnostic 1: untrackedReactive (3:23 - 3:33)
+Message: The reactive variable 'props.value' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   2 |       const Component = props => {
+   3 |         const value = props.value;
+     |                       ~~~~~~~~~~~
+   4 |         return <div>{value()}</div>;
+---
+
+[TestSolidReactivity/invalid-3 - 1]
+Diagnostic 1: untrackedReactive (5:25 - 5:31)
+Message: The reactive variable 'count' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   4 |         const [count] = createSignal(0);
+   5 |         const doubled = count() * 2;
+     |                         ~~~~~~~
+   6 |         return <div>{doubled}</div>;
+---
+
+[TestSolidReactivity/invalid-4 - 1]
+Diagnostic 1: untrackedReactive (3:38 - 3:42)
+Message: The reactive variable 'props' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   2 |       const Component = props => {
+   3 |         const { value: valueProp } = props;
+     |                                      ~~~~~
+   4 |         const value = createMemo(() => valueProp || "default");
+---
+
+[TestSolidReactivity/invalid-5 - 1]
+Diagnostic 1: untrackedReactive (3:27 - 3:37)
+Message: The reactive variable 'props.value' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   2 |       const Component = props => {
+   3 |         const valueProp = props.value;
+     |                           ~~~~~~~~~~~
+   4 |         const value = createMemo(() => valueProp || "default");
+---
+
+[TestSolidReactivity/invalid-6 - 1]
+Diagnostic 1: untrackedReactive (3:38 - 3:48)
+Message: The reactive variable 'props.value' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   2 |       const Component = props => {
+   3 |         const [value] = createSignal(props.value);
+     |                                      ~~~~~~~~~~~
+   4 |       }
+---
+
+[TestSolidReactivity/invalid-7 - 1]
+Diagnostic 1: untrackedReactive (4:22 - 4:30)
+Message: The reactive variable 'derived' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   3 |         const derived = () => props.value;
+   4 |         const oops = derived();
+     |                      ~~~~~~~~~
+   5 |         return <div>{oops}</div>;
+---
+
+[TestSolidReactivity/invalid-8 - 1]
+Diagnostic 1: untrackedReactive (3:21 - 3:31)
+Message: The reactive variable 'something.a' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   2 |       function Component(something) {
+   3 |         console.log(something.a);
+     |                     ~~~~~~~~~~~
+   4 |         return <div />;
+---
+
+[TestSolidReactivity/invalid-9 - 1]
+Diagnostic 1: untrackedReactive (7:9 - 7:11)
+Message: The reactive variable 'd' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   6 |         }
+   7 |         d(); // not ok
+     |         ~~~
+   8 |       }
+---
+
+[TestSolidReactivity/invalid-10 - 1]
+Diagnostic 1: untrackedReactive (7:9 - 7:11)
+Message: The reactive variable 'd' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   6 |         }
+   7 |         d(); // not ok
+     |         ~~~
+   8 |       }
+---
+
+[TestSolidReactivity/invalid-11 - 1]
+Diagnostic 1: untrackedReactive (10:9 - 10:11)
+Message: The reactive variable 'd' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   9 |         }
+  10 |         d(); // not ok
+     |         ~~~
+  11 |       }
+---
+
+[TestSolidReactivity/invalid-12 - 1]
+Diagnostic 1: untrackedReactive (10:11 - 10:13)
+Message: The reactive variable 'e' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   9 |           }
+  10 |           e(); // not ok, signal2 is in scope
+     |           ~~~
+  11 |         }
+---
+
+[TestSolidReactivity/invalid-13 - 1]
+Diagnostic 1: untrackedReactive (10:9 - 10:13)
+Message: The reactive variable 'bar' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   9 |         }
+  10 |         bar(); // not ok
+     |         ~~~~~
+  11 |       }
+---
+
+[TestSolidReactivity/invalid-14 - 1]
+Diagnostic 1: shouldDestructure (3:9 - 3:22)
+Message: For proper analysis, array destructuring should be used to capture the first result of this function call.
+   2 |       const Component = () => {
+   3 |         createSignal();
+     |         ~~~~~~~~~~~~~~
+   4 |       }
+---
+
+[TestSolidReactivity/invalid-15 - 1]
+Diagnostic 1: shouldDestructure (3:15 - 3:27)
+Message: For proper analysis, array destructuring should be used to capture the first result of this function call.
+   2 |       const Component = () => {
+   3 |         const [, setSignal] = createSignal();
+     |               ~~~~~~~~~~~~~
+   4 |       }
+---
+
+[TestSolidReactivity/invalid-16 - 1]
+Diagnostic 1: shouldDestructure (3:15 - 3:39)
+Message: For proper analysis, array destructuring should be used to capture the first result of this function call.
+   2 |       const Component = () => {
+   3 |         const {2: signal, 3: setSignal} = createSignal();
+     |               ~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |       }
+---
+
+[TestSolidReactivity/invalid-17 - 1]
+Diagnostic 1: shouldAssign (3:9 - 3:27)
+Message: For proper analysis, a variable should be used to capture the result of this function call.
+   2 |       const Component = () => {
+   3 |         createMemo(() => 5);
+     |         ~~~~~~~~~~~~~~~~~~~
+   4 |       }
+---
+
+[TestSolidReactivity/invalid-18 - 1]
+Diagnostic 1: badSignal (4:22 - 4:27)
+Message: The reactive variable 'signal' should be called as a function when used in JSX.
+   3 |         const [signal] = createSignal();
+   4 |         return <div>{signal}</div>
+     |                      ~~~~~~
+   5 |       }
+---
+
+[TestSolidReactivity/invalid-19 - 1]
+Diagnostic 1: badSignal (4:22 - 4:25)
+Message: The reactive variable 'memo' should be called as a function when used in JSX.
+   3 |         const memo = createMemo(() => 5);
+   4 |         return <div>{memo}</div>
+     |                      ~~~~
+   5 |       }
+---
+
+[TestSolidReactivity/invalid-20 - 1]
+Diagnostic 1: badSignal (4:30 - 4:35)
+Message: The reactive variable 'signal' should be called as a function when used in JSX.
+   3 |         const [signal] = createSignal();
+   4 |         return <button type={signal}>Button</button>
+     |                              ~~~~~~
+   5 |       }
+---
+
+[TestSolidReactivity/invalid-21 - 1]
+Diagnostic 1: badSignal (4:50 - 4:55)
+Message: The reactive variable 'signal' should be called as a function when used in arithmetic or comparisons.
+   3 |         const [signal] = createSignal("world");
+   4 |         const memo = createMemo(() => "hello " + signal)
+     |                                                  ~~~~~~
+   5 |       }
+---
+
+[TestSolidReactivity/invalid-22 - 1]
+Diagnostic 1: badSignal (4:48 - 4:53)
+Message: The reactive variable 'signal' should be called as a function when used in template literals.
+   3 |         const [signal] = createSignal("world");
+   4 |         const memo = createMemo(() => `hello ${signal}`)
+     |                                                ~~~~~~
+   5 |       }
+---
+
+[TestSolidReactivity/invalid-23 - 1]
+Diagnostic 1: badSignal (4:40 - 4:45)
+Message: The reactive variable 'signal' should be called as a function when used in unary expressions.
+   3 |         const [signal] = createSignal(5);
+   4 |         const memo = createMemo(() => -signal)
+     |                                        ~~~~~~
+   5 |       }
+---
+
+[TestSolidReactivity/invalid-24 - 1]
+Diagnostic 1: badSignal (4:51 - 4:56)
+Message: The reactive variable 'signal' should be called as a function when used in property accesses.
+   3 |         const [signal] = createSignal(5);
+   4 |         const memo = createMemo(() => props.array[signal])
+     |                                                   ~~~~~~
+   5 |       }
+---
+
+[TestSolidReactivity/invalid-25 - 1]
+Diagnostic 1: expectedFunctionGotExpression (3:30 - 3:42)
+Message: The reactive variable 'props.onClick' should be wrapped in a function for reactivity. This includes event handler bindings on native elements, which are not reactive like other JSX props.
+   2 |       const Component = props => {
+   3 |         return <div onClick={props.onClick} />;
+     |                              ~~~~~~~~~~~~~
+   4 |       }
+---
+
+[TestSolidReactivity/invalid-26 - 1]
+Diagnostic 1: expectedFunctionGotExpression (3:22 - 3:36)
+Message: The reactive variable 'props.theEffect' should be wrapped in a function for reactivity. This includes event handler bindings on native elements, which are not reactive like other JSX props.
+   2 |       const Component = props => {
+   3 |         createEffect(props.theEffect);
+     |                      ~~~~~~~~~~~~~~~
+   4 |       }
+---
+
+[TestSolidReactivity/invalid-27 - 1]
+Diagnostic 1: providerValue (3:45 - 3:55)
+Message: A context provider reads its 'value' prop only once, when it is created, so the reactive variable 'props.value' will not stay up to date here. Pass the signal, memo, or store itself (or an object containing them) instead of reading it in JSX.
+   2 |       const Component = props => {
+   3 |         return <SomeContext.Provider value={props.value}>{props.children}</SomeContext.Provider>;
+     |                                             ~~~~~~~~~~~
+   4 |       }
+---
+
+[TestSolidReactivity/invalid-28 - 1]
+Diagnostic 1: providerValue (3:37 - 3:47)
+Message: A context provider reads its 'value' prop only once, when it is created, so the reactive variable 'props.value' will not stay up to date here. Pass the signal, memo, or store itself (or an object containing them) instead of reading it in JSX.
+   2 |       const Component = props => {
+   3 |         return <SomeProvider value={props.value}>{props.children}</SomeProvider>;
+     |                                     ~~~~~~~~~~~
+   4 |       }
+---
+
+[TestSolidReactivity/invalid-29 - 1]
+Diagnostic 1: providerValue (4:45 - 4:52)
+Message: A context provider reads its 'value' prop only once, when it is created, so the reactive variable 'signal' will not stay up to date here. Pass the signal, memo, or store itself (or an object containing them) instead of reading it in JSX.
+   3 |         const [signal] = createSignal();
+   4 |         return <SomeContext.Provider value={signal()} someOtherProp={props.foo}>{props.children}</SomeContext.Provider>;
+     |                                             ~~~~~~~~
+   5 |       }
+---
+
+[TestSolidReactivity/invalid-30 - 1]
+Diagnostic 1: providerValue (4:34 - 4:44)
+Message: A context provider reads its 'value' prop only once, when it is created, so the reactive variable 'props.value' will not stay up to date here. Pass the signal, memo, or store itself (or an object containing them) instead of reading it in JSX.
+   3 |       const Component = props => {
+   4 |         return <MyContext value={props.value}>{props.children}</MyContext>;
+     |                                  ~~~~~~~~~~~
+   5 |       }
+---
+
+[TestSolidReactivity/invalid-31 - 1]
+Diagnostic 1: badUnnamedDerivedSignal (4:49 - 4:50)
+Message: This function should be passed to a tracked scope (like createEffect) or an event handler because it contains reactivity, or else changes will be ignored.
+   3 |       const [signal] = createSignal();
+   4 |       createEffect(() => runWithOwner(owner, () => console.log(signal())));
+     |                                                 ~~
+---
+
+[TestSolidReactivity/invalid-32 - 1]
+Diagnostic 1: badUnnamedDerivedSignal (5:51 - 5:52)
+Message: This function should be passed to a tracked scope (like createEffect) or an event handler because it contains reactivity, or else changes will be ignored.
+   4 |         const [signal] = createSignal();
+   5 |         createEffect(() => runWithOwner(owner, () => console.log(signal())));
+     |                                                   ~~
+   6 |       }
+---
+
+[TestSolidReactivity/invalid-33 - 1]
+Diagnostic 1: untrackedReactive (3:23 - 3:31)
+Message: The reactive variable 'props.big' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   2 |       function Component(props) {
+   3 |         const style = props.big ? () => ({ fontSize: props.size }) : undefined;
+     |                       ~~~~~~~~~
+   4 |         return <div style={style && style()} />;
+
+Diagnostic 2: badUnnamedDerivedSignal (3:38 - 3:39)
+Message: This function should be passed to a tracked scope (like createEffect) or an event handler because it contains reactivity, or else changes will be ignored.
+   2 |       function Component(props) {
+   3 |         const style = props.big ? () => ({ fontSize: props.size }) : undefined;
+     |                                      ~~
+   4 |         return <div style={style && style()} />;
+---
+
+[TestSolidReactivity/invalid-34 - 1]
+Diagnostic 1: badUnnamedDerivedSignal (6:33 - 6:34)
+Message: This function should be passed to a tracked scope (like createEffect) or an event handler because it contains reactivity, or else changes will be ignored.
+   5 |         const [count, setCount] = createSignal(0);
+   6 |         const Test = dynamic(() => test(count()));
+     |                                 ~~
+   7 |         return <Test />;
+---
+
+[TestSolidReactivity/invalid-35 - 1]
+Diagnostic 1: badUnnamedDerivedSignal (6:42 - 6:43)
+Message: This function should be passed to a tracked scope (like createEffect) or an event handler because it contains reactivity, or else changes will be ignored.
+   5 |         const [count, setCount] = createSignal(0);
+   6 |         const Test = dynamicComponent(() => test(count()));
+     |                                          ~~
+   7 |         return <Test />;
+---
+
+[TestSolidReactivity/invalid-36 - 1]
+Diagnostic 1: noAsyncTrackedScope (3:20 - 6:7)
+Message: This tracked scope should not be async. Solid's reactivity only tracks synchronously.
+   2 |       const [count, setCount] = createSignal(0);
+   3 |       createEffect(async () => {
+     |                    ~~~~~~~~~~~~~
+   4 |         await Promise.resolve();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |         console.log(count());
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |       });
+     | ~~~~~~~
+---
+
+[TestSolidReactivity/invalid-37 - 1]
+Diagnostic 1: noAsyncTrackedScope (3:20 - 6:7)
+Message: This tracked scope should not be async. Solid's reactivity only tracks synchronously.
+   2 |       const [photos, setPhotos] = createSignal([]);
+   3 |       createEffect(async () => {
+     |                    ~~~~~~~~~~~~~
+   4 |         const res = await fetch("https://jsonplaceholder.typicode.com/photos?_limit=20");
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |         setPhotos(await res.json());
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |       });
+     | ~~~~~~~
+---
+
+[TestSolidReactivity/invalid-38 - 1]
+Diagnostic 1: badSignal (3:20 - 3:25)
+Message: The reactive variable 'signal' should be called as a function when used in template literals.
+   2 |       const [signal] = createSignal("red");
+   3 |       css`color: ${signal}`;
+     |                    ~~~~~~
+---
+
+[TestSolidReactivity/invalid-39 - 1]
+Diagnostic 1: badSignal (4:20 - 4:20)
+Message: The reactive variable 'f' should be called as a function when used in template literals.
+   3 |       const f = () => signal();
+   4 |       css`color: ${f}`;
+     |                    ~
+---
+
+[TestSolidReactivity/invalid-40 - 1]
+Diagnostic 1: untrackedReactive (6:21 - 6:39)
+Message: The reactive variable 'store.path.to.field' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   5 |           [],
+   6 |           (item) => store.path.to.field
+     |                     ~~~~~~~~~~~~~~~~~~~
+   7 |         );
+---
+
+[TestSolidReactivity/invalid-41 - 1]
+Diagnostic 1: untrackedReactive (4:9 - 4:11)
+Message: The reactive variable 'i' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   3 |       const result = mapArray(array, (item, i) => {
+   4 |         i()
+     |         ~~~
+   5 |       });
+---
+
+[TestSolidReactivity/invalid-42 - 1]
+Diagnostic 1: untrackedReactive (4:9 - 4:14)
+Message: The reactive variable 'item' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   3 |       const result = indexArray(array, (item) => {
+   4 |         item()
+     |         ~~~~~~
+   5 |       });
+---
+
+[TestSolidReactivity/invalid-43 - 1]
+Diagnostic 1: untrackedReactive (3:39 - 3:46)
+Message: The reactive variable 'signal' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   2 |       const [signal] = createSignal();
+   3 |       let el = <Component staticProp={signal()} />;
+     |                                       ~~~~~~~~
+---
+
+[TestSolidReactivity/invalid-44 - 1]
+Diagnostic 1: untrackedReactive (3:18 - 3:25)
+Message: The reactive variable 'signal' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   2 |       const [signal] = createSignal(0);
+   3 |       useExample(signal())
+     |                  ~~~~~~~~
+---
+
+[TestSolidReactivity/invalid-45 - 1]
+Diagnostic 1: untrackedReactive (3:19 - 3:26)
+Message: The reactive variable 'signal' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   2 |       const [signal] = createSignal(0);
+   3 |       useExample([signal()])
+     |                   ~~~~~~~~
+---
+
+[TestSolidReactivity/invalid-46 - 1]
+Diagnostic 1: untrackedReactive (3:27 - 3:34)
+Message: The reactive variable 'signal' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   2 |       const [signal] = createSignal(0);
+   3 |       useExample({ value: signal() })
+     |                           ~~~~~~~~
+---
+
+[TestSolidReactivity/invalid-47 - 1]
+Diagnostic 1: expectedFunctionGotExpression (3:25 - 3:32)
+Message: The reactive variable 'signal' should be wrapped in a function for reactivity. This includes event handler bindings on native elements, which are not reactive like other JSX props.
+   2 |       const [signal] = createSignal(0);
+   3 |       useExample((() => signal())())
+     |                         ~~~~~~~~
+---
+
+[TestSolidReactivity/invalid-48 - 1]
+Diagnostic 1: untrackedReactive (4:23 - 4:33)
+Message: The reactive variable 'props.value' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   3 |         const props = merge({ value: "default" }, _props);
+   4 |         const value = props.value;
+     |                       ~~~~~~~~~~~
+   5 |         return <div>{value}</div>;
+---
+
+[TestSolidReactivity/invalid-49 - 1]
+Diagnostic 1: untrackedReactive (4:21 - 4:30)
+Message: The reactive variable 'rest.other' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   3 |         const rest = omit(props, "value");
+   4 |         console.log(rest.other);
+     |                     ~~~~~~~~~~
+   5 |         return null;
+---
+
+[TestSolidReactivity/invalid-50 - 1]
+Diagnostic 1: untrackedReactive (4:21 - 4:35)
+Message: The reactive variable 'projected.value' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   3 |         const projected = createProjection(draft => {});
+   4 |         console.log(projected.value);
+     |                     ~~~~~~~~~~~~~~~
+   5 |         return null;
+---
+
+[TestSolidReactivity/invalid-51 - 1]
+Diagnostic 1: untrackedReactive (4:21 - 4:27)
+Message: The reactive variable 'value' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   3 |         const [value, setValue] = createOptimistic(0);
+   4 |         console.log(value());
+     |                     ~~~~~~~
+   5 |         return null;
+---
+
+[TestSolidReactivity/invalid-52 - 1]
+Diagnostic 1: untrackedReactive (4:21 - 4:31)
+Message: The reactive variable 'state.value' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   3 |         const [state, setState] = createOptimisticStore({});
+   4 |         console.log(state.value);
+     |                     ~~~~~~~~~~~
+   5 |         return null;
+---
+
+[TestSolidReactivity/invalid-53 - 1]
+Diagnostic 1: readAfterAwait (5:34 - 5:35)
+Message: The reactive variable 'id' is read after this computation suspends (at an 'await' or 'yield'), so changes to it won't be tracked. Read it before the first 'await' and store the result in a variable.
+   4 |         const response = await fetch("/api/users");
+   5 |         return response.json() + id();
+     |                                  ~~
+   6 |       });
+---
+
+[TestSolidReactivity/invalid-54 - 1]
+Diagnostic 1: readAfterAwait (5:36 - 5:40)
+Message: The reactive variable 'props' is read after this computation suspends (at an 'await' or 'yield'), so changes to it won't be tracked. Read it before the first 'await' and store the result in a variable.
+   4 |           const response = await fetch("/api");
+   5 |           return response.json() + props.suffix;
+     |                                    ~~~~~
+   6 |         });
+---
+
+[TestSolidReactivity/invalid-55 - 1]
+Diagnostic 1: readAfterAwait (7:21 - 7:25)
+Message: The reactive variable 'count' is read after this computation suspends (at an 'await' or 'yield'), so changes to it won't be tracked. Read it before the first 'await' and store the result in a variable.
+   6 |         await tick();
+   7 |         return test(count());
+     |                     ~~~~~
+   8 |       });
+---
+
+[TestSolidReactivity/invalid-56 - 1]
+Diagnostic 1: readAfterAwait (7:21 - 7:25)
+Message: The reactive variable 'count' is read after this computation suspends (at an 'await' or 'yield'), so changes to it won't be tracked. Read it before the first 'await' and store the result in a variable.
+   6 |         await tick();
+   7 |         return test(count());
+     |                     ~~~~~
+   8 |       });
+---
+
+[TestSolidReactivity/invalid-57 - 1]
+Diagnostic 1: readAfterAwait (6:18 - 6:22)
+Message: The reactive variable 'props' is read after this computation suspends (at an 'await' or 'yield'), so changes to it won't be tracked. Read it before the first 'await' and store the result in a variable.
+   5 |           await tick();
+   6 |           return props.view;
+     |                  ~~~~~
+   7 |         });
+---
+
+[TestSolidReactivity/invalid-58 - 1]
+Diagnostic 1: readAfterAwait (5:16 - 5:20)
+Message: The reactive variable 'count' is read after this computation suspends (at an 'await' or 'yield'), so changes to it won't be tracked. Read it before the first 'await' and store the result in a variable.
+   4 |         await tick();
+   5 |         return count() * 2;
+     |                ~~~~~
+   6 |       });
+---
+
+[TestSolidReactivity/invalid-59 - 1]
+Diagnostic 1: readAfterAwait (7:44 - 7:49)
+Message: The reactive variable 'weight' is read after this computation suspends (at an 'await' or 'yield'), so changes to it won't be tracked. Read it before the first 'await' and store the result in a variable.
+   6 |         for (const url of urls()) {
+   7 |           sum += (await fetch(url)).size * weight();
+     |                                            ~~~~~~
+   8 |         }
+---
+
+[TestSolidReactivity/invalid-60 - 1]
+Diagnostic 1: staleCapture (4:22 - 4:28)
+Message: 'list' captures the value of the reactive variable 'items' at setup, but a returned function reads the capture later — it will never update. Call 'items' inside the returned function instead, or prefix 'list' with 'initial'/'default'/'static' if a one-time snapshot is intended.
+   3 |       function useCartTotal() {
+   4 |         const list = items();
+     |                      ~~~~~~~
+   5 |         return () => list.reduce((sum, item) => sum + item.price, 0);
+---
+
+[TestSolidReactivity/invalid-61 - 1]
+Diagnostic 1: staleCapture (4:23 - 4:29)
+Message: 'total' captures the value of the reactive variable 'items' at setup, but a returned function reads the capture later — it will never update. Call 'items' inside the returned function instead, or prefix 'total' with 'initial'/'default'/'static' if a one-time snapshot is intended.
+   3 |       function useCount() {
+   4 |         const total = items().length;
+     |                       ~~~~~~~
+   5 |         return () => total;
+---
+
+[TestSolidReactivity/invalid-62 - 1]
+Diagnostic 1: staleCapture (4:25 - 4:31)
+Message: 'current' captures the value of the reactive variable 'theme' at setup, but a returned function reads the capture later — it will never update. Call 'theme' inside the returned function instead, or prefix 'current' with 'initial'/'default'/'static' if a one-time snapshot is intended.
+   3 |       function Component() {
+   4 |         const current = theme();
+     |                         ~~~~~~~
+   5 |         return <button onClick={() => console.log(current)}>theme</button>;
+---
+
+[TestSolidReactivity/invalid-63 - 1]
+Diagnostic 1: staleCapture (4:23 - 4:29)
+Message: 'value' captures the value of the reactive variable 'count' at setup, but a returned function reads the capture later — it will never update. Call 'count' inside the returned function instead, or prefix 'value' with 'initial'/'default'/'static' if a one-time snapshot is intended.
+   3 |       const useStale = () => {
+   4 |         const value = count();
+     |                       ~~~~~~~
+   5 |         return () => value + 1;
+---
+
+[TestSolidReactivity/invalid-64 - 1]
+Diagnostic 1: staleCapture (4:25 - 4:27)
+Message: 'current' captures the value of the reactive variable 'n' at setup, but a returned function reads the capture later — it will never update. Call 'n' inside the returned function instead, or prefix 'current' with 'initial'/'default'/'static' if a one-time snapshot is intended.
+   3 |       const Component = () => {
+   4 |         const current = n();
+     |                         ~~~
+   5 |         const onClick = () => console.log(current);
+---
+
+[TestSolidReactivity/invalid-65 - 1]
+Diagnostic 1: staleCapture (4:25 - 4:27)
+Message: 'current' captures the value of the reactive variable 'n' at setup, but a returned function reads the capture later — it will never update. Call 'n' inside the returned function instead, or prefix 'current' with 'initial'/'default'/'static' if a one-time snapshot is intended.
+   3 |       const Component = () => {
+   4 |         const current = n();
+     |                         ~~~
+   5 |         function onClick() {
+---
+
+[TestSolidReactivity/invalid-66 - 1]
+Diagnostic 1: staleCapture (4:25 - 4:27)
+Message: 'current' captures the value of the reactive variable 'n' at setup, but a returned function reads the capture later — it will never update. Call 'n' inside the returned function instead, or prefix 'current' with 'initial'/'default'/'static' if a one-time snapshot is intended.
+   3 |       function Component() {
+   4 |         const current = n();
+     |                         ~~~
+   5 |         const onClick = () => console.log(current);
+---
+
+[TestSolidReactivity/invalid-67 - 1]
+Diagnostic 1: staleCapture (4:23 - 4:25)
+Message: 'value' captures the value of the reactive variable 'n' at setup, but a returned function reads the capture later — it will never update. Call 'n' inside the returned function instead, or prefix 'value' with 'initial'/'default'/'static' if a one-time snapshot is intended.
+   3 |       const total = createMemo(() => {
+   4 |         const value = n();
+     |                       ~~~
+   5 |         const read = () => value;
+---
+
+[TestSolidReactivity/invalid-68 - 1]
+Diagnostic 1: staleCapture (4:23 - 4:29)
+Message: 'value' captures the value of the reactive variable 'count' at setup, but a returned function reads the capture later — it will never update. Call 'count' inside the returned function instead, or prefix 'value' with 'initial'/'default'/'static' if a one-time snapshot is intended.
+   3 |       function useStale() {
+   4 |         const value = count();
+     |                       ~~~~~~~
+   5 |         return () => value + 1;
+---
+
+[TestSolidReactivity/invalid-69 - 1]
+Diagnostic 1: noAsyncTrackedScope (3:37 - 3:52)
+Message: This tracked scope should not be async. Solid's reactivity only tracks synchronously.
+   2 |       const [id, setId] = createSignal(1);
+   3 |       const [data] = createResource(async () => id(), async (v) => fetch("/api/" + v));
+     |                                     ~~~~~~~~~~~~~~~~
+---
+
+[TestSolidReactivity/invalid-70 - 1]
+Diagnostic 1: untrackedReactive (3:26 - 3:30)
+Message: The reactive variable 'props' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   2 |       function Component(props) {
+   3 |         const { item } = props;
+     |                          ~~~~~
+   4 |         return <div>{item}</div>;
+---
+
+[TestSolidReactivityRegressions/invalid-0 - 1]
+Diagnostic 1: noWrite (4:4 - 4:7)
+Message: The reactive variable 'late' should not be reassigned or altered directly.
+   3 |   let late: () => number;
+   4 |   [late] = createSignal(2);
+     |    ~~~~
+   5 |   const l = late();
+
+Diagnostic 2: untrackedReactive (5:13 - 5:18)
+Message: The reactive variable 'late' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   4 |   [late] = createSignal(2);
+   5 |   const l = late();
+     |             ~~~~~~
+   6 |   return <div>{l}</div>;
+---
+
+[TestSolidReactivityRegressions/invalid-1 - 1]
+Diagnostic 1: noWrite (4:4 - 4:7)
+Message: The reactive variable 'late' should not be reassigned or altered directly.
+   3 |   let late: () => number;
+   4 |   [late] = createSignal(2);
+     |    ~~~~
+   5 |   return <div>{late()}</div>;
+---
+
+[TestSolidReactivityRegressions/invalid-2 - 1]
+Diagnostic 1: noWrite (8:4 - 8:7)
+Message: The reactive variable 'late' should not be reassigned or altered directly.
+   7 |   let ops: any;
+   8 |   [late] = createSignal(2);
+     |    ~~~~
+   9 |   [st] = createStore({ a: 1 });
+
+Diagnostic 2: noWrite (9:4 - 9:5)
+Message: The reactive variable 'st' should not be reassigned or altered directly.
+   8 |   [late] = createSignal(2);
+   9 |   [st] = createStore({ a: 1 });
+     |    ~~
+  10 |   [tr] = useTransition();
+
+Diagnostic 3: noWrite (10:4 - 10:5)
+Message: The reactive variable 'tr' should not be reassigned or altered directly.
+   9 |   [st] = createStore({ a: 1 });
+  10 |   [tr] = useTransition();
+     |    ~~
+  11 |   [op] = createOptimistic(0);
+
+Diagnostic 4: noWrite (11:4 - 11:5)
+Message: The reactive variable 'op' should not be reassigned or altered directly.
+  10 |   [tr] = useTransition();
+  11 |   [op] = createOptimistic(0);
+     |    ~~
+  12 |   [ops] = createOptimisticStore({});
+
+Diagnostic 5: noWrite (12:4 - 12:6)
+Message: The reactive variable 'ops' should not be reassigned or altered directly.
+  11 |   [op] = createOptimistic(0);
+  12 |   [ops] = createOptimisticStore({});
+     |    ~~~
+  13 |   const l = late();
+
+Diagnostic 6: untrackedReactive (13:13 - 13:18)
+Message: The reactive variable 'late' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+  12 |   [ops] = createOptimisticStore({});
+  13 |   const l = late();
+     |             ~~~~~~
+  14 |   const m = op();
+
+Diagnostic 7: untrackedReactive (14:13 - 14:16)
+Message: The reactive variable 'op' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+  13 |   const l = late();
+  14 |   const m = op();
+     |             ~~~~
+  15 |   return <div>{l}{m}{st.a}{tr}{ops.a}</div>;
+
+Diagnostic 8: badSignal (15:28 - 15:29)
+Message: The reactive variable 'tr' should be called as a function when used in JSX.
+  14 |   const m = op();
+  15 |   return <div>{l}{m}{st.a}{tr}{ops.a}</div>;
+     |                            ~~
+  16 | }
+---
+
+[TestSolidReactivityRegressions/invalid-3 - 1]
+Diagnostic 1: untrackedReactive (4:13 - 4:19)
+Message: The reactive variable 'count' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   3 |   const [count] = createSignal(0);
+   4 |   const v = count();
+     |             ~~~~~~~
+   5 |   return <div>{v}</div>;
+---
+
+[TestSolidReactivityRegressions/invalid-4 - 1]
+Diagnostic 1: untrackedReactive (5:13 - 5:19)
+Message: The reactive variable 'count' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   4 |   const [count] = createSignal(0);
+   5 |   const v = count();
+     |             ~~~~~~~
+   6 |   return <div>{v}</div>;
+---
+
+[TestSolidReactivityRegressions/invalid-5 - 1]
+Diagnostic 1: untrackedReactive (4:13 - 4:19)
+Message: The reactive variable 'count' should be used within JSX, a tracked scope (like createEffect), or inside an event handler function, or else changes will be ignored.
+   3 |   const [count] = a(0);
+   4 |   const v = count();
+     |             ~~~~~~~
+   5 |   return <div>{v}</div>;
+---
+
+[TestSolidReactivityRegressions/invalid-6 - 1]
+Diagnostic 1: badSignal (4:24 - 4:28)
+Message: The reactive variable 'count' should be called as a function when used in JSX.
+   3 |   const [count] = createSignal(0);
+   4 |   return <input value={count} />;
+     |                        ~~~~~
+   5 | }
+---

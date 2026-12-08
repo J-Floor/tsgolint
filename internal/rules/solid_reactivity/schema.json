@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "solid_reactivity_options": {
+      "type": "object",
+      "properties": {
+        "customReactiveFunctions": {
+          "description": "List of function names to consider as reactive functions (allow signals to be safely passed as arguments). Supports exact names, '*' wildcards ('use*Store'), and regexes given as '/pattern/' strings. In addition, any create* or use* functions are automatically included.",
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "solidVersion": {
+          "description": "the targeted Solid major version (settings.solid.version in eslint-plugin-solid), as a number or a string such as \"2.0\"; 2 enables the Solid 2.0 rules",
+          "type": ["integer", "string"],
+          "minimum": 1
+        },
+        "moduleSources": {
+          "description": "extra module names whose exports are treated as Solid's primitives (settings.solid.moduleSources in eslint-plugin-solid)",
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -100,3 +100,10 @@ Message: Use Solid's `<For />` component, or `<For keyed={false} />` for index-k
    1 | let Component = (props) => <ol>{props.data.map((item, i) => <li>{i}</li>)}</ol>;
      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ---
+
+[TestSolidPreferFor/invalid-14 - 1]
+Diagnostic 1: preferForOrForUnkeyed (1:33 - 1:73)
+Message: Use Solid's `<For />` component, or `<For keyed={false} />` for index-keyed lists, for rendering lists. Array#map causes DOM elements to be recreated.
+   1 | let Component = (props) => <ol>{props.data.map((item, i) => <li>{i}</li>)}</ol>;
+     |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---

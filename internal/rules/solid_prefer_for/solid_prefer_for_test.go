@@ -88,6 +88,10 @@ func TestSolidPreferFor(t *testing.T) {
 		invalid(`let Component = (props) => <ol>{props.data.map((item, i) => <li>{i}</li>)}</ol>;`,
 			`{"solidVersion":2}`,
 			[]rule_tester.InvalidTestCaseError{{MessageId: "preferForOrForUnkeyed"}}),
+		// a string version with no fraction is read the same way
+		invalid(`let Component = (props) => <ol>{props.data.map((item, i) => <li>{i}</li>)}</ol>;`,
+			`{"solidVersion":"2"}`,
+			[]rule_tester.InvalidTestCaseError{{MessageId: "preferForOrForUnkeyed"}}),
 		// the version can also be a string, read by its major number
 		invalid(`let Component = (props) => <ol>{props.data.map((item, i) => <li>{i}</li>)}</ol>;`,
 			`{"solidVersion":"2.0"}`,
