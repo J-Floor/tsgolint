@@ -1,0 +1,269 @@
+
+[TestDisableEnablePairPrefixes/invalid-0 - 1]
+Diagnostic 1: missingPair (1:1 - 1:18)
+Message: Requires 'oxlint-enable' directive.
+   1 | /*oxlint-disable*/
+     | ~~~~~~~~~~~~~~~~~~
+   2 | /*eslint-enable*/
+---
+
+[TestDisableEnablePairPrefixes/invalid-1 - 1]
+Diagnostic 1: missingPair (1:1 - 1:20)
+Message: Requires 'tsgolint-enable' directive.
+   1 | /*tsgolint-disable*/ /*oxlint-enable*/
+     | ~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestDisableEnablePairPrefixes/invalid-2 - 1]
+Diagnostic 1: missingRulePair (1:18 - 1:25)
+Message: Requires 'oxlint-enable' directive for 'no-undef'.
+   1 | /*oxlint-disable no-undef*/
+     |                  ~~~~~~~~
+   2 | /*eslint-enable no-undef*/
+---
+
+[TestDisableEnablePairPrefixes/invalid-3 - 1]
+Diagnostic 1: missingRulePair (1:20 - 1:27)
+Message: Requires 'tsgolint-enable' directive for 'no-undef'.
+   1 | /*tsgolint-disable no-undef*/
+     |                    ~~~~~~~~
+   2 | /*oxlint-enable no-undef*/
+---
+
+[TestDisableEnablePairPrefixes/invalid-4 - 1]
+Diagnostic 1: missingPair (1:1 - 1:18)
+Message: Requires 'oxlint-enable' directive.
+   1 | /*oxlint-disable*/ /*oxlint-enable no-alert*/
+     | ~~~~~~~~~~~~~~~~~~
+---
+
+[TestDisableEnablePairPrefixes/invalid-5 - 1]
+Diagnostic 1: missingRulePair (1:18 - 1:25)
+Message: Requires 'oxlint-enable' directive for 'no-undef'.
+   1 | /*oxlint-disable no-undef*/ /*oxlint-enable no-alert*/
+     |                  ~~~~~~~~
+---
+
+[TestDisableEnablePairPrefixes/invalid-6 - 1]
+Diagnostic 1: missingPair (2:1 - 2:18)
+Message: Requires 'oxlint-enable' directive.
+   1 | // oxlint-disable
+   2 | /*oxlint-disable*/
+     | ~~~~~~~~~~~~~~~~~~
+---
+
+[TestDisableEnablePairUpstreamCases/eslint/invalid-0 - 1]
+Diagnostic 1: missingPair (2:1 - 2:18)
+Message: Requires 'eslint-enable' directive.
+   1 | 
+   2 | /*eslint-disable*/
+     | ~~~~~~~~~~~~~~~~~~
+   3 | 
+---
+
+[TestDisableEnablePairUpstreamCases/eslint/invalid-1 - 1]
+Diagnostic 1: missingRulePair (2:18 - 2:25)
+Message: Requires 'eslint-enable' directive for 'no-undef'.
+   1 | 
+   2 | /*eslint-disable no-undef*/
+     |                  ~~~~~~~~
+   3 | 
+---
+
+[TestDisableEnablePairUpstreamCases/eslint/invalid-2 - 1]
+Diagnostic 1: missingRulePair (2:27 - 2:40)
+Message: Requires 'eslint-enable' directive for 'no-unused-vars'.
+   1 | 
+   2 | /*eslint-disable no-undef,no-unused-vars*/
+     |                           ~~~~~~~~~~~~~~
+   3 | /*eslint-enable no-undef*/
+---
+
+[TestDisableEnablePairUpstreamCases/eslint/invalid-3 - 1]
+Diagnostic 1: missingRulePair (2:18 - 2:25)
+Message: Requires 'eslint-enable' directive for 'no-undef'.
+   1 | 
+   2 | /*eslint-disable no-undef*/
+     |                  ~~~~~~~~
+   3 | /*eslint-disable no-unused-vars*/
+---
+
+[TestDisableEnablePairUpstreamCases/eslint/invalid-4 - 1]
+Diagnostic 1: missingRulePair (4:18 - 4:31)
+Message: Requires 'eslint-enable' directive for 'no-unused-vars'.
+   3 | console.log();
+   4 | /*eslint-disable no-unused-vars*/
+     |                  ~~~~~~~~~~~~~~
+   5 | 
+---
+
+[TestDisableEnablePairUpstreamCases/eslint/invalid-5 - 1]
+Diagnostic 1: missingRulePair (3:18 - 3:31)
+Message: Requires 'eslint-enable' directive for 'no-unused-vars'.
+   2 | console.log();
+   3 | /*eslint-disable no-unused-vars*/
+     |                  ~~~~~~~~~~~~~~
+   4 | 
+---
+
+[TestDisableEnablePairUpstreamCases/eslint/invalid-6 - 1]
+Diagnostic 1: missingRulePair (3:18 - 3:31)
+Message: Requires 'eslint-enable' directive for 'no-unused-vars'.
+   2 | {
+   3 | /*eslint-disable no-unused-vars*/
+     |                  ~~~~~~~~~~~~~~
+   4 | }
+---
+
+[TestDisableEnablePairUpstreamCases/eslint/invalid-7 - 1]
+Diagnostic 1: missingRulePair (3:18 - 3:31)
+Message: Requires 'eslint-enable' directive for 'no-unused-vars'.
+   2 | {
+   3 | /*eslint-disable no-unused-vars -- description */
+     |                  ~~~~~~~~~~~~~~
+   4 | }
+---
+
+[TestDisableEnablePairUpstreamCases/oxlint/invalid-0 - 1]
+Diagnostic 1: missingPair (2:1 - 2:18)
+Message: Requires 'oxlint-enable' directive.
+   1 | 
+   2 | /*oxlint-disable*/
+     | ~~~~~~~~~~~~~~~~~~
+   3 | 
+---
+
+[TestDisableEnablePairUpstreamCases/oxlint/invalid-1 - 1]
+Diagnostic 1: missingRulePair (2:18 - 2:25)
+Message: Requires 'oxlint-enable' directive for 'no-undef'.
+   1 | 
+   2 | /*oxlint-disable no-undef*/
+     |                  ~~~~~~~~
+   3 | 
+---
+
+[TestDisableEnablePairUpstreamCases/oxlint/invalid-2 - 1]
+Diagnostic 1: missingRulePair (2:27 - 2:40)
+Message: Requires 'oxlint-enable' directive for 'no-unused-vars'.
+   1 | 
+   2 | /*oxlint-disable no-undef,no-unused-vars*/
+     |                           ~~~~~~~~~~~~~~
+   3 | /*oxlint-enable no-undef*/
+---
+
+[TestDisableEnablePairUpstreamCases/oxlint/invalid-3 - 1]
+Diagnostic 1: missingRulePair (2:18 - 2:25)
+Message: Requires 'oxlint-enable' directive for 'no-undef'.
+   1 | 
+   2 | /*oxlint-disable no-undef*/
+     |                  ~~~~~~~~
+   3 | /*oxlint-disable no-unused-vars*/
+---
+
+[TestDisableEnablePairUpstreamCases/oxlint/invalid-4 - 1]
+Diagnostic 1: missingRulePair (4:18 - 4:31)
+Message: Requires 'oxlint-enable' directive for 'no-unused-vars'.
+   3 | console.log();
+   4 | /*oxlint-disable no-unused-vars*/
+     |                  ~~~~~~~~~~~~~~
+   5 | 
+---
+
+[TestDisableEnablePairUpstreamCases/oxlint/invalid-5 - 1]
+Diagnostic 1: missingRulePair (3:18 - 3:31)
+Message: Requires 'oxlint-enable' directive for 'no-unused-vars'.
+   2 | console.log();
+   3 | /*oxlint-disable no-unused-vars*/
+     |                  ~~~~~~~~~~~~~~
+   4 | 
+---
+
+[TestDisableEnablePairUpstreamCases/oxlint/invalid-6 - 1]
+Diagnostic 1: missingRulePair (3:18 - 3:31)
+Message: Requires 'oxlint-enable' directive for 'no-unused-vars'.
+   2 | {
+   3 | /*oxlint-disable no-unused-vars*/
+     |                  ~~~~~~~~~~~~~~
+   4 | }
+---
+
+[TestDisableEnablePairUpstreamCases/oxlint/invalid-7 - 1]
+Diagnostic 1: missingRulePair (3:18 - 3:31)
+Message: Requires 'oxlint-enable' directive for 'no-unused-vars'.
+   2 | {
+   3 | /*oxlint-disable no-unused-vars -- description */
+     |                  ~~~~~~~~~~~~~~
+   4 | }
+---
+
+[TestDisableEnablePairUpstreamCases/tsgolint/invalid-0 - 1]
+Diagnostic 1: missingPair (2:1 - 2:20)
+Message: Requires 'tsgolint-enable' directive.
+   1 | 
+   2 | /*tsgolint-disable*/
+     | ~~~~~~~~~~~~~~~~~~~~
+   3 | 
+---
+
+[TestDisableEnablePairUpstreamCases/tsgolint/invalid-1 - 1]
+Diagnostic 1: missingRulePair (2:20 - 2:27)
+Message: Requires 'tsgolint-enable' directive for 'no-undef'.
+   1 | 
+   2 | /*tsgolint-disable no-undef*/
+     |                    ~~~~~~~~
+   3 | 
+---
+
+[TestDisableEnablePairUpstreamCases/tsgolint/invalid-2 - 1]
+Diagnostic 1: missingRulePair (2:29 - 2:42)
+Message: Requires 'tsgolint-enable' directive for 'no-unused-vars'.
+   1 | 
+   2 | /*tsgolint-disable no-undef,no-unused-vars*/
+     |                             ~~~~~~~~~~~~~~
+   3 | /*tsgolint-enable no-undef*/
+---
+
+[TestDisableEnablePairUpstreamCases/tsgolint/invalid-3 - 1]
+Diagnostic 1: missingRulePair (2:20 - 2:27)
+Message: Requires 'tsgolint-enable' directive for 'no-undef'.
+   1 | 
+   2 | /*tsgolint-disable no-undef*/
+     |                    ~~~~~~~~
+   3 | /*tsgolint-disable no-unused-vars*/
+---
+
+[TestDisableEnablePairUpstreamCases/tsgolint/invalid-4 - 1]
+Diagnostic 1: missingRulePair (4:20 - 4:33)
+Message: Requires 'tsgolint-enable' directive for 'no-unused-vars'.
+   3 | console.log();
+   4 | /*tsgolint-disable no-unused-vars*/
+     |                    ~~~~~~~~~~~~~~
+   5 | 
+---
+
+[TestDisableEnablePairUpstreamCases/tsgolint/invalid-5 - 1]
+Diagnostic 1: missingRulePair (3:20 - 3:33)
+Message: Requires 'tsgolint-enable' directive for 'no-unused-vars'.
+   2 | console.log();
+   3 | /*tsgolint-disable no-unused-vars*/
+     |                    ~~~~~~~~~~~~~~
+   4 | 
+---
+
+[TestDisableEnablePairUpstreamCases/tsgolint/invalid-6 - 1]
+Diagnostic 1: missingRulePair (3:20 - 3:33)
+Message: Requires 'tsgolint-enable' directive for 'no-unused-vars'.
+   2 | {
+   3 | /*tsgolint-disable no-unused-vars*/
+     |                    ~~~~~~~~~~~~~~
+   4 | }
+---
+
+[TestDisableEnablePairUpstreamCases/tsgolint/invalid-7 - 1]
+Diagnostic 1: missingRulePair (3:20 - 3:33)
+Message: Requires 'tsgolint-enable' directive for 'no-unused-vars'.
+   2 | {
+   3 | /*tsgolint-disable no-unused-vars -- description */
+     |                    ~~~~~~~~~~~~~~
+   4 | }
+---

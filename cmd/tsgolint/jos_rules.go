@@ -6,6 +6,7 @@ import (
 	"github.com/typescript-eslint/tsgolint/internal/rules/boundaries_dependencies"
 	"github.com/typescript-eslint/tsgolint/internal/rules/boundaries_no_unknown_files"
 	"github.com/typescript-eslint/tsgolint/internal/rules/compat"
+	"github.com/typescript-eslint/tsgolint/internal/rules/disable_enable_pair"
 	"github.com/typescript-eslint/tsgolint/internal/rules/must_use_result"
 	"github.com/typescript-eslint/tsgolint/internal/rules/no_backend_id_access"
 	"github.com/typescript-eslint/tsgolint/internal/rules/no_cast_to_object"
@@ -55,6 +56,7 @@ func init() {
 		boundaries_dependencies.BoundariesDependenciesRule,
 		boundaries_no_unknown_files.BoundariesNoUnknownFilesRule,
 		compat.CompatRule,
+		disable_enable_pair.DisableEnablePairRule,
 		unicorn_name_replacements.UnicornNameReplacementsRule,
 		unicorn_no_break_in_nested_loop.UnicornNoBreakInNestedLoopRule,
 		unicorn_no_declarations_before_early_exit.UnicornNoDeclarationsBeforeEarlyExitRule,
