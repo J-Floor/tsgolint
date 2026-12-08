@@ -1,5 +1,12 @@
-# J-Floor fork CI: builds the J-OS rules and runs the tests of every ported
-# rule package (the list is jos/ports.json) on pull requests and pushes to jos.
+# J-Floor fork CI: builds the J-OS rules and tests the ported rule packages
+# (jos/ports.json) on pull requests and pushes to jos.
+#
+# Speed: the Go build cache is kept between runs, keyed on what decides the
+# compiled checker (typescript-go commit, patches, go.sum), so the checker
+# compiles once and later runs reuse it. Pull requests test only the rule
+# packages they change (and the rules that import a changed shared package);
+# any change outside internal/rules or jos/ tests everything. Tests run in
+# shards that restore the cache the build job warmed.
 name: J-OS CI
 
 permissions:
@@ -11,25 +18,47 @@ on:
   push:
     branches: [jos]
 
+concurrency:
+  group: jos-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SHARDS: 4
+
 jobs:
-  test:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    permissions:
-      contents: read
+    outputs:
+      cache-key: ${{ steps.key.outputs.key }}
+      matrix: ${{ steps.plan.outputs.matrix }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: true
+          fetch-depth: 0
           persist-credentials: false
 
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version-file: go.mod
+          cache: false
 
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - name: Cache key
+        id: key
+        run: |
+          sub=$(git ls-tree HEAD typescript-go | awk '{print $3}')
+          echo "key=gobuild-${{ runner.os }}-$sub-${{ hashFiles('go.sum', 'patches/**') }}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          bun-version: "1.4.2"
+          path: |
+            ~/.cache/go-build
+            ~/go/pkg/mod
+          key: ${{ steps.key.outputs.key }}-${{ github.sha }}
+          restore-keys: |
+            ${{ steps.key.outputs.key }}-
+            gobuild-${{ runner.os }}-
 
       # The same steps as upstream's `just init`, without fetching `just`.
       - name: Apply typescript-go patches
@@ -49,11 +78,90 @@ jobs:
       - name: Vet
         run: go vet ./cmd/... ./internal/rules/... ./internal/sonar/...
 
-      - name: Test ported rules and shared utils
+      # Compiles every test binary once, into the cache the shards restore.
+      - name: Compile tests
+        run: go test -count=1 -run '^$' ./internal/rules/... ./internal/sonar/... ./internal/utils/ > /dev/null
+
+      - name: Plan test shards
+        id: plan
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
         run: |
-          # ports.json may list ports still in progress; test the ones present.
-          packages=$(jq -r '.rules[].goPackage' jos/ports.json | sort -u | while read -r p; do if [ -d "$p" ]; then echo "./$p"; fi; done)
-          go test $packages ./internal/utils/
+          # ports.json may list ports still in progress; keep the ones present.
+          present() { while read -r p; do if [ -n "$p" ] && [ -d "$p" ]; then echo "$p"; fi; done; }
+          pkgs=$(jq -r '.rules[].goPackage' jos/ports.json | sort -u | present)
+          if [ -n "$BASE" ]; then
+            changed=$(git diff --name-only "$BASE"...HEAD)
+            if echo "$changed" | grep -qvE '^(internal/rules/|jos/)'; then
+              echo "Changes outside internal/rules and jos/: testing every package."
+            else
+              dirs=$(echo "$changed" | grep '^internal/rules/' | cut -d/ -f1-3 | sort -u || true)
+              # A changed package that other rules import (shared helpers,
+              # fixtures) pulls in its importers.
+              importers=$(for d in $dirs; do grep -rl --include='*.go' "tsgolint/$d\"" internal/rules | cut -d/ -f1-3 || true; done | sort -u)
+              pkgs=$(printf '%s\n%s\n' "$dirs" "$importers" | sort -u | present)
+            fi
+          fi
+          echo "Testing $(echo "$pkgs" | grep -c . || true) packages."
+          matrix=$(echo "$pkgs" | grep . | jq -R . | jq -sc --argjson n "$SHARDS" '
+            if length == 0 then [{"shard": 0, "packages": ""}]
+            else (if length < 8 then 1 else $n end) as $s
+              | [range($s) as $i | {"shard": $i, "packages": ([to_entries[] | select(.key % $s == $i) | "./" + .value] | join(" "))}]
+            end')
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: "1.4.2"
 
       - name: Watch script tests
         run: bun test jos/
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.build.outputs.matrix) }}
+    name: test (shard ${{ matrix.shard }})
+    steps:
+      - name: Nothing to test
+        if: matrix.packages == ''
+        run: echo "No rule package changed."
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: matrix.packages != ''
+        with:
+          submodules: true
+          persist-credentials: false
+
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        if: matrix.packages != ''
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: matrix.packages != ''
+        with:
+          path: |
+            ~/.cache/go-build
+            ~/go/pkg/mod
+          key: ${{ needs.build.outputs.cache-key }}-${{ github.sha }}
+          restore-keys: |
+            ${{ needs.build.outputs.cache-key }}-
+
+      - name: Prepare typescript-go
+        if: matrix.packages != ''
+        run: |
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions"
+          (cd typescript-go && git am --3way --no-gpg-sign ../patches/*.patch)
+          mkdir -p internal/collections
+          find ./typescript-go/internal/collections -type f ! -name '*_test.go' -exec cp {} internal/collections/ \;
+
+      - name: Test
+        if: matrix.packages != ''
+        run: go test ${{ matrix.packages }} ./internal/utils/

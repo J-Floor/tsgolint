@@ -1,0 +1,3 @@
+# Snapshots hold test output verbatim, including CR characters from test
+# cases with CRLF line breaks: keep their bytes as written.
+*.snap -text
