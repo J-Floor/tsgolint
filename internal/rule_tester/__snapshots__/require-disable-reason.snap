@@ -1,0 +1,149 @@
+
+[TestRequireDisableReason/invalid-0 - 1]
+Diagnostic 1: missingReason (1:1 - 1:38)
+Message: Give a reason after ` -- `: why this rule does not apply here.
+   1 | // oxlint-disable-next-line no-console
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestRequireDisableReason/invalid-1 - 1]
+Diagnostic 1: missingReason (1:14 - 1:46)
+Message: Give a reason after ` -- `: why this rule does not apply here.
+   1 | const a = 1; // oxlint-disable-line no-console
+     |              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestRequireDisableReason/invalid-2 - 1]
+Diagnostic 1: missingReason (1:1 - 1:40)
+Message: Give a reason after ` -- `: why this rule does not apply here.
+   1 | /* oxlint-disable no-console--because */
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestRequireDisableReason/invalid-3 - 1]
+Diagnostic 1: missingReason (1:1 - 1:41)
+Message: Give a reason after ` -- `: why this rule does not apply here.
+   1 | /* oxlint-disable no-console --because */
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestRequireDisableReason/invalid-4 - 1]
+Diagnostic 1: missingReason (1:1 - 1:34)
+Message: Give a reason after ` -- `: why this rule does not apply here.
+   1 | /* oxlint-disable no-console -- */
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestRequireDisableReason/invalid-5 - 1]
+Diagnostic 1: missingReason (1:1 - 2:3)
+Message: Give a reason after ` -- `: why this rule does not apply here.
+   1 | /* oxlint-disable no-console -- 
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   2 |  */
+     | ~~~
+---
+
+[TestRequireDisableReason/invalid-6 - 1]
+Diagnostic 1: missingReason (1:1 - 1:40)
+Message: Give a reason after ` -- `: why this rule does not apply here.
+   1 | /* oxlint-disable no-console - reason */
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestRequireDisableReason/invalid-7 - 1]
+Diagnostic 1: missingReason (1:1 - 1:27)
+Message: Give a reason after ` -- `: why this rule does not apply here.
+   1 | /* tsgolint-disable-line */
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestRequireDisableReason/invalid-8 - 1]
+Diagnostic 1: missingReason (1:1 - 1:20)
+Message: Give a reason after ` -- `: why this rule does not apply here.
+   1 | /* oxlint-disable */
+     | ~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestRequireDisableReason/invalid-9 - 1]
+Diagnostic 1: missingReason (1:1 - 1:28)
+Message: Give a reason after ` -- `: why this rule does not apply here.
+   1 | // oxlint-disable no-console
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestRequireDisableReason/invalid-10 - 1]
+Diagnostic 1: missingReason (1:1 - 1:16)
+Message: Give a reason after ` -- `: why this rule does not apply here.
+   1 | //oxlint-disable
+     | ~~~~~~~~~~~~~~~~
+---
+
+[TestRequireDisableReason/invalid-11 - 1]
+Diagnostic 1: missingReason (1:1 - 1:35)
+Message: Give a reason after ` -- `: why this rule does not apply here.
+   1 | // tsgolint-disable must-use-result
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestRequireDisableReason/invalid-12 - 1]
+Diagnostic 1: missingReason (1:1 - 1:29)
+Message: Give a reason after ` -- `: why this rule does not apply here.
+   1 | // tsgolint-disable-next-line
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestRequireDisableReason/invalid-13 - 1]
+Diagnostic 1: missingReason (1:1 - 4:2)
+Message: Give a reason after ` -- `: why this rule does not apply here.
+   1 | /*
+     | ~~
+   2 |  oxlint-disable-next-line
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |  no-console
+     | ~~~~~~~~~~~
+   4 | */
+     | ~~
+   5 | console.log(1);
+---
+
+[TestRequireDisableReason/invalid-14 - 1]
+Diagnostic 1: eslintDirective (1:1 - 1:38)
+Message: Use oxlint-disable (or tsgolint-disable for type-aware J-OS rules), with a reason.
+   1 | // eslint-disable-next-line no-console
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestRequireDisableReason/invalid-15 - 1]
+Diagnostic 1: eslintDirective (1:1 - 1:20)
+Message: Use oxlint-disable (or tsgolint-disable for type-aware J-OS rules), with a reason.
+   1 | /* eslint-disable */
+     | ~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestRequireDisableReason/invalid-16 - 1]
+Diagnostic 1: eslintDirective (1:1 - 1:53)
+Message: Use oxlint-disable (or tsgolint-disable for type-aware J-OS rules), with a reason.
+   1 | /* eslint-disable-line no-console -- with a reason */
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestRequireDisableReason/invalid-17 - 1]
+Diagnostic 1: eslintDirective (1:1 - 1:22)
+Message: Use oxlint-disable (or tsgolint-disable for type-aware J-OS rules), with a reason.
+   1 | // eslint-disable-line
+     | ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestRequireDisableReason/invalid-18 - 1]
+Diagnostic 1: eslintDirective (1:1 - 1:30)
+Message: Use oxlint-disable (or tsgolint-disable for type-aware J-OS rules), with a reason.
+   1 | /* eslint-enable no-console */
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestRequireDisableReason/invalid-19 - 1]
+Diagnostic 1: missingReason (1:19 - 1:51)
+Message: Give a reason after ` -- `: why this rule does not apply here.
+   1 | const s = '// x'; // oxlint-disable-line no-console
+     |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---

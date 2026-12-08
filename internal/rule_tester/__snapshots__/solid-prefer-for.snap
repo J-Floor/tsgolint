@@ -1,0 +1,102 @@
+
+[TestSolidPreferFor/invalid-0 - 1]
+Diagnostic 1: preferFor (1:33 - 1:70)
+Message: Use Solid's `<For />` component for efficiently rendering lists. Array#map causes DOM elements to be recreated.
+   1 | let Component = (props) => <ol>{props.data.map(d => <li>{d.text}</li>)}</ol>;
+     |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidPreferFor/invalid-1 - 1]
+Diagnostic 1: preferFor (1:31 - 1:68)
+Message: Use Solid's `<For />` component for efficiently rendering lists. Array#map causes DOM elements to be recreated.
+   1 | let Component = (props) => <>{props.data.map(d => <li>{d.text}</li>)}</>;
+     |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidPreferFor/invalid-2 - 1]
+Diagnostic 1: preferFor (1:33 - 1:81)
+Message: Use Solid's `<For />` component for efficiently rendering lists. Array#map causes DOM elements to be recreated.
+   1 | let Component = (props) => <ol>{props.data.map(d => <li key={d.id}>{d.text}</li>)}</ol>;
+     |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidPreferFor/invalid-3 - 1]
+Diagnostic 1: preferFor (3:21 - 3:58)
+Message: Use Solid's `<For />` component for efficiently rendering lists. Array#map causes DOM elements to be recreated.
+   2 |       function Component(props) {
+   3 |         return <ol>{props.data.map(d => <li>{d.text}</li>)}</ol>;
+     |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |       }
+---
+
+[TestSolidPreferFor/invalid-4 - 1]
+Diagnostic 1: preferFor (3:21 - 3:59)
+Message: Use Solid's `<For />` component for efficiently rendering lists. Array#map causes DOM elements to be recreated.
+   2 |       function Component(props) {
+   3 |         return <ol>{props.data?.map(d => <li>{d.text}</li>)}</ol>;
+     |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |       }
+---
+
+[TestSolidPreferFor/invalid-5 - 1]
+Diagnostic 1: preferFor (1:33 - 1:73)
+Message: Use Solid's `<For />` component for efficiently rendering lists. Array#map causes DOM elements to be recreated.
+   1 | let Component = (props) => <ol>{props.data["map"](d => <li>{d.text}</li>)}</ol>;
+     |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidPreferFor/invalid-6 - 1]
+Diagnostic 1: preferFor (1:33 - 1:72)
+Message: Use Solid's `<For />` component for efficiently rendering lists. Array#map causes DOM elements to be recreated.
+   1 | let Component = (props) => <ol>{(props.data).map(d => <li>{d.text}</li>)}</ol>;
+     |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidPreferFor/invalid-7 - 1]
+Diagnostic 1: preferFor (1:33 - 1:73)
+Message: Use Solid's `<For />` component for efficiently rendering lists. Array#map causes DOM elements to be recreated.
+   1 | let Component = (props) => <ol>{(props?.data).map(d => <li>{d.text}</li>)}</ol>;
+     |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidPreferFor/invalid-8 - 1]
+Diagnostic 1: preferFor (1:33 - 1:73)
+Message: Use Solid's `<For />` component for efficiently rendering lists. Array#map causes DOM elements to be recreated.
+   1 | let Component = (props) => <ol>{props.data[`map`](d => <li>{d.text}</li>)}</ol>;
+     |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidPreferFor/invalid-9 - 1]
+Diagnostic 1: preferFor (1:33 - 1:78)
+Message: Use Solid's `<For />` component for efficiently rendering lists. Array#map causes DOM elements to be recreated.
+   1 | let Component = (props) => <ol>{props.data["m" + "ap"](d => <li>{d.text}</li>)}</ol>;
+     |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidPreferFor/invalid-10 - 1]
+Diagnostic 1: preferForOrIndex (1:33 - 1:60)
+Message: Use Solid's `<For />` component or `<Index />` component for rendering lists. Array#map causes DOM elements to be recreated.
+   1 | let Component = (props) => <ol>{props.data.map(() => <li />)}</ol>;
+     |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidPreferFor/invalid-11 - 1]
+Diagnostic 1: preferForOrIndex (1:33 - 1:84)
+Message: Use Solid's `<For />` component or `<Index />` component for rendering lists. Array#map causes DOM elements to be recreated.
+   1 | let Component = (props) => <ol>{props.data.map((...args) => <li>{args[0].text}</li>)}</ol>;
+     |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidPreferFor/invalid-12 - 1]
+Diagnostic 1: preferForOrForUnkeyed (1:33 - 1:73)
+Message: Use Solid's `<For />` component, or `<For keyed={false} />` for index-keyed lists, for rendering lists. Array#map causes DOM elements to be recreated.
+   1 | let Component = (props) => <ol>{props.data.map((item, i) => <li>{i}</li>)}</ol>;
+     |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidPreferFor/invalid-13 - 1]
+Diagnostic 1: preferForOrForUnkeyed (1:33 - 1:73)
+Message: Use Solid's `<For />` component, or `<For keyed={false} />` for index-keyed lists, for rendering lists. Array#map causes DOM elements to be recreated.
+   1 | let Component = (props) => <ol>{props.data.map((item, i) => <li>{i}</li>)}</ol>;
+     |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---

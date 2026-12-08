@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "solid_prefer_for_options": {
+      "type": "object",
+      "properties": {
+        "solidVersion": {
+          "description": "the targeted Solid major version (settings.solid.version in eslint-plugin-solid), as a number or a string such as \"2.0\"; 2 has no <Index>",
+          "type": ["integer", "string"],
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

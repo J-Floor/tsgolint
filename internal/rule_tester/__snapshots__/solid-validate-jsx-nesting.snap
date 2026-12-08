@@ -1,0 +1,295 @@
+
+[TestSolidValidateJsxNesting/invalid-0 - 1]
+Diagnostic 1: invalidNesting (1:17 - 1:19)
+Message: Invalid HTML nesting: `<div>` cannot be a child of `<head>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <head><div /></head>;
+     |                 ~~~
+---
+
+[TestSolidValidateJsxNesting/invalid-1 - 1]
+Diagnostic 1: invalidNesting (1:17 - 1:18)
+Message: Invalid HTML nesting: `<tr>` cannot be a child of `<body>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <body><tr /></body>;
+     |                 ~~
+---
+
+[TestSolidValidateJsxNesting/invalid-2 - 1]
+Diagnostic 1: invalidNesting (1:14 - 1:16)
+Message: Invalid HTML nesting: `<div>` cannot be a child of `<p>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <p><div>Hello world!</div></p>;
+     |              ~~~
+---
+
+[TestSolidValidateJsxNesting/invalid-3 - 1]
+Diagnostic 1: invalidNesting (1:14 - 1:15)
+Message: Invalid HTML nesting: `<hr>` cannot be a child of `<p>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <p><hr /></p>;
+     |              ~~
+---
+
+[TestSolidValidateJsxNesting/invalid-4 - 1]
+Diagnostic 1: invalidNesting (1:20 - 1:20)
+Message: Invalid HTML nesting: `<p>` cannot be a child of `<p>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <p>Hello <p>world</p>!</p>;
+     |                    ~
+---
+
+[TestSolidValidateJsxNesting/invalid-5 - 1]
+Diagnostic 1: invalidNesting (1:18 - 1:20)
+Message: Invalid HTML nesting: `<div>` cannot be a child of `<table>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <table><div>Hello world!</div></table>;
+     |                  ~~~
+---
+
+[TestSolidValidateJsxNesting/invalid-6 - 1]
+Diagnostic 1: invalidNesting (1:15 - 1:17)
+Message: Invalid HTML nesting: `<div>` cannot be a child of `<tr>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <tr><div>Hello world!</div></tr>;
+     |               ~~~
+---
+
+[TestSolidValidateJsxNesting/invalid-7 - 1]
+Diagnostic 1: invalidNesting (1:33 - 1:34)
+Message: Invalid HTML nesting: `<tr>` cannot be a child of `<td>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <table><tbody><tr><td><tr /></td></tr></tbody></table>;
+     |                                 ~~
+---
+
+[TestSolidValidateJsxNesting/invalid-8 - 1]
+Diagnostic 1: invalidNesting (1:26 - 1:26)
+Message: Invalid HTML nesting: `<a>` cannot be a child of `<a>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <a href="/one"><a href="/two">Hello world!</a></a>;
+     |                          ~
+---
+
+[TestSolidValidateJsxNesting/invalid-9 - 1]
+Diagnostic 1: invalidNesting (1:19 - 1:24)
+Message: Invalid HTML nesting: `<button>` cannot be a child of `<button>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <button><button>Hello world!</button></button>;
+     |                   ~~~~~~
+---
+
+[TestSolidValidateJsxNesting/invalid-10 - 1]
+Diagnostic 1: invalidNesting (1:17 - 1:20)
+Message: Invalid HTML nesting: `<form>` cannot be a child of `<form>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <form><form>Hello world!</form></form>;
+     |                 ~~~~
+---
+
+[TestSolidValidateJsxNesting/invalid-11 - 1]
+Diagnostic 1: invalidNesting (1:16 - 1:18)
+Message: Invalid HTML nesting: `<div>` cannot be a child of `<svg>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <svg><div>Hello world!</div></svg>;
+     |                ~~~
+---
+
+[TestSolidValidateJsxNesting/invalid-12 - 1]
+Diagnostic 1: invalidNesting (1:34 - 1:36)
+Message: Invalid HTML nesting: `<div>` cannot be a child of `<p>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <svg><foreignObject><p><div>Hello world!</div></p></foreignObject></svg>;
+     |                                  ~~~
+---
+
+[TestSolidValidateJsxNesting/invalid-13 - 1]
+Diagnostic 1: invalidNesting (1:36 - 1:36)
+Message: Invalid HTML nesting: `<a>` cannot be a child of `<a>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <math><mi><a href="/one"><a href="/two">x</a></a></mi></math>;
+     |                                    ~
+---
+
+[TestSolidValidateJsxNesting/invalid-14 - 1]
+Diagnostic 1: invalidNesting (1:46 - 1:46)
+Message: Invalid HTML nesting: `<a>` cannot be a child of `<a>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <svg><foreignobject><a href="/one"><a href="/two" /></a></foreignobject></svg>;
+     |                                              ~
+---
+
+[TestSolidValidateJsxNesting/invalid-15 - 1]
+Diagnostic 1: invalidNesting (1:69 - 1:69)
+Message: Invalid HTML nesting: `<a>` cannot be a child of `<a>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <math><annotation-xml Encoding="text/html"><a href="/one"><a href="/two" /></a></annotation-xml></math>;
+     |                                                                     ~
+---
+
+[TestSolidValidateJsxNesting/invalid-16 - 1]
+Diagnostic 1: invalidNesting (1:35 - 1:41)
+Message: Invalid HTML nesting: `<caption>` cannot be a child of `<mglyph>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <math><mi><span><mglyph><caption /></mglyph></span></mi></math>;
+     |                                   ~~~~~~~
+---
+
+[TestSolidValidateJsxNesting/invalid-17 - 1]
+Diagnostic 1: invalidNesting (1:37 - 1:37)
+Message: Invalid HTML nesting: `<a>` cannot be a child of `<a>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <svg><g><p><a href="/one"><a href="/two" /></a></p></g></svg>;
+     |                                     ~
+---
+
+[TestSolidValidateJsxNesting/invalid-18 - 1]
+Diagnostic 1: invalidNesting (1:49 - 1:49)
+Message: Invalid HTML nesting: `<a>` cannot be a child of `<a>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <svg><font color="red"><a href="/one"><a href="/two" /></a></font></svg>;
+     |                                                 ~
+---
+
+[TestSolidValidateJsxNesting/invalid-19 - 1]
+Diagnostic 1: invalidNesting (1:69 - 1:69)
+Message: Invalid HTML nesting: `<a>` cannot be a child of `<a>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <math><annotation-xml encoding="text/html"><a href="/one"><a href="/two" /></a></annotation-xml></math>;
+     |                                                                     ~
+---
+
+[TestSolidValidateJsxNesting/invalid-20 - 1]
+Diagnostic 1: invalidNesting (1:29 - 1:29)
+Message: Invalid HTML nesting: `<b>` cannot be a child of `<title>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <math><svg><title><b>Hello world!</b></title></svg></math>;
+     |                             ~
+---
+
+[TestSolidValidateJsxNesting/invalid-21 - 1]
+Diagnostic 1: invalidNesting (1:44 - 1:44)
+Message: Invalid HTML nesting: `<a>` cannot be a child of `<a>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <svg><math><title><a href="/one"><a href="/two" /></a></title></math></svg>;
+     |                                            ~
+---
+
+[TestSolidValidateJsxNesting/invalid-22 - 1]
+Diagnostic 1: invalidNesting (1:48 - 1:48)
+Message: Invalid HTML nesting: `<a>` cannot be a child of `<a>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <svg>{ok && <math><mi><a href="/one"><a href="/two" /></a></mi></math>}</svg>;
+     |                                                ~
+---
+
+[TestSolidValidateJsxNesting/invalid-23 - 1]
+Diagnostic 1: invalidNesting (1:60 - 1:60)
+Message: Invalid HTML nesting: `<a>` cannot be a child of `<a>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <math><annotation-xml><svg><title><a href="/one"><a href="/two" /></a></title></svg></annotation-xml></math>;
+     |                                                            ~
+---
+
+[TestSolidValidateJsxNesting/invalid-24 - 1]
+Diagnostic 1: invalidNesting (1:25 - 1:26)
+Message: Invalid HTML nesting: `<th>` cannot be a child of `<thead>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <table><thead><th>1</th></thead></table>;
+     |                         ~~
+---
+
+[TestSolidValidateJsxNesting/invalid-25 - 1]
+Diagnostic 1: invalidNesting (1:18 - 1:20)
+Message: Invalid HTML nesting: `<col>` cannot be a child of `<table>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <table><col /></table>;
+     |                  ~~~
+---
+
+[TestSolidValidateJsxNesting/invalid-26 - 1]
+Diagnostic 1: invalidNesting (1:16 - 1:17)
+Message: Invalid HTML nesting: `<tr>` cannot be a child of `<div>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <div><tr><td>1</td></tr></div>;
+     |                ~~
+---
+
+[TestSolidValidateJsxNesting/invalid-27 - 1]
+Diagnostic 1: invalidNesting (1:22 - 1:23)
+Message: Invalid HTML nesting: `<li>` cannot be a child of `<li>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <ul><li>one<li>two</li></li></ul>;
+     |                      ~~
+---
+
+[TestSolidValidateJsxNesting/invalid-28 - 1]
+Diagnostic 1: invalidNesting (1:15 - 1:16)
+Message: Invalid HTML nesting: `<h2>` cannot be a child of `<h1>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <h1><h2>Hello world!</h2></h1>;
+     |               ~~
+---
+
+[TestSolidValidateJsxNesting/invalid-29 - 1]
+Diagnostic 1: invalidNesting (1:21 - 1:23)
+Message: Invalid HTML nesting: `<div>` cannot be a child of `<textarea>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <textarea><div>Hello world!</div></textarea>;
+     |                     ~~~
+---
+
+[TestSolidValidateJsxNesting/invalid-30 - 1]
+Diagnostic 1: invalidNesting (1:18 - 1:19)
+Message: Invalid HTML nesting: `<td>` cannot be a child of `<x-row>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <x-row><td>1</td></x-row>;
+     |                  ~~
+---
+
+[TestSolidValidateJsxNesting/invalid-31 - 1]
+Diagnostic 1: invalidNestingInserted (1:15 - 1:16)
+Message: Invalid HTML nesting: `<hr>` cannot be a child of `<p>`. The client inserts it as written, but the HTML parser restructures it in server-rendered HTML, so hydration won't match this markup.
+   1 | let el = <p>{<hr />}</p>;
+     |               ~~
+---
+
+[TestSolidValidateJsxNesting/invalid-32 - 1]
+Diagnostic 1: invalidNestingInserted (1:28 - 1:29)
+Message: Invalid HTML nesting: `<hr>` cannot be a child of `<p>`. The client inserts it as written, but the HTML parser restructures it in server-rendered HTML, so hydration won't match this markup.
+   1 | let el = <p>{condition && <hr />}</p>;
+     |                            ~~
+---
+
+[TestSolidValidateJsxNesting/invalid-33 - 1]
+Diagnostic 1: invalidNestingInserted (1:27 - 1:28)
+Message: Invalid HTML nesting: `<hr>` cannot be a child of `<p>`. The client inserts it as written, but the HTML parser restructures it in server-rendered HTML, so hydration won't match this markup.
+   1 | let el = <p>{condition ? <hr /> : <div />}</p>;
+     |                           ~~
+
+Diagnostic 2: invalidNestingInserted (1:36 - 1:38)
+Message: Invalid HTML nesting: `<div>` cannot be a child of `<p>`. The client inserts it as written, but the HTML parser restructures it in server-rendered HTML, so hydration won't match this markup.
+   1 | let el = <p>{condition ? <hr /> : <div />}</p>;
+     |                                    ~~~
+---
+
+[TestSolidValidateJsxNesting/invalid-34 - 1]
+Diagnostic 1: invalidNestingInserted (1:16 - 1:17)
+Message: Invalid HTML nesting: `<hr>` cannot be a child of `<p>`. The client inserts it as written, but the HTML parser restructures it in server-rendered HTML, so hydration won't match this markup.
+   1 | let el = <p>{[<hr />]}</p>;
+     |                ~~
+---
+
+[TestSolidValidateJsxNesting/invalid-35 - 1]
+Diagnostic 1: invalidNestingInserted (1:24 - 1:25)
+Message: Invalid HTML nesting: `<hr>` cannot be a child of `<p>`. The client inserts it as written, but the HTML parser restructures it in server-rendered HTML, so hydration won't match this markup.
+   1 | let el = <p children={<hr />} />;
+     |                        ~~
+---
+
+[TestSolidValidateJsxNesting/invalid-36 - 1]
+Diagnostic 1: invalidNesting (1:14 - 1:16)
+Message: Invalid HTML nesting: `<div>` cannot be a child of `<p>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <p><div><p><hr /></p></div></p>;
+     |              ~~~
+
+Diagnostic 2: invalidNesting (1:22 - 1:23)
+Message: Invalid HTML nesting: `<hr>` cannot be a child of `<p>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <p><div><p><hr /></p></div></p>;
+     |                      ~~
+---
+
+[TestSolidValidateJsxNesting/invalid-37 - 1]
+Diagnostic 1: invalidNesting (1:14 - 1:16)
+Message: Invalid HTML nesting: `<div>` cannot be a child of `<p>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <p><div /><div /></p>;
+     |              ~~~
+
+Diagnostic 2: invalidNesting (1:21 - 1:23)
+Message: Invalid HTML nesting: `<div>` cannot be a child of `<p>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <p><div /><div /></p>;
+     |                     ~~~
+---
+
+[TestSolidValidateJsxNesting/invalid-38 - 1]
+Diagnostic 1: invalidNesting (1:34 - 1:35)
+Message: Invalid HTML nesting: `<td>` cannot be a child of `<font>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <svg><font color="red"><td /></font></svg>;
+     |                                  ~~
+---
+
+[TestSolidValidateJsxNesting/invalid-39 - 1]
+Diagnostic 1: invalidNesting (1:54 - 1:55)
+Message: Invalid HTML nesting: `<tr>` cannot be a child of `<annotation-xml>`. The HTML parser restructures this, so the rendered DOM won't match this markup.
+   1 | let el = <math><annotation-xml encoding="text/html"><tr /></annotation-xml></math>;
+     |                                                      ~~
+---

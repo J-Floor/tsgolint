@@ -1,0 +1,61 @@
+
+[TestSolidPreferShow/invalid-0 - 1]
+Diagnostic 1: preferShowAnd (3:22 - 3:55)
+Message: Use Solid's `<Show />` component for conditionally showing content.
+   2 |       function Component(props) {
+   3 |         return <div>{props.cond && <span>Content</span>}</div>;
+     |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |       }
+---
+
+[TestSolidPreferShow/invalid-1 - 1]
+Diagnostic 1: preferShowAnd (3:19 - 3:52)
+Message: Use Solid's `<Show />` component for conditionally showing content.
+   2 |       function Component(props) {
+   3 |         return <>{props.cond && <span>Content</span>}</>;
+     |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |       }
+---
+
+[TestSolidPreferShow/invalid-2 - 1]
+Diagnostic 1: preferShowTernary (5:14 - 9:13)
+Message: Use Solid's `<Show />` component for conditionally showing content with a fallback.
+   4 |           <div>
+   5 |             {props.cond ? (
+     |              ~~~~~~~~~~~~~~
+   6 |               <span>Content</span> 
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   7 |             ) : (
+     | ~~~~~~~~~~~~~~~~~
+   8 |               <span>Fallback</span>
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   9 |             )}
+     | ~~~~~~~~~~~~~
+  10 |           </div>
+---
+
+[TestSolidPreferShow/invalid-3 - 1]
+Diagnostic 1: preferShowAnd (5:28 - 5:64)
+Message: Use Solid's `<Show />` component for conditionally showing content.
+   4 |           <For each={props.someList}>
+   5 |             {(listItem) => listItem.cond && <span>Content</span>}
+     |                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |           </For>
+---
+
+[TestSolidPreferShow/invalid-4 - 1]
+Diagnostic 1: preferShowTernary (5:29 - 9:13)
+Message: Use Solid's `<Show />` component for conditionally showing content with a fallback.
+   4 |           <For each={props.someList}>
+   5 |             {(listItem) => (listItem.cond ? (
+     |                             ~~~~~~~~~~~~~~~~~
+   6 |               <span>Content</span> 
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   7 |             ) : (
+     | ~~~~~~~~~~~~~~~~~
+   8 |               <span>Fallback</span>
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   9 |             ))}
+     | ~~~~~~~~~~~~~
+  10 |           </For>
+---
