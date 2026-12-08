@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "no_domain_decisions_options": {
+      "type": "object",
+      "properties": {
+        "root": { "type": "string" },
+        "viewFiles": { "type": "array", "items": { "type": "string" } },
+        "domainSources": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["root", "viewFiles", "domainSources"],
+      "additionalProperties": false
+    }
+  }
+}

@@ -22,12 +22,18 @@ func TestNoCollectInMutation(t *testing.T) {
 		// The nearest builder decides: a query built inside a mutation is a query.
 		{Code: `mutation({ handler: async () => { const list = query({ handler: async (ctx) => ctx.db.query("perks").collect() }); return list; } });`},
 		{Code: `httpAction(async (ctx) => ctx.db.query("perks").collect());`},
-		{Code: `forBoard.query({ handler: async (c) => { await c.db.query("t").collect(); } });`},
+		{Code: `can("view").the("Tasks").query({ handler: async (c) => { await c.db.query("t").collect(); } });`},
 		// An ordinary object's handler outside any builder is not a mutation.
 		{Code: `const job = { handler: async (ctx) => ctx.db.query("perks").collect() };`},
+		{Code: `gatedInHandler.query({ handler: async (c) => { await c.db.query("t").collect(); } });`},
+		{Code: `publicEndpoint.action({ handler: async (c) => { await c.db.query("t").collect(); } });`},
+		// A role builder is no longer a Convex builder: forBoard.mutation is an ordinary call.
+		{Code: `forBoard.mutation({ handler: async (c) => { await c.db.query("t").collect(); } });`},
+		// The permissionBuilder option replaces the default name.
+		{Code: `can("manage").the("Tasks").mutation({ handler: async (c) => { await c.db.query("t").collect(); } });`, Options: rule_tester.OptionsFromJSON[NoCollectInMutationOptions](`{"permissionBuilder":"grant"}`)},
 	}, []rule_tester.InvalidTestCase{
 		{
-			Code:   `forBoard.mutation({ handler: async (c) => { await c.db.query("t").collect(); } });`,
+			Code:   `can("manage").the("Tasks").mutation({ handler: async (c) => { await c.db.query("t").collect(); } });`,
 			Errors: []rule_tester.InvalidTestCaseError{{MessageId: "unbounded"}},
 		},
 		{
@@ -71,6 +77,19 @@ func TestNoCollectInMutation(t *testing.T) {
 		{
 			Code:   `mutation({ ["handler"]: async (ctx) => ctx.db.query("t").collect() });`,
 			Errors: []rule_tester.InvalidTestCaseError{{MessageId: "unbounded"}},
+		},
+		{
+			Code:   `gatedInHandler.mutation({ handler: async (c) => { await c.db.query("t").collect(); } });`,
+			Errors: []rule_tester.InvalidTestCaseError{{MessageId: "unbounded"}},
+		},
+		{
+			Code:   `publicEndpoint.mutation({ handler: async (c) => { await c.db.query("t").collect(); } });`,
+			Errors: []rule_tester.InvalidTestCaseError{{MessageId: "unbounded"}},
+		},
+		{
+			Code:    `grant("manage").the("Tasks").mutation({ handler: async (c) => { await c.db.query("t").collect(); } });`,
+			Options: rule_tester.OptionsFromJSON[NoCollectInMutationOptions](`{"permissionBuilder":"grant"}`),
+			Errors:  []rule_tester.InvalidTestCaseError{{MessageId: "unbounded"}},
 		},
 	})
 }

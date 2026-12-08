@@ -2,16 +2,19 @@
 // A mutation runs in one transaction, and a transaction has read limits. A
 // .collect() over a table that keeps growing works until the day it crosses
 // them, then aborts the whole mutation every time. Syntactic only: it reports
-// .collect() anywhere inside the handler of mutation(...), internalMutation(...)
-// or a role builder's forBoard.mutation(...), callbacks included. The nearest
-// enclosing Convex builder decides.
+// .collect() anywhere inside the handler of mutation(...), internalMutation(...),
+// or a permission builder's can(...).the(...).mutation(...), or
+// gatedInHandler.mutation(...) / publicEndpoint.mutation(...), callbacks
+// included. The nearest enclosing Convex builder decides.
+//
+// The builder names come from options (J-OS's functionBuilders.js values are
+// the defaults).
 package no_collect_in_mutation
 
 import (
-	"regexp"
-
 	"github.com/microsoft/typescript-go/shim/ast"
 	"github.com/typescript-eslint/tsgolint/internal/rule"
+	"github.com/typescript-eslint/tsgolint/internal/utils"
 )
 
 const unboundedMessage = "Never .collect() an unbounded table in a mutation: transactions have read limits. Read through an index with .take(N) and let a cron or cursor converge (convex/AGENTS.md)."
@@ -19,11 +22,51 @@ const unboundedMessage = "Never .collect() an unbounded table in a mutation: tra
 var mutationBuilders = []string{"mutation", "internalMutation"}
 var otherBuilders = []string{"query", "internalQuery", "action", "internalAction", "httpAction"}
 
-var roleBuilderPattern = regexp.MustCompile(`^for[A-Z]\w*$`)
+// NoCollectInMutationOptions mirrors schema.json. Empty fields take J-OS's values.
+type NoCollectInMutationOptions struct {
+	// PermissionBuilder is the name of the permission builder: can(...).the(...).mutation.
+	PermissionBuilder string `json:"permissionBuilder,omitempty"`
+	// KindBuilders are the builders whose chain is a member: gatedInHandler.mutation.
+	KindBuilders []string `json:"kindBuilders,omitempty"`
+	// ChainMethods are the methods that end a builder chain.
+	ChainMethods []string `json:"chainMethods,omitempty"`
+}
+
+// The J-OS values, from apps/web/eslint/functionBuilders.js.
+const (
+	defaultPermissionBuilder = "can"
+)
+
+var (
+	defaultKindBuilders = []string{"gatedInHandler", "publicEndpoint"}
+	defaultChainMethods = []string{"query", "mutation", "action"}
+)
+
+// builders is the option set once defaults are applied.
+type builders struct {
+	permission string
+	kinds      []string
+	chain      []string
+}
+
+func builderNames(opts NoCollectInMutationOptions) builders {
+	b := builders{permission: opts.PermissionBuilder, kinds: opts.KindBuilders, chain: opts.ChainMethods}
+	if b.permission == "" {
+		b.permission = defaultPermissionBuilder
+	}
+	if b.kinds == nil {
+		b.kinds = defaultKindBuilders
+	}
+	if b.chain == nil {
+		b.chain = defaultChainMethods
+	}
+	return b
+}
 
 var NoCollectInMutationRule = rule.Rule{
 	Name: "no-collect-in-mutation",
 	Run: func(ctx rule.RuleContext, options any) rule.RuleListeners {
+		b := builderNames(utils.UnmarshalOptions[NoCollectInMutationOptions](options, "no-collect-in-mutation"))
 		return rule.RuleListeners{
 			ast.KindCallExpression: func(node *ast.Node) {
 				callee := unparen(node.AsCallExpression().Expression)
@@ -33,7 +76,7 @@ var NoCollectInMutationRule = rule.Rule{
 				if name, ok := identifierText(callee.AsPropertyAccessExpression().Name()); !ok || name != "collect" {
 					return
 				}
-				if isInMutationHandler(node) {
+				if isInMutationHandler(node, b) {
 					ctx.ReportNode(node, rule.RuleMessage{Id: "unbounded", Description: unboundedMessage})
 				}
 			},
@@ -73,9 +116,49 @@ func isFunctionLike(node *ast.Node) bool {
 	return false
 }
 
-// calleeName is the builder a call invokes: `name(...)`, or `forX.name(...)`
-// for the role builders in lib/functions.ts. Anything else is nil-named.
-func calleeName(call *ast.Node) (string, bool) {
+// isCanChain reports whether node is `can(...).the(...)`, the chain head of
+// the permission builder.
+func isCanChain(node *ast.Node, permission string) bool {
+	if node.Kind != ast.KindCallExpression {
+		return false
+	}
+	callee := unparen(node.AsCallExpression().Expression)
+	if callee.Kind != ast.KindPropertyAccessExpression {
+		return false
+	}
+	access := callee.AsPropertyAccessExpression()
+	if name, ok := identifierText(access.Name()); !ok || name != "the" {
+		return false
+	}
+	head := unparen(access.Expression)
+	if head.Kind != ast.KindCallExpression {
+		return false
+	}
+	name, ok := identifierText(unparen(head.AsCallExpression().Expression))
+	return ok && name == permission
+}
+
+// chainBuilderName is the builder a `X.method` callee names: `can(...).the(...).method`,
+// `gatedInHandler.method` or `publicEndpoint.method`, where method ends a chain.
+func chainBuilderName(callee *ast.Node, b builders) (string, bool) {
+	access := callee.AsPropertyAccessExpression()
+	method, ok := identifierText(access.Name())
+	if !ok || !contains(b.chain, method) {
+		return "", false
+	}
+	object := unparen(access.Expression)
+	if name, ok := identifierText(object); ok && contains(b.kinds, name) {
+		return method, true
+	}
+	if isCanChain(object, b.permission) {
+		return method, true
+	}
+	return "", false
+}
+
+// calleeName is the builder a call invokes: `name(...)`, or the chain builder
+// `X.method(...)` named by chainBuilderName. Anything else is nil-named.
+func calleeName(call *ast.Node, b builders) (string, bool) {
 	if call == nil || call.Kind != ast.KindCallExpression {
 		return "", false
 	}
@@ -86,16 +169,7 @@ func calleeName(call *ast.Node) (string, bool) {
 	if callee.Kind != ast.KindPropertyAccessExpression {
 		return "", false
 	}
-	access := callee.AsPropertyAccessExpression()
-	object, ok := identifierText(unparen(access.Expression))
-	if !ok || !roleBuilderPattern.MatchString(object) {
-		return "", false
-	}
-	name, ok := identifierText(access.Name())
-	if !ok || (name != "mutation" && name != "query") {
-		return "", false
-	}
-	return name, true
+	return chainBuilderName(callee, b)
 }
 
 // firstArgumentIs reports whether call's first argument, parentheses removed, is node.
@@ -152,10 +226,10 @@ func propertyKeyName(member *ast.Node) (string, bool) {
 }
 
 // builderOf is the Convex builder a function is the handler of, if any.
-func builderOf(fn *ast.Node) string {
+func builderOf(fn *ast.Node, b builders) string {
 	if call := esParent(fn); call != nil && call.Kind == ast.KindCallExpression &&
 		firstArgumentIs(call, fn) {
-		if name, ok := calleeName(call); ok && name == "httpAction" {
+		if name, ok := calleeName(call, b); ok && name == "httpAction" {
 			return "httpAction"
 		}
 	}
@@ -167,7 +241,7 @@ func builderOf(fn *ast.Node) string {
 	if call == nil || !firstArgumentIs(call, options) {
 		return ""
 	}
-	name, _ := calleeName(call)
+	name, _ := calleeName(call, b)
 	return name
 }
 
@@ -182,12 +256,12 @@ func contains(list []string, value string) bool {
 
 // isInMutationHandler: the nearest enclosing function that is a recognised
 // Convex builder's handler decides. Callbacks in between are walked past.
-func isInMutationHandler(node *ast.Node) bool {
+func isInMutationHandler(node *ast.Node, b builders) bool {
 	for current := node.Parent; current != nil; current = current.Parent {
 		if !isFunctionLike(current) {
 			continue
 		}
-		builder := builderOf(current)
+		builder := builderOf(current, b)
 		if contains(mutationBuilders, builder) {
 			return true
 		}

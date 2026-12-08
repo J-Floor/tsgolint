@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "gated_endpoints_options": {
+      "type": "object",
+      "properties": {
+        "root": { "type": "string" },
+        "backendFiles": { "type": "array", "items": { "type": "string" } },
+        "allowedBuilders": { "type": "array", "items": { "type": "string" } },
+        "ignoreCallees": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["root", "backendFiles", "allowedBuilders", "ignoreCallees"],
+      "additionalProperties": false
+    }
+  }
+}

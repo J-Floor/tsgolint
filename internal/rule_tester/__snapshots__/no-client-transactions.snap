@@ -1,0 +1,47 @@
+
+[TestNoClientTransactions/invalid-0 - 1]
+Diagnostic 1: addBatchMutation (1:43 - 1:97)
+Message: Several writes fired together can half-succeed. Add one batch mutation that validates every item, then writes them all.
+   1 | export const saveAll = (ids: string[]) => Promise.all(ids.map((id) => saver.mutateAsync({ id })));
+     |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClientTransactions/invalid-1 - 1]
+Diagnostic 1: addBatchMutation (1:27 - 1:85)
+Message: Several writes fired together can half-succeed. Add one batch mutation that validates every item, then writes them all.
+   1 | export const both = () => Promise.allSettled([first.mutation(x), second.mutation(y)]);
+     |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClientTransactions/invalid-2 - 1]
+Diagnostic 1: addBatchMutation (2:15 - 7:9)
+Message: Several writes fired together can half-succeed. Add one batch mutation that validates every item, then writes them all.
+   1 | export async function saveAll(ids: string[]) {
+   2 |         await Promise.all(
+     |               ~~~~~~~~~~~~
+   3 |           ids.map(async (id) => {
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |             const input = { id };
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |             return saver.mutateAsync(input);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |           })
+     | ~~~~~~~~~~~~
+   7 |         );
+     | ~~~~~~~~~
+   8 |       }
+---
+
+[TestNoClientTransactions/invalid-3 - 1]
+Diagnostic 1: addBatchMutation (1:43 - 1:84)
+Message: Several writes fired together can half-succeed. Add one batch mutation that validates every item, then writes them all.
+   1 | export const saveAll = (ids: string[]) => Promise.all(ids.map((id) => mutation(id)));
+     |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClientTransactions/invalid-4 - 1]
+Diagnostic 1: addBatchMutation (1:48 - 1:127)
+Message: Several writes fired together can half-succeed. Add one batch mutation that validates every item, then writes them all.
+   1 | export const saveAll = (groups: string[][]) => Promise.all(groups.flatMap((ids) => ids.map((id) => saver.mutateAsync({ id }))));
+     |                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---

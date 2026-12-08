@@ -7,11 +7,14 @@ import (
 	"github.com/typescript-eslint/tsgolint/internal/rules/boundaries_no_unknown_files"
 	"github.com/typescript-eslint/tsgolint/internal/rules/compat"
 	"github.com/typescript-eslint/tsgolint/internal/rules/disable_enable_pair"
+	"github.com/typescript-eslint/tsgolint/internal/rules/gated_endpoints"
 	"github.com/typescript-eslint/tsgolint/internal/rules/must_use_result"
 	"github.com/typescript-eslint/tsgolint/internal/rules/no_backend_id_access"
 	"github.com/typescript-eslint/tsgolint/internal/rules/no_cast_to_object"
+	"github.com/typescript-eslint/tsgolint/internal/rules/no_client_transactions"
 	"github.com/typescript-eslint/tsgolint/internal/rules/no_collect_in_mutation"
 	"github.com/typescript-eslint/tsgolint/internal/rules/no_data_morph_attribute"
+	"github.com/typescript-eslint/tsgolint/internal/rules/no_domain_decisions"
 	"github.com/typescript-eslint/tsgolint/internal/rules/no_inline_style"
 	"github.com/typescript-eslint/tsgolint/internal/rules/no_promise_reject"
 	"github.com/typescript-eslint/tsgolint/internal/rules/no_throw"
@@ -59,6 +62,9 @@ func init() {
 		compat.CompatRule,
 		disable_enable_pair.DisableEnablePairRule,
 		unicorn_consistent_boolean_name.UnicornConsistentBooleanNameRule,
+		gated_endpoints.GatedEndpointsRule,
+		no_client_transactions.NoClientTransactionsRule,
+		no_domain_decisions.NoDomainDecisionsRule,
 		unicorn_name_replacements.UnicornNameReplacementsRule,
 		unicorn_no_break_in_nested_loop.UnicornNoBreakInNestedLoopRule,
 		unicorn_no_declarations_before_early_exit.UnicornNoDeclarationsBeforeEarlyExitRule,

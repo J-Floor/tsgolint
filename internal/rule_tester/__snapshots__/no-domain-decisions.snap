@@ -1,0 +1,66 @@
+
+[TestNoDomainDecisions/invalid-0 - 1]
+Diagnostic 1: askTheBackend (15:23 - 15:46)
+Message: This view compares a domain value to a literal, which makes a business decision. Return the decision from the backend (a field or an allowed-actions map), or map the value with a Record<Union, X> lookup.
+  14 | 
+  15 | export const isPaid = invoice.state === "paid";
+     |                       ~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoDomainDecisions/invalid-1 - 1]
+Diagnostic 1: askTheBackend (15:23 - 15:46)
+Message: This view compares a domain value to a literal, which makes a business decision. Return the decision from the backend (a field or an allowed-actions map), or map the value with a Record<Union, X> lookup.
+  14 | 
+  15 | export const unpaid = "paid" !== invoice.state;
+     |                       ~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoDomainDecisions/invalid-2 - 1]
+Diagnostic 1: askTheBackend (16:17 - 16:29)
+Message: This view compares a domain value to a literal, which makes a business decision. Return the decision from the backend (a field or an allowed-actions map), or map the value with a Record<Union, X> lookup.
+  15 | export function describe(): string {
+  16 |         switch (invoice.state) {
+     |                 ~~~~~~~~~~~~~
+  17 |           case "draft":
+---
+
+[TestNoDomainDecisions/invalid-3 - 1]
+Diagnostic 1: askTheBackend (15:21 - 15:60)
+Message: This view compares a domain value to a literal, which makes a business decision. Return the decision from the backend (a field or an allowed-actions map), or map the value with a Record<Union, X> lookup.
+  14 | 
+  15 | export const sent = ["sent", "paid"].includes(invoice.state);
+     |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoDomainDecisions/invalid-4 - 1]
+Diagnostic 1: askTheBackend (15:23 - 15:45)
+Message: This view compares a domain value to a literal, which makes a business decision. Return the decision from the backend (a field or an allowed-actions map), or map the value with a Record<Union, X> lookup.
+  14 | 
+  15 | export const isOpen = order.status === "open";
+     |                       ~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoDomainDecisions/invalid-5 - 1]
+Diagnostic 1: askTheBackend (15:23 - 15:45)
+Message: This view compares a domain value to a literal, which makes a business decision. Return the decision from the backend (a field or an allowed-actions map), or map the value with a Record<Union, X> lookup.
+  14 | 
+  15 | export const isOpen = lookup.state === "open";
+     |                       ~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoDomainDecisions/invalid-6 - 1]
+Diagnostic 1: askTheBackend (15:25 - 15:47)
+Message: This view compares a domain value to a literal, which makes a business decision. Return the decision from the backend (a field or an allowed-actions map), or map the value with a Record<Union, X> lookup.
+  14 | 
+  15 | export const isClosed = row.status === "closed";
+     |                         ~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoDomainDecisions/invalid-7 - 1]
+Diagnostic 1: askTheBackend (17:16 - 17:33)
+Message: This view compares a domain value to a literal, which makes a business decision. Return the decision from the backend (a field or an allowed-actions map), or map the value with a Record<Union, X> lookup.
+  16 |         if (u.kind !== "first") return false;
+  17 |         return u.state === "open";
+     |                ~~~~~~~~~~~~~~~~~~
+  18 |       }
+---

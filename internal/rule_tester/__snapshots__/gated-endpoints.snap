@@ -1,0 +1,70 @@
+
+[TestGatedEndpoints/invalid-0 - 1]
+Diagnostic 1: useAllowedBuilder (1:14 - 1:29)
+Message: Export endpoints only from an allowed builder (allowedOne, gate), so every endpoint states who may call it.
+   1 | export const e = rawQuery({});
+     |              ~~~~~~~~~~~~~~~~
+---
+
+[TestGatedEndpoints/invalid-1 - 1]
+Diagnostic 1: useAllowedBuilder (1:14 - 1:39)
+Message: Export endpoints only from an allowed builder (allowedOne, gate), so every endpoint states who may call it.
+   1 | export const f: Typed = rawMutation({});
+     |              ~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestGatedEndpoints/invalid-2 - 1]
+Diagnostic 1: useAllowedBuilder (1:14 - 1:39)
+Message: Export endpoints only from an allowed builder (allowedOne, gate), so every endpoint states who may call it.
+   1 | export const g = unknownThing.query({});
+     |              ~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestGatedEndpoints/invalid-3 - 1]
+Diagnostic 1: useAllowedBuilder (1:14 - 1:36)
+Message: Export endpoints only from an allowed builder (allowedOne, gate), so every endpoint states who may call it.
+   1 | export const h = rawQuery({}) as any;
+     |              ~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestGatedEndpoints/invalid-4 - 1]
+Diagnostic 1: useAllowedBuilder (1:14 - 1:41)
+Message: Export endpoints only from an allowed builder (allowedOne, gate), so every endpoint states who may call it.
+   1 | export const i = rawQuery({}) satisfies Q;
+     |              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestGatedEndpoints/invalid-5 - 1]
+Diagnostic 1: useAllowedBuilder (1:14 - 1:31)
+Message: Export endpoints only from an allowed builder (allowedOne, gate), so every endpoint states who may call it.
+   1 | export const j = rawQuery?.({});
+     |              ~~~~~~~~~~~~~~~~~~
+---
+
+[TestGatedEndpoints/invalid-6 - 1]
+Diagnostic 1: useAllowedBuilder (1:12 - 1:27)
+Message: Export endpoints only from an allowed builder (allowedOne, gate), so every endpoint states who may call it.
+   1 | export let k = rawQuery({});
+     |            ~~~~~~~~~~~~~~~~
+---
+
+[TestGatedEndpoints/invalid-7 - 1]
+Diagnostic 1: useAllowedBuilder (1:16 - 1:27)
+Message: Export endpoints only from an allowed builder (allowedOne, gate), so every endpoint states who may call it.
+   1 | export default rawQuery({});
+     |                ~~~~~~~~~~~~
+---
+
+[TestGatedEndpoints/invalid-8 - 1]
+Diagnostic 1: useAllowedBuilder (1:14 - 1:35)
+Message: Export endpoints only from an allowed builder (allowedOne, gate), so every endpoint states who may call it.
+   1 | export const n = await rawQuery({});
+     |              ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestGatedEndpoints/invalid-9 - 1]
+Diagnostic 1: useAllowedBuilder (1:12 - 1:27)
+Message: Export endpoints only from an allowed builder (allowedOne, gate), so every endpoint states who may call it.
+   1 | export var v = rawQuery({});
+     |            ~~~~~~~~~~~~~~~~
+---
