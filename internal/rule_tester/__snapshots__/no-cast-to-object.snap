@@ -1,0 +1,21 @@
+
+[TestNoCastToObjectRule/invalid-0 - 1]
+Diagnostic 1: castToObject (1:24 - 1:29)
+Message: Don't cast to `object` to silence a prop mismatch. Pass Ark asChild props to the component built for them (Button's `triggerProps`, Tooltip.Anchor) or fix the type.
+   1 | export const k1 = a as object;
+     |                        ~~~~~~
+---
+
+[TestNoCastToObjectRule/invalid-1 - 1]
+Diagnostic 1: castToObject (1:25 - 1:30)
+Message: Don't cast to `object` to silence a prop mismatch. Pass Ark asChild props to the component built for them (Button's `triggerProps`, Tooltip.Anchor) or fix the type.
+   1 | export const k2 = a as (object);
+     |                         ~~~~~~
+---
+
+[TestNoCastToObjectRule/invalid-2 - 1]
+Diagnostic 1: castToObject (1:35 - 1:40)
+Message: Don't cast to `object` to silence a prop mismatch. Pass Ark asChild props to the component built for them (Button's `triggerProps`, Tooltip.Anchor) or fix the type.
+   1 | export const k4 = a as unknown as object;
+     |                                   ~~~~~~
+---

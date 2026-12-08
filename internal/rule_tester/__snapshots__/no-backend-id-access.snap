@@ -1,0 +1,57 @@
+
+[TestNoBackendIDAccessRule/invalid-0 - 1]
+Diagnostic 1: backendId (1:19 - 1:23)
+Message: The design system knows no backend: take an `id` (or a key accessor) from the caller instead of reading `._id`.
+   1 | export const i1 = a._id;
+     |                   ~~~~~
+---
+
+[TestNoBackendIDAccessRule/invalid-1 - 1]
+Diagnostic 1: backendId (1:19 - 1:24)
+Message: The design system knows no backend: take an `id` (or a key accessor) from the caller instead of reading `._id`.
+   1 | export const i2 = a?._id;
+     |                   ~~~~~~
+---
+
+[TestNoBackendIDAccessRule/invalid-2 - 1]
+Diagnostic 1: backendId (1:19 - 1:24)
+Message: The design system knows no backend: take an `id` (or a key accessor) from the caller instead of reading `._id`.
+   1 | export const i4 = a[_id];
+     |                   ~~~~~~
+---
+
+[TestNoBackendIDAccessRule/invalid-3 - 1]
+Diagnostic 1: backendId (1:19 - 1:25)
+Message: The design system knows no backend: take an `id` (or a key accessor) from the caller instead of reading `._id`.
+   1 | export const i6 = (a)._id;
+     |                   ~~~~~~~
+---
+
+[TestNoBackendIDAccessRule/invalid-4 - 1]
+Diagnostic 1: backendId (1:1 - 1:5)
+Message: The design system knows no backend: take an `id` (or a key accessor) from the caller instead of reading `._id`.
+   1 | a._id = 1;
+     | ~~~~~
+---
+
+[TestNoBackendIDAccessRule/invalid-5 - 1]
+Diagnostic 1: backendId (1:19 - 1:24)
+Message: The design system knows no backend: take an `id` (or a key accessor) from the caller instead of reading `._id`.
+   1 | export const i7 = a!._id;
+     |                   ~~~~~~
+---
+
+[TestNoBackendIDAccessRule/invalid-6 - 1]
+Diagnostic 1: backendId (1:20 - 1:27)
+Message: The design system knows no backend: take an `id` (or a key accessor) from the caller instead of reading `._id`.
+   1 | export const i10 = a?.b._id;
+     |                    ~~~~~~~~
+---
+
+[TestNoBackendIDAccessRule/invalid-7 - 1]
+Diagnostic 1: backendId (1:34 - 1:42)
+Message: The design system knows no backend: take an `id` (or a key accessor) from the caller instead of reading `._id`.
+   1 | class K { #_id = 1; m() { return this.#_id; } }
+     |                                  ~~~~~~~~~
+   2 | export const k = K;
+---

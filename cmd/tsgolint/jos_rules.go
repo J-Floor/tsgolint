@@ -4,7 +4,14 @@ import (
 	"github.com/typescript-eslint/tsgolint/internal/rule"
 	"github.com/typescript-eslint/tsgolint/internal/rules/ambient_in_dts"
 	"github.com/typescript-eslint/tsgolint/internal/rules/must_use_result"
+	"github.com/typescript-eslint/tsgolint/internal/rules/no_backend_id_access"
+	"github.com/typescript-eslint/tsgolint/internal/rules/no_cast_to_object"
 	"github.com/typescript-eslint/tsgolint/internal/rules/no_collect_in_mutation"
+	"github.com/typescript-eslint/tsgolint/internal/rules/no_data_morph_attribute"
+	"github.com/typescript-eslint/tsgolint/internal/rules/no_inline_style"
+	"github.com/typescript-eslint/tsgolint/internal/rules/no_promise_reject"
+	"github.com/typescript-eslint/tsgolint/internal/rules/no_throw"
+	"github.com/typescript-eslint/tsgolint/internal/rules/no_try"
 	"github.com/typescript-eslint/tsgolint/internal/rules/require_disable_reason"
 	"github.com/typescript-eslint/tsgolint/internal/rules/solid_components_return_once"
 	"github.com/typescript-eslint/tsgolint/internal/rules/solid_no_destructure"
@@ -29,6 +36,13 @@ func init() {
 		solid_prefer_for.SolidPreferForRule,
 		solid_prefer_show.SolidPreferShowRule,
 		solid_reactivity.SolidReactivityRule,
+		no_inline_style.NoInlineStyleRule,
+		no_cast_to_object.NoCastToObjectRule,
+		no_try.NoTryRule,
+		no_throw.NoThrowRule,
+		no_promise_reject.NoPromiseRejectRule,
+		no_data_morph_attribute.NoDataMorphAttributeRule,
+		no_backend_id_access.NoBackendIDAccessRule,
 		solid_validate_jsx_nesting.SolidValidateJsxNestingRule,
 	}
 	for _, r := range josRules {

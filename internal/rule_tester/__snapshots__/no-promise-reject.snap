@@ -1,0 +1,28 @@
+
+[TestNoPromiseRejectRule/invalid-0 - 1]
+Diagnostic 1: noPromiseReject (1:1 - 1:30)
+Message: Don't reject. Wrap a throwing call with Result.fromThrowable or ResultAsync.fromPromise, return err(...) for an expected failure, or call invariant(...) from @j-os/result for a bug.
+   1 | Promise.reject(new Error("x"));
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoPromiseRejectRule/invalid-1 - 1]
+Diagnostic 1: noPromiseReject (1:1 - 1:19)
+Message: Don't reject. Wrap a throwing call with Result.fromThrowable or ResultAsync.fromPromise, return err(...) for an expected failure, or call invariant(...) from @j-os/result for a bug.
+   1 | (Promise).reject(a);
+     | ~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoPromiseRejectRule/invalid-2 - 1]
+Diagnostic 1: noPromiseReject (1:1 - 1:18)
+Message: Don't reject. Wrap a throwing call with Result.fromThrowable or ResultAsync.fromPromise, return err(...) for an expected failure, or call invariant(...) from @j-os/result for a bug.
+   1 | Promise[reject](a);
+     | ~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoPromiseRejectRule/invalid-3 - 1]
+Diagnostic 1: noPromiseReject (1:1 - 1:18)
+Message: Don't reject. Wrap a throwing call with Result.fromThrowable or ResultAsync.fromPromise, return err(...) for an expected failure, or call invariant(...) from @j-os/result for a bug.
+   1 | Promise?.reject(a);
+     | ~~~~~~~~~~~~~~~~~~
+---

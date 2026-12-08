@@ -1,0 +1,14 @@
+
+[TestNoDataMorphAttributeRule/invalid-0 - 1]
+Diagnostic 1: dataMorph (1:25 - 1:40)
+Message: Don't write data-morph-* attributes. Use morphId on Card.Root, List.Item or <Morph>, morphPart for a field and morphTitle for a title.
+   1 | export const e43 = <div data-morph-x="1" />;
+     |                         ~~~~~~~~~~~~~~~~
+---
+
+[TestNoDataMorphAttributeRule/invalid-1 - 1]
+Diagnostic 1: dataMorph (1:25 - 1:40)
+Message: Don't write data-morph-* attributes. Use morphId on Card.Root, List.Item or <Morph>, morphPart for a field and morphTitle for a title.
+   1 | export const e44 = <div data-morph-x={a} />;
+     |                         ~~~~~~~~~~~~~~~~
+---

@@ -1,0 +1,337 @@
+
+[TestNoInlineStyleRule/invalid-0 - 1]
+Diagnostic 1: inlineStyle (1:24 - 1:41)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e1 = <div style="color: red" />;
+     |                        ~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoInlineStyleRule/invalid-1 - 1]
+Diagnostic 1: inlineStyle (1:32 - 1:32)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e2 = <div style={(a)} />;
+     |                                ~
+---
+
+[TestNoInlineStyleRule/invalid-2 - 1]
+Diagnostic 1: inlineStyle (1:31 - 1:40)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e3 = <div style={(a) as any} />;
+     |                               ~~~~~~~~~~
+---
+
+[TestNoInlineStyleRule/invalid-3 - 1]
+Diagnostic 1: inlineStyle (1:31 - 1:55)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e4 = <div style={{ color: "red" } as const} />;
+     |                               ~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Diagnostic 2: inlineStyle (1:33 - 1:44)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e4 = <div style={{ color: "red" } as const} />;
+     |                                 ~~~~~~~~~~~~
+---
+
+[TestNoInlineStyleRule/invalid-4 - 1]
+Diagnostic 1: inlineStyle (1:45 - 1:58)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e5 = <div style={{ "--x": "1", "color": "red" }} />;
+     |                                             ~~~~~~~~~~~~~~
+---
+
+[TestNoInlineStyleRule/invalid-5 - 1]
+Diagnostic 1: inlineStyle (1:33 - 1:43)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e7 = <div style={{ [`${a}`]: 1 }} />;
+     |                                 ~~~~~~~~~~~
+---
+
+[TestNoInlineStyleRule/invalid-6 - 1]
+Diagnostic 1: inlineStyle (1:33 - 1:42)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e8 = <div style={{ ["--x"]: 1 }} />;
+     |                                 ~~~~~~~~~~
+---
+
+[TestNoInlineStyleRule/invalid-7 - 1]
+Diagnostic 1: inlineStyle (1:33 - 1:38)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e9 = <div style={{ [a]: 1 }} />;
+     |                                 ~~~~~~
+---
+
+[TestNoInlineStyleRule/invalid-8 - 1]
+Diagnostic 1: inlineStyle (1:34 - 1:39)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e10 = <div style={{ 0: "1" }} />;
+     |                                  ~~~~~~
+---
+
+[TestNoInlineStyleRule/invalid-9 - 1]
+Diagnostic 1: inlineStyle (1:34 - 1:41)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e12 = <div style={{ color: a }} />;
+     |                                  ~~~~~~~~
+---
+
+[TestNoInlineStyleRule/invalid-10 - 1]
+Diagnostic 1: inlineStyle (1:34 - 1:54)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e14 = <div style={{ get x() { return 1; } }} />;
+     |                                  ~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoInlineStyleRule/invalid-11 - 1]
+Diagnostic 1: inlineStyle (1:34 - 1:50)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e15 = <div style={{ m() { return 1; } }} />;
+     |                                  ~~~~~~~~~~~~~~~~~
+---
+
+[TestNoInlineStyleRule/invalid-12 - 1]
+Diagnostic 1: inlineStyle (1:36 - 1:40)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e17 = <div style={a ? "red" : undefined} />;
+     |                                    ~~~~~
+---
+
+[TestNoInlineStyleRule/invalid-13 - 1]
+Diagnostic 1: inlineStyle (1:36 - 1:36)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e18 = <div style={a ? b : c} />;
+     |                                    ~
+
+Diagnostic 2: inlineStyle (1:40 - 1:40)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e18 = <div style={a ? b : c} />;
+     |                                        ~
+---
+
+[TestNoInlineStyleRule/invalid-14 - 1]
+Diagnostic 1: inlineStyle (1:36 - 1:38)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e19 = <div style={a ? a.b : null} />;
+     |                                    ~~~
+
+Diagnostic 2: inlineStyle (1:42 - 1:45)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e19 = <div style={a ? a.b : null} />;
+     |                                          ~~~~
+---
+
+[TestNoInlineStyleRule/invalid-15 - 1]
+Diagnostic 1: inlineStyle (1:36 - 1:38)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e21 = <div style={a ? f() : undefined} />;
+     |                                    ~~~
+---
+
+[TestNoInlineStyleRule/invalid-16 - 1]
+Diagnostic 1: inlineStyle (1:36 - 1:38)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e25 = <div style={a ? `x` : undefined} />;
+     |                                    ~~~
+---
+
+[TestNoInlineStyleRule/invalid-17 - 1]
+Diagnostic 1: inlineStyle (1:37 - 1:37)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e26 = <div style={a ? (b) : undefined} />;
+     |                                     ~
+---
+
+[TestNoInlineStyleRule/invalid-18 - 1]
+Diagnostic 1: inlineStyle (1:48 - 1:48)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e27 = <div style={a ? undefined : b} />;
+     |                                                ~
+---
+
+[TestNoInlineStyleRule/invalid-19 - 1]
+Diagnostic 1: inlineStyle (1:37 - 1:37)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e28 = <div style={a && b} />;
+     |                                     ~
+---
+
+[TestNoInlineStyleRule/invalid-20 - 1]
+Diagnostic 1: inlineStyle (1:44 - 1:44)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e29 = <div style={a && "x" && c} />;
+     |                                            ~
+---
+
+[TestNoInlineStyleRule/invalid-21 - 1]
+Diagnostic 1: inlineStyle (1:37 - 1:37)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e31 = <div style={a ?? b} />;
+     |                                     ~
+---
+
+[TestNoInlineStyleRule/invalid-22 - 1]
+Diagnostic 1: inlineStyle (1:38 - 1:40)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e33 = <div style={a && (b.c)} />;
+     |                                      ~~~
+---
+
+[TestNoInlineStyleRule/invalid-23 - 1]
+Diagnostic 1: inlineStyle (1:32 - 1:36)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e34 = <div style={a = b} />;
+     |                                ~~~~~
+---
+
+[TestNoInlineStyleRule/invalid-24 - 1]
+Diagnostic 1: inlineStyle (1:32 - 1:58)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e36 = <div style={makeStyle({ color: "red" })} />;
+     |                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Diagnostic 2: inlineStyle (1:44 - 1:55)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e36 = <div style={makeStyle({ color: "red" })} />;
+     |                                            ~~~~~~~~~~~~
+---
+
+[TestNoInlineStyleRule/invalid-25 - 1]
+Diagnostic 1: inlineStyle (1:34 - 1:52)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e37 = <div style={{ outer: { inner: 1 } }} />;
+     |                                  ~~~~~~~~~~~~~~~~~~~
+
+Diagnostic 2: inlineStyle (1:43 - 1:50)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e37 = <div style={{ outer: { inner: 1 } }} />;
+     |                                           ~~~~~~~~
+---
+
+[TestNoInlineStyleRule/invalid-26 - 1]
+Diagnostic 1: inlineStyle (1:43 - 1:54)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e38 = <div style={{ "--a": { color: "red" } }} />;
+     |                                           ~~~~~~~~~~~~
+---
+
+[TestNoInlineStyleRule/invalid-27 - 1]
+Diagnostic 1: inlineStyle (1:32 - 1:36)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e39 = <div style={`--x`} />;
+     |                                ~~~~~
+---
+
+[TestNoInlineStyleRule/invalid-28 - 1]
+Diagnostic 1: inlineStyle (1:52 - 1:52)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e40 = <div style={(a ? { "--x": 1 } : b)} />;
+     |                                                    ~
+---
+
+[TestNoInlineStyleRule/invalid-29 - 1]
+Diagnostic 1: inlineStyle (1:36 - 1:38)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e47 = <div style={a ? b.c : undefined} />;
+     |                                    ~~~
+---
+
+[TestNoInlineStyleRule/invalid-30 - 1]
+Diagnostic 1: inlineStyle (1:36 - 1:42)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e48 = <div style={a ? `t${b}` : undefined} />;
+     |                                    ~~~~~~~
+---
+
+[TestNoInlineStyleRule/invalid-31 - 1]
+Diagnostic 1: inlineStyle (1:38 - 1:47)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e51 = <div style={a ? { color: "x" } : b} />;
+     |                                      ~~~~~~~~~~
+
+Diagnostic 2: inlineStyle (1:53 - 1:53)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e51 = <div style={a ? { color: "x" } : b} />;
+     |                                                     ~
+---
+
+[TestNoInlineStyleRule/invalid-32 - 1]
+Diagnostic 1: inlineStyle (1:34 - 1:43)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e52 = <div style={{ color: "x" } || b} />;
+     |                                  ~~~~~~~~~~
+
+Diagnostic 2: inlineStyle (1:50 - 1:50)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e52 = <div style={{ color: "x" } || b} />;
+     |                                                  ~
+---
+
+[TestNoInlineStyleRule/invalid-33 - 1]
+Diagnostic 1: inlineStyle (1:39 - 1:48)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e53 = <div style={a && { color: "x" }} />;
+     |                                       ~~~~~~~~~~
+---
+
+[TestNoInlineStyleRule/invalid-34 - 1]
+Diagnostic 1: inlineStyle (1:32 - 1:74)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e54 = <div style={{ "color": "x", "--z": 1 } as CSSProperties} />;
+     |                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Diagnostic 2: inlineStyle (1:34 - 1:45)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e54 = <div style={{ "color": "x", "--z": 1 } as CSSProperties} />;
+     |                                  ~~~~~~~~~~~~
+---
+
+[TestNoInlineStyleRule/invalid-35 - 1]
+Diagnostic 1: inlineStyle (1:32 - 1:54)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e55 = <div style={makeStyle({ "--q": 1 })} />;
+     |                                ~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoInlineStyleRule/invalid-36 - 1]
+Diagnostic 1: inlineStyle (1:36 - 1:36)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e56 = <div style={a ? b : (c)} />;
+     |                                    ~
+
+Diagnostic 2: inlineStyle (1:41 - 1:41)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e56 = <div style={a ? b : (c)} />;
+     |                                         ~
+---
+
+[TestNoInlineStyleRule/invalid-37 - 1]
+Diagnostic 1: inlineStyle (1:32 - 1:35)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e58 = <div style={true} />;
+     |                                ~~~~
+---
+
+[TestNoInlineStyleRule/invalid-38 - 1]
+Diagnostic 1: inlineStyle (1:36 - 1:39)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e59 = <div style={a ? true : false} />;
+     |                                    ~~~~
+
+Diagnostic 2: inlineStyle (1:43 - 1:47)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e59 = <div style={a ? true : false} />;
+     |                                           ~~~~~
+---
+
+[TestNoInlineStyleRule/invalid-39 - 1]
+Diagnostic 1: inlineStyle (1:32 - 1:37)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e60 = <div style={(a)?.b} />;
+     |                                ~~~~~~
+---
+
+[TestNoInlineStyleRule/invalid-40 - 1]
+Diagnostic 1: inlineStyle (1:32 - 1:37)
+Message: Style in the .module.scss file. An inline style may only be an object literal of `--*` custom properties that the SCSS reads (a data-* attribute or a class covers everything else).
+   1 | export const e62 = <div style={a.b?.c} />;
+     |                                ~~~~~~
+---

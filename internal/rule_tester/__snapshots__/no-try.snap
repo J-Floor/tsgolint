@@ -1,0 +1,14 @@
+
+[TestNoTryRule/invalid-0 - 1]
+Diagnostic 1: noTry (1:1 - 1:22)
+Message: Don't try/catch. Wrap a throwing call with Result.fromThrowable or ResultAsync.fromPromise, return err(...) for an expected failure, or call invariant(...) from @j-os/result for a bug.
+   1 | try { a(); } catch { }
+     | ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoTryRule/invalid-1 - 1]
+Diagnostic 1: noTry (1:1 - 1:24)
+Message: Don't try/catch. Wrap a throwing call with Result.fromThrowable or ResultAsync.fromPromise, return err(...) for an expected failure, or call invariant(...) from @j-os/result for a bug.
+   1 | try { a(); } finally { }
+     | ~~~~~~~~~~~~~~~~~~~~~~~~
+---

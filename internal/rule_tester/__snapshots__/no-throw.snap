@@ -1,0 +1,21 @@
+
+[TestNoThrowRule/invalid-0 - 1]
+Diagnostic 1: noThrow (1:1 - 1:21)
+Message: Don't throw. Wrap a throwing call with Result.fromThrowable or ResultAsync.fromPromise, return err(...) for an expected failure, or call invariant(...) from @j-os/result for a bug.
+   1 | throw new Error("x");
+     | ~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoThrowRule/invalid-1 - 1]
+Diagnostic 1: noThrow (1:9 - 1:29)
+Message: Don't throw. Wrap a throwing call with Result.fromThrowable or ResultAsync.fromPromise, return err(...) for an expected failure, or call invariant(...) from @j-os/result for a bug.
+   1 | /* c */ throw new Error("y");
+     |         ~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoThrowRule/invalid-2 - 1]
+Diagnostic 1: noThrow (1:27 - 1:34)
+Message: Don't throw. Wrap a throwing call with Result.fromThrowable or ResultAsync.fromPromise, return err(...) for an expected failure, or call invariant(...) from @j-os/result for a bug.
+   1 | export const t1 = () => { throw 1; };
+     |                           ~~~~~~~~
+---
