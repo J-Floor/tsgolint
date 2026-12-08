@@ -52,7 +52,7 @@ jobs:
       - name: Test ported rules and shared utils
         run: |
           # ports.json may list ports still in progress; test the ones present.
-          packages=$(jq -r '.rules[].goPackage' jos/ports.json | sort -u | while read -r p; do [ -d "$p" ] && echo "./$p"; done)
+          packages=$(jq -r '.rules[].goPackage' jos/ports.json | sort -u | while read -r p; do if [ -d "$p" ]; then echo "./$p"; fi; done)
           go test $packages ./internal/utils/
 
       - name: Watch script tests
