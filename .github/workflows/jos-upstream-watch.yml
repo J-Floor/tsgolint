@@ -25,7 +25,7 @@ jobs:
         id: app
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
-          app-id: ${{ vars.JOS_WATCH_APP_ID }}
+          app-id: ${{ vars.JOS_WATCH_APP_ID }} # deprecated input; switch to client-id with the app's Client ID
           private-key: ${{ secrets.JOS_WATCH_APP_KEY }}
           owner: J-Floor
           repositories: tsgolint
@@ -73,7 +73,7 @@ jobs:
             kind=$(jq -r '.kind' <<<"$unit")
             branch=$(jq -r '.branch' <<<"$unit")
             title=$(jq -r '.title' <<<"$unit")
-            body="$OUT/$key.body.md"
+            body="$OUT/work/$key.body.md"
             if [ "$(gh pr list --head "$branch" --state open --json number --jq 'length')" != "0" ]; then
               echo "skip $branch: an open PR already exists"
               continue
