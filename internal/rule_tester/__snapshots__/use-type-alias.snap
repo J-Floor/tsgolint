@@ -1,0 +1,95 @@
+
+[TestUseTypeAliasRule/invalid-0 - 1]
+Diagnostic 1: unionType (2:23 - 2:44)
+Message: Replace this union type with a type alias.
+   1 | 
+   2 |       function foo(x: string | null | number) {}
+     |                       ~~~~~~~~~~~~~~~~~~~~~~
+   3 |       const bar: string | null | number = null;
+  Label: Following occurrence. (3:18 - 3:39)
+   2 |       function foo(x: string | null | number) {}
+   3 |       const bar: string | null | number = null;
+     |                  ^^^^^^^^^^^^^^^^^^^^^^ Following occurrence.
+   4 |       function zoo(): string | null | number {}
+  Label: Following occurrence. (4:23 - 4:44)
+   3 |       const bar: string | null | number = null;
+   4 |       function zoo(): string | null | number {}
+     |                       ^^^^^^^^^^^^^^^^^^^^^^ Following occurrence.
+   5 |       
+---
+
+[TestUseTypeAliasRule/invalid-1 - 1]
+Diagnostic 1: intersectionType (2:23 - 2:44)
+Message: Replace this intersection type with a type alias.
+   1 | 
+   2 |       function foo(x: string & null & number) {}
+     |                       ~~~~~~~~~~~~~~~~~~~~~~
+   3 |       const bar: string & null & number = null;
+  Label: Following occurrence. (3:18 - 3:39)
+   2 |       function foo(x: string & null & number) {}
+   3 |       const bar: string & null & number = null;
+     |                  ^^^^^^^^^^^^^^^^^^^^^^ Following occurrence.
+   4 |       function zoo(): string & null & number {}
+  Label: Following occurrence. (4:23 - 4:44)
+   3 |       const bar: string & null & number = null;
+   4 |       function zoo(): string & null & number {}
+     |                       ^^^^^^^^^^^^^^^^^^^^^^ Following occurrence.
+   5 |       
+---
+
+[TestUseTypeAliasRule/invalid-2 - 1]
+Diagnostic 1: unionType (2:14 - 2:35)
+Message: Replace this union type with a type alias.
+   1 | 
+   2 |       let x: string | null | number;
+     |              ~~~~~~~~~~~~~~~~~~~~~~
+   3 |       let y: number | string | null ;
+  Label: Following occurrence. (3:14 - 3:35)
+   2 |       let x: string | null | number;
+   3 |       let y: number | string | null ;
+     |              ^^^^^^^^^^^^^^^^^^^^^^ Following occurrence.
+   4 |       let z:   null  |number|     string  ;
+  Label: Following occurrence. (4:16 - 4:40)
+   3 |       let y: number | string | null ;
+   4 |       let z:   null  |number|     string  ;
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ Following occurrence.
+   5 |       
+---
+
+[TestUseTypeAliasRule/invalid-3 - 1]
+Diagnostic 1: intersectionType (2:14 - 2:35)
+Message: Replace this intersection type with a type alias.
+   1 | 
+   2 |       let x: string & null & number;
+     |              ~~~~~~~~~~~~~~~~~~~~~~
+   3 |       let y: number & string & null ;
+  Label: Following occurrence. (3:14 - 3:35)
+   2 |       let x: string & null & number;
+   3 |       let y: number & string & null ;
+     |              ^^^^^^^^^^^^^^^^^^^^^^ Following occurrence.
+   4 |       let z:   null  &number&     string  ;
+  Label: Following occurrence. (4:16 - 4:40)
+   3 |       let y: number & string & null ;
+   4 |       let z:   null  &number&     string  ;
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^ Following occurrence.
+   5 |       
+---
+
+[TestUseTypeAliasRule/invalid-4 - 1]
+Diagnostic 1: unionType (2:14 - 2:22)
+Message: Replace this union type with a type alias.
+   1 | 
+   2 |       let x: A | B | C;
+     |              ~~~~~~~~~
+   3 |       let y: A | B | C;
+  Label: Following occurrence. (3:14 - 3:22)
+   2 |       let x: A | B | C;
+   3 |       let y: A | B | C;
+     |              ^^^^^^^^^ Following occurrence.
+   4 |       let z: A | B | C;
+  Label: Following occurrence. (4:14 - 4:22)
+   3 |       let y: A | B | C;
+   4 |       let z: A | B | C;
+     |              ^^^^^^^^^ Following occurrence.
+   5 |       
+---

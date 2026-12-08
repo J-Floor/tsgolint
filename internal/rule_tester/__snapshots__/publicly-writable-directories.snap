@@ -1,0 +1,158 @@
+
+[TestPubliclyWritableDirectories/invalid-0 - 1]
+Diagnostic 1: safeDirectory (2:16 - 2:33)
+Message: Make sure publicly writable directories are used safely here.
+   1 | 
+   2 |       tmpDir = process.env.TMPDIR;
+     |                ~~~~~~~~~~~~~~~~~~
+   3 |       tmpFile = "/tmp/f";
+
+Diagnostic 2: safeDirectory (3:17 - 3:24)
+Message: Make sure publicly writable directories are used safely here.
+   2 |       tmpDir = process.env.TMPDIR;
+   3 |       tmpFile = "/tmp/f";
+     |                 ~~~~~~~~
+   4 |       
+---
+
+[TestPubliclyWritableDirectories/invalid-1 - 1]
+Diagnostic 1: safeDirectory (2:16 - 2:30)
+Message: Make sure publicly writable directories are used safely here.
+   1 | 
+   2 |       tmpDir = process.env.TMP;
+     |                ~~~~~~~~~~~~~~~
+   3 |       tmpDir = process.env.TEMPDIR;
+
+Diagnostic 2: safeDirectory (3:16 - 3:34)
+Message: Make sure publicly writable directories are used safely here.
+   2 |       tmpDir = process.env.TMP;
+   3 |       tmpDir = process.env.TEMPDIR;
+     |                ~~~~~~~~~~~~~~~~~~~
+   4 |       tmpDir = process.env.TEMP;
+
+Diagnostic 3: safeDirectory (4:16 - 4:31)
+Message: Make sure publicly writable directories are used safely here.
+   3 |       tmpDir = process.env.TEMPDIR;
+   4 |       tmpDir = process.env.TEMP;
+     |                ~~~~~~~~~~~~~~~~
+   5 | 
+
+Diagnostic 4: safeDirectory (6:17 - 6:28)
+Message: Make sure publicly writable directories are used safely here.
+   5 | 
+   6 |       tmpFile = "/var/tmp/f";
+     |                 ~~~~~~~~~~~~
+   7 |       tmpFile = "/usr/tmp/f";
+
+Diagnostic 5: safeDirectory (7:17 - 7:28)
+Message: Make sure publicly writable directories are used safely here.
+   6 |       tmpFile = "/var/tmp/f";
+   7 |       tmpFile = "/usr/tmp/f";
+     |                 ~~~~~~~~~~~~
+   8 |       tmpFile = "/dev/shm/f";
+
+Diagnostic 6: safeDirectory (8:17 - 8:28)
+Message: Make sure publicly writable directories are used safely here.
+   7 |       tmpFile = "/usr/tmp/f";
+   8 |       tmpFile = "/dev/shm/f";
+     |                 ~~~~~~~~~~~~
+   9 |       tmpFile = "/dev/mqueue/f";
+
+Diagnostic 7: safeDirectory (9:17 - 9:31)
+Message: Make sure publicly writable directories are used safely here.
+   8 |       tmpFile = "/dev/shm/f";
+   9 |       tmpFile = "/dev/mqueue/f";
+     |                 ~~~~~~~~~~~~~~~
+  10 |       tmpFile = "/run/lock/f";
+
+Diagnostic 8: safeDirectory (10:17 - 10:29)
+Message: Make sure publicly writable directories are used safely here.
+   9 |       tmpFile = "/dev/mqueue/f";
+  10 |       tmpFile = "/run/lock/f";
+     |                 ~~~~~~~~~~~~~
+  11 |       tmpFile = "/var/run/lock/f";
+
+Diagnostic 9: safeDirectory (11:17 - 11:33)
+Message: Make sure publicly writable directories are used safely here.
+  10 |       tmpFile = "/run/lock/f";
+  11 |       tmpFile = "/var/run/lock/f";
+     |                 ~~~~~~~~~~~~~~~~~
+  12 |       tmpFile = "/Library/Caches/f";
+
+Diagnostic 10: safeDirectory (12:17 - 12:35)
+Message: Make sure publicly writable directories are used safely here.
+  11 |       tmpFile = "/var/run/lock/f";
+  12 |       tmpFile = "/Library/Caches/f";
+     |                 ~~~~~~~~~~~~~~~~~~~
+  13 |       tmpFile = "/Users/Shared/f";
+
+Diagnostic 11: safeDirectory (13:17 - 13:33)
+Message: Make sure publicly writable directories are used safely here.
+  12 |       tmpFile = "/Library/Caches/f";
+  13 |       tmpFile = "/Users/Shared/f";
+     |                 ~~~~~~~~~~~~~~~~~
+  14 |       tmpFile = "/private/tmp/f";
+
+Diagnostic 12: safeDirectory (14:17 - 14:32)
+Message: Make sure publicly writable directories are used safely here.
+  13 |       tmpFile = "/Users/Shared/f";
+  14 |       tmpFile = "/private/tmp/f";
+     |                 ~~~~~~~~~~~~~~~~
+  15 |       tmpFile = "/private/var/tmp/f";
+
+Diagnostic 13: safeDirectory (15:17 - 15:36)
+Message: Make sure publicly writable directories are used safely here.
+  14 |       tmpFile = "/private/tmp/f";
+  15 |       tmpFile = "/private/var/tmp/f";
+     |                 ~~~~~~~~~~~~~~~~~~~~
+  16 |       tmpFile = "C:\Windows\Temp";
+
+Diagnostic 14: safeDirectory (16:17 - 16:33)
+Message: Make sure publicly writable directories are used safely here.
+  15 |       tmpFile = "/private/var/tmp/f";
+  16 |       tmpFile = "C:\Windows\Temp";
+     |                 ~~~~~~~~~~~~~~~~~
+  17 |       tmpFile = "D:\Windows\Temp";
+
+Diagnostic 15: safeDirectory (17:17 - 17:33)
+Message: Make sure publicly writable directories are used safely here.
+  16 |       tmpFile = "C:\Windows\Temp";
+  17 |       tmpFile = "D:\Windows\Temp";
+     |                 ~~~~~~~~~~~~~~~~~
+  18 |       tmpFile = "C:\Temp";
+
+Diagnostic 16: safeDirectory (18:17 - 18:25)
+Message: Make sure publicly writable directories are used safely here.
+  17 |       tmpFile = "D:\Windows\Temp";
+  18 |       tmpFile = "C:\Temp";
+     |                 ~~~~~~~~~
+  19 |       tmpFile = "C:\TEMP";
+
+Diagnostic 17: safeDirectory (19:17 - 19:25)
+Message: Make sure publicly writable directories are used safely here.
+  18 |       tmpFile = "C:\Temp";
+  19 |       tmpFile = "C:\TEMP";
+     |                 ~~~~~~~~~
+  20 |       tmpFile = "C:\TMP";
+
+Diagnostic 18: safeDirectory (20:17 - 20:24)
+Message: Make sure publicly writable directories are used safely here.
+  19 |       tmpFile = "C:\TEMP";
+  20 |       tmpFile = "C:\TMP";
+     |                 ~~~~~~~~
+  21 |       
+---
+
+[TestPubliclyWritableDirectories/invalid-2 - 1]
+Diagnostic 1: safeDirectory (1:10 - 1:25)
+Message: Make sure publicly writable directories are used safely here.
+   1 | tmpDir = process.env[TMP];
+     |          ~~~~~~~~~~~~~~~~
+---
+
+[TestPubliclyWritableDirectories/invalid-3 - 1]
+Diagnostic 1: safeDirectory (1:10 - 1:25)
+Message: Make sure publicly writable directories are used safely here.
+   1 | tmpDir = process?.env.TMP;
+     |          ~~~~~~~~~~~~~~~~
+---

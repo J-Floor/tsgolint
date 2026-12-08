@@ -15,7 +15,8 @@
 //
 // Go translation of SonarJS rules/helpers/type.ts (master @ 7d097df4).
 // Ported symbols: RuleContext (as rule.RuleContext), isArray, isString, isNumber,
-// isBigIntType, isNumberType, isStringType, isThenableOrThenableUnion,
+// isTypedArray, isBigIntType, isNumberType, isStringType, isThenable,
+// isThenableOrThenableUnion,
 // hasThenMethod, isAny, isAnyOrUnknownType, getTypeFromTreeNode, getTypeAsString,
 // getSignatureFromCallee, isBooleanLiteralType (internal), isBooleanTrueType,
 // isBooleanType.
@@ -47,6 +48,36 @@ func IsArray(ctx rule.RuleContext, node *ast.Node) bool {
 	t := GetTypeFromTreeNode(ctx, node)
 	symbol := t.Symbol()
 	return symbol != nil && symbol.Name == "Array"
+}
+
+// typedArrayTypes is TYPED_ARRAY_TYPES: the JavaScript typed arrays.
+var typedArrayTypes = map[string]struct{}{
+	"Int8Array":         {},
+	"Uint8Array":        {},
+	"Uint8ClampedArray": {},
+	"Int16Array":        {},
+	"Uint16Array":       {},
+	"Int32Array":        {},
+	"Uint32Array":       {},
+	"Float32Array":      {},
+	"Float64Array":      {},
+	"BigInt64Array":     {},
+	"BigUint64Array":    {},
+}
+
+// IsTypedArray is the Go form of `isTypedArray(node, services)`.
+func IsTypedArray(ctx rule.RuleContext, node *ast.Node) bool {
+	symbol := GetTypeFromTreeNode(ctx, node).Symbol()
+	if symbol == nil {
+		return false
+	}
+	_, ok := typedArrayTypes[symbol.Name]
+	return ok
+}
+
+// IsThenable is the Go form of `isThenable(node, services)`.
+func IsThenable(ctx rule.RuleContext, node *ast.Node) bool {
+	return HasThenMethod(ctx.TypeChecker.GetTypeAtLocation(node), ctx.TypeChecker)
 }
 
 // IsString is the Go form of `isString(node, services)`.

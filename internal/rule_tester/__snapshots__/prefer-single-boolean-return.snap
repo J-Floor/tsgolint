@@ -1,0 +1,472 @@
+
+[TestPreferSingleBooleanReturn/invalid-0 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (3:11 - 7:11)
+Message: Replace this if-then-else flow by a single return statement.
+   2 |         function foo() {
+   3 |           if (something) {
+     |           ~~~~~~~~~~~~~~~~
+   4 |             return true;
+     | ~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |           } else {
+     | ~~~~~~~~~~~~~~~~~~
+   6 |             return false;
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~
+   7 |           }
+     | ~~~~~~~~~~~
+   8 | 
+  Suggestion 1: [suggestCast] Replace with single return statement using "!!" cast
+  Suggestion 2: [suggestBoolean] Replace with single return statement without cast (condition should be boolean!)
+
+Diagnostic 2: replaceIfThenElseByReturn (9:11 - 13:11)
+Message: Replace this if-then-else flow by a single return statement.
+   8 | 
+   9 |           if (something) {
+     |           ~~~~~~~~~~~~~~~~
+  10 |             return false;
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~
+  11 |           } else {
+     | ~~~~~~~~~~~~~~~~~~
+  12 |             return true;
+     | ~~~~~~~~~~~~~~~~~~~~~~~~
+  13 |           }
+     | ~~~~~~~~~~~
+  14 | 
+  Suggestion 1: [suggest] Replace with single return statement
+
+Diagnostic 3: replaceIfThenElseByReturn (15:11 - 16:28)
+Message: Replace this if-then-else flow by a single return statement.
+  14 | 
+  15 |           if (something) return true;
+     |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  16 |           else return false;
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  17 | 
+  Suggestion 1: [suggestCast] Replace with single return statement using "!!" cast
+  Suggestion 2: [suggestBoolean] Replace with single return statement without cast (condition should be boolean!)
+
+Diagnostic 4: replaceIfThenElseByReturn (18:11 - 22:11)
+Message: Replace this if-then-else flow by a single return statement.
+  17 | 
+  18 |           if (something) {
+     |           ~~~~~~~~~~~~~~~~
+  19 |             return true;
+     | ~~~~~~~~~~~~~~~~~~~~~~~~
+  20 |           } else {
+     | ~~~~~~~~~~~~~~~~~~
+  21 |             return true;
+     | ~~~~~~~~~~~~~~~~~~~~~~~~
+  22 |           }
+     | ~~~~~~~~~~~
+  23 |         }
+  Suggestion 1: [suggestCast] Replace with single return statement using "!!" cast
+  Suggestion 2: [suggestBoolean] Replace with single return statement without cast (condition should be boolean!)
+---
+
+[TestPreferSingleBooleanReturn/invalid-1 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (4:13 - 6:13)
+Message: Replace this if-then-else flow by a single return statement.
+   3 |           if (foo) {
+   4 |             if (something) {
+     |             ~~~~~~~~~~~~~~~~
+   5 |               return true
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |             }
+     | ~~~~~~~~~~~~~
+   7 |             return false
+  Suggestion 1: [suggestCast] Replace with single return statement using "!!" cast
+  Suggestion 2: [suggestBoolean] Replace with single return statement without cast (condition should be boolean!)
+
+Diagnostic 2: replaceIfThenElseByReturn (11:13 - 13:13)
+Message: Replace this if-then-else flow by a single return statement.
+  10 |           if (bar) {
+  11 |             if (something) {
+     |             ~~~~~~~~~~~~~~~~
+  12 |               return false
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  13 |             }
+     | ~~~~~~~~~~~~~
+  14 |             return true
+  Suggestion 1: [suggest] Replace with single return statement
+---
+
+[TestPreferSingleBooleanReturn/invalid-2 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (4:5 - 8:5)
+Message: Replace this if-then-else flow by a single return statement.
+   3 |   if (bar()) {
+   4 |     if (baz()) {
+     |     ~~~~~~~~~~~~
+   5 |       return true;
+     | ~~~~~~~~~~~~~~~~~~
+   6 |     } else {
+     | ~~~~~~~~~~~~
+   7 |       return false;
+     | ~~~~~~~~~~~~~~~~~~~
+   8 |     }
+     | ~~~~~
+   9 |   }
+  Suggestion 1: [suggestCast] Replace with single return statement using "!!" cast
+  Suggestion 2: [suggestBoolean] Replace with single return statement without cast (condition should be boolean!)
+---
+
+[TestPreferSingleBooleanReturn/invalid-3 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (4:5 - 6:5)
+Message: Replace this if-then-else flow by a single return statement.
+   3 |   if (bar()) {
+   4 |     if (baz()) {
+     |     ~~~~~~~~~~~~
+   5 |       return true;
+     | ~~~~~~~~~~~~~~~~~~
+   6 |     }
+     | ~~~~~
+   7 |     return false;
+  Suggestion 1: [suggestCast] Replace with single return statement using "!!" cast
+  Suggestion 2: [suggestBoolean] Replace with single return statement without cast (condition should be boolean!)
+---
+
+[TestPreferSingleBooleanReturn/invalid-4 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (3:3 - 7:3)
+Message: Replace this if-then-else flow by a single return statement.
+   2 | function foo() {
+   3 |   if (!bar()) {
+     |   ~~~~~~~~~~~~~
+   4 |     return true;
+     | ~~~~~~~~~~~~~~~~
+   5 |   } else {
+     | ~~~~~~~~~~
+   6 |     return false;
+     | ~~~~~~~~~~~~~~~~~
+   7 |   }
+     | ~~~
+   8 | }
+  Suggestion 1: [suggest] Replace with single return statement
+---
+
+[TestPreferSingleBooleanReturn/invalid-5 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (3:3 - 7:3)
+Message: Replace this if-then-else flow by a single return statement.
+   2 | function foo() {
+   3 |   if (bar() > 0) {
+     |   ~~~~~~~~~~~~~~~~
+   4 |     return true;
+     | ~~~~~~~~~~~~~~~~
+   5 |   } else {
+     | ~~~~~~~~~~
+   6 |     return false;
+     | ~~~~~~~~~~~~~~~~~
+   7 |   }
+     | ~~~
+   8 | }
+  Suggestion 1: [suggest] Replace with single return statement
+---
+
+[TestPreferSingleBooleanReturn/invalid-6 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (3:3 - 7:3)
+Message: Replace this if-then-else flow by a single return statement.
+   2 | function foo() {
+   3 |   if (baz() > 0) {
+     |   ~~~~~~~~~~~~~~~~
+   4 |     return false;
+     | ~~~~~~~~~~~~~~~~~
+   5 |   } else {
+     | ~~~~~~~~~~
+   6 |     return true;
+     | ~~~~~~~~~~~~~~~~
+   7 |   }
+     | ~~~
+   8 | }
+  Suggestion 1: [suggest] Replace with single return statement
+---
+
+[TestPreferSingleBooleanReturn/invalid-7 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (3:3 - 7:3)
+Message: Replace this if-then-else flow by a single return statement.
+   2 | function foo() {
+   3 |   if (baz()) {
+     |   ~~~~~~~~~~~~
+   4 |     return false;
+     | ~~~~~~~~~~~~~~~~~
+   5 |   } else {
+     | ~~~~~~~~~~
+   6 |     return true;
+     | ~~~~~~~~~~~~~~~~
+   7 |   }
+     | ~~~
+   8 | }
+  Suggestion 1: [suggest] Replace with single return statement
+---
+
+[TestPreferSingleBooleanReturn/invalid-8 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (3:3 - 8:3)
+Message: Replace this if-then-else flow by a single return statement.
+   2 | function foo(condition) {
+   3 |   if (condition) {
+     |   ~~~~~~~~~~~~~~~~
+   4 |     // important comment
+     | ~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     return false;
+     | ~~~~~~~~~~~~~~~~~
+   6 |   } else {
+     | ~~~~~~~~~~
+   7 |     return true;
+     | ~~~~~~~~~~~~~~~~
+   8 |   }
+     | ~~~
+   9 | }
+---
+
+[TestPreferSingleBooleanReturn/invalid-9 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (3:3 - 8:3)
+Message: Replace this if-then-else flow by a single return statement.
+   2 | function foo(condition) {
+   3 |   if (condition) {
+     |   ~~~~~~~~~~~~~~~~
+   4 |     return false;
+     | ~~~~~~~~~~~~~~~~~
+   5 |   } else {
+     | ~~~~~~~~~~
+   6 |     // important comment
+     | ~~~~~~~~~~~~~~~~~~~~~~~~
+   7 |     return true;
+     | ~~~~~~~~~~~~~~~~
+   8 |   }
+     | ~~~
+   9 | }
+---
+
+[TestPreferSingleBooleanReturn/invalid-10 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (3:3 - 5:3)
+Message: Replace this if-then-else flow by a single return statement.
+   2 | function foo(condition) {
+   3 |   if (condition) {
+     |   ~~~~~~~~~~~~~~~~
+   4 |     return false;
+     | ~~~~~~~~~~~~~~~~~
+   5 |   }
+     | ~~~
+   6 |   // important comment
+---
+
+[TestPreferSingleBooleanReturn/invalid-11 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (3:3 - 7:3)
+Message: Replace this if-then-else flow by a single return statement.
+   2 | function foo(c) {
+   3 |   if (c.some(() => { /* c */ })) {
+     |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |     return true;
+     | ~~~~~~~~~~~~~~~~
+   5 |   } else {
+     | ~~~~~~~~~~
+   6 |     return false;
+     | ~~~~~~~~~~~~~~~~~
+   7 |   }
+     | ~~~
+   8 | }
+---
+
+[TestPreferSingleBooleanReturn/invalid-12 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (3:3 - 7:3)
+Message: Replace this if-then-else flow by a single return statement.
+   2 | function foo(c) {
+   3 |   if ([ /* c */ ].includes(c)) {
+     |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |     return true;
+     | ~~~~~~~~~~~~~~~~
+   5 |   } else {
+     | ~~~~~~~~~~
+   6 |     return false;
+     | ~~~~~~~~~~~~~~~~~
+   7 |   }
+     | ~~~
+   8 | }
+---
+
+[TestPreferSingleBooleanReturn/invalid-13 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (3:3 - 7:3)
+Message: Replace this if-then-else flow by a single return statement.
+   2 | function foo(c) {
+   3 |   if (({ /* c */ }).a) {
+     |   ~~~~~~~~~~~~~~~~~~~~~~
+   4 |     return true;
+     | ~~~~~~~~~~~~~~~~
+   5 |   } else {
+     | ~~~~~~~~~~
+   6 |     return false;
+     | ~~~~~~~~~~~~~~~~~
+   7 |   }
+     | ~~~
+   8 | }
+---
+
+[TestPreferSingleBooleanReturn/invalid-14 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (3:3 - 7:3)
+Message: Replace this if-then-else flow by a single return statement.
+   2 | function foo(c) {
+   3 |   if (c /* c */ && c) {
+     |   ~~~~~~~~~~~~~~~~~~~~~
+   4 |     return true;
+     | ~~~~~~~~~~~~~~~~
+   5 |   } else {
+     | ~~~~~~~~~~
+   6 |     return false;
+     | ~~~~~~~~~~~~~~~~~
+   7 |   }
+     | ~~~
+   8 | }
+---
+
+[TestPreferSingleBooleanReturn/invalid-15 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (3:3 - 7:3)
+Message: Replace this if-then-else flow by a single return statement.
+   2 | function foo(c) {
+   3 |   if (c(() => { if (c) { /* c */ } })) {
+     |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |     return true;
+     | ~~~~~~~~~~~~~~~~
+   5 |   } else {
+     | ~~~~~~~~~~
+   6 |     return false;
+     | ~~~~~~~~~~~~~~~~~
+   7 |   }
+     | ~~~
+   8 | }
+---
+
+[TestPreferSingleBooleanReturn/invalid-16 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (3:3 - 7:3)
+Message: Replace this if-then-else flow by a single return statement.
+   2 | function foo(c) {
+   3 |   if (<a>{/* c */}</a>) {
+     |   ~~~~~~~~~~~~~~~~~~~~~~~
+   4 |     return true;
+     | ~~~~~~~~~~~~~~~~
+   5 |   } else {
+     | ~~~~~~~~~~
+   6 |     return false;
+     | ~~~~~~~~~~~~~~~~~
+   7 |   }
+     | ~~~
+   8 | }
+---
+
+[TestPreferSingleBooleanReturn/invalid-17 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (3:3 - 7:3)
+Message: Replace this if-then-else flow by a single return statement.
+   2 | function foo(c) {
+   3 |   if (<a>// x</a>) {
+     |   ~~~~~~~~~~~~~~~~~~
+   4 |     return true;
+     | ~~~~~~~~~~~~~~~~
+   5 |   } else {
+     | ~~~~~~~~~~
+   6 |     return false;
+     | ~~~~~~~~~~~~~~~~~
+   7 |   }
+     | ~~~
+   8 | }
+  Suggestion 1: [suggestCast] Replace with single return statement using "!!" cast
+  Suggestion 2: [suggestBoolean] Replace with single return statement without cast (condition should be boolean!)
+---
+
+[TestProbe0/invalid-0 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (1:15 - 1:77)
+Message: Replace this if-then-else flow by a single return statement.
+   1 | function f(){ if (g(() => { /* c */ })) { return true } else { return false } }
+     |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestProbe0/invalid-1 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (1:15 - 1:76)
+Message: Replace this if-then-else flow by a single return statement.
+   1 | function f(){ if (g(`a ${x /* c */}`)) { return true } else { return false } }
+     |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestProbe0/invalid-2 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (1:15 - 1:76)
+Message: Replace this if-then-else flow by a single return statement.
+   1 | function f(){ if (g(`a ${/* c */ x}`)) { return true } else { return false } }
+     |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestProbe0/invalid-3 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (1:15 - 1:66)
+Message: Replace this if-then-else flow by a single return statement.
+   1 | function f(){ if (x) { return true } else { return false /* c */ }}
+     |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestProbe0/invalid-4 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (1:15 - 1:66)
+Message: Replace this if-then-else flow by a single return statement.
+   1 | function f(){ if (x) { return true } else { /* c */ return false }}
+     |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestProbe0/invalid-5 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (1:15 - 1:66)
+Message: Replace this if-then-else flow by a single return statement.
+   1 | function f(){ if (x) { return true } /* c */ else { return false }}
+     |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestProbe0/invalid-6 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (1:15 - 2:18)
+Message: Replace this if-then-else flow by a single return statement.
+   1 | function f(){ if (x) return true; // c
+     |               ~~~~~~~~~~~~~~~~~~~~~~~~
+   2 |  else return false }
+     | ~~~~~~~~~~~~~~~~~~
+---
+
+[TestProbe0/invalid-7 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (1:15 - 1:72)
+Message: Replace this if-then-else flow by a single return statement.
+   1 | function f(){ if (g(/ab/ /* c */)) { return true } else { return false }}
+     |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestProbe0/invalid-8 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (1:15 - 1:70)
+Message: Replace this if-then-else flow by a single return statement.
+   1 | function f(){ if (g(a, /* c */)) { return true } else { return false }}
+     |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestProbe0/invalid-9 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (1:15 - 1:36)
+Message: Replace this if-then-else flow by a single return statement.
+   1 | function f(){ if (x) { return true } /* c */ return false }
+     |               ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestProbe0/invalid-10 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (1:15 - 1:82)
+Message: Replace this if-then-else flow by a single return statement.
+   1 | function f(){ if (g(<a b="x">{/* c */}</a>)) { return true } else { return false } }
+     |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestProbe0/invalid-11 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (1:15 - 1:79)
+Message: Replace this if-then-else flow by a single return statement.
+   1 | function f(){ if (g(<a b="x" /* c */ />)) { return true } else { return false } }
+     |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestProbe1/invalid-0 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (1:15 - 1:101)
+Message: Replace this if-then-else flow by a single return statement.
+   1 | function f(){ if (g('//x', "/*y*/", `// ${1} /* z */`, /\/\//)) { return true } else { return false } }
+     |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Suggestion 1: [suggestCast] Replace with single return statement using "!!" cast
+  Suggestion 2: [suggestBoolean] Replace with single return statement without cast (condition should be boolean!)
+---
+
+[TestProbe1/invalid-1 - 1]
+Diagnostic 1: replaceIfThenElseByReturn (1:15 - 1:91)
+Message: Replace this if-then-else flow by a single return statement.
+   1 | function f(){ if (g(<a b="//x">/* y */ http://z</a>)) { return true } else { return false } }
+     |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Suggestion 1: [suggestCast] Replace with single return statement using "!!" cast
+  Suggestion 2: [suggestBoolean] Replace with single return statement without cast (condition should be boolean!)
+---

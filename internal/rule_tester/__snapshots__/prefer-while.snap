@@ -1,0 +1,23 @@
+
+[TestPreferWhile/invalid-0 - 1]
+Diagnostic 1: replaceForWithWhileLoop (1:1 - 1:3)
+Message: Replace this "for" loop with a "while" loop.
+   1 | for(;condition;) {}
+     | ~~~
+---
+
+[TestPreferWhile/invalid-1 - 1]
+Diagnostic 1: replaceForWithWhileLoop (1:1 - 1:3)
+Message: Replace this "for" loop with a "while" loop.
+   1 | for (;condition; ) foo();
+     | ~~~
+---
+
+[TestPreferWhile/invalid-2 - 1]
+Diagnostic 1: replaceForWithWhileLoop (2:9 - 2:11)
+Message: Replace this "for" loop with a "while" loop.
+   1 | 
+   2 |         for(;i < 10;)
+     |         ~~~
+   3 |           doSomething();
+---

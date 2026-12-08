@@ -16,8 +16,9 @@
 // Go translation of SonarJS rules/helpers/ast.ts (master @ 7d097df4).
 // Ported symbols: FUNCTION_NODES (as IsFunctionNode), FunctionNodeType,
 // functionLike (internal), isIdentifier, isTypeOnlyImport, isIfStatement,
-// isMemberWithProperty, isBinaryPlus, isArrayExpression,
-// unwrapTypeScriptExpression (internal), isMethodInvocation, isMethodCall,
+// isMemberWithProperty, isMemberExpression (as IsMemberExpressionOf),
+// isBinaryPlus, isArrayExpression, unwrapTypeScriptExpression,
+// isStaticMethodCall, isMethodInvocation, isMethodCall,
 // isCallingMethod, isFunctionNode, isLiteral, getUniqueWriteUsage,
 // getUniqueWriteReference, getUniqueWriteUsageOrNode, getValueOfExpression,
 // getLhsVariable, getVariableFromScope, getVariableFromName, resolveIdentifiers,
@@ -138,14 +139,40 @@ func isTypeScriptExpressionWrapper(node *ast.Node) bool {
 	return false
 }
 
-// unwrapTypeScriptExpression is the Go form of `unwrapTypeScriptExpression(node)`;
+// UnwrapTypeScriptExpression is the Go form of `unwrapTypeScriptExpression(node)`;
 // it also skips parentheses, which ESTree does not have.
-func unwrapTypeScriptExpression(node *ast.Node) *ast.Node {
+func UnwrapTypeScriptExpression(node *ast.Node) *ast.Node {
 	unwrapped := Unparen(node)
 	for unwrapped != nil && isTypeScriptExpressionWrapper(unwrapped) {
 		unwrapped = Unparen(unwrapped.Expression())
 	}
 	return unwrapped
+}
+
+// IsMemberExpressionOf is the Go form of
+// `isMemberExpression(node, objectValue, ...propertyValue)`: an ESTree
+// MemberExpression (not one wrapped in a ChainExpression) whose object and
+// property are identifiers with these names. As in TS, `computed` is not checked.
+// (sonar.IsMemberExpression is the ESTree type test.)
+func IsMemberExpressionOf(node *ast.Node, objectValue string, propertyValue ...string) bool {
+	return IsMemberExpression(node) && !HasChainExpressionParent(node) &&
+		IsIdentifier(MemberObject(node), objectValue) &&
+		IsIdentifier(MemberProperty(node), propertyValue...)
+}
+
+// IsStaticMethodCall is the Go form of
+// `isStaticMethodCall(node, objectName, methodName)`: `objectName.methodName(...)`
+// with a non-computed member callee. False for a ChainExpression callee such as
+// `(a?.b)(x)`.
+func IsStaticMethodCall(node *ast.Node, objectName string, methodName string) bool {
+	if !isCallLike(node) {
+		return false
+	}
+	callee := Callee(node)
+	return IsMemberExpression(callee) && !HasChainExpressionParent(callee) &&
+		!IsComputedMember(callee) &&
+		IsIdentifier(MemberObject(callee), objectName) &&
+		IsIdentifier(MemberProperty(callee), methodName)
 }
 
 func isCallLike(node *ast.Node) bool {

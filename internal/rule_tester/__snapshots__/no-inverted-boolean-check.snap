@@ -1,0 +1,96 @@
+
+[TestNoInvertedBooleanCheck/invalid-0 - 1]
+Diagnostic 1: useOppositeOperator (1:5 - 1:13)
+Message: Use the opposite operator (!=) instead.
+   1 | if (!(x == 1)) {}
+     |     ~~~~~~~~~
+  Suggestion 1: [suggestOperationInversion] Invert inner operation (apply if NaN is not expected)
+---
+
+[TestNoInvertedBooleanCheck/invalid-1 - 1]
+Diagnostic 1: useOppositeOperator (1:5 - 1:13)
+Message: Use the opposite operator (==) instead.
+   1 | if (!(x != 1)) {}
+     |     ~~~~~~~~~
+  Suggestion 1: [suggestOperationInversion] Invert inner operation (apply if NaN is not expected)
+---
+
+[TestNoInvertedBooleanCheck/invalid-2 - 1]
+Diagnostic 1: useOppositeOperator (1:5 - 1:14)
+Message: Use the opposite operator (!==) instead.
+   1 | if (!(x === 1)) {}
+     |     ~~~~~~~~~~
+  Suggestion 1: [suggestOperationInversion] Invert inner operation (apply if NaN is not expected)
+---
+
+[TestNoInvertedBooleanCheck/invalid-3 - 1]
+Diagnostic 1: useOppositeOperator (1:5 - 1:14)
+Message: Use the opposite operator (===) instead.
+   1 | if (!(x !== 1)) {}
+     |     ~~~~~~~~~~
+  Suggestion 1: [suggestOperationInversion] Invert inner operation (apply if NaN is not expected)
+---
+
+[TestNoInvertedBooleanCheck/invalid-4 - 1]
+Diagnostic 1: useOppositeOperator (1:5 - 1:12)
+Message: Use the opposite operator (<=) instead.
+   1 | if (!(x > 1)) {}
+     |     ~~~~~~~~
+  Suggestion 1: [suggestOperationInversion] Invert inner operation (apply if NaN is not expected)
+---
+
+[TestNoInvertedBooleanCheck/invalid-5 - 1]
+Diagnostic 1: useOppositeOperator (1:5 - 1:12)
+Message: Use the opposite operator (>=) instead.
+   1 | if (!(x < 1)) {}
+     |     ~~~~~~~~
+  Suggestion 1: [suggestOperationInversion] Invert inner operation (apply if NaN is not expected)
+---
+
+[TestNoInvertedBooleanCheck/invalid-6 - 1]
+Diagnostic 1: useOppositeOperator (1:5 - 1:13)
+Message: Use the opposite operator (<) instead.
+   1 | if (!(x >= 1)) {}
+     |     ~~~~~~~~~
+  Suggestion 1: [suggestOperationInversion] Invert inner operation (apply if NaN is not expected)
+---
+
+[TestNoInvertedBooleanCheck/invalid-7 - 1]
+Diagnostic 1: useOppositeOperator (1:5 - 1:13)
+Message: Use the opposite operator (>) instead.
+   1 | if (!(x <= 1)) {}
+     |     ~~~~~~~~~
+  Suggestion 1: [suggestOperationInversion] Invert inner operation (apply if NaN is not expected)
+---
+
+[TestNoInvertedBooleanCheck/invalid-8 - 1]
+Diagnostic 1: useOppositeOperator (1:1 - 1:9)
+Message: Use the opposite operator (==) instead.
+   1 | !(x != 1) ? 1 : 2
+     | ~~~~~~~~~
+  Suggestion 1: [suggestOperationInversion] Invert inner operation (apply if NaN is not expected)
+---
+
+[TestNoInvertedBooleanCheck/invalid-9 - 1]
+Diagnostic 1: useOppositeOperator (1:5 - 1:14)
+Message: Use the opposite operator (!==) instead.
+   1 | foo(!(x === 1))
+     |     ~~~~~~~~~~
+  Suggestion 1: [suggestOperationInversion] Invert inner operation (apply if NaN is not expected)
+---
+
+[TestNoInvertedBooleanCheck/invalid-10 - 1]
+Diagnostic 1: useOppositeOperator (1:11 - 1:19)
+Message: Use the opposite operator (>) instead.
+   1 | let foo = !(x <= 4)
+     |           ~~~~~~~~~
+  Suggestion 1: [suggestOperationInversion] Invert inner operation (apply if NaN is not expected)
+---
+
+[TestNoInvertedBooleanCheck/invalid-11 - 1]
+Diagnostic 1: useOppositeOperator (1:12 - 1:19)
+Message: Use the opposite operator (>=) instead.
+   1 | let foo = !!(a < b)
+     |            ~~~~~~~~
+  Suggestion 1: [suggestOperationInversion] Invert inner operation (apply if NaN is not expected)
+---

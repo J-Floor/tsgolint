@@ -1,0 +1,241 @@
+
+[TestArrayCallbackWithoutReturn/invalid-0 - 1]
+Diagnostic 1: message (3:15 - 3:22)
+Message: Add a "return" statement to this callback.
+   2 |       const arr = [];
+   3 |       arr.map(function(x) { x*2 })
+     |               ~~~~~~~~
+---
+
+[TestArrayCallbackWithoutReturn/invalid-1 - 1]
+Diagnostic 1: message (3:21 - 3:28)
+Message: Add a "return" statement to this callback.
+   2 |       const myArray = [];
+   3 |       myArray.every(function(){}); // Noncompliant
+     |                     ~~~~~~~~
+   4 |       myArray.filter(function(){}); // Noncompliant
+
+Diagnostic 2: message (4:22 - 4:29)
+Message: Add a "return" statement to this callback.
+   3 |       myArray.every(function(){}); // Noncompliant
+   4 |       myArray.filter(function(){}); // Noncompliant
+     |                      ~~~~~~~~
+   5 |       myArray.find(function(){}); // Noncompliant
+
+Diagnostic 3: message (5:20 - 5:27)
+Message: Add a "return" statement to this callback.
+   4 |       myArray.filter(function(){}); // Noncompliant
+   5 |       myArray.find(function(){}); // Noncompliant
+     |                    ~~~~~~~~
+   6 |       myArray.findIndex(function(){}); // Noncompliant
+
+Diagnostic 4: message (6:25 - 6:32)
+Message: Add a "return" statement to this callback.
+   5 |       myArray.find(function(){}); // Noncompliant
+   6 |       myArray.findIndex(function(){}); // Noncompliant
+     |                         ~~~~~~~~
+   7 |       myArray.map(function(){}); // Noncompliant
+
+Diagnostic 5: message (7:19 - 7:26)
+Message: Add a "return" statement to this callback.
+   6 |       myArray.findIndex(function(){}); // Noncompliant
+   7 |       myArray.map(function(){}); // Noncompliant
+     |                   ~~~~~~~~
+   8 |       myArray.reduce(function(){}); // Noncompliant
+
+Diagnostic 6: message (8:22 - 8:29)
+Message: Add a "return" statement to this callback.
+   7 |       myArray.map(function(){}); // Noncompliant
+   8 |       myArray.reduce(function(){}); // Noncompliant
+     |                      ~~~~~~~~
+   9 |       myArray.reduceRight(function(){}); // Noncompliant
+
+Diagnostic 7: message (9:27 - 9:34)
+Message: Add a "return" statement to this callback.
+   8 |       myArray.reduce(function(){}); // Noncompliant
+   9 |       myArray.reduceRight(function(){}); // Noncompliant
+     |                           ~~~~~~~~
+  10 |       myArray.some(function(){}); // Noncompliant
+
+Diagnostic 8: message (10:20 - 10:27)
+Message: Add a "return" statement to this callback.
+   9 |       myArray.reduceRight(function(){}); // Noncompliant
+  10 |       myArray.some(function(){}); // Noncompliant
+     |                    ~~~~~~~~
+  11 |       myArray.sort(function(){}); // Noncompliant
+
+Diagnostic 9: message (11:20 - 11:27)
+Message: Add a "return" statement to this callback.
+  10 |       myArray.some(function(){}); // Noncompliant
+  11 |       myArray.sort(function(){}); // Noncompliant
+     |                    ~~~~~~~~
+  12 |       
+---
+
+[TestArrayCallbackWithoutReturn/invalid-2 - 1]
+Diagnostic 1: message (4:15 - 4:20)
+Message: Add a "return" statement to this callback.
+   3 |       const mapper = function () {};
+   4 |       arr.map(mapper)
+     |               ~~~~~~
+---
+
+[TestArrayCallbackWithoutReturn/invalid-3 - 1]
+Diagnostic 1: message (10:19 - 10:33)
+Message: Add a "return" statement to this callback.
+   9 |       myArray.map(obj.goodCallback);
+  10 |       myArray.map(obj.badCallback);
+     |                   ~~~~~~~~~~~~~~~
+---
+
+[TestArrayCallbackWithoutReturn/invalid-4 - 1]
+Diagnostic 1: message (10:19 - 10:36)
+Message: Add a "return" statement to this callback.
+   9 | 
+  10 |       myArray.map(callbackProvider());
+     |                   ~~~~~~~~~~~~~~~~~~
+---
+
+[TestArrayCallbackWithoutReturn/invalid-5 - 1]
+Diagnostic 1: message (2:24 - 2:25)
+Message: Add a "return" statement to this callback.
+   1 | 
+   2 |       Array.from(a, () => {}); // Noncompliant
+     |                        ~~
+---
+
+[TestArrayCallbackWithoutReturn/invalid-6 - 1]
+Diagnostic 1: message (3:26 - 3:27)
+Message: Add a "return" statement to this callback.
+   2 |       var myArray = [1, 2];
+   3 |       myArray.findLast(x => {}); // Noncompliant
+     |                          ~~
+---
+
+[TestArrayCallbackWithoutReturn/invalid-7 - 1]
+Diagnostic 1: message (3:31 - 3:32)
+Message: Add a "return" statement to this callback.
+   2 |       var myArray = [1, 2];
+   3 |       myArray.findLastIndex(x => {}); // Noncompliant
+     |                               ~~
+---
+
+[TestArrayCallbackWithoutReturn/invalid-8 - 1]
+Diagnostic 1: message (3:26 - 3:27)
+Message: Add a "return" statement to this callback.
+   2 |       var myArray = [1, 2];
+   3 |       myArray.toSorted(x => {}); // Noncompliant
+     |                          ~~
+---
+
+[TestArrayCallbackWithoutReturn/invalid-9 - 1]
+Diagnostic 1: message (3:25 - 3:26)
+Message: Add a "return" statement to this callback.
+   2 |       var myArray = [1, 2];
+   3 |       myArray.flatMap(x => {}); // Noncompliant
+     |                         ~~
+---
+
+[TestArrayCallbackWithoutReturn/invalid-10 - 1]
+Diagnostic 1: message (3:23 - 3:24)
+Message: Add a "return" statement to this callback.
+   2 |       var myArray = new Int8Array([1, 2]);
+   3 |       myArray.every(x => {}); // Noncompliant
+     |                       ~~
+---
+
+[TestArrayCallbackWithoutReturn/invalid-11 - 1]
+Diagnostic 1: message (3:23 - 3:24)
+Message: Add a "return" statement to this callback.
+   2 |       var myArray = new Uint8Array([1, 2]);
+   3 |       myArray.every(x => {}); // Noncompliant
+     |                       ~~
+---
+
+[TestArrayCallbackWithoutReturn/invalid-12 - 1]
+Diagnostic 1: message (3:23 - 3:24)
+Message: Add a "return" statement to this callback.
+   2 |       var myArray = new Uint8ClampedArray([1, 2]);
+   3 |       myArray.every(x => {}); // Noncompliant
+     |                       ~~
+---
+
+[TestArrayCallbackWithoutReturn/invalid-13 - 1]
+Diagnostic 1: message (3:23 - 3:24)
+Message: Add a "return" statement to this callback.
+   2 |       var myArray = new Int16Array([1, 2]);
+   3 |       myArray.every(x => {}); // Noncompliant
+     |                       ~~
+---
+
+[TestArrayCallbackWithoutReturn/invalid-14 - 1]
+Diagnostic 1: message (3:23 - 3:24)
+Message: Add a "return" statement to this callback.
+   2 |       var myArray = new Uint16Array([1, 2]);
+   3 |       myArray.every(x => {}); // Noncompliant
+     |                       ~~
+---
+
+[TestArrayCallbackWithoutReturn/invalid-15 - 1]
+Diagnostic 1: message (3:23 - 3:24)
+Message: Add a "return" statement to this callback.
+   2 |       var myArray = new Int32Array([1, 2]);
+   3 |       myArray.every(x => {}); // Noncompliant
+     |                       ~~
+---
+
+[TestArrayCallbackWithoutReturn/invalid-16 - 1]
+Diagnostic 1: message (3:23 - 3:24)
+Message: Add a "return" statement to this callback.
+   2 |       var myArray = new Uint32Array([1, 2]);
+   3 |       myArray.every(x => {}); // Noncompliant
+     |                       ~~
+---
+
+[TestArrayCallbackWithoutReturn/invalid-17 - 1]
+Diagnostic 1: message (3:23 - 3:24)
+Message: Add a "return" statement to this callback.
+   2 |       var myArray = new Float32Array([1, 2]);
+   3 |       myArray.every(x => {}); // Noncompliant
+     |                       ~~
+---
+
+[TestArrayCallbackWithoutReturn/invalid-18 - 1]
+Diagnostic 1: message (3:23 - 3:24)
+Message: Add a "return" statement to this callback.
+   2 |       var myArray = new Float64Array([1, 2]);
+   3 |       myArray.every(x => {}); // Noncompliant
+     |                       ~~
+---
+
+[TestArrayCallbackWithoutReturn/invalid-19 - 1]
+Diagnostic 1: message (3:23 - 3:24)
+Message: Add a "return" statement to this callback.
+   2 |       var myArray = new BigInt64Array([1n, 2n]);
+   3 |       myArray.every(x => {}); // Noncompliant
+     |                       ~~
+---
+
+[TestArrayCallbackWithoutReturn/invalid-20 - 1]
+Diagnostic 1: message (3:23 - 3:24)
+Message: Add a "return" statement to this callback.
+   2 |       var myArray = new BigUint64Array([1n, 2n]);
+   3 |       myArray.every(x => {}); // Noncompliant
+     |                       ~~
+---
+
+[TestArrayCallbackWithoutReturn/invalid-21 - 1]
+Diagnostic 1: message (3:26 - 3:27)
+Message: Add a "return" statement to this callback.
+   2 |       var myArray = [1, 2];
+   3 |       myArray["every"](x => {}); // Noncompliant
+     |                          ~~
+---
+
+[TestArrayCallbackWithoutReturn/invalid-22 - 1]
+Diagnostic 1: message (3:17 - 3:18)
+Message: Add a "return" statement to this callback.
+   2 |       let arr = [];
+   3 |       arr.map(x => { x + 1;})
+     |                 ~~
+---

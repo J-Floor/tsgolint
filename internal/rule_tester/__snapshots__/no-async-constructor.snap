@@ -1,0 +1,342 @@
+
+[TestNoAsyncConstructor/invalid-0 - 1]
+Diagnostic 1: noAsyncConstructor (3:5 - 3:35)
+Message: Refactor this asynchronous operation outside of the constructor.
+   2 |   constructor() {
+   3 |     this.tail = Promise?.resolve();
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |     this.tail = Promise.resolve?.();
+
+Diagnostic 2: noAsyncConstructor (4:5 - 4:36)
+Message: Refactor this asynchronous operation outside of the constructor.
+   3 |     this.tail = Promise?.resolve();
+   4 |     this.tail = Promise.resolve?.();
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     this.tail = Promise?.resolve()!;
+
+Diagnostic 3: noAsyncConstructor (5:5 - 5:36)
+Message: Refactor this asynchronous operation outside of the constructor.
+   4 |     this.tail = Promise.resolve?.();
+   5 |     this.tail = Promise?.resolve()!;
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |   }
+---
+
+[TestNoAsyncConstructor/invalid-1 - 1]
+Diagnostic 1: noAsyncConstructor (25:5 - 25:58)
+Message: Refactor this asynchronous operation outside of the constructor.
+  24 |     console.log('correct');
+  25 |     Promise.resolve().then(() => this.data = fetchData()); //Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  26 |   }
+
+Diagnostic 2: noAsyncConstructor (54:5 - 54:43)
+Message: Refactor this asynchronous operation outside of the constructor.
+  53 |   constructor(thenable: PromiseLike<void>) {
+  54 |     this.tail = Promise.resolve(undefined); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  55 |     this.tail = Promise.resolve(undefined) as Promise<void>; // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 3: noAsyncConstructor (55:5 - 55:60)
+Message: Refactor this asynchronous operation outside of the constructor.
+  54 |     this.tail = Promise.resolve(undefined); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  55 |     this.tail = Promise.resolve(undefined) as Promise<void>; // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  56 |     this['tail'] = Promise.resolve(undefined); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 4: noAsyncConstructor (56:5 - 56:46)
+Message: Refactor this asynchronous operation outside of the constructor.
+  55 |     this.tail = Promise.resolve(undefined) as Promise<void>; // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  56 |     this['tail'] = Promise.resolve(undefined); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  57 |     this.tail = Promise.resolve(null); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 5: noAsyncConstructor (57:5 - 57:38)
+Message: Refactor this asynchronous operation outside of the constructor.
+  56 |     this['tail'] = Promise.resolve(undefined); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  57 |     this.tail = Promise.resolve(null); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  58 |     this.tail = Promise.resolve(1); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 6: noAsyncConstructor (58:5 - 58:35)
+Message: Refactor this asynchronous operation outside of the constructor.
+  57 |     this.tail = Promise.resolve(null); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  58 |     this.tail = Promise.resolve(1); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  59 |     this.tail = Promise.resolve(thenable); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 7: noAsyncConstructor (59:5 - 59:42)
+Message: Refactor this asynchronous operation outside of the constructor.
+  58 |     this.tail = Promise.resolve(1); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  59 |     this.tail = Promise.resolve(thenable); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  60 |     this.tail = Promise.resolve(Promise.resolve()); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 8: noAsyncConstructor (60:5 - 60:51)
+Message: Refactor this asynchronous operation outside of the constructor.
+  59 |     this.tail = Promise.resolve(thenable); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  60 |     this.tail = Promise.resolve(Promise.resolve()); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  61 |     this.tail = Promise.resolve(...[]); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 9: noAsyncConstructor (61:5 - 61:39)
+Message: Refactor this asynchronous operation outside of the constructor.
+  60 |     this.tail = Promise.resolve(Promise.resolve()); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  61 |     this.tail = Promise.resolve(...[]); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  62 |   }
+
+Diagnostic 10: noAsyncConstructor (67:5 - 67:70)
+Message: Refactor this asynchronous operation outside of the constructor.
+  66 |   constructor() {
+  67 |     this.tail = Promise.resolve().then(() => this.data = fetchData()); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  68 |     this.tail = Promise.resolve().catch(() => {}); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 11: noAsyncConstructor (68:5 - 68:50)
+Message: Refactor this asynchronous operation outside of the constructor.
+  67 |     this.tail = Promise.resolve().then(() => this.data = fetchData()); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  68 |     this.tail = Promise.resolve().catch(() => {}); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  69 |     this.tail = Promise.resolve().finally(() => {}); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 12: noAsyncConstructor (69:5 - 69:52)
+Message: Refactor this asynchronous operation outside of the constructor.
+  68 |     this.tail = Promise.resolve().catch(() => {}); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  69 |     this.tail = Promise.resolve().finally(() => {}); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  70 |     this.tail = Promise.resolve().then(() => {}) satisfies Promise<void>; // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 13: noAsyncConstructor (70:5 - 70:73)
+Message: Refactor this asynchronous operation outside of the constructor.
+  69 |     this.tail = Promise.resolve().finally(() => {}); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  70 |     this.tail = Promise.resolve().then(() => {}) satisfies Promise<void>; // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  71 |     this.tail = Promise.reject(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 14: noAsyncConstructor (71:5 - 71:33)
+Message: Refactor this asynchronous operation outside of the constructor.
+  70 |     this.tail = Promise.resolve().then(() => {}) satisfies Promise<void>; // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  71 |     this.tail = Promise.reject(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  72 |     this.tail = Promise.all([]); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 15: noAsyncConstructor (72:5 - 72:32)
+Message: Refactor this asynchronous operation outside of the constructor.
+  71 |     this.tail = Promise.reject(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  72 |     this.tail = Promise.all([]); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  73 |     this.tail = Promise.race([]); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 16: noAsyncConstructor (73:5 - 73:33)
+Message: Refactor this asynchronous operation outside of the constructor.
+  72 |     this.tail = Promise.all([]); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  73 |     this.tail = Promise.race([]); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  74 |     this.tail = fetchData(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 17: noAsyncConstructor (74:5 - 74:28)
+Message: Refactor this asynchronous operation outside of the constructor.
+  73 |     this.tail = Promise.race([]); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  74 |     this.tail = fetchData(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~
+  75 |     this.tail = new Promise<void>(resolve => queueMicrotask(resolve)).then(() => {}); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 18: noAsyncConstructor (75:5 - 75:85)
+Message: Refactor this asynchronous operation outside of the constructor.
+  74 |     this.tail = fetchData(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  75 |     this.tail = new Promise<void>(resolve => queueMicrotask(resolve)).then(() => {}); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  76 |   }
+
+Diagnostic 19: noAsyncConstructor (81:5 - 81:34)
+Message: Refactor this asynchronous operation outside of the constructor.
+  80 |   constructor(Promise: PromiseConstructor) {
+  81 |     this.tail = Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  82 |     this['tail'] = Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 20: noAsyncConstructor (82:5 - 82:37)
+Message: Refactor this asynchronous operation outside of the constructor.
+  81 |     this.tail = Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  82 |     this['tail'] = Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  83 |   }
+
+Diagnostic 21: noAsyncConstructor (89:5 - 89:34)
+Message: Refactor this asynchronous operation outside of the constructor.
+  88 |     const Promise = { resolve: async () => {} };
+  89 |     this.tail = Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  90 |     this.tail = Promise.resolve()!; // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 22: noAsyncConstructor (90:5 - 90:35)
+Message: Refactor this asynchronous operation outside of the constructor.
+  89 |     this.tail = Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  90 |     this.tail = Promise.resolve()!; // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  91 |   }
+
+Diagnostic 23: noAsyncConstructor (99:5 - 99:34)
+Message: Refactor this asynchronous operation outside of the constructor.
+   98 |     const Promise: { resolve(): Promise<void> } = getCustomPromise();
+   99 |     this.tail = Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  100 |   }
+
+Diagnostic 24: noAsyncConstructor (106:5 - 106:28)
+Message: Refactor this asynchronous operation outside of the constructor.
+  105 |     const P = Promise;
+  106 |     this.tail = P.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~
+  107 |   }
+
+Diagnostic 25: noAsyncConstructor (114:5 - 114:37)
+Message: Refactor this asynchronous operation outside of the constructor.
+  113 |   constructor(other: { tail: Promise<void> }) {
+  114 |     this.tail = Promise['resolve'](); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  115 |     this['tail'] = Promise.resolve();
+
+Diagnostic 26: noAsyncConstructor (116:5 - 116:35)
+Message: Refactor this asynchronous operation outside of the constructor.
+  115 |     this['tail'] = Promise.resolve();
+  116 |     other.tail = Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  117 |     other['tail'] = Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 27: noAsyncConstructor (117:5 - 117:38)
+Message: Refactor this asynchronous operation outside of the constructor.
+  116 |     other.tail = Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  117 |     other['tail'] = Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  118 |     this.tail ||= Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 28: noAsyncConstructor (118:5 - 118:36)
+Message: Refactor this asynchronous operation outside of the constructor.
+  117 |     other['tail'] = Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  118 |     this.tail ||= Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  119 |     this['tail'] ||= Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 29: noAsyncConstructor (119:5 - 119:39)
+Message: Refactor this asynchronous operation outside of the constructor.
+  118 |     this.tail ||= Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  119 |     this['tail'] ||= Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  120 |     Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 30: noAsyncConstructor (120:5 - 120:22)
+Message: Refactor this asynchronous operation outside of the constructor.
+  119 |     this['tail'] ||= Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  120 |     Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+      |     ~~~~~~~~~~~~~~~~~~
+  121 |     this.tail = wrap(Promise.resolve()); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 31: noAsyncConstructor (121:5 - 121:40)
+Message: Refactor this asynchronous operation outside of the constructor.
+  120 |     Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  121 |     this.tail = wrap(Promise.resolve()); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  122 |     this.tail = <Promise<void>><unknown>wrap(Promise.resolve()); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 32: noAsyncConstructor (122:5 - 122:64)
+Message: Refactor this asynchronous operation outside of the constructor.
+  121 |     this.tail = wrap(Promise.resolve()); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  122 |     this.tail = <Promise<void>><unknown>wrap(Promise.resolve()); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  123 |     this.tail = (fetchData(), Promise.resolve()) as Promise<void>; // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 33: noAsyncConstructor (123:5 - 123:66)
+Message: Refactor this asynchronous operation outside of the constructor.
+  122 |     this.tail = <Promise<void>><unknown>wrap(Promise.resolve()); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  123 |     this.tail = (fetchData(), Promise.resolve()) as Promise<void>; // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  124 |     this.tail = Promise.resolve(), fetchData(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 34: noAsyncConstructor (124:5 - 124:47)
+Message: Refactor this asynchronous operation outside of the constructor.
+  123 |     this.tail = (fetchData(), Promise.resolve()) as Promise<void>; // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  124 |     this.tail = Promise.resolve(), fetchData(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  125 |     fetchData(), this.tail = Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 35: noAsyncConstructor (125:5 - 125:47)
+Message: Refactor this asynchronous operation outside of the constructor.
+  124 |     this.tail = Promise.resolve(), fetchData(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  125 |     fetchData(), this.tail = Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  126 |     return Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 36: noAsyncConstructor (126:5 - 126:29)
+Message: Refactor this asynchronous operation outside of the constructor.
+  125 |     fetchData(), this.tail = Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  126 |     return Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~
+  127 |   }
+
+Diagnostic 37: noAsyncConstructor (140:5 - 140:50)
+Message: Refactor this asynchronous operation outside of the constructor.
+  139 |   constructor() {
+  140 |     this.#tail = Promise.resolve().then(() => {}); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  141 |   }
+
+Diagnostic 38: noAsyncConstructor (148:5 - 148:35)
+Message: Refactor this asynchronous operation outside of the constructor.
+  147 |   constructor(name: string) {
+  148 |     this[name] = Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  149 |     this[getName()] = Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 39: noAsyncConstructor (149:5 - 149:40)
+Message: Refactor this asynchronous operation outside of the constructor.
+  148 |     this[name] = Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  149 |     this[getName()] = Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  150 |     this[`tail${name}`] = Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 40: noAsyncConstructor (150:5 - 150:44)
+Message: Refactor this asynchronous operation outside of the constructor.
+  149 |     this[getName()] = Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  150 |     this[`tail${name}`] = Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  151 |   }
+---
+
+[TestNoAsyncConstructor/invalid-2 - 1]
+Diagnostic 1: noAsyncConstructor (19:5 - 19:66)
+Message: Refactor this asynchronous operation outside of the constructor.
+  18 |   constructor() {
+  19 |     this.tail = Promise.resolve().then(() => this.data = 'ready'); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  20 |     this['tail'] = Promise.resolve(undefined); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 2: noAsyncConstructor (20:5 - 20:46)
+Message: Refactor this asynchronous operation outside of the constructor.
+  19 |     this.tail = Promise.resolve().then(() => this.data = 'ready'); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  20 |     this['tail'] = Promise.resolve(undefined); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  21 |     this.#tail = Promise.resolve().then(() => {}); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 3: noAsyncConstructor (21:5 - 21:50)
+Message: Refactor this asynchronous operation outside of the constructor.
+  20 |     this['tail'] = Promise.resolve(undefined); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  21 |     this.#tail = Promise.resolve().then(() => {}); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  22 |   }
+
+Diagnostic 4: noAsyncConstructor (29:5 - 29:34)
+Message: Refactor this asynchronous operation outside of the constructor.
+  28 |     const Promise = { resolve: async () => {} };
+  29 |     this.tail = Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  30 |     this.#tail = Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+
+Diagnostic 5: noAsyncConstructor (30:5 - 30:35)
+Message: Refactor this asynchronous operation outside of the constructor.
+  29 |     this.tail = Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+  30 |     this.#tail = Promise.resolve(); // Noncompliant {{Refactor this asynchronous operation outside of the constructor.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  31 |   }
+---

@@ -1,0 +1,28 @@
+
+[TestIndexOfCompareToPositiveNumber/invalid-0 - 1]
+Diagnostic 1: considerIncludes (1:1 - 1:21)
+Message: This check ignores index 0; consider using 'includes' method to make this check safe and explicit.
+   1 | [].indexOf("str") > 0;
+     | ~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestIndexOfCompareToPositiveNumber/invalid-1 - 1]
+Diagnostic 1: considerIncludes (1:1 - 1:17)
+Message: This check ignores index 0; consider using 'includes' method to make this check safe and explicit.
+   1 | [].indexOf(a) > 0;
+     | ~~~~~~~~~~~~~~~~~
+---
+
+[TestIndexOfCompareToPositiveNumber/invalid-2 - 1]
+Diagnostic 1: considerIncludes (1:1 - 1:28)
+Message: This check ignores index 0; consider using 'includes' method to make this check safe and explicit.
+   1 | (new Array()).indexOf(a) > 0;
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestIndexOfCompareToPositiveNumber/invalid-3 - 1]
+Diagnostic 1: considerIncludes (1:19 - 1:43)
+Message: This check ignores index 0; consider using 'includes' method to make this check safe and explicit.
+   1 | const xs = ["a"]; (xs.indexOf("a")) > (0x0);
+     |                   ~~~~~~~~~~~~~~~~~~~~~~~~~
+---

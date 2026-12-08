@@ -1,0 +1,58 @@
+
+[TestPublicStaticReadonly/invalid-0 - 1]
+Diagnostic 1: message (2:19 - 2:19)
+Message: Make this public static property readonly.
+   1 | class C {
+   2 |     public static a = 1; // Noncompliant [[qf1]] {{Make this public static property readonly.}}
+     |                   ~
+   3 | //                ^
+  Suggestion 1: [fix] Add "readonly" keyword
+
+Diagnostic 2: message (7:12 - 7:12)
+Message: Make this public static property readonly.
+   6 | 
+   7 |     static b = 1; // Noncompliant [[qf2]] {{Make this public static property readonly.}}
+     |            ~
+   8 | //         ^
+  Suggestion 1: [fix] Add "readonly" keyword
+---
+
+[TestPublicStaticReadonly/invalid-1 - 1]
+Diagnostic 1: message (2:11 - 2:11)
+Message: Make this public static property readonly.
+   1 | class C {
+   2 |   static [k] = 1;
+     |           ~
+   3 | }
+  Suggestion 1: [fix] Add "readonly" keyword
+---
+
+[TestPublicStaticReadonly/invalid-2 - 1]
+Diagnostic 1: message (2:10 - 2:11)
+Message: Make this public static property readonly.
+   1 | class C {
+   2 |   static #x = 1;
+     |          ~~
+   3 | }
+  Suggestion 1: [fix] Add "readonly" keyword
+---
+
+[TestPublicStaticReadonly/invalid-3 - 1]
+Diagnostic 1: message (2:17 - 2:17)
+Message: Make this public static property readonly.
+   1 | class C {
+   2 |   @dec() static a = 1;
+     |                 ~
+   3 | }
+  Suggestion 1: [fix] Add "readonly" keyword
+---
+
+[TestPublicStaticReadonly/invalid-4 - 1]
+Diagnostic 1: message (2:18 - 2:18)
+Message: Make this public static property readonly.
+   1 | class C {
+   2 |   declare static a: number;
+     |                  ~
+   3 | }
+  Suggestion 1: [fix] Add "readonly" keyword
+---

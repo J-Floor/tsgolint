@@ -306,6 +306,9 @@ The ported helpers use no regular expression, so no rewrite was needed here. Rul
 | `func IsTypeOnlyImport(node *ast.Node) bool` | `isTypeOnlyImport` (ImportDeclaration or ImportEqualsDeclaration) |
 | `func IsIfStatement(node *ast.Node) bool` | `isIfStatement` |
 | `func IsMemberWithProperty(node *ast.Node, values ...string) bool` | `isMemberWithProperty` |
+| `func IsMemberExpressionOf(node *ast.Node, objectValue string, propertyValue ...string) bool` | `isMemberExpression(node, obj, ...props)`; false for a member wrapped in a `ChainExpression` (`sonar.IsMemberExpression` is the ESTree type test) |
+| `func UnwrapTypeScriptExpression(node *ast.Node) *ast.Node` | `unwrapTypeScriptExpression`; also skips parentheses |
+| `func IsStaticMethodCall(node *ast.Node, objectName string, methodName string) bool` | `isStaticMethodCall`; false for a `ChainExpression` callee such as `(a?.b)(x)` |
 | `func IsBinaryPlus(node *ast.Node) bool` | `isBinaryPlus` |
 | `func IsArrayExpression(node *ast.Node) bool` | `isArrayExpression` |
 | `func IsMethodInvocation(callExpression *ast.Node, objectIdentifierName string, methodName string, minArgs int) bool` | `isMethodInvocation`; false for a `ChainExpression` callee such as `(a?.b)(x)` |
@@ -358,6 +361,8 @@ The ported helpers use no regular expression, so no rewrite was needed here. Rul
 | `func GetSignatureFromCallee(ctx rule.RuleContext, node *ast.Node) *checker.Signature` | `getSignatureFromCallee` (call-like node only; may be nil) |
 | `func GetTypeAsString(ctx rule.RuleContext, node *ast.Node) string` | `getTypeAsString` |
 | `func IsArray(ctx rule.RuleContext, node *ast.Node) bool` | `isArray` |
+| `func IsTypedArray(ctx rule.RuleContext, node *ast.Node) bool` | `isTypedArray` |
+| `func IsThenable(ctx rule.RuleContext, node *ast.Node) bool` | `isThenable` |
 | `func IsString(ctx rule.RuleContext, node *ast.Node) bool` | `isString` |
 | `func IsNumber(ctx rule.RuleContext, node *ast.Node) bool` | `isNumber` |
 | `func IsThenableOrThenableUnion(ctx rule.RuleContext, node *ast.Node) bool` | `isThenableOrThenableUnion` |
@@ -415,13 +420,13 @@ The ported helpers use no regular expression, so no rewrite was needed here. Rul
 - **ast.ts:**
   - Types: `Node`, `LoopLike`, `StringLiteral`; the constant `functionLike` (internal only, as the ancestor boundary).
   - Function-kind predicates: `isFunctionExpression`, `isFunctionDeclaration`, `isArrowFunctionExpression`, `isCallResult`, `isTypeOnlyImportDeclaration`, `getProgramStatements`, `isThrowStatement`.
-  - Member and call helpers: `isMemberExpression(node, obj, ...props)` (note: `sonar.IsMemberExpression` is the ESTree type test, not this), `isLogicalExpression(node)` (`sonar.IsLogicalExpression` is equivalent), `isTypeScriptExpressionWrapper`, `unwrapTypeScriptExpression` (internal), `isInOptionalChain`, `isRequireModule`, `isStaticMethodCall`, `isFunctionCall`, `isModuleExports`.
+  - Member and call helpers: `isLogicalExpression(node)` (`sonar.IsLogicalExpression` is equivalent), `isTypeScriptExpressionWrapper`, `isInOptionalChain`, `isRequireModule`, `isFunctionCall`, `isModuleExports`.
   - Literal and value helpers: `isLoopLike`, `isOnEnclosingTemplateDelimiterLine`, `isNullLiteral`, `isFalseLiteral`, `isUndefined`, `isElementWrite`, `isReferenceTo`.
   - Resolution helpers: `resolveSingleWriteExpression`, `collectReferences`, `flattenArgs`, `getPropertyWithValue`, `getProperty`, `resolveLocalHelper`, `getReturnedExpression`, `checkSensitiveCall`.
   - Other: `hasStringFirstArgument`, `isBooleanLiteral`, `isNumberLiteral`, `cookTemplateLiteral`, `getStaticExpressionValue`, `isThisExpression`, `isProperty`, `isUnresolved`, `hasTypePredicateReturn`.
 - **ancestor.ts:** `findFirstMatchingAncestor`, `localAncestorsChain` / `ancestorsChain` (internal only), `getNodeParent` (use `sonar.ESTreeParent`).
 - **type.ts:**
-  - `UTILITY_TYPES`, `isTypedArray`, `isFunction`, `isUnion`, `isUndefinedOrNull`, `isThenable`, `isContextualTypeThenable`.
+  - `UTILITY_TYPES`, `isFunction`, `isUnion`, `isUndefinedOrNull`, `isContextualTypeThenable`.
   - `isThenableOrVoidUnion`, `isThenableOrGuardUnion`, `areMutuallyAssignableTypes`, `areSameTypeDeclarations`, `isGenericType`, `getSymbolAtLocation`.
   - `isArrayLikeType`, `isStringArray`, `isNumberArray`, `isBigIntArray`, `isBooleanArray`, `isTypeAlias`.
   - `isNullOrUndefinedType`, `isObjectType`, `typeHasMethod`, `isIterable`, `getFunctionParameterCount`.

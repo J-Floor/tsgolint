@@ -113,7 +113,7 @@ func collectVariableImports(variable *Variable, imports map[string]struct{}) {
 }
 
 func getRequireModuleName(node *ast.Node) (string, bool) {
-	requireCall := getRequireCall(unwrapTypeScriptExpression(node))
+	requireCall := getRequireCall(UnwrapTypeScriptExpression(node))
 	if requireCall == nil {
 		return "", false
 	}
@@ -366,7 +366,7 @@ func checkFqnFromRequire(ctx rule.RuleContext, variable *Variable, definition *D
 				}
 			}
 		}
-		nodeToCheck := reduceTo(ast.KindCallExpression, unwrapTypeScriptExpression(value), fqn)
+		nodeToCheck := reduceTo(ast.KindCallExpression, UnwrapTypeScriptExpression(value), fqn)
 		module := getModuleNameFromRequire(nodeToCheck)
 		if IsStringLiteral(module) {
 			unshift(fqn, strings.Split(module.Text(), "/")...)

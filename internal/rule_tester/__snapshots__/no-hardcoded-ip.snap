@@ -1,0 +1,42 @@
+
+[TestNoHardcodedIp/invalid-0 - 1]
+Diagnostic 1: checkIP (1:11 - 1:25)
+Message: Make sure using a hardcoded IP address 192.168.12.42 is safe here.
+   1 | address = "192.168.12.42";
+     |           ~~~~~~~~~~~~~~~
+---
+
+[TestNoHardcodedIp/invalid-1 - 1]
+Diagnostic 1: checkIP (1:11 - 1:51)
+Message: Make sure using a hardcoded IP address 2001:0db8:3c4d:0015:0000:0000:1a2f:1a2b is safe here.
+   1 | address = "2001:0db8:3c4d:0015:0000:0000:1a2f:1a2b";
+     |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoHardcodedIp/invalid-2 - 1]
+Diagnostic 1: checkIP (1:11 - 1:31)
+Message: Make sure using a hardcoded IP address 0012.0012.0012.0001 is safe here.
+   1 | address = "0012.0012.0012.0001";
+     |           ~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoHardcodedIp/invalid-3 - 1]
+Diagnostic 1: checkIP (1:11 - 1:27)
+Message: Make sure using a hardcoded IP address 0xa.0xa.0xa.0x1 is safe here.
+   1 | address = "0xa.0xa.0xa.0x1";
+     |           ~~~~~~~~~~~~~~~~~
+---
+
+[TestNoHardcodedIp/invalid-4 - 1]
+Diagnostic 1: checkIP (1:11 - 1:25)
+Message: Make sure using a hardcoded IP address 10.10.10.1/32 is safe here.
+   1 | address = "10.10.10.1/32";
+     |           ~~~~~~~~~~~~~~~
+---
+
+[TestNoHardcodedIp/invalid-5 - 1]
+Diagnostic 1: checkIP (1:11 - 1:31)
+Message: Make sure using a hardcoded IP address ::ffff:0:10.10.10.1 is safe here.
+   1 | address = "::ffff:0:10.10.10.1";
+     |           ~~~~~~~~~~~~~~~~~~~~~
+---
