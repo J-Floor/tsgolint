@@ -1,0 +1,487 @@
+
+[TestFilePermissions/invalid-0 - 1]
+Diagnostic 1: safePermission (4:31 - 4:36)
+Message: Make sure this permission is safe.
+   3 |       // Octal
+   4 |       fs.chmodSync("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+     |                               ~~~~~~
+---
+
+[TestFilePermissions/invalid-1 - 1]
+Diagnostic 1: safePermission (4:31 - 4:36)
+Message: Make sure this permission is safe.
+   3 |       // Octal
+   4 |       fs.chmodSync("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+     |                               ~~~~~~
+---
+
+[TestFilePermissions/invalid-2 - 1]
+Diagnostic 1: safePermission (4:27 - 4:32)
+Message: Make sure this permission is safe.
+   3 | 
+   4 |       fs.chmod("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+     |                           ~~~~~~
+   5 |       fs.chmodSync("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+
+Diagnostic 2: safePermission (5:31 - 5:36)
+Message: Make sure this permission is safe.
+   4 |       fs.chmod("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+   5 |       fs.chmodSync("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+     |                               ~~~~~~
+   6 |       fs.fchmod("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+
+Diagnostic 3: safePermission (6:28 - 6:33)
+Message: Make sure this permission is safe.
+   5 |       fs.chmodSync("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+   6 |       fs.fchmod("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+     |                            ~~~~~~
+   7 |       fs.fchmodSync("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+
+Diagnostic 4: safePermission (7:32 - 7:37)
+Message: Make sure this permission is safe.
+   6 |       fs.fchmod("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+   7 |       fs.fchmodSync("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+     |                                ~~~~~~
+   8 |       fs.lchmod("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+
+Diagnostic 5: safePermission (8:28 - 8:33)
+Message: Make sure this permission is safe.
+   7 |       fs.fchmodSync("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+   8 |       fs.lchmod("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+     |                            ~~~~~~
+   9 |       fs.lchmodSync("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+
+Diagnostic 6: safePermission (9:32 - 9:37)
+Message: Make sure this permission is safe.
+   8 |       fs.lchmod("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+   9 |       fs.lchmodSync("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+     |                                ~~~~~~
+---
+
+[TestFilePermissions/invalid-3 - 1]
+Diagnostic 1: safePermission (4:35 - 4:40)
+Message: Make sure this permission is safe.
+   3 | 
+   4 |       fsPromises.chmod("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+     |                                   ~~~~~~
+   5 |       fsPromises.chmodSync("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+
+Diagnostic 2: safePermission (5:39 - 5:44)
+Message: Make sure this permission is safe.
+   4 |       fsPromises.chmod("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+   5 |       fsPromises.chmodSync("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+     |                                       ~~~~~~
+   6 |       fsPromises.fchmod("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+
+Diagnostic 3: safePermission (6:36 - 6:41)
+Message: Make sure this permission is safe.
+   5 |       fsPromises.chmodSync("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+   6 |       fsPromises.fchmod("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+     |                                    ~~~~~~
+   7 |       fsPromises.fchmodSync("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+
+Diagnostic 4: safePermission (7:40 - 7:45)
+Message: Make sure this permission is safe.
+   6 |       fsPromises.fchmod("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+   7 |       fsPromises.fchmodSync("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+     |                                        ~~~~~~
+   8 |       fsPromises.lchmod("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+
+Diagnostic 5: safePermission (8:36 - 8:41)
+Message: Make sure this permission is safe.
+   7 |       fsPromises.fchmodSync("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+   8 |       fsPromises.lchmod("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+     |                                    ~~~~~~
+   9 |       fsPromises.lchmodSync("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+
+Diagnostic 6: safePermission (9:40 - 9:45)
+Message: Make sure this permission is safe.
+   8 |       fsPromises.lchmod("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+   9 |       fsPromises.lchmodSync("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+     |                                        ~~~~~~
+---
+
+[TestFilePermissions/invalid-4 - 1]
+Diagnostic 1: safePermission (5:31 - 5:36)
+Message: Make sure this permission is safe.
+   4 |       // Octal
+   5 |       fs.chmodSync("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+     |                               ~~~~~~
+   6 |       fs.chmodSync("/tmp/fs", 0o0551);  // Sensitive -r-xr-x--x
+
+Diagnostic 2: safePermission (6:31 - 6:36)
+Message: Make sure this permission is safe.
+   5 |       fs.chmodSync("/tmp/fs", 0o0777);  // Sensitive -rwxrwxrwx
+   6 |       fs.chmodSync("/tmp/fs", 0o0551);  // Sensitive -r-xr-x--x
+     |                               ~~~~~~
+   7 |       fs.chmodSync("/tmp/fs", 0o0007);  // Sensitive -------rwx
+
+Diagnostic 3: safePermission (7:31 - 7:36)
+Message: Make sure this permission is safe.
+   6 |       fs.chmodSync("/tmp/fs", 0o0551);  // Sensitive -r-xr-x--x
+   7 |       fs.chmodSync("/tmp/fs", 0o0007);  // Sensitive -------rwx
+     |                               ~~~~~~
+   8 |       fs.chmodSync("/tmp/fs", 0o007);   // Sensitive -------rwx
+
+Diagnostic 4: safePermission (8:31 - 8:35)
+Message: Make sure this permission is safe.
+   7 |       fs.chmodSync("/tmp/fs", 0o0007);  // Sensitive -------rwx
+   8 |       fs.chmodSync("/tmp/fs", 0o007);   // Sensitive -------rwx
+     |                               ~~~~~
+   9 |       fs.chmodSync("/tmp/fs", 0o07);    // Sensitive -------rwx
+
+Diagnostic 5: safePermission (9:31 - 9:34)
+Message: Make sure this permission is safe.
+   8 |       fs.chmodSync("/tmp/fs", 0o007);   // Sensitive -------rwx
+   9 |       fs.chmodSync("/tmp/fs", 0o07);    // Sensitive -------rwx
+     |                               ~~~~
+  10 |       fs.chmodSync("/tmp/fs", 0o7);     // Sensitive -------rwx
+
+Diagnostic 6: safePermission (10:31 - 10:33)
+Message: Make sure this permission is safe.
+   9 |       fs.chmodSync("/tmp/fs", 0o07);    // Sensitive -------rwx
+  10 |       fs.chmodSync("/tmp/fs", 0o7);     // Sensitive -------rwx
+     |                               ~~~
+  11 |   
+---
+
+[TestFilePermissions/invalid-5 - 1]
+Diagnostic 1: safePermission (5:29 - 5:33)
+Message: Make sure this permission is safe.
+   4 |     // String
+   5 |     fs.chmodSync("/tmp/fs", "777");   // Sensitive -rwxrwxrwx
+     |                             ~~~~~
+   6 |     fs.chmodSync("/tmp/fs", "551");   // Sensitive -r-xr-x--x
+
+Diagnostic 2: safePermission (6:29 - 6:33)
+Message: Make sure this permission is safe.
+   5 |     fs.chmodSync("/tmp/fs", "777");   // Sensitive -rwxrwxrwx
+   6 |     fs.chmodSync("/tmp/fs", "551");   // Sensitive -r-xr-x--x
+     |                             ~~~~~
+   7 |     fs.chmodSync("/tmp/fs", "007");   // Sensitive -------rwx
+
+Diagnostic 3: safePermission (7:29 - 7:33)
+Message: Make sure this permission is safe.
+   6 |     fs.chmodSync("/tmp/fs", "551");   // Sensitive -r-xr-x--x
+   7 |     fs.chmodSync("/tmp/fs", "007");   // Sensitive -------rwx
+     |                             ~~~~~
+   8 |     fs.chmodSync("/tmp/fs", "07");    // Sensitive -------rwx
+
+Diagnostic 4: safePermission (8:29 - 8:32)
+Message: Make sure this permission is safe.
+   7 |     fs.chmodSync("/tmp/fs", "007");   // Sensitive -------rwx
+   8 |     fs.chmodSync("/tmp/fs", "07");    // Sensitive -------rwx
+     |                             ~~~~
+   9 |     fs.chmodSync("/tmp/fs", "7");     // Sensitive -------rwx
+
+Diagnostic 5: safePermission (9:29 - 9:31)
+Message: Make sure this permission is safe.
+   8 |     fs.chmodSync("/tmp/fs", "07");    // Sensitive -------rwx
+   9 |     fs.chmodSync("/tmp/fs", "7");     // Sensitive -------rwx
+     |                             ~~~
+  10 |     fs.chmodSync("/tmp/fs", "00777"); // Sensitive -------rwx
+
+Diagnostic 6: safePermission (10:29 - 10:35)
+Message: Make sure this permission is safe.
+   9 |     fs.chmodSync("/tmp/fs", "7");     // Sensitive -------rwx
+  10 |     fs.chmodSync("/tmp/fs", "00777"); // Sensitive -------rwx
+     |                             ~~~~~~~
+  11 |     fs.chmodSync("/tmp/fs", "00007"); // Sensitive -------rwx
+
+Diagnostic 7: safePermission (11:29 - 11:35)
+Message: Make sure this permission is safe.
+  10 |     fs.chmodSync("/tmp/fs", "00777"); // Sensitive -------rwx
+  11 |     fs.chmodSync("/tmp/fs", "00007"); // Sensitive -------rwx
+     |                             ~~~~~~~
+  12 |     fs.chmodSync("/tmp/fs", "0007");  // Sensitive -------rwx
+
+Diagnostic 8: safePermission (12:29 - 12:34)
+Message: Make sure this permission is safe.
+  11 |     fs.chmodSync("/tmp/fs", "00007"); // Sensitive -------rwx
+  12 |     fs.chmodSync("/tmp/fs", "0007");  // Sensitive -------rwx
+     |                             ~~~~~~
+  13 |     fs.chmodSync("/tmp/fs", "007");   // Sensitive -------rwx
+
+Diagnostic 9: safePermission (13:29 - 13:33)
+Message: Make sure this permission is safe.
+  12 |     fs.chmodSync("/tmp/fs", "0007");  // Sensitive -------rwx
+  13 |     fs.chmodSync("/tmp/fs", "007");   // Sensitive -------rwx
+     |                             ~~~~~
+  14 |     fs.chmodSync("/tmp/fs", "07");    // Sensitive -------rwx
+
+Diagnostic 10: safePermission (14:29 - 14:32)
+Message: Make sure this permission is safe.
+  13 |     fs.chmodSync("/tmp/fs", "007");   // Sensitive -------rwx
+  14 |     fs.chmodSync("/tmp/fs", "07");    // Sensitive -------rwx
+     |                             ~~~~
+  15 |     
+---
+
+[TestFilePermissions/invalid-6 - 1]
+Diagnostic 1: safePermission (6:29 - 6:29)
+Message: Make sure this permission is safe.
+   5 |     // Should raise when the mode as decimal value modulo 8 does not equal zero ($mode%8 !== 0)
+   6 |     fs.chmodSync("/tmp/fs", 4);     // Sensitive; 4 % 8 = 4     -------r--
+     |                             ~
+   7 |     fs.chmodSync("/tmp/fs", 260);   // Sensitive; 260 % 8 = 4   -r-----r--
+
+Diagnostic 2: safePermission (7:29 - 7:31)
+Message: Make sure this permission is safe.
+   6 |     fs.chmodSync("/tmp/fs", 4);     // Sensitive; 4 % 8 = 4     -------r--
+   7 |     fs.chmodSync("/tmp/fs", 260);   // Sensitive; 260 % 8 = 4   -r-----r--
+     |                             ~~~
+   8 |   
+---
+
+[TestFilePermissions/invalid-7 - 1]
+Diagnostic 1: safePermission (8:30 - 8:34)
+Message: Make sure this permission is safe.
+   7 |             // Sensitive function depending on the "mode" parameter
+   8 |             filehandle.chmod(0o777); // Sensitive
+     |                              ~~~~~
+   9 |           } finally {
+---
+
+[TestFilePermissions/invalid-8 - 1]
+Diagnostic 1: safePermission (5:19 - 5:23)
+Message: Make sure this permission is safe.
+   4 |     // Octal
+   5 |     process.umask(0o000); // Sensitive
+     |                   ~~~~~
+   6 |     
+---
+
+[TestFilePermissions/invalid-9 - 1]
+Diagnostic 1: safePermission (5:19 - 5:23)
+Message: Make sure this permission is safe.
+   4 |     // Octal
+   5 |     process.umask(0o000); // Sensitive
+     |                   ~~~~~
+   6 |     process.umask(0o022); // Sensitive
+
+Diagnostic 2: safePermission (6:19 - 6:23)
+Message: Make sure this permission is safe.
+   5 |     process.umask(0o000); // Sensitive
+   6 |     process.umask(0o022); // Sensitive
+     |                   ~~~~~
+   7 |     process.umask(0o22); // Sensitive
+
+Diagnostic 3: safePermission (7:19 - 7:22)
+Message: Make sure this permission is safe.
+   6 |     process.umask(0o022); // Sensitive
+   7 |     process.umask(0o22); // Sensitive
+     |                   ~~~~
+   8 |     process.umask(0o2); // Sensitive
+
+Diagnostic 4: safePermission (8:19 - 8:21)
+Message: Make sure this permission is safe.
+   7 |     process.umask(0o22); // Sensitive
+   8 |     process.umask(0o2); // Sensitive
+     |                   ~~~
+   9 | 
+
+Diagnostic 5: safePermission (11:19 - 11:24)
+Message: Make sure this permission is safe.
+  10 |     // String
+  11 |     process.umask("0000"); // Sensitive
+     |                   ~~~~~~
+  12 |     process.umask("0022"); // Sensitive
+
+Diagnostic 6: safePermission (12:19 - 12:24)
+Message: Make sure this permission is safe.
+  11 |     process.umask("0000"); // Sensitive
+  12 |     process.umask("0022"); // Sensitive
+     |                   ~~~~~~
+  13 |     process.umask("022"); // Sensitive
+
+Diagnostic 7: safePermission (13:19 - 13:23)
+Message: Make sure this permission is safe.
+  12 |     process.umask("0022"); // Sensitive
+  13 |     process.umask("022"); // Sensitive
+     |                   ~~~~~
+  14 |     process.umask("02"); // Sensitive
+
+Diagnostic 8: safePermission (14:19 - 14:22)
+Message: Make sure this permission is safe.
+  13 |     process.umask("022"); // Sensitive
+  14 |     process.umask("02"); // Sensitive
+     |                   ~~~~
+  15 |     process.umask("0"); // Sensitive
+
+Diagnostic 9: safePermission (15:19 - 15:21)
+Message: Make sure this permission is safe.
+  14 |     process.umask("02"); // Sensitive
+  15 |     process.umask("0"); // Sensitive
+     |                   ~~~
+  16 |     process.umask("2"); // Sensitive
+
+Diagnostic 10: safePermission (16:19 - 16:21)
+Message: Make sure this permission is safe.
+  15 |     process.umask("0"); // Sensitive
+  16 |     process.umask("2"); // Sensitive
+     |                   ~~~
+  17 | 
+
+Diagnostic 11: safePermission (19:19 - 19:19)
+Message: Make sure this permission is safe.
+  18 |     // Decimal
+  19 |     process.umask(0);   // Sensitive 0o000
+     |                   ~
+  20 |     process.umask(18);  // Sensitive 0o022
+
+Diagnostic 12: safePermission (20:19 - 20:20)
+Message: Make sure this permission is safe.
+  19 |     process.umask(0);   // Sensitive 0o000
+  20 |     process.umask(18);  // Sensitive 0o022
+     |                   ~~
+  21 |     
+---
+
+[TestFilePermissions/invalid-10 - 1]
+Diagnostic 1: safePermission (3:31 - 3:50)
+Message: Make sure this permission is safe.
+   2 |       // fs.constants
+   3 |       fs.chmodSync("/tmp/fs", fs.constants.S_IROTH); // Sensitive -------r--
+     |                               ~~~~~~~~~~~~~~~~~~~~
+   4 |       fs.chmodSync("/tmp/fs", fs.constants.S_IWOTH); // Sensitive --------w-
+
+Diagnostic 2: safePermission (4:31 - 4:50)
+Message: Make sure this permission is safe.
+   3 |       fs.chmodSync("/tmp/fs", fs.constants.S_IROTH); // Sensitive -------r--
+   4 |       fs.chmodSync("/tmp/fs", fs.constants.S_IWOTH); // Sensitive --------w-
+     |                               ~~~~~~~~~~~~~~~~~~~~
+   5 |       fs.chmodSync("/tmp/fs", fs.constants.S_IXOTH); // Sensitive ---------x
+
+Diagnostic 3: safePermission (5:31 - 5:50)
+Message: Make sure this permission is safe.
+   4 |       fs.chmodSync("/tmp/fs", fs.constants.S_IWOTH); // Sensitive --------w-
+   5 |       fs.chmodSync("/tmp/fs", fs.constants.S_IXOTH); // Sensitive ---------x
+     |                               ~~~~~~~~~~~~~~~~~~~~
+   6 |       fs.chmodSync("/tmp/fs", fs.constants.S_IRWXO); // Sensitive -------rwx
+
+Diagnostic 4: safePermission (6:31 - 6:50)
+Message: Make sure this permission is safe.
+   5 |       fs.chmodSync("/tmp/fs", fs.constants.S_IXOTH); // Sensitive ---------x
+   6 |       fs.chmodSync("/tmp/fs", fs.constants.S_IRWXO); // Sensitive -------rwx
+     |                               ~~~~~~~~~~~~~~~~~~~~
+   7 |       fs.chmodSync("/tmp/fs", fs.constants.S_IRWXU | fs.constants.S_IRWXG | fs.constants.S_IRWXO); // Sensitive -rwxrwxrwx
+
+Diagnostic 5: safePermission (7:31 - 7:96)
+Message: Make sure this permission is safe.
+   6 |       fs.chmodSync("/tmp/fs", fs.constants.S_IRWXO); // Sensitive -------rwx
+   7 |       fs.chmodSync("/tmp/fs", fs.constants.S_IRWXU | fs.constants.S_IRWXG | fs.constants.S_IRWXO); // Sensitive -rwxrwxrwx
+     |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   8 |       fs.chmodSync("/tmp/fs", fs.constants.S_IROTH | fs.constants.S_IRGRP | fs.constants.S_IRUSR); // Sensitive -r--r--r--
+
+Diagnostic 6: safePermission (8:31 - 8:96)
+Message: Make sure this permission is safe.
+   7 |       fs.chmodSync("/tmp/fs", fs.constants.S_IRWXU | fs.constants.S_IRWXG | fs.constants.S_IRWXO); // Sensitive -rwxrwxrwx
+   8 |       fs.chmodSync("/tmp/fs", fs.constants.S_IROTH | fs.constants.S_IRGRP | fs.constants.S_IRUSR); // Sensitive -r--r--r--
+     |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   9 |       
+---
+
+[TestFilePermissions/invalid-11 - 1]
+Diagnostic 1: safePermission (3:31 - 3:34)
+Message: Make sure this permission is safe.
+   2 |       const mode = fs.constants.S_IROTH;
+   3 |       fs.chmodSync("/tmp/fs", mode); // Sensitive -------r--
+     |                               ~~~~
+   4 |       fs.chmodSync("/tmp/fs", fs.constants.S_IRWXU | mode); // Sensitive -------r--
+
+Diagnostic 2: safePermission (4:31 - 4:57)
+Message: Make sure this permission is safe.
+   3 |       fs.chmodSync("/tmp/fs", mode); // Sensitive -------r--
+   4 |       fs.chmodSync("/tmp/fs", fs.constants.S_IRWXU | mode); // Sensitive -------r--
+     |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |       
+---
+
+[TestFilePermissions/invalid-12 - 1]
+Diagnostic 1: safePermission (1:25 - 1:28)
+Message: Make sure this permission is safe.
+   1 | fs.chmodSync('/tmp/fs', 0777);
+     |                         ~~~~
+---
+
+[TestFilePermissions/invalid-13 - 1]
+Diagnostic 1: safePermission (1:26 - 1:30)
+Message: Make sure this permission is safe.
+   1 | fs.chmodSync('/tmp/fs', (0o777));
+     |                          ~~~~~
+---
+
+[TestFilePermissions/invalid-14 - 1]
+Diagnostic 1: safePermission (1:25 - 1:37)
+Message: Make sure this permission is safe.
+   1 | fs.chmodSync('/tmp/fs', 0o770 | 0o007);
+     |                         ~~~~~~~~~~~~~
+---
+
+[TestFilePermissions/invalid-15 - 1]
+Diagnostic 1: safePermission (1:25 - 1:27)
+Message: Make sure this permission is safe.
+   1 | fs.chmodSync('/tmp/fs', 4.0);
+     |                         ~~~
+---
+
+[TestFilePermissions/invalid-16 - 1]
+Diagnostic 1: safePermission (1:25 - 1:27)
+Message: Make sure this permission is safe.
+   1 | fs.chmodSync('/tmp/fs', 1_0);
+     |                         ~~~
+---
+
+[TestFilePermissions/invalid-17 - 1]
+Diagnostic 1: safePermission (1:25 - 1:29)
+Message: Make sure this permission is safe.
+   1 | fs.chmodSync('/tmp/fs', ' 07');
+     |                         ~~~~~
+---
+
+[TestFilePermissions/invalid-18 - 1]
+Diagnostic 1: safePermission (2:25 - 2:28)
+Message: Make sure this permission is safe.
+   1 | fs.chmodSync('/tmp/fs', 'x');
+   2 | fs.chmodSync('/tmp/fs', '-1');
+     |                         ~~~~
+---
+
+[TestFilePermissions/invalid-19 - 1]
+Diagnostic 1: safePermission (1:26 - 1:30)
+Message: Make sure this permission is safe.
+   1 | fs?.chmodSync('/tmp/fs', 0o777);
+     |                          ~~~~~
+---
+
+[TestFilePermissions/invalid-20 - 1]
+Diagnostic 1: safePermission (2:25 - 2:41)
+Message: Make sure this permission is safe.
+   1 | fs.chmodSync('/tmp/fs', fs.constants['S_IROTH']);
+   2 | fs.chmodSync('/tmp/fs', fs.constants.NOPE);
+     |                         ~~~~~~~~~~~~~~~~~
+---
+
+[TestFilePermissions/invalid-21 - 1]
+Diagnostic 1: safePermission (1:25 - 1:45)
+Message: Make sure this permission is safe.
+   1 | fs.chmodSync('/tmp/fs', fs.constants.toString);
+     |                         ~~~~~~~~~~~~~~~~~~~~~
+   2 | fs.chmodSync('/tmp/fs', fs.constants.toString | fs.constants.S_IRUSR);
+---
+
+[TestFilePermissions/invalid-22 - 1]
+Diagnostic 1: safePermission (2:26 - 2:30)
+Message: Make sure this permission is safe.
+   1 | fs['chmodSync']('/tmp/fs', 0o777);
+   2 | fs[chmodSync]('/tmp/fs', 0o777);
+     |                          ~~~~~
+---
+
+[TestFilePermissions/invalid-23 - 1]
+Diagnostic 1: safePermission (2:14 - 2:16)
+Message: Make sure this permission is safe.
+   1 | fs.chmodSync('/tmp/fs', fs.constants.S_IROTH | 0xFFFFFFFF00);
+   2 | fs.chmodSync(0o7);
+     |              ~~~
+---

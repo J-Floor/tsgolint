@@ -13,16 +13,18 @@
 // You should have received a copy of the Sonar Source-Available License
 // along with this program; if not, see https://sonarsource.com/license/ssal/
 //
-// Minimal ECMAScript regular expression parser for the Go translations of the
+// ECMAScript regular expression parser for the Go translations of the
 // SonarJS rules/helpers/regex/*.ts helpers (master @ 7d097df4). It replaces the
 // `@eslint-community/regexpp` calls those helpers make: `parseRegExpLiteral`,
 // `visitRegExpAST`, and the `new RegExp(pattern, flags)` + `String(regexp)` round
 // trip of extract.ts.
 //
 // The validator is a method-for-method translation of regexpp 4.12.4
-// (`RegExpValidator`, `Reader`, `GroupSpecifiersAsES2025`, `BranchID`, and the
-// parts of `RegExpParserState` that build CapturingGroup and Backreference
-// nodes), ecmaVersion 2025 (regexpp's latestEcmaVersion), `strict: false`.
+// (`RegExpValidator`, `Reader`, `GroupSpecifiersAsES2025`, `BranchID`; the parser
+// state is in parser_state.go, the AST in ast_full.go, the visitor in visitor.go),
+// ecmaVersion 2025 (regexpp's latestEcmaVersion), `strict: false`. The source is
+// tag v4.12.4 (commit 85e5eb27ed8bc11440a8553a4f51728fd191728f) of
+// github.com/eslint-community/regexpp.
 // regexpp is distributed under the MIT License:
 //
 //	Copyright (c) 2018 Toru Nagashima
@@ -46,15 +48,12 @@
 //	SOFTWARE.
 //
 // DIVERGENCES:
-//   - Ported from regexpp 4.12.4, found in a local npm cache. The regexpp version
-//     SonarJS pins at 7d097df4 is not in the checkout; a different minor version
-//     may accept or reject a few patterns differently (Unicode property tables,
-//     ES2025 features).
-//   - Only CapturingGroup and Backreference nodes (plus the literal, its pattern
-//     and its flags) are built. Every other node kind is validated exactly as
-//     regexpp does but not materialised. VisitRegExpAST therefore only offers
-//     OnCapturingGroupEnter and OnBackreferenceEnter, called in regexpp's visit
-//     order (pre-order, which is source order for these two node kinds).
+//   - Ported from regexpp 4.12.4 (tag v4.12.4), the exact version SonarJS pins at
+//     7d097df4.
+//   - The full regexpp AST is built (every validator callback of regexpp's parser
+//     is called at the same place as in validator.ts, except the onLiteral*,
+//     onDisjunction* and onFlags hooks, which the parser state does not use). See
+//     ast_full.go, parser_state.go and visitor.go.
 //   - The validator runs at ecmaVersion 2025 only (the constant branches for
 //     older versions are kept as written); GroupSpecifiersAsES2018 is not ported
 //     because it is unreachable at 2025.
@@ -88,111 +87,6 @@ import (
 // latestEcmaVersion of regexpp 4.12.4.
 const ecmaVersion = 2025
 
-// ---------------------------------------------------------------------------
-// AST (the subset of regexpp/ast the ported helpers and rules read)
-// ---------------------------------------------------------------------------
-
-// Node is the Go form of regexpp's `AST.Node` restricted to what the helpers
-// read: `start` and `end`, UTF-16 offsets into the literal source `/pattern/flags`
-// (so the first pattern character is at offset 1).
-type Node interface {
-	NodeStart() int
-	NodeEnd() int
-}
-
-// RegExpLiteral is regexpp's `AST.RegExpLiteral`.
-type RegExpLiteral struct {
-	Start, End int
-	Raw        string
-	Pattern    *Pattern
-	Flags      *Flags
-
-	// nodes holds the CapturingGroup and Backreference nodes in visit order.
-	nodes []Node
-}
-
-// Pattern is regexpp's `AST.Pattern` without its alternatives.
-type Pattern struct {
-	Start, End int
-	Raw        string
-}
-
-// Flags is regexpp's `AST.Flags`.
-type Flags struct {
-	Start, End  int
-	Raw         string
-	Global      bool
-	IgnoreCase  bool
-	Multiline   bool
-	Unicode     bool
-	Sticky      bool
-	DotAll      bool
-	HasIndices  bool
-	UnicodeSets bool
-}
-
-// CapturingGroup is regexpp's `AST.CapturingGroup` without its alternatives.
-type CapturingGroup struct {
-	Start, End int
-	Raw        string
-	// Name is the group name; HasName is false for an unnamed group (TS `null`).
-	Name    string
-	HasName bool
-	// References are the backreferences that resolve to this group, in pattern
-	// order.
-	References []*Backreference
-}
-
-// Backreference is regexpp's `AST.Backreference`.
-type Backreference struct {
-	Start, End int
-	Raw        string
-	// Ref is `ref`: RefIsName tells whether it is the string RefName (`\k<name>`)
-	// or the number RefNumber (`\1`).
-	RefIsName bool
-	RefNumber int
-	RefName   string
-	// Ambiguous is `ambiguous`. When false, Resolved has exactly one element
-	// (TS `resolved: CapturingGroup`); when true, Resolved is the TS array.
-	Ambiguous bool
-	Resolved  []*CapturingGroup
-}
-
-func (n *RegExpLiteral) NodeStart() int  { return n.Start }
-func (n *RegExpLiteral) NodeEnd() int    { return n.End }
-func (n *Pattern) NodeStart() int        { return n.Start }
-func (n *Pattern) NodeEnd() int          { return n.End }
-func (n *Flags) NodeStart() int          { return n.Start }
-func (n *Flags) NodeEnd() int            { return n.End }
-func (n *CapturingGroup) NodeStart() int { return n.Start }
-func (n *CapturingGroup) NodeEnd() int   { return n.End }
-func (n *Backreference) NodeStart() int  { return n.Start }
-func (n *Backreference) NodeEnd() int    { return n.End }
-
-// RegExpVisitorHandlers is the subset of regexpp's `RegExpVisitor.Handlers` that
-// the ported code uses.
-type RegExpVisitorHandlers struct {
-	OnCapturingGroupEnter func(group *CapturingGroup)
-	OnBackreferenceEnter  func(reference *Backreference)
-}
-
-// VisitRegExpAST is the Go form of `visitRegExpAST(literal, handlers)` for the
-// handlers above.
-func VisitRegExpAST(literal *RegExpLiteral, handlers RegExpVisitorHandlers) {
-	for _, node := range literal.nodes {
-		switch n := node.(type) {
-		case *CapturingGroup:
-			if handlers.OnCapturingGroupEnter != nil {
-				handlers.OnCapturingGroupEnter(n)
-			}
-		case *Backreference:
-			if handlers.OnBackreferenceEnter != nil {
-				handlers.OnBackreferenceEnter(n)
-			}
-		}
-	}
-}
-
 // RegExpSyntaxError is regexpp's `RegExpSyntaxError`.
 type RegExpSyntaxError struct {
 	Message string
@@ -205,7 +99,8 @@ func (e *RegExpSyntaxError) Error() string { return e.Message }
 // literal source text `/pattern/flags`. It returns an error where regexpp throws.
 func ParseRegExpLiteral(source string) (literal *RegExpLiteral, err error) {
 	s := toUTF16(source)
-	v := &validator{source: s}
+	v := &validator{}
+	v.source = s
 	v.groupSpecifiers = newGroupSpecifiersAsES2025()
 	defer func() {
 		if r := recover(); r != nil {
@@ -218,18 +113,19 @@ func ParseRegExpLiteral(source string) (literal *RegExpLiteral, err error) {
 		}
 	}()
 	v.validateLiteral(s, 0, len(s))
-	if v.pattern == nil || v.flags == nil {
-		// regexpp: `throw new Error("UnknownError")` from the state getters.
-		return nil, &RegExpSyntaxError{Message: "UnknownError", Index: 0}
-	}
+	// The `pattern` and `flags` getters throw "UnknownError" on an inconsistent
+	// state (recovered above).
+	pattern := v.pattern()
+	flags := v.getFlags()
 	literal = &RegExpLiteral{
 		Start:   0,
 		End:     len(s),
 		Raw:     source,
-		Pattern: v.pattern,
-		Flags:   v.flags,
-		nodes:   v.nodes,
+		Pattern: pattern,
+		Flags:   flags,
 	}
+	pattern.Parent = literal
+	flags.Parent = literal
 	return literal, nil
 }
 
@@ -870,7 +766,7 @@ type modifierFlags struct {
 }
 
 type validator struct {
-	source []uint16
+	parserState // RegExpParserState, the validator's callbacks (parser_state.go)
 
 	reader          reader
 	unicodeMode     bool
@@ -887,14 +783,6 @@ type validator struct {
 	numCapturingParens          int
 	backreferenceNames          []string // Set, insertion order
 	groupSpecifiers             *groupSpecifiersAsES2025
-
-	// RegExpParserState
-	pattern         *Pattern
-	flags           *Flags
-	nodes           []Node
-	capturingGroups []*CapturingGroup
-	backreferences  []*Backreference
-	groupStack      []*CapturingGroup
 }
 
 // strict is `Boolean(this._options.strict) || this._unicodeMode` with
@@ -965,84 +853,6 @@ func (v *validator) parseFlagsOptionToMode(unicode bool, unicodeSets bool, sourc
 	nFlag = (unicode && ecmaVersion >= 2018) || unicodeSets
 	unicodeSetsMode = unicodeSets
 	return unicodeMode, nFlag, unicodeSetsMode
-}
-
-// --- RegExpParserState hooks (only the nodes this package builds) ---
-
-func (v *validator) onRegExpFlags(start int, end int, flags Flags) {
-	flags.Start = start
-	flags.End = end
-	flags.Raw = fromUTF16(v.source[start:end])
-	v.flags = &flags
-}
-
-func (v *validator) onPatternEnter(start int) {
-	v.pattern = &Pattern{Start: start, End: start}
-	v.nodes = nil
-	v.backreferences = nil
-	v.capturingGroups = nil
-	v.groupStack = nil
-}
-
-func (v *validator) onPatternLeave(start int, end int) {
-	v.pattern.End = end
-	v.pattern.Raw = fromUTF16(v.source[start:end])
-	for _, reference := range v.backreferences {
-		var groups []*CapturingGroup
-		if !reference.RefIsName {
-			// regexpp: [this._capturingGroups[ref - 1]]. The validator guarantees
-			// ref <= the number of '(' that open a capturing group.
-			if reference.RefNumber-1 < len(v.capturingGroups) {
-				groups = []*CapturingGroup{v.capturingGroups[reference.RefNumber-1]}
-			} else {
-				groups = []*CapturingGroup{nil}
-			}
-		} else {
-			for _, g := range v.capturingGroups {
-				if g.HasName && g.Name == reference.RefName {
-					groups = append(groups, g)
-				}
-			}
-		}
-		if len(groups) == 1 {
-			reference.Ambiguous = false
-			reference.Resolved = groups
-		} else {
-			reference.Ambiguous = true
-			reference.Resolved = groups
-		}
-		for _, group := range groups {
-			if group != nil {
-				group.References = append(group.References, reference)
-			}
-		}
-	}
-}
-
-func (v *validator) onCapturingGroupEnter(start int, name string, hasName bool) {
-	group := &CapturingGroup{Start: start, End: start, Name: name, HasName: hasName}
-	v.nodes = append(v.nodes, group)
-	v.capturingGroups = append(v.capturingGroups, group)
-	v.groupStack = append(v.groupStack, group)
-}
-
-func (v *validator) onCapturingGroupLeave(start int, end int) {
-	group := v.groupStack[len(v.groupStack)-1]
-	v.groupStack = v.groupStack[:len(v.groupStack)-1]
-	group.End = end
-	group.Raw = fromUTF16(v.source[start:end])
-}
-
-func (v *validator) onBackreferenceNumber(start int, end int, ref int) {
-	node := &Backreference{Start: start, End: end, Raw: fromUTF16(v.source[start:end]), RefNumber: ref}
-	v.nodes = append(v.nodes, node)
-	v.backreferences = append(v.backreferences, node)
-}
-
-func (v *validator) onBackreferenceName(start int, end int, ref string) {
-	node := &Backreference{Start: start, End: end, Raw: fromUTF16(v.source[start:end]), RefIsName: true, RefName: ref}
-	v.nodes = append(v.nodes, node)
-	v.backreferences = append(v.backreferences, node)
 }
 
 // --- reader delegation ---
@@ -1179,9 +989,12 @@ func (v *validator) consumeDisjunction() {
 }
 
 func (v *validator) consumeAlternative(i int) {
+	start := v.index()
 	v.groupSpecifiers.enterAlternative(i)
+	v.onAlternativeEnter(start)
 	for v.currentCodePoint() != -1 && v.consumeTerm() {
 	}
+	v.onAlternativeLeave(start, v.index())
 }
 
 func (v *validator) consumeTerm() bool {
@@ -1203,25 +1016,36 @@ func (v *validator) consumeAssertion() bool {
 	start := v.index()
 	v.lastAssertionIsQuantifiable = false
 	if v.eat(circumflexAccent) {
+		v.onEdgeAssertion(start, v.index(), "start")
 		return true
 	}
 	if v.eat(dollarSign) {
+		v.onEdgeAssertion(start, v.index(), "end")
 		return true
 	}
 	if v.eat2(reverseSolidus, latinCapitalB) {
+		v.onWordBoundaryAssertion(start, v.index(), "word", true)
 		return true
 	}
 	if v.eat2(reverseSolidus, latinSmallB) {
+		v.onWordBoundaryAssertion(start, v.index(), "word", false)
 		return true
 	}
 	if v.eat2(leftParenthesis, questionMark) {
 		lookbehind := ecmaVersion >= 2018 && v.eat(lessThanSign)
-		if v.eat(equalsSign) || v.eat(exclamationMark) {
+		negate := false
+		if v.eat(equalsSign) || func() bool { negate = v.eat(exclamationMark); return negate }() {
+			kind := "lookahead"
+			if lookbehind {
+				kind = "lookbehind"
+			}
+			v.onLookaroundAssertionEnter(start, kind, negate)
 			v.consumeDisjunction()
 			if !v.eat(rightParenthesis) {
 				v.raise("Unterminated group")
 			}
 			v.lastAssertionIsQuantifiable = !lookbehind && !v.strict()
+			v.onLookaroundAssertionLeave(start, v.index())
 			return true
 		}
 		v.rewind(start)
@@ -1230,13 +1054,26 @@ func (v *validator) consumeAssertion() bool {
 }
 
 func (v *validator) consumeQuantifier(noConsume bool) bool {
-	// `*` {0,Infinity}, `+` {1,Infinity}, `?` {0,1}, or a braced quantifier; the
-	// bounds only feed regexpp's onQuantifier, which builds no node here.
-	if !(v.eat(asterisk) || v.eat(plusSign) || v.eat(questionMark) || v.eatBracedQuantifier(noConsume)) {
+	start := v.index()
+	var min, max float64
+	if v.eat(asterisk) {
+		min = 0
+		max = math.Inf(1)
+	} else if v.eat(plusSign) {
+		min = 1
+		max = math.Inf(1)
+	} else if v.eat(questionMark) {
+		min = 0
+		max = 1
+	} else if v.eatBracedQuantifier(noConsume) {
+		min, max = v.lastRangeMin, v.lastRangeMax
+	} else {
 		return false
 	}
-	// greedy = !this.eat(QUESTION_MARK)
-	v.eat(questionMark)
+	greedy := !v.eat(questionMark)
+	if !noConsume {
+		v.onQuantifier(start, v.index(), min, max, greedy)
+	}
 	return true
 }
 
@@ -1280,7 +1117,11 @@ func (v *validator) consumeAtom() bool {
 }
 
 func (v *validator) consumeDot() bool {
-	return v.eat(fullStop)
+	if v.eat(fullStop) {
+		v.onAnyCharacterSet(v.index()-1, v.index(), "any")
+		return true
+	}
+	return false
 }
 
 func (v *validator) consumeReverseSolidusAtomEscape() bool {
@@ -1297,6 +1138,7 @@ func (v *validator) consumeReverseSolidusAtomEscape() bool {
 func (v *validator) consumeUncapturingGroup() bool {
 	start := v.index()
 	if v.eat2(leftParenthesis, questionMark) {
+		v.onGroupEnter(start)
 		if ecmaVersion >= 2025 {
 			v.consumeModifiers()
 		}
@@ -1308,6 +1150,7 @@ func (v *validator) consumeUncapturingGroup() bool {
 		if !v.eat(rightParenthesis) {
 			v.raise("Unterminated group")
 		}
+		v.onGroupLeave(start, v.index())
 		return true
 	}
 	return false
@@ -1321,7 +1164,9 @@ func (v *validator) consumeModifiers() bool {
 	if !hasAddModifiers && !hasHyphen {
 		return false
 	}
+	v.onModifiersEnter(start)
 	addModifiers := v.parseModifiers(start, addModifiersEnd)
+	v.onAddModifiers(start, addModifiersEnd, addModifiers)
 	if hasHyphen {
 		modifiersStart := v.index()
 		if !v.eatModifiers() &&
@@ -1340,7 +1185,9 @@ func (v *validator) consumeModifiers() bool {
 		if modifiers.dotAll && addModifiers.dotAll {
 			v.raise("Duplicated flag 's'")
 		}
+		v.onRemoveModifiers(modifiersStart, v.index(), modifiers)
 	}
+	v.onModifiersLeave(start, v.index())
 	return true
 }
 
@@ -1384,10 +1231,12 @@ func (v *validator) consumeExtendedAtom() bool {
 }
 
 func (v *validator) consumeReverseSolidusFollowedByC() bool {
+	start := v.index()
 	if v.currentCodePoint() == reverseSolidus &&
 		v.nextCodePoint() == latinSmallC {
 		v.lastIntValue = v.currentCodePoint()
 		v.advance()
+		v.onCharacter(start, v.index(), reverseSolidus)
 		return true
 	}
 	return false
@@ -1401,15 +1250,18 @@ func (v *validator) consumeInvalidBracedQuantifier() bool {
 }
 
 func (v *validator) consumePatternCharacter() bool {
+	start := v.index()
 	cp := v.currentCodePoint()
 	if cp != -1 && !isSyntaxCharacter(cp) {
 		v.advance()
+		v.onCharacter(start, v.index(), cp)
 		return true
 	}
 	return false
 }
 
 func (v *validator) consumeExtendedPatternCharacter() bool {
+	start := v.index()
 	cp := v.currentCodePoint()
 	if cp != -1 &&
 		cp != circumflexAccent &&
@@ -1424,6 +1276,7 @@ func (v *validator) consumeExtendedPatternCharacter() bool {
 		cp != leftSquareBracket &&
 		cp != verticalLine {
 		v.advance()
+		v.onCharacter(start, v.index(), cp)
 		return true
 	}
 	return false
@@ -1474,28 +1327,35 @@ func (v *validator) consumeBackreference() bool {
 }
 
 func (v *validator) consumeCharacterClassEscape() *classResult {
+	start := v.index()
 	if v.eat(latinSmallD) {
 		v.lastIntValue = -1
+		v.onEscapeCharacterSet(start-1, v.index(), "digit", false)
 		return &classResult{}
 	}
 	if v.eat(latinCapitalD) {
 		v.lastIntValue = -1
+		v.onEscapeCharacterSet(start-1, v.index(), "digit", true)
 		return &classResult{}
 	}
 	if v.eat(latinSmallS) {
 		v.lastIntValue = -1
+		v.onEscapeCharacterSet(start-1, v.index(), "space", false)
 		return &classResult{}
 	}
 	if v.eat(latinCapitalS) {
 		v.lastIntValue = -1
+		v.onEscapeCharacterSet(start-1, v.index(), "space", true)
 		return &classResult{}
 	}
 	if v.eat(latinSmallW) {
 		v.lastIntValue = -1
+		v.onEscapeCharacterSet(start-1, v.index(), "word", false)
 		return &classResult{}
 	}
 	if v.eat(latinCapitalW) {
 		v.lastIntValue = -1
+		v.onEscapeCharacterSet(start-1, v.index(), "word", true)
 		return &classResult{}
 	}
 	negate := false
@@ -1512,6 +1372,7 @@ func (v *validator) consumeCharacterClassEscape() *classResult {
 					if negate && result.strings {
 						v.raise("Invalid property name")
 					}
+					v.onUnicodePropertyCharacterSet(start-1, v.index(), "property", result.key, result.value, negate, result.strings)
 					return &classResult{mayContainStrings: result.strings}
 				}
 			}
@@ -1522,6 +1383,7 @@ func (v *validator) consumeCharacterClassEscape() *classResult {
 }
 
 func (v *validator) consumeCharacterEscape() bool {
+	start := v.index()
 	if v.eatControlEscape() ||
 		v.eatCControlLetter() ||
 		v.eatZero() ||
@@ -1531,6 +1393,7 @@ func (v *validator) consumeCharacterEscape() bool {
 			!v.unicodeMode &&
 			v.eatLegacyOctalEscapeSequence()) ||
 		v.eatIdentityEscape() {
+		v.onCharacter(start-1, v.index(), v.lastIntValue)
 		return true
 	}
 	return false
@@ -1562,8 +1425,10 @@ func containsString(values []string, value string) bool {
 }
 
 func (v *validator) consumeCharacterClass() *classResult {
+	start := v.index()
 	if v.eat(leftSquareBracket) {
 		negate := v.eat(circumflexAccent)
+		v.onCharacterClassEnter(start, negate, v.unicodeSetsMode)
 		result := v.consumeClassContents()
 		if !v.eat(rightSquareBracket) {
 			if v.currentCodePoint() == -1 {
@@ -1574,6 +1439,7 @@ func (v *validator) consumeCharacterClass() *classResult {
 		if negate && result.mayContainStrings {
 			v.raise("Negated character class may contain strings")
 		}
+		v.onCharacterClassLeave(start, v.index())
 		return result
 	}
 	return nil
@@ -1588,6 +1454,7 @@ func (v *validator) consumeClassContents() *classResult {
 	}
 	strict := v.strict() || v.unicodeMode
 	for {
+		rangeStart := v.index()
 		if !v.consumeClassAtom() {
 			break
 		}
@@ -1595,6 +1462,7 @@ func (v *validator) consumeClassContents() *classResult {
 		if !v.eat(hyphenMinus) {
 			continue
 		}
+		v.onCharacter(v.index()-1, v.index(), hyphenMinus)
 		if !v.consumeClassAtom() {
 			break
 		}
@@ -1608,6 +1476,7 @@ func (v *validator) consumeClassContents() *classResult {
 		if min > max {
 			v.raise("Range out of order in character class")
 		}
+		v.onCharacterClassRange(rangeStart, v.index())
 	}
 	return &classResult{}
 }
@@ -1620,6 +1489,7 @@ func (v *validator) consumeClassAtom() bool {
 		cp != rightSquareBracket {
 		v.advance()
 		v.lastIntValue = cp
+		v.onCharacter(start, v.index(), v.lastIntValue)
 		return true
 	}
 	if v.eat(reverseSolidus) {
@@ -1629,6 +1499,7 @@ func (v *validator) consumeClassAtom() bool {
 		if !v.strict() &&
 			v.currentCodePoint() == latinSmallC {
 			v.lastIntValue = reverseSolidus
+			v.onCharacter(start, v.index(), v.lastIntValue)
 			return true
 		}
 		if v.strict() || v.unicodeMode {
@@ -1640,12 +1511,15 @@ func (v *validator) consumeClassAtom() bool {
 }
 
 func (v *validator) consumeClassEscape() bool {
+	start := v.index()
 	if v.eat(latinSmallB) {
 		v.lastIntValue = backspace
+		v.onCharacter(start-1, v.index(), v.lastIntValue)
 		return true
 	}
 	if v.unicodeMode && v.eat(hyphenMinus) {
 		v.lastIntValue = hyphenMinus
+		v.onCharacter(start-1, v.index(), v.lastIntValue)
 		return true
 	}
 	if !v.strict() &&
@@ -1655,6 +1529,7 @@ func (v *validator) consumeClassEscape() bool {
 			v.advance()
 			v.advance()
 			v.lastIntValue = cp % 0x20
+			v.onCharacter(start-1, v.index(), v.lastIntValue)
 			return true
 		}
 	}
@@ -1692,6 +1567,7 @@ func (v *validator) consumeClassSetExpression() *classResult {
 			if result == nil {
 				break
 			}
+			v.onClassIntersection(start, v.index())
 			if !result.mayContainStrings {
 				mayContainStrings = false
 			}
@@ -1704,6 +1580,7 @@ func (v *validator) consumeClassSetExpression() *classResult {
 	}
 	if v.eat2(hyphenMinus, hyphenMinus) {
 		for v.consumeClassSetOperand() != nil {
+			v.onClassSubtraction(start, v.index())
 			if v.eat2(hyphenMinus, hyphenMinus) {
 				continue
 			}
@@ -1735,7 +1612,6 @@ func (v *validator) consumeClassUnionRight(leftResult classResult) *classResult 
 }
 
 func (v *validator) consumeClassSetRangeFromOperator(start int) bool {
-	_ = start // regexpp passes it to onCharacterClassRange
 	currentStart := v.index()
 	min := v.lastIntValue
 	if v.eat(hyphenMinus) {
@@ -1747,6 +1623,7 @@ func (v *validator) consumeClassSetRangeFromOperator(start int) bool {
 			if min > max {
 				v.raise("Range out of order in character class")
 			}
+			v.onCharacterClassRange(start, v.index())
 			return true
 		}
 		v.rewind(currentStart)
@@ -1771,6 +1648,7 @@ func (v *validator) consumeNestedClass() *classResult {
 	start := v.index()
 	if v.eat(leftSquareBracket) {
 		negate := v.eat(circumflexAccent)
+		v.onCharacterClassEnter(start, negate, true)
 		result := v.consumeClassContents()
 		if !v.eat(rightSquareBracket) {
 			v.raise("Unterminated character class")
@@ -1778,6 +1656,7 @@ func (v *validator) consumeNestedClass() *classResult {
 		if negate && result.mayContainStrings {
 			v.raise("Negated character class may contain strings")
 		}
+		v.onCharacterClassLeave(start, v.index())
 		return result
 	}
 	if v.eat(reverseSolidus) {
@@ -1790,17 +1669,22 @@ func (v *validator) consumeNestedClass() *classResult {
 }
 
 func (v *validator) consumeClassStringDisjunction() *classResult {
+	start := v.index()
 	if v.eat3(reverseSolidus, latinSmallQ, leftCurlyBracket) {
+		v.onClassStringDisjunctionEnter(start)
+		i := 0
 		mayContainStrings := false
 		for {
-			if v.consumeClassString().mayContainStrings {
+			if v.consumeClassString(i).mayContainStrings {
 				mayContainStrings = true
 			}
+			i++
 			if !v.eat(verticalLine) {
 				break
 			}
 		}
 		if v.eat(rightCurlyBracket) {
+			v.onClassStringDisjunctionLeave(start, v.index())
 			return &classResult{mayContainStrings: mayContainStrings}
 		}
 		v.raise("Unterminated class string disjunction")
@@ -1808,12 +1692,15 @@ func (v *validator) consumeClassStringDisjunction() *classResult {
 	return nil
 }
 
-func (v *validator) consumeClassString() classResult {
+func (v *validator) consumeClassString(i int) classResult {
+	start := v.index()
 	count := 0
+	v.onStringAlternativeEnter(start)
 	for v.currentCodePoint() != -1 &&
 		v.consumeClassSetCharacter() {
 		count++
 	}
+	v.onStringAlternativeLeave(start, v.index())
 	return classResult{mayContainStrings: count != 1}
 }
 
@@ -1825,6 +1712,7 @@ func (v *validator) consumeClassSetCharacter() bool {
 		if cp != -1 && !isClassSetSyntaxCharacter(cp) {
 			v.lastIntValue = cp
 			v.advance()
+			v.onCharacter(start, v.index(), v.lastIntValue)
 			return true
 		}
 	}
@@ -1835,10 +1723,12 @@ func (v *validator) consumeClassSetCharacter() bool {
 		if isClassSetReservedPunctuator(v.currentCodePoint()) {
 			v.lastIntValue = v.currentCodePoint()
 			v.advance()
+			v.onCharacter(start, v.index(), v.lastIntValue)
 			return true
 		}
 		if v.eat(latinSmallB) {
 			v.lastIntValue = backspace
+			v.onCharacter(start, v.index(), v.lastIntValue)
 			return true
 		}
 		v.rewind(start)

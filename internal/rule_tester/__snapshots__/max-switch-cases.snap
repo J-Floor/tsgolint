@@ -1,0 +1,8 @@
+
+[TestMaxSwitchCases/invalid-0 - 1]
+Diagnostic 1: reduceNumberOfNonEmptySwitchCases (1:1 - 1:6)
+Message: Reduce the number of non-empty switch cases from 2 to at most 1.
+   1 | switch(i) {
+     | ~~~~~~
+   2 |         case 1:
+---

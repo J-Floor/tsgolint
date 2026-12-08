@@ -1,0 +1,353 @@
+
+[TestWeakSsl/invalid-0 - 1]
+Diagnostic 1: useMinimumTLS (5:21 - 5:29)
+Message: Change 'minVersion' to use at least TLS v1.2.
+   4 |       tls.connect({
+   5 |         minVersion: 'TLSv1.1',
+     |                     ~~~~~~~~~
+   6 |       });
+---
+
+[TestWeakSsl/invalid-1 - 1]
+Diagnostic 1: useMinimumTLS (5:21 - 5:29)
+Message: Change 'minVersion' to use at least TLS v1.2.
+   4 |       tls.connect({
+   5 |         minVersion: 'TLSv1.1',
+     |                     ~~~~~~~~~
+   6 |         maxVersion: 'TLSv1.2'
+---
+
+[TestWeakSsl/invalid-2 - 1]
+Diagnostic 1: useMinimumTLS (5:21 - 5:29)
+Message: Change 'minVersion' to use at least TLS v1.2.
+   4 |       tls.connect({
+   5 |         minVersion: 'TLSv1.1',
+     |                     ~~~~~~~~~
+   6 |         maxVersion: 'TLSv1.1'
+
+Diagnostic 2: useMinimumTLS (6:21 - 6:29)
+Message: Change 'maxVersion' to use at least TLS v1.2.
+   5 |         minVersion: 'TLSv1.1',
+   6 |         maxVersion: 'TLSv1.1'
+     |                     ~~~~~~~~~
+   7 |       });
+
+Diagnostic 3: useMinimumTLS (10:21 - 10:29)
+Message: Change 'minVersion' to use at least TLS v1.2.
+   9 |       tls.connect(port, {
+  10 |         minVersion: 'TLSv1.1',
+     |                     ~~~~~~~~~
+  11 |       });
+
+Diagnostic 4: useMinimumTLS (14:21 - 14:29)
+Message: Change 'maxVersion' to use at least TLS v1.2.
+  13 |       tls.connect(port, url, {
+  14 |         maxVersion: 'TLSv1.1'
+     |                     ~~~~~~~~~
+  15 |       });
+---
+
+[TestWeakSsl/invalid-3 - 1]
+Diagnostic 1: useMinimumTLS (6:21 - 6:29)
+Message: Change 'minVersion' to use at least TLS v1.2.
+   5 |       var options23 = {
+   6 |         minVersion: 'TLSv1.1',  // Noncompliant
+     |                     ~~~~~~~~~
+   7 |         maxVersion: 'TLSv1.1' // Noncompliant
+
+Diagnostic 2: useMinimumTLS (7:21 - 7:29)
+Message: Change 'maxVersion' to use at least TLS v1.2.
+   6 |         minVersion: 'TLSv1.1',  // Noncompliant
+   7 |         maxVersion: 'TLSv1.1' // Noncompliant
+     |                     ~~~~~~~~~
+   8 |       }
+---
+
+[TestWeakSsl/invalid-4 - 1]
+Diagnostic 1: useMinimumTLS (6:21 - 6:29)
+Message: Change 'minVersion' to use at least TLS v1.2.
+   5 |       var options23 = {
+   6 |         minVersion: 'TLSv1.1',  // Noncompliant
+     |                     ~~~~~~~~~
+   7 |         maxVersion: 'TLSv1.1' // Noncompliant
+
+Diagnostic 2: useMinimumTLS (7:21 - 7:29)
+Message: Change 'maxVersion' to use at least TLS v1.2.
+   6 |         minVersion: 'TLSv1.1',  // Noncompliant
+   7 |         maxVersion: 'TLSv1.1' // Noncompliant
+     |                     ~~~~~~~~~
+   8 |       }
+---
+
+[TestWeakSsl/invalid-5 - 1]
+Diagnostic 1: useMinimumTLS (7:25 - 7:33)
+Message: Change 'minVersion' to use at least TLS v1.2.
+   6 |             url: 'https://www.google.com/',
+   7 |             minVersion: 'TLSv1.1',  // Noncompliant
+     |                         ~~~~~~~~~
+   8 |             maxVersion: 'TLSv1.1' // Noncompliant
+
+Diagnostic 2: useMinimumTLS (8:25 - 8:33)
+Message: Change 'maxVersion' to use at least TLS v1.2.
+   7 |             minVersion: 'TLSv1.1',  // Noncompliant
+   8 |             maxVersion: 'TLSv1.1' // Noncompliant
+     |                         ~~~~~~~~~
+   9 |         }); // Noncompliant
+---
+
+[TestWeakSsl/invalid-6 - 1]
+Diagnostic 1: useMinimumTLS (5:25 - 5:38)
+Message: Change 'secureProtocol' to use at least TLS v1.2.
+   4 |       var options5 = {
+   5 |         secureProtocol: 'SSLv3_method'
+     |                         ~~~~~~~~~~~~~~
+   6 |       }
+---
+
+[TestWeakSsl/invalid-7 - 1]
+Diagnostic 1: useMinimumTLS (7:27 - 7:48)
+Message: Change 'secureProtocol' to use at least TLS v1.2.
+   6 |           url: 'https://www.google.com/',
+   7 |           secureProtocol: 'DTLSv1_client_method' // Noncompliant
+     |                           ~~~~~~~~~~~~~~~~~~~~~~
+   8 |       });
+---
+
+[TestWeakSsl/invalid-8 - 1]
+Diagnostic 1: useSecureTLS (10:9 - 10:104)
+Message: Change 'secureOptions' to allow only secure TLS versions.
+   9 |         method: 'GET',
+  10 |         secureOptions: constants.SSL_OP_NO_SSLv2 | constants.SSL_OP_NO_SSLv3 | constants.SSL_OP_NO_TLSv1 
+     |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  11 |       };
+---
+
+[TestWeakSsl/invalid-9 - 1]
+Diagnostic 1: useSecureTLS (5:11 - 5:106)
+Message: Change 'secureOptions' to allow only secure TLS versions.
+   4 |         var options1 = {
+   5 |           secureOptions: constants.SSL_OP_NO_SSLv2 | constants.SSL_OP_NO_SSLv3 | constants.SSL_OP_NO_TLSv1 
+     |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |         };
+---
+
+[TestWeakSsl/invalid-10 - 1]
+Diagnostic 1: useSecureTLS (5:11 - 5:82)
+Message: Change 'secureOptions' to allow only secure TLS versions.
+   4 |         var options1 = {
+   5 |           secureOptions: c.SSL_OP_NO_SSLv2 | c.SSL_OP_NO_SSLv3 | c.SSL_OP_NO_TLSv1 
+     |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |         };
+---
+
+[TestWeakSsl/invalid-11 - 1]
+Diagnostic 1: AWSApiGateway (8:21 - 8:29)
+Message: Change this code to enforce TLS 1.2 or above.
+   7 |   new agw.CfnDomainName(this, 'Example', {
+   8 |     securityPolicy: 'TLS_1_0' // NonCompliant {{Change this code to enforce TLS 1.2 or above.}}
+     |                     ~~~~~~~~~
+   9 |     //              ^^^^^^^^^
+
+Diagnostic 2: AWSApiGateway (13:21 - 13:46)
+Message: Change this code to enforce TLS 1.2 or above.
+  12 |   new agw.DomainName(this, 'Example', {
+  13 |     securityPolicy: agw.SecurityPolicy.TLS_1_0, // NonCompliant {{Change this code to enforce TLS 1.2 or above.}}
+     |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  14 |     //              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Diagnostic 3: enforceTLS12 (19:26 - 19:53)
+Message: Change this code to enforce TLS 1.2 or above.
+  18 |     domainEndpointOptions: {
+  19 |       tlsSecurityPolicy: 'Policy-Min-TLS-1-0-2019-07', // NonCompliant {{Change this code to enforce TLS 1.2 or above.}}
+     |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  20 |       //                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Diagnostic 4: enforceTLS12 (25:24 - 25:51)
+Message: Change this code to enforce TLS 1.2 or above.
+  24 |   new es.Domain(this, 'ExplicitlyNonCompliant', {
+  25 |     tlsSecurityPolicy: es.TLSSecurityPolicy.TLS_1_0, // NonCompliant {{Change this code to enforce TLS 1.2 or above.}}
+     |                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  26 |     //                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Diagnostic 5: enforceTLS12 (31:26 - 31:53)
+Message: Change this code to enforce TLS 1.2 or above.
+  30 |     domainEndpointOptions: {
+  31 |       tlsSecurityPolicy: 'Policy-Min-TLS-1-0-2019-07', // NonCompliant {{Change this code to enforce TLS 1.2 or above.}}
+     |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  32 |       //                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Diagnostic 6: enforceTLS12 (37:24 - 37:52)
+Message: Change this code to enforce TLS 1.2 or above.
+  36 |   new oss.Domain(this, 'Example', {
+  37 |     tlsSecurityPolicy: oss.TLSSecurityPolicy.TLS_1_0, // NonCompliant {{Change this code to enforce TLS 1.2 or above.}}
+     |                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  38 |     //                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Diagnostic 7: AWSApiGateway (48:7 - 48:23)
+Message: Change this code to enforce TLS 1.2 or above.
+  47 | //missing props
+  48 |   new agw.CfnDomainName(this, 'Example');  // NonCompliant {{Change this code to enforce TLS 1.2 or above.}}
+     |       ~~~~~~~~~~~~~~~~~
+  49 |   new agw.DomainName(this, 'Example');
+
+Diagnostic 8: AWSOpenElasticSearch (50:7 - 50:18)
+Message: Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.
+  49 |   new agw.DomainName(this, 'Example');
+  50 |   new es.CfnDomain(this, 'Example'); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+     |       ~~~~~~~~~~~~
+  51 |   new es.Domain(this, 'ExplicitlyNonCompliant'); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+
+Diagnostic 9: AWSOpenElasticSearch (51:7 - 51:15)
+Message: Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.
+  50 |   new es.CfnDomain(this, 'Example'); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+  51 |   new es.Domain(this, 'ExplicitlyNonCompliant'); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+     |       ~~~~~~~~~
+  52 |   new oss.CfnDomain(this, 'Example'); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+
+Diagnostic 10: AWSOpenElasticSearch (52:7 - 52:19)
+Message: Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.
+  51 |   new es.Domain(this, 'ExplicitlyNonCompliant'); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+  52 |   new oss.CfnDomain(this, 'Example'); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+     |       ~~~~~~~~~~~~~
+  53 |   new oss.Domain(this, 'Example'); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+
+Diagnostic 11: AWSOpenElasticSearch (53:7 - 53:16)
+Message: Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.
+  52 |   new oss.CfnDomain(this, 'Example'); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+  53 |   new oss.Domain(this, 'Example'); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+     |       ~~~~~~~~~~
+  54 | 
+
+Diagnostic 12: AWSApiGateway (55:7 - 55:23)
+Message: Change this code to enforce TLS 1.2 or above.
+  54 | 
+  55 |   new agw.CfnDomainName(this, 'Example', undefined);  // NonCompliant {{Change this code to enforce TLS 1.2 or above.}}
+     |       ~~~~~~~~~~~~~~~~~
+  56 |   new agw.DomainName(this, 'Example', undefined);
+
+Diagnostic 13: AWSOpenElasticSearch (57:7 - 57:18)
+Message: Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.
+  56 |   new agw.DomainName(this, 'Example', undefined);
+  57 |   new es.CfnDomain(this, 'Example', undefined); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+     |       ~~~~~~~~~~~~
+  58 |   new es.Domain(this, 'ExplicitlyNonCompliant', undefined); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+
+Diagnostic 14: AWSOpenElasticSearch (58:7 - 58:15)
+Message: Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.
+  57 |   new es.CfnDomain(this, 'Example', undefined); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+  58 |   new es.Domain(this, 'ExplicitlyNonCompliant', undefined); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+     |       ~~~~~~~~~
+  59 |   new oss.CfnDomain(this, 'Example', undefined); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+
+Diagnostic 15: AWSOpenElasticSearch (59:7 - 59:19)
+Message: Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.
+  58 |   new es.Domain(this, 'ExplicitlyNonCompliant', undefined); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+  59 |   new oss.CfnDomain(this, 'Example', undefined); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+     |       ~~~~~~~~~~~~~
+  60 |   new oss.Domain(this, 'Example', undefined); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+
+Diagnostic 16: AWSOpenElasticSearch (60:7 - 60:16)
+Message: Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.
+  59 |   new oss.CfnDomain(this, 'Example', undefined); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+  60 |   new oss.Domain(this, 'Example', undefined); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+     |       ~~~~~~~~~~
+  61 | 
+
+Diagnostic 17: AWSApiGateway (62:59 - 62:67)
+Message: Change this code to enforce TLS 1.2 or above.
+  61 | 
+  62 |   new agw.CfnDomainName(this, 'Example', {securityPolicy: undefined}); // NonCompliant {{Change this code to enforce TLS 1.2 or above.}}
+     |                                                           ~~~~~~~~~
+  63 |   new agw.DomainName(this, 'Example', {securityPolicy: undefined});
+
+Diagnostic 18: AWSOpenElasticSearch (64:81 - 64:89)
+Message: Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.
+  63 |   new agw.DomainName(this, 'Example', {securityPolicy: undefined});
+  64 |   new es.CfnDomain(this, 'Example', {domainEndpointOptions: {tlsSecurityPolicy: undefined}}); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+     |                                                                                 ~~~~~~~~~
+  65 |   new es.CfnDomain(this, 'Example', {domainEndpointOptions: {}}); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+
+Diagnostic 19: AWSOpenElasticSearch (65:61 - 65:62)
+Message: Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.
+  64 |   new es.CfnDomain(this, 'Example', {domainEndpointOptions: {tlsSecurityPolicy: undefined}}); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+  65 |   new es.CfnDomain(this, 'Example', {domainEndpointOptions: {}}); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+     |                                                             ~~
+  66 |   new es.CfnDomain(this, 'Example', {domainEndpointOptions: undefined}); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+
+Diagnostic 20: AWSOpenElasticSearch (66:61 - 66:69)
+Message: Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.
+  65 |   new es.CfnDomain(this, 'Example', {domainEndpointOptions: {}}); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+  66 |   new es.CfnDomain(this, 'Example', {domainEndpointOptions: undefined}); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+     |                                                             ~~~~~~~~~
+  67 |   new es.Domain(this, 'ExplicitlyNonCompliant', {tlsSecurityPolicy: undefined}); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+
+Diagnostic 21: AWSOpenElasticSearch (67:69 - 67:77)
+Message: Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.
+  66 |   new es.CfnDomain(this, 'Example', {domainEndpointOptions: undefined}); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+  67 |   new es.Domain(this, 'ExplicitlyNonCompliant', {tlsSecurityPolicy: undefined}); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+     |                                                                     ~~~~~~~~~
+  68 |   new oss.CfnDomain(this, 'Example', {domainEndpointOptions: {tlsSecurityPolicy: undefined}}); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+
+Diagnostic 22: AWSOpenElasticSearch (68:82 - 68:90)
+Message: Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.
+  67 |   new es.Domain(this, 'ExplicitlyNonCompliant', {tlsSecurityPolicy: undefined}); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+  68 |   new oss.CfnDomain(this, 'Example', {domainEndpointOptions: {tlsSecurityPolicy: undefined}}); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+     |                                                                                  ~~~~~~~~~
+  69 |   new oss.CfnDomain(this, 'Example', {domainEndpointOptions: {}}); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+
+Diagnostic 23: AWSOpenElasticSearch (69:62 - 69:63)
+Message: Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.
+  68 |   new oss.CfnDomain(this, 'Example', {domainEndpointOptions: {tlsSecurityPolicy: undefined}}); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+  69 |   new oss.CfnDomain(this, 'Example', {domainEndpointOptions: {}}); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+     |                                                              ~~
+  70 |   new oss.CfnDomain(this, 'Example', {domainEndpointOptions: undefined}); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+
+Diagnostic 24: AWSOpenElasticSearch (70:62 - 70:70)
+Message: Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.
+  69 |   new oss.CfnDomain(this, 'Example', {domainEndpointOptions: {}}); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+  70 |   new oss.CfnDomain(this, 'Example', {domainEndpointOptions: undefined}); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+     |                                                              ~~~~~~~~~
+  71 |   new oss.Domain(this, 'Example', {tlsSecurityPolicy: undefined}); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+
+Diagnostic 25: AWSOpenElasticSearch (71:55 - 71:63)
+Message: Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.
+  70 |   new oss.CfnDomain(this, 'Example', {domainEndpointOptions: undefined}); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+  71 |   new oss.Domain(this, 'Example', {tlsSecurityPolicy: undefined}); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+     |                                                       ~~~~~~~~~
+  72 | 
+
+Diagnostic 26: AWSApiGateway (73:42 - 73:45)
+Message: Change this code to enforce TLS 1.2 or above.
+  72 | 
+  73 |   new agw.CfnDomainName(this, 'Example', opts); // NonCompliant {{Change this code to enforce TLS 1.2 or above.}}
+     |                                          ~~~~
+  74 |   new agw.DomainName(this, 'Example', opts);
+
+Diagnostic 27: AWSOpenElasticSearch (75:37 - 75:40)
+Message: Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.
+  74 |   new agw.DomainName(this, 'Example', opts);
+  75 |   new es.CfnDomain(this, 'Example', opts); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+     |                                     ~~~~
+  76 |   new es.Domain(this, 'ExplicitlyNonCompliant', opts); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+
+Diagnostic 28: AWSOpenElasticSearch (76:49 - 76:52)
+Message: Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.
+  75 |   new es.CfnDomain(this, 'Example', opts); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+  76 |   new es.Domain(this, 'ExplicitlyNonCompliant', opts); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+     |                                                 ~~~~
+  77 |   new oss.CfnDomain(this, 'Example', opts); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+
+Diagnostic 29: AWSOpenElasticSearch (77:38 - 77:41)
+Message: Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.
+  76 |   new es.Domain(this, 'ExplicitlyNonCompliant', opts); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+  77 |   new oss.CfnDomain(this, 'Example', opts); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+     |                                      ~~~~
+  78 |   new oss.Domain(this, 'Example', opts); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+
+Diagnostic 30: AWSOpenElasticSearch (78:35 - 78:38)
+Message: Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.
+  77 |   new oss.CfnDomain(this, 'Example', opts); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+  78 |   new oss.Domain(this, 'Example', opts); // NonCompliant {{Omitting "tlsSecurityPolicy" enables a deprecated version of TLS. Set it to enforce TLS 1.2 or above.}}
+     |                                   ~~~~
+  79 | 
+---

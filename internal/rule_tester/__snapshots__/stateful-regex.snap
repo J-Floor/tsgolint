@@ -1,0 +1,139 @@
+
+[TestStatefulRegexRule/invalid-0 - 1]
+Diagnostic 1: globalShadowed (1:1 - 1:16)
+Message: Remove the 'g' flag from this regex as it is shadowed by the 'y' flag.
+   1 | /globalsticky/gy;
+     | ~~~~~~~~~~~~~~~~
+---
+
+[TestStatefulRegexRule/invalid-1 - 1]
+Diagnostic 1: globalShadowed (1:1 - 1:28)
+Message: Remove the 'g' flag from this regex as it is shadowed by the 'y' flag.
+   1 | RegExp('globalsticky', 'gy');
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestStatefulRegexRule/invalid-2 - 1]
+Diagnostic 1: globalShadowed (1:1 - 1:32)
+Message: Remove the 'g' flag from this regex as it is shadowed by the 'y' flag.
+   1 | new RegExp('globalsticky', 'gy');
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestStatefulRegexRule/invalid-3 - 1]
+Diagnostic 1: extractRegex (1:8 - 1:13)
+Message: Extract this regular expression to avoid infinite loop.
+   1 | while (/foo/g.exec(input)) {}
+     |        ~~~~~~
+---
+
+[TestStatefulRegexRule/invalid-4 - 1]
+Diagnostic 1: extractRegex (1:14 - 1:19)
+Message: Extract this regular expression to avoid infinite loop.
+   1 | do {} while (/foo/g.exec(input));
+     |              ~~~~~~
+---
+
+[TestStatefulRegexRule/invalid-5 - 1]
+Diagnostic 1: extractRegex (1:9 - 1:14)
+Message: Extract this regular expression to avoid infinite loop.
+   1 | while ((/foo/g.exec(input)) !== null) {}
+     |         ~~~~~~
+---
+
+[TestStatefulRegexRule/invalid-6 - 1]
+Diagnostic 1: extractRegex (1:8 - 1:25)
+Message: Extract this regular expression to avoid infinite loop.
+   1 | while (RegExp('foo', 'g').exec(input)) {}
+     |        ~~~~~~~~~~~~~~~~~~
+---
+
+[TestStatefulRegexRule/invalid-7 - 1]
+Diagnostic 1: extractRegex (1:8 - 1:29)
+Message: Extract this regular expression to avoid infinite loop.
+   1 | while (new RegExp('foo', 'g').exec(input)) {}
+     |        ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestStatefulRegexRule/invalid-8 - 1]
+Diagnostic 1: differentInputs (2:20 - 2:25)
+Message: Remove the 'g' flag from this regex as it is used on different inputs.
+   1 | 
+   2 |         const re = /foo/g;
+     |                    ~~~~~~
+   3 |         re.test('foo');
+  Label: Usage 1 (3:9 - 3:22)
+   2 |         const re = /foo/g;
+   3 |         re.test('foo');
+     |         ^^^^^^^^^^^^^^ Usage 1
+   4 |         re.test('bar');
+  Label: Usage 2 (4:9 - 4:22)
+   3 |         re.test('foo');
+   4 |         re.test('bar');
+     |         ^^^^^^^^^^^^^^ Usage 2
+   5 |       
+---
+
+[TestStatefulRegexRule/invalid-9 - 1]
+Diagnostic 1: differentInputs (2:20 - 2:37)
+Message: Remove the 'g' flag from this regex as it is used on different inputs.
+   1 | 
+   2 |         const re = RegExp('foo', 'g');
+     |                    ~~~~~~~~~~~~~~~~~~
+   3 |         re.test('foo');
+  Label: Usage 1 (3:9 - 3:22)
+   2 |         const re = RegExp('foo', 'g');
+   3 |         re.test('foo');
+     |         ^^^^^^^^^^^^^^ Usage 1
+   4 |         re.test('bar');
+  Label: Usage 2 (4:9 - 4:22)
+   3 |         re.test('foo');
+   4 |         re.test('bar');
+     |         ^^^^^^^^^^^^^^ Usage 2
+   5 |       
+---
+
+[TestStatefulRegexRule/invalid-10 - 1]
+Diagnostic 1: differentInputs (2:20 - 2:41)
+Message: Remove the 'g' flag from this regex as it is used on different inputs.
+   1 | 
+   2 |         const re = new RegExp('foo', 'g');
+     |                    ~~~~~~~~~~~~~~~~~~~~~~
+   3 |         re.test('foo');
+  Label: Usage 1 (3:9 - 3:22)
+   2 |         const re = new RegExp('foo', 'g');
+   3 |         re.test('foo');
+     |         ^^^^^^^^^^^^^^ Usage 1
+   4 |         re.test('bar');
+  Label: Usage 2 (4:9 - 4:22)
+   3 |         re.test('foo');
+   4 |         re.test('bar');
+     |         ^^^^^^^^^^^^^^ Usage 2
+   5 |       
+---
+
+[TestStatefulRegexRule/invalid-11 - 1]
+Diagnostic 1: differentInputs (2:20 - 2:25)
+Message: Remove the 'g' flag from this regex as it is used on different inputs.
+   1 | 
+   2 |         const re = /foo/g;
+     |                    ~~~~~~
+   3 |         re.exec('foo');
+  Label: Usage 1 (3:9 - 3:22)
+   2 |         const re = /foo/g;
+   3 |         re.exec('foo');
+     |         ^^^^^^^^^^^^^^ Usage 1
+   4 |         re.exec('bar');
+  Label: Usage 2 (4:9 - 4:22)
+   3 |         re.exec('foo');
+   4 |         re.exec('bar');
+     |         ^^^^^^^^^^^^^^ Usage 2
+   5 |       
+---
+
+[TestStatefulRegexRule/invalid-12 - 1]
+Diagnostic 1: extractRegex (1:11 - 1:16)
+Message: Extract this regular expression to avoid infinite loop.
+   1 | while ({ [/foo/g.exec(input)]() {} }) {}
+     |           ~~~~~~
+---

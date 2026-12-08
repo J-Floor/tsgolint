@@ -1,0 +1,23 @@
+
+[TestNoTableAsLayout/invalid-0 - 1]
+Diagnostic 1: noLayoutTable (23:7 - 23:33)
+Message: Replace this layout table with a CSS layout.
+  22 | 
+  23 |       <table role="presentation"> { /* Noncompliant {{Replace this layout table with a CSS layout.}} */}
+     |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  24 |         <tr>
+
+Diagnostic 2: noLayoutTable (29:7 - 29:25)
+Message: Replace this layout table with a CSS layout.
+  28 | 
+  29 |       <table role="none"> { /* Noncompliant {{Replace this layout table with a CSS layout.}} */}
+     |       ~~~~~~~~~~~~~~~~~~~
+  30 |         <tr>
+
+Diagnostic 3: noLayoutTable (35:7 - 35:25)
+Message: Replace this layout table with a CSS layout.
+  34 | 
+  35 |       <table role="None"> { /* Noncompliant {{Replace this layout table with a CSS layout.}} */}
+     |       ~~~~~~~~~~~~~~~~~~~
+  36 |         <tr>
+---

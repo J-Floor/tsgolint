@@ -1,0 +1,43 @@
+
+[TestPreferPromiseShorthand/invalid-0 - 1]
+Diagnostic 1: promiseAction (2:34 - 2:40)
+Message: Replace this trivial promise with "Promise.resolve".
+   1 | 
+   2 |       let fulfilledPromise = new Promise(resolve => resolve(calc(42)));
+     |                                  ~~~~~~~
+   3 |       
+  Suggestion 1: [suggestPromiseAction] Replace with "Promise.resolve"
+---
+
+[TestPreferPromiseShorthand/invalid-1 - 1]
+Diagnostic 1: promiseAction (1:27 - 1:33)
+Message: Replace this trivial promise with "Promise.reject".
+   1 | let rejectedPromise = new Promise((resolve, reject) => reject(new Error('fail')));
+     |                           ~~~~~~~
+  Suggestion 1: [suggestPromiseAction] Replace with "Promise.reject"
+---
+
+[TestPreferPromiseShorthand/invalid-2 - 1]
+Diagnostic 1: promiseAction (1:27 - 1:33)
+Message: Replace this trivial promise with "Promise.reject".
+   1 | let rejectedPromise = new Promise((p1, p2) => p2(new Error('fail')));
+     |                           ~~~~~~~
+  Suggestion 1: [suggestPromiseAction] Replace with "Promise.reject"
+---
+
+[TestPreferPromiseShorthand/invalid-3 - 1]
+Diagnostic 1: promiseAction (1:5 - 1:11)
+Message: Replace this trivial promise with "Promise.resolve".
+   1 | new Promise(resolve => resolve(calc(42)));
+     |     ~~~~~~~
+  Suggestion 1: [suggestPromiseAction] Replace with "Promise.resolve"
+---
+
+[TestPreferPromiseShorthand/invalid-4 - 1]
+Diagnostic 1: promiseAction (1:5 - 1:11)
+Message: Replace this trivial promise with "Promise.reject".
+   1 | new Promise((resolve, reject) => reject(new Error('fail')));
+     |     ~~~~~~~
+  Suggestion 1: [suggestPromiseAction] Replace with "Promise.reject"
+---
+

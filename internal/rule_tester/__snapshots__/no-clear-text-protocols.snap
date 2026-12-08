@@ -1,0 +1,1573 @@
+
+[TestNoClearTextProtocols/invalid-0 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:17)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://acme.com" + path
+     | ~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-1 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:30)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://api.acme.com/v1/users" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-2 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:22)
+Message: Using ftp protocol is insecure. Use sftp, scp or ftps instead.
+   1 | "ftp://files.acme.com" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-3 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:17)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "HTTP://ACME.COM" + path
+     | ~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-4 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:15)
+Message: Using ws protocol is insecure. Use wss instead.
+   1 | "ws://acme.com" + path
+     | ~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-5 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:19)
+Message: Using telnet protocol is insecure. Use ssh instead.
+   1 | "telnet://acme.com" + path
+     | ~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-6 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:22)
+Message: Using rtmp protocol is insecure. Use rtmps instead.
+   1 | "rtmp://acme.com/live" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-7 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:22)
+Message: Using tftp protocol is insecure. Use sftp instead.
+   1 | "tftp://acme.com/file" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-8 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:19)
+Message: Using gopher protocol is insecure. Use https instead.
+   1 | "gopher://acme.com" + path
+     | ~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-9 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:24)
+Message: Using irc protocol is insecure. Use ircs instead.
+   1 | "irc://acme.com/channel" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-10 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:22)
+Message: Using smtp protocol is insecure. Use smtps instead.
+   1 | "smtp://mail.acme.com" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-11 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:32)
+Message: Using ldap protocol is insecure. Use ldaps instead.
+   1 | "ldap://acme.com/dc=acme,dc=com" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-12 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:23)
+Message: Using amqp protocol is insecure. Use amqps instead.
+   1 | "amqp://acme.com/vhost" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-13 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:24)
+Message: Using mqtt protocol is insecure. Use mqtts instead.
+   1 | "mqtt://broker.acme.com" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-14 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:22)
+Message: Using imap protocol is insecure. Use imaps instead.
+   1 | "imap://mail.acme.com" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-15 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:22)
+Message: Using pop3 protocol is insecure. Use pop3s instead.
+   1 | "pop3://mail.acme.com" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-16 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:22)
+Message: Using nntp protocol is insecure. Use nntps instead.
+   1 | "nntp://news.acme.com" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-17 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:16)
+Message: Using sip protocol is insecure. Use sips instead.
+   1 | "sip://acme.com" + path
+     | ~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-18 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:18)
+Message: Using stomp protocol is insecure. Use stomps instead.
+   1 | "stomp://acme.com" + path
+     | ~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-19 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:23)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://notexample.com" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-20 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:29)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://example.com.evil.com" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-21 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:27)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://localhost.evil.com" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-22 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:27)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://127.0.0.1.evil.com" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-23 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:33)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://169.254.169.254.evil.com" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-24 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:42)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://metadata.google.internal.evil.com" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-25 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:30)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://www.w3.org.evil.com/x" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-26 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:35)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://schema.org.evil.com/Person" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-27 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:41)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://www.mulesoft.org.evil.com/schema" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-28 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:26)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://10.0.2.2.evil.com" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-29 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:20)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://apache.org/" + path
+     | ~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-30 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:72)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://apache.org.evil.com/xml/features/nonvalidating/load-dtd-grammar" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-31 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:64)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://user:pass@apache.org/xml/features/disallow-doctype-decl" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-32 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:30)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://jabber.org/other/${x}" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-33 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:18)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://10.0.1.2/" + path
+     | ~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-34 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:18)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://10.0.3.2/" + path
+     | ~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-35 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:20)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://10.0.2.100/" + path
+     | ~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-36 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:21)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://10.0.2.2555/" + path
+     | ~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-37 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:28)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://www.w3.org@evil.com" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-38 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:27)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://localhost@evil.com" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-39 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:39)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://localhost:${password}@acme.com" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-40 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:41)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://localhost:password@acme_corp.com" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-41 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:21)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "  http://acme.com  " + path
+     | ~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-42 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:9)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://" + path
+     | ~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-43 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:8)
+Message: Using ftp protocol is insecure. Use sftp, scp or ftps instead.
+   1 | "ftp://" + path
+     | ~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-44 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:7)
+Message: Using ws protocol is insecure. Use wss instead.
+   1 | "ws://" + path
+     | ~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-45 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:20)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://foo bar.com" + path
+     | ~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-46 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:18)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://[unclosed" + path
+     | ~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-47 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:20)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://2130706433/" + path
+     | ~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-48 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:27)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://[2001:db8::1]/path" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-49 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:21)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://insecure.com" + path
+     | ~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-50 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:20)
+Message: Using ftp protocol is insecure. Use sftp, scp or ftps instead.
+   1 | "ftp://insecure.com" + path
+     | ~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-51 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:19)
+Message: Using ws protocol is insecure. Use wss instead.
+   1 | "ws://insecure.com" + path
+     | ~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-52 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:46)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://www.w3.org.anotherdomain.org/2000/svg" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-53 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:36)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://localhost.anotherdomain.org" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-54 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:38)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://example.org.anotherdomain.org" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-55 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:20)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://jabber.org/" + path
+     | ~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-56 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:25)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://jabber.org/other" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-57 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:38)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://jabber.org/featuresx/compress" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-58 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:55)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://jabber.org.anotherdomain.org/features/compress" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-59 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:35)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://jabber.org:80/protocol/muc" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-60 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:32)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://jabber.org/other/<name>" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-61 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:55)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://apache.org/xml/featuresx/disallow-doctype-decl" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-62 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:42)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://user:pass@jabber.org/protocol/muc" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-63 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:46)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://www.w3.org@anotherdomain.org/2000/svg" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-64 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:21)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://10.0.3.2/api" + path
+     | ~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-65 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:19)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://2130706433" + path
+     | ~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-66 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:19)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://0x08080808" + path
+     | ~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-67 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:22)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://[2001:db8::1]" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-68 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:34)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://metadatahub.bijnpo.nl/api" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-69 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:27)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://identifier.invalid" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-70 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:34)
+Message: Using ftp protocol is insecure. Use sftp, scp or ftps instead.
+   1 | "ftp://auth0.com/oauth/grant-type" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-71 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:18)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://auth0.com" + path
+     | ~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-72 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:35)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://auth0.com?oauth/grant-type" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-73 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:35)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://auth0.com#oauth/grant-type" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-74 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:22)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://auth0.com/api" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-75 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:38)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://auth0.com:80/oauth/grant-type" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-76 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:40)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://auth0.com:8080/oauth/grant-type" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-77 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:39)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://sub.auth0.com/oauth/grant-type" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-78 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:36)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://auth0.com./oauth/grant-type" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-79 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:53)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://www.topografix.com.anotherdomain.org/GPX/1/1" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-80 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:68)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://auth0.com.anotherdomain.org/oauth/grant-type/password-realm" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-81 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:40)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://user@auth0.com/oauth/grant-type" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-82 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:53)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://auth0.com@anotherdomain.org/oauth/grant-type" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-83 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:42)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://auth0.com\\other/oauth/grant-type" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-84 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:37)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://auth0.com/%6fauth/grant-type" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-85 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:44)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://auth0.com/other/../oauth/grant-type" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-86 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:43)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://neverssl.com.anotherdomain.org/api" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-87 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:41)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://osmand.net.anotherdomain.org/api" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-88 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:58)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://cyclonedx.org.evil.com/schema/bom-1.5.schema.json" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-89 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:33)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://snomed.info.evil.com/sct" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-90 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:51)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://adlnet.gov.evil.com/expapi/verbs/completed" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-91 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:43)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://etherx.jabber.org.evil.com/streams" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-92 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:23)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://cyclonedx.org/" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-93 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:28)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://cyclonedx.org/other" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-94 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:57)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://cyclonedx.org:${port}/schema/bom-1.5.schema.json" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-95 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:59)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://user:pass@cyclonedx.org/schema/bom-1.5.schema.json" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-96 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:21)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://snomed.info/" + path
+     | ~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-97 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:37)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://snomed.info/browser/concepts" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-98 - 1]
+Diagnostic 1: insecureProtocol (1:1 - 1:32)
+Message: Using http protocol is insecure. Use https instead.
+   1 | "http://snomed.info:${port}/sct" + path
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoClearTextProtocols/invalid-99 - 1]
+Diagnostic 1: insecureProtocol (2:13 - 2:38)
+Message: Using http protocol is insecure. Use https instead.
+   1 | 
+   2 |       url = "http://snomed.info/other";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |       url = "http://cyclonedx.org:${port}/schema/bom-1.5.schema.json";
+
+Diagnostic 2: insecureProtocol (3:13 - 3:69)
+Message: Using http protocol is insecure. Use https instead.
+   2 |       url = "http://snomed.info/other";
+   3 |       url = "http://cyclonedx.org:${port}/schema/bom-1.5.schema.json";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |       url = "HTTP://CYCLONEDX.ORG:${port}/schema/bom-1.5.schema.json";
+
+Diagnostic 3: insecureProtocol (4:13 - 4:69)
+Message: Using http protocol is insecure. Use https instead.
+   3 |       url = "http://cyclonedx.org:${port}/schema/bom-1.5.schema.json";
+   4 |       url = "HTTP://CYCLONEDX.ORG:${port}/schema/bom-1.5.schema.json";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |       
+---
+
+[TestNoClearTextProtocols/invalid-100 - 1]
+Diagnostic 1: insecureProtocol (2:13 - 2:43)
+Message: Using http protocol is insecure. Use https instead.
+   1 | 
+   2 |       fetch("http://www.topografix.com/api");
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |       fetch("http://www.topografix.com.anotherdomain.org/GPX/1/1");
+
+Diagnostic 2: insecureProtocol (3:13 - 3:65)
+Message: Using http protocol is insecure. Use https instead.
+   2 |       fetch("http://www.topografix.com/api");
+   3 |       fetch("http://www.topografix.com.anotherdomain.org/GPX/1/1");
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |       
+---
+
+[TestNoClearTextProtocols/invalid-101 - 1]
+Diagnostic 1: insecureProtocol (2:13 - 2:32)
+Message: Using http protocol is insecure. Use https instead.
+   1 | 
+   2 |       url = "http://192.168.0.1";
+     |             ~~~~~~~~~~~~~~~~~~~~
+   3 |       url = "http://10.1.1.123";
+
+Diagnostic 2: insecureProtocol (3:13 - 3:31)
+Message: Using http protocol is insecure. Use https instead.
+   2 |       url = "http://192.168.0.1";
+   3 |       url = "http://10.1.1.123";
+     |             ~~~~~~~~~~~~~~~~~~~
+   4 |       url = "http://subdomain.exemple.com";
+
+Diagnostic 3: insecureProtocol (4:13 - 4:42)
+Message: Using http protocol is insecure. Use https instead.
+   3 |       url = "http://10.1.1.123";
+   4 |       url = "http://subdomain.exemple.com";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |       url = "ftp://anonymous@exemple.com";
+
+Diagnostic 4: insecureProtocol (5:13 - 5:41)
+Message: Using ftp protocol is insecure. Use sftp, scp or ftps instead.
+   4 |       url = "http://subdomain.exemple.com";
+   5 |       url = "ftp://anonymous@exemple.com";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |       url = "telnet://anonymous@exemple.com";
+
+Diagnostic 5: insecureProtocol (6:13 - 6:44)
+Message: Using telnet protocol is insecure. Use ssh instead.
+   5 |       url = "ftp://anonymous@exemple.com";
+   6 |       url = "telnet://anonymous@exemple.com";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   7 |       
+---
+
+[TestNoClearTextProtocols/invalid-102 - 1]
+Diagnostic 1: insecureProtocol (3:13 - 3:27)
+Message: Using ws protocol is insecure. Use wss instead.
+   2 |       // New cleartext protocols — public hosts must be flagged
+   3 |       url = "ws://acme.com";
+     |             ~~~~~~~~~~~~~~~
+   4 |       url = "rtmp://acme.com/live";
+
+Diagnostic 2: insecureProtocol (4:13 - 4:34)
+Message: Using rtmp protocol is insecure. Use rtmps instead.
+   3 |       url = "ws://acme.com";
+   4 |       url = "rtmp://acme.com/live";
+     |             ~~~~~~~~~~~~~~~~~~~~~~
+   5 |       url = "tftp://acme.com/file";
+
+Diagnostic 3: insecureProtocol (5:13 - 5:34)
+Message: Using tftp protocol is insecure. Use sftp instead.
+   4 |       url = "rtmp://acme.com/live";
+   5 |       url = "tftp://acme.com/file";
+     |             ~~~~~~~~~~~~~~~~~~~~~~
+   6 |       url = "gopher://acme.com";
+
+Diagnostic 4: insecureProtocol (6:13 - 6:31)
+Message: Using gopher protocol is insecure. Use https instead.
+   5 |       url = "tftp://acme.com/file";
+   6 |       url = "gopher://acme.com";
+     |             ~~~~~~~~~~~~~~~~~~~
+   7 |       url = "irc://acme.com/channel";
+
+Diagnostic 5: insecureProtocol (7:13 - 7:36)
+Message: Using irc protocol is insecure. Use ircs instead.
+   6 |       url = "gopher://acme.com";
+   7 |       url = "irc://acme.com/channel";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~
+   8 |       url = "smtp://mail.acme.com";
+
+Diagnostic 6: insecureProtocol (8:13 - 8:34)
+Message: Using smtp protocol is insecure. Use smtps instead.
+   7 |       url = "irc://acme.com/channel";
+   8 |       url = "smtp://mail.acme.com";
+     |             ~~~~~~~~~~~~~~~~~~~~~~
+   9 |       url = "ldap://acme.com/dc=acme,dc=com";
+
+Diagnostic 7: insecureProtocol (9:13 - 9:44)
+Message: Using ldap protocol is insecure. Use ldaps instead.
+   8 |       url = "smtp://mail.acme.com";
+   9 |       url = "ldap://acme.com/dc=acme,dc=com";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  10 |       url = "amqp://acme.com/vhost";
+
+Diagnostic 8: insecureProtocol (10:13 - 10:35)
+Message: Using amqp protocol is insecure. Use amqps instead.
+   9 |       url = "ldap://acme.com/dc=acme,dc=com";
+  10 |       url = "amqp://acme.com/vhost";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~
+  11 |       url = "mqtt://broker.acme.com";
+
+Diagnostic 9: insecureProtocol (11:13 - 11:36)
+Message: Using mqtt protocol is insecure. Use mqtts instead.
+  10 |       url = "amqp://acme.com/vhost";
+  11 |       url = "mqtt://broker.acme.com";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~
+  12 |       url = "imap://mail.acme.com";
+
+Diagnostic 10: insecureProtocol (12:13 - 12:34)
+Message: Using imap protocol is insecure. Use imaps instead.
+  11 |       url = "mqtt://broker.acme.com";
+  12 |       url = "imap://mail.acme.com";
+     |             ~~~~~~~~~~~~~~~~~~~~~~
+  13 |       url = "pop3://mail.acme.com";
+
+Diagnostic 11: insecureProtocol (13:13 - 13:34)
+Message: Using pop3 protocol is insecure. Use pop3s instead.
+  12 |       url = "imap://mail.acme.com";
+  13 |       url = "pop3://mail.acme.com";
+     |             ~~~~~~~~~~~~~~~~~~~~~~
+  14 |       url = "nntp://news.acme.com";
+
+Diagnostic 12: insecureProtocol (14:13 - 14:34)
+Message: Using nntp protocol is insecure. Use nntps instead.
+  13 |       url = "pop3://mail.acme.com";
+  14 |       url = "nntp://news.acme.com";
+     |             ~~~~~~~~~~~~~~~~~~~~~~
+  15 |       url = "sip://acme.com";
+
+Diagnostic 13: insecureProtocol (15:13 - 15:28)
+Message: Using sip protocol is insecure. Use sips instead.
+  14 |       url = "nntp://news.acme.com";
+  15 |       url = "sip://acme.com";
+     |             ~~~~~~~~~~~~~~~~
+  16 |       url = "stomp://acme.com";
+
+Diagnostic 14: insecureProtocol (16:13 - 16:30)
+Message: Using stomp protocol is insecure. Use stomps instead.
+  15 |       url = "sip://acme.com";
+  16 |       url = "stomp://acme.com";
+     |             ~~~~~~~~~~~~~~~~~~
+  17 |       
+---
+
+[TestNoClearTextProtocols/invalid-103 - 1]
+Diagnostic 1: insecureProtocol (2:13 - 2:27)
+Message: Using ws protocol is insecure. Use wss instead.
+   1 | 
+   2 |       url = "ws://acme.com"; // Using ws protocol is insecure. Use wss instead.
+     |             ~~~~~~~~~~~~~~~
+   3 |       
+---
+
+[TestNoClearTextProtocols/invalid-104 - 1]
+Diagnostic 1: insecureProtocol (2:13 - 2:34)
+Message: Using smtp protocol is insecure. Use smtps instead.
+   1 | 
+   2 |       url = "smtp://mail.acme.com"; // Using smtp protocol is insecure. Use smtps instead.
+     |             ~~~~~~~~~~~~~~~~~~~~~~
+   3 |       
+---
+
+[TestNoClearTextProtocols/invalid-105 - 1]
+Diagnostic 1: insecureProtocol (2:13 - 2:36)
+Message: Using mqtt protocol is insecure. Use mqtts instead.
+   1 | 
+   2 |       url = "mqtt://broker.acme.com"; // Using mqtt protocol is insecure. Use mqtts instead.
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |       
+---
+
+[TestNoClearTextProtocols/invalid-106 - 1]
+Diagnostic 1: insecureProtocol (4:7 - 4:15)
+Message: Using ftp protocol is insecure. Use sftp, scp or ftps instead.
+   3 |       var c = new Client();
+   4 |       c.connect({
+     |       ~~~~~~~~~
+   5 |         'secure': false
+---
+
+[TestNoClearTextProtocols/invalid-107 - 1]
+Diagnostic 1: insecureProtocol (4:25 - 4:50)
+Message: Using http protocol is insecure. Use https instead.
+   3 | 
+   4 |       let transporter = nodemailer.createTransport({
+     |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |         secure: false,
+---
+
+[TestNoClearTextProtocols/invalid-108 - 1]
+Diagnostic 1: insecureProtocol (2:15 - 2:29)
+Message: Using telnet protocol is insecure. Use ssh instead.
+   1 | 
+   2 |       require('telnet-client');
+     |               ~~~~~~~~~~~~~~~
+   3 |       import * as telnet from 'telnet-client';
+
+Diagnostic 2: insecureProtocol (3:31 - 3:45)
+Message: Using telnet protocol is insecure. Use ssh instead.
+   2 |       require('telnet-client');
+   3 |       import * as telnet from 'telnet-client';
+     |                               ~~~~~~~~~~~~~~~
+   4 |       
+---
+
+[TestNoClearTextProtocols/invalid-109 - 1]
+Diagnostic 1: insecureProtocol (2:13 - 2:45)
+Message: Using http protocol is insecure. Use https instead.
+   1 | 
+   2 |       url = "http://someUrl.com?url=test.com";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |       
+---
+
+[TestNoClearTextProtocols/invalid-110 - 1]
+Diagnostic 1: insecureProtocol (3:13 - 3:29)
+Message: Using http protocol is insecure. Use https instead.
+   2 |       // test.com is a real public domain, not a reserved TLD
+   3 |       url = "http://test.com";
+     |             ~~~~~~~~~~~~~~~~~
+   4 |       url = "http://someSubdomain.test.com";
+
+Diagnostic 2: insecureProtocol (4:13 - 4:43)
+Message: Using http protocol is insecure. Use https instead.
+   3 |       url = "http://test.com";
+   4 |       url = "http://someSubdomain.test.com";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |       
+---
+
+[TestNoClearTextProtocols/invalid-111 - 1]
+Diagnostic 1: insecureProtocol (3:13 - 3:39)
+Message: Using http protocol is insecure. Use https instead.
+   2 |       // Safe-host-as-prefix attacks must not be allowed through
+   3 |       url = "http://localhost.evil.com";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |       url = "http://127.0.0.1.evil.com";
+
+Diagnostic 2: insecureProtocol (4:13 - 4:39)
+Message: Using http protocol is insecure. Use https instead.
+   3 |       url = "http://localhost.evil.com";
+   4 |       url = "http://127.0.0.1.evil.com";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |       url = "http://169.254.169.254.evil.com";
+
+Diagnostic 3: insecureProtocol (5:13 - 5:45)
+Message: Using http protocol is insecure. Use https instead.
+   4 |       url = "http://127.0.0.1.evil.com";
+   5 |       url = "http://169.254.169.254.evil.com";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |       url = "http://metadata.google.internal.evil.com";
+
+Diagnostic 4: insecureProtocol (6:13 - 6:54)
+Message: Using http protocol is insecure. Use https instead.
+   5 |       url = "http://169.254.169.254.evil.com";
+   6 |       url = "http://metadata.google.internal.evil.com";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   7 |       url = "http://www.w3.org.evil.com/x";
+
+Diagnostic 5: insecureProtocol (7:13 - 7:42)
+Message: Using http protocol is insecure. Use https instead.
+   6 |       url = "http://metadata.google.internal.evil.com";
+   7 |       url = "http://www.w3.org.evil.com/x";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   8 |       url = "http://schema.org.evil.com/Person";
+
+Diagnostic 6: insecureProtocol (8:13 - 8:47)
+Message: Using http protocol is insecure. Use https instead.
+   7 |       url = "http://www.w3.org.evil.com/x";
+   8 |       url = "http://schema.org.evil.com/Person";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   9 | 
+
+Diagnostic 7: insecureProtocol (11:13 - 11:70)
+Message: Using http protocol is insecure. Use https instead.
+  10 |       // JS-2368: same attack against the newly-added namespace authorities
+  11 |       url = "http://cyclonedx.org.evil.com/schema/bom-1.5.schema.json";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  12 |       url = "http://snomed.info.evil.com/sct";
+
+Diagnostic 8: insecureProtocol (12:13 - 12:45)
+Message: Using http protocol is insecure. Use https instead.
+  11 |       url = "http://cyclonedx.org.evil.com/schema/bom-1.5.schema.json";
+  12 |       url = "http://snomed.info.evil.com/sct";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  13 |       url = "http://adlnet.gov.evil.com/expapi/verbs/completed";
+
+Diagnostic 9: insecureProtocol (13:13 - 13:63)
+Message: Using http protocol is insecure. Use https instead.
+  12 |       url = "http://snomed.info.evil.com/sct";
+  13 |       url = "http://adlnet.gov.evil.com/expapi/verbs/completed";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  14 |       url = "http://jabber.org.evil.com/protocol/muc";
+
+Diagnostic 10: insecureProtocol (14:13 - 14:53)
+Message: Using http protocol is insecure. Use https instead.
+  13 |       url = "http://adlnet.gov.evil.com/expapi/verbs/completed";
+  14 |       url = "http://jabber.org.evil.com/protocol/muc";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  15 |       url = "http://etherx.jabber.org.evil.com/streams";
+
+Diagnostic 11: insecureProtocol (15:13 - 15:55)
+Message: Using http protocol is insecure. Use https instead.
+  14 |       url = "http://jabber.org.evil.com/protocol/muc";
+  15 |       url = "http://etherx.jabber.org.evil.com/streams";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  16 |       
+---
+
+[TestNoClearTextProtocols/invalid-112 - 1]
+Diagnostic 1: insecureProtocol (4:13 - 4:41)
+Message: Using http protocol is insecure. Use https instead.
+   3 |       // namespaces are exempt, real endpoints on that host stay reported
+   4 |       url = "http://jabber.org/http-bind";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |       url = "http://jabber.org:5280/http-bind";
+
+Diagnostic 2: insecureProtocol (5:13 - 5:46)
+Message: Using http protocol is insecure. Use https instead.
+   4 |       url = "http://jabber.org/http-bind";
+   5 |       url = "http://jabber.org:5280/http-bind";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |       url = "http://jabber.org";
+
+Diagnostic 3: insecureProtocol (6:13 - 6:31)
+Message: Using http protocol is insecure. Use https instead.
+   5 |       url = "http://jabber.org:5280/http-bind";
+   6 |       url = "http://jabber.org";
+     |             ~~~~~~~~~~~~~~~~~~~
+   7 |       // the path prefixes are anchored on the trailing slash
+
+Diagnostic 4: insecureProtocol (8:13 - 8:40)
+Message: Using http protocol is insecure. Use https instead.
+   7 |       // the path prefixes are anchored on the trailing slash
+   8 |       url = "http://jabber.org/features";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   9 |       // A port placeholder prevents matching the shared full-URL prefix
+
+Diagnostic 5: insecureProtocol (10:13 - 10:52)
+Message: Using http protocol is insecure. Use https instead.
+   9 |       // A port placeholder prevents matching the shared full-URL prefix
+  10 |       url = "http://jabber.org:${port}/protocol/muc";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  11 |       
+---
+
+[TestNoClearTextProtocols/invalid-113 - 1]
+Diagnostic 1: insecureProtocol (2:13 - 2:44)
+Message: Using http protocol is insecure. Use https instead.
+   1 | 
+   2 |       url = "http://someSubdomain.xmlns.com";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |       url = "http://someUrl.com?url=xmlns.com";
+
+Diagnostic 2: insecureProtocol (3:13 - 3:46)
+Message: Using http protocol is insecure. Use https instead.
+   2 |       url = "http://someSubdomain.xmlns.com";
+   3 |       url = "http://someUrl.com?url=xmlns.com";
+     |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |       
+---
+
+[TestNoClearTextProtocols/invalid-114 - 1]
+Diagnostic 1: insecureProtocol (2:13 - 2:21)
+Message: Using http protocol is insecure. Use https instead.
+   1 | 
+   2 |       url = 'http://' + something;
+     |             ~~~~~~~~~
+   3 |       
+---
+
+[TestNoClearTextProtocols/invalid-115 - 1]
+Diagnostic 1: insecureProtocol (2:13 - 2:28)
+Message: Using http protocol is insecure. Use https instead.
+   1 | 
+   2 |       url = "http://0001::1";
+     |             ~~~~~~~~~~~~~~~~
+   3 |       url = "http://dead:beef::1";
+
+Diagnostic 2: insecureProtocol (3:13 - 3:33)
+Message: Using http protocol is insecure. Use https instead.
+   2 |       url = "http://0001::1";
+   3 |       url = "http://dead:beef::1";
+     |             ~~~~~~~~~~~~~~~~~~~~~
+   4 |       url = "http://::dead:beef:1";
+
+Diagnostic 3: insecureProtocol (4:13 - 4:34)
+Message: Using http protocol is insecure. Use https instead.
+   3 |       url = "http://dead:beef::1";
+   4 |       url = "http://::dead:beef:1";
+     |             ~~~~~~~~~~~~~~~~~~~~~~
+   5 |       
+---
+
+[TestNoClearTextProtocols/invalid-116 - 1]
+Diagnostic 1: insecureProtocol (2:13 - 2:24)
+Message: Using http protocol is insecure. Use https instead.
+   1 | 
+   2 |       url = "http://::1"; // Noncompliant — malformed IPv6 URL (brackets required: http://[::1])
+     |             ~~~~~~~~~~~~
+   3 |       
+---
+
+[TestNoClearTextProtocols/invalid-117 - 1]
+Diagnostic 1: insecureProtocol (9:7 - 9:32)
+Message: Using http protocol is insecure. Use https instead.
+   8 | 
+   9 |       nodemailer.createTransport({
+     |       ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  10 |         SES: undefined,
+
+Diagnostic 2: insecureProtocol (13:7 - 13:32)
+Message: Using http protocol is insecure. Use https instead.
+  12 | 
+  13 |       nodemailer.createTransport({
+     |       ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  14 |         SES: {
+
+Diagnostic 3: insecureProtocol (19:7 - 19:32)
+Message: Using http protocol is insecure. Use https instead.
+  18 |       
+  19 |       nodemailer.createTransport({
+     |       ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  20 |         SES: {
+
+Diagnostic 4: insecureProtocol (25:7 - 25:32)
+Message: Using http protocol is insecure. Use https instead.
+  24 | 
+  25 |       nodemailer.createTransport({
+     |       ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  26 |         SES: {
+
+Diagnostic 5: insecureProtocol (31:7 - 31:32)
+Message: Using http protocol is insecure. Use https instead.
+  30 | 
+  31 |       nodemailer.createTransport({
+     |       ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  32 |         SES: {
+
+Diagnostic 6: insecureProtocol (37:7 - 37:32)
+Message: Using http protocol is insecure. Use https instead.
+  36 | 
+  37 |       nodemailer.createTransport({
+     |       ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  38 |         SES: {
+
+Diagnostic 7: insecureProtocol (44:7 - 44:32)
+Message: Using http protocol is insecure. Use https instead.
+  43 | 
+  44 |       nodemailer.createTransport({
+     |       ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  45 |         SES: {
+---
+
+[TestNoClearTextProtocolsCommentBased/invalid-0 - 1]
+Diagnostic 1: replicationGroup (51:7 - 51:25)
+Message: Make sure that disabling transit encryption is safe here.
+  50 | 
+  51 |   new CfnReplicationGroup(this, 'UnencryptedGroup'); // Noncompliant {{Make sure that disabling transit encryption is safe here.}}
+     |       ~~~~~~~~~~~~~~~~~~~
+  52 | //    ^^^^^^^^^^^^^^^^^^^
+
+Diagnostic 2: replicationGroup (53:7 - 53:25)
+Message: Make sure that disabling transit encryption is safe here.
+  52 | //    ^^^^^^^^^^^^^^^^^^^
+  53 |   new CfnReplicationGroup(this, 'UnencryptedGroup', undefined); // Noncompliant {{Make sure that disabling transit encryption is safe here.}}
+     |       ~~~~~~~~~~~~~~~~~~~
+  54 | //    ^^^^^^^^^^^^^^^^^^^
+
+Diagnostic 3: replicationGroup (55:53 - 55:54)
+Message: Make sure that disabling transit encryption is safe here.
+  54 | //    ^^^^^^^^^^^^^^^^^^^
+  55 |   new CfnReplicationGroup(this, 'UnencryptedGroup', {}); // Noncompliant {{Make sure that disabling transit encryption is safe here.}}
+     |                                                     ~~
+  56 | //                                                  ^^
+
+Diagnostic 4: replicationGroup (58:31 - 58:35)
+Message: Make sure that disabling transit encryption is safe here.
+  57 |   new CfnReplicationGroup(this, 'UnencryptedGroup', {
+  58 |     transitEncryptionEnabled: false // Noncompliant {{Make sure that disabling transit encryption is safe here.}}
+     |                               ~~~~~
+  59 | //                            ^^^^^
+
+Diagnostic 5: replicationGroup (62:33 - 62:37)
+Message: Make sure that disabling transit encryption is safe here.
+  61 |   new CfnReplicationGroup(this, 'UnencryptedGroup', {
+  62 |     'transitEncryptionEnabled': false // Noncompliant {{Make sure that disabling transit encryption is safe here.}}
+     |                                 ~~~~~
+  63 | //                              ^^^^^
+
+Diagnostic 6: replicationGroup (67:33 - 67:41)
+Message: Make sure that disabling transit encryption is safe here.
+  66 |   new CfnReplicationGroup(this, 'UnencryptedGroup', {
+  67 |     'transitEncryptionEnabled': undefined // Noncompliant {{Make sure that disabling transit encryption is safe here.}}
+     |                                 ~~~~~~~~~
+  68 |   });
+
+Diagnostic 7: replicationGroup (72:31 - 72:39)
+Message: Make sure that disabling transit encryption is safe here.
+  71 |   new CfnReplicationGroup(this, 'UnencryptedGroup', {
+  72 |     transitEncryptionEnabled: unencrypt // Noncompliant {{Make sure that disabling transit encryption is safe here.}}
+     |                               ~~~~~~~~~
+  73 | //                            ^^^^^^^^^
+
+Diagnostic 8: replicationGroup (78:5 - 78:28)
+Message: Make sure that disabling transit encryption is safe here.
+  77 |   new CfnReplicationGroup(this, 'UnencryptedGroup', {
+  78 |     transitEncryptionEnabled // Noncompliant {{Make sure that disabling transit encryption is safe here.}}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~
+  79 | //  ^^^^^^^^^^^^^^^^^^^^^^^^
+
+Diagnostic 9: replicationGroup (84:53 - 86:3)
+Message: Make sure that disabling transit encryption is safe here.
+  83 | 
+  84 |   new CfnReplicationGroup(this, 'UnencryptedGroup', { // Noncompliant {{Make sure that disabling transit encryption is safe here.}}
+     |                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  85 |     ...topicProps
+     | ~~~~~~~~~~~~~~~~~
+  86 |   });
+     | ~~~
+  87 | }
+
+Diagnostic 10: streamEncryptionDisabled (96:19 - 96:46)
+Message: Make sure that disabling stream encryption is safe here.
+  95 |     new Stream(this, 'stream-explicit-unencrypted', {
+  96 |       encryption: StreamEncryption.UNENCRYPTED // Noncompliant {{Make sure that disabling stream encryption is safe here.}}
+     |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  97 | //                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Diagnostic 11: streamEncryptionDisabled (102:7 - 102:16)
+Message: Make sure that disabling stream encryption is safe here.
+  101 |     new Stream(this, 'stream-explicit-unencrypted', {
+  102 |       encryption // Noncompliant {{Make sure that disabling stream encryption is safe here.}}
+      |       ~~~~~~~~~~
+  103 | //    ^^^^^^^^^^
+
+Diagnostic 12: streamEncryptionDisabled (107:7 - 107:16)
+Message: Make sure that disabling stream encryption is safe here.
+  106 |       ...unknown,
+  107 |       encryption // Noncompliant {{Make sure that disabling stream encryption is safe here.}}
+      |       ~~~~~~~~~~
+  108 | //    ^^^^^^^^^^
+
+Diagnostic 13: streamEncryptionDisabled (111:9 - 111:17)
+Message: Make sure that disabling stream encryption is safe here.
+  110 | 
+  111 |     new CfnStream(this, 'stream-explicit-unencrypted'); // Noncompliant {{Make sure that disabling stream encryption is safe here.}}
+      |         ~~~~~~~~~
+  112 | //      ^^^^^^^^^
+
+Diagnostic 14: streamEncryptionDisabled (113:9 - 113:17)
+Message: Make sure that disabling stream encryption is safe here.
+  112 | //      ^^^^^^^^^
+  113 |     new CfnStream(this, 'stream-explicit-unencrypted', undefined); // Noncompliant {{Make sure that disabling stream encryption is safe here.}}
+      |         ~~~~~~~~~
+  114 | //      ^^^^^^^^^
+
+Diagnostic 15: streamEncryptionDisabled (116:56 - 116:57)
+Message: Make sure that disabling stream encryption is safe here.
+  115 | 
+  116 |     new CfnStream(this, 'stream-explicit-unencrypted', {}); // Noncompliant {{Make sure that disabling stream encryption is safe here.}}
+      |                                                        ~~
+  117 | //                                                     ^^
+
+Diagnostic 16: streamEncryptionDisabled (120:25 - 120:33)
+Message: Make sure that disabling stream encryption is safe here.
+  119 |     new CfnStream(this, 'cfnstream-explicit-unencrypted', {
+  120 |       streamEncryption: undefined // Noncompliant {{Make sure that disabling stream encryption is safe here.}}
+      |                         ~~~~~~~~~
+  121 | //                      ^^^^^^^^^
+
+Diagnostic 17: noSSLTLS (210:27 - 210:51)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  209 |         externalPort:10000,
+  210 |         externalProtocol: LoadBalancingProtocol.TCP, // Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~
+  211 |         //                ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Diagnostic 18: noSSLTLS (214:7 - 214:20)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  213 |       },
+  214 |       unsafeListener, // Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |       ~~~~~~~~~~~~~~
+  215 |       undefined
+
+Diagnostic 19: noSSLTLS (219:28 - 219:41)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  218 | 
+  219 |   loadBalancer.addListener(unsafeListener); // Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |                            ~~~~~~~~~~~~~~
+  220 |   loadBalancer.addListener(unknownListener);
+
+Diagnostic 20: noSSLTLS (223:22 - 223:46)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  222 |     externalPort:10001,
+  223 |     externalProtocol:LoadBalancingProtocol.TCP, // Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~
+  224 |     internalPort:10001
+
+Diagnostic 21: noSSLTLS (233:22 - 233:47)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  232 |     externalPort:10002,
+  233 |     externalProtocol:LoadBalancingProtocol.HTTP, // Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  234 |     internalPort:10002
+
+Diagnostic 22: noSSLTLS (245:68 - 245:72)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  244 |   new CfnLoadBalancer(this, 'cfn-elb-tcp', {listeners: [{protocol: undefined}]});
+  245 |   new CfnLoadBalancer(this, 'cfn-elb-tcp', {listeners: [{protocol: 'TCP'}]}); // Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |                                                                    ~~~~~
+  246 | 
+
+Diagnostic 23: noSSLTLS (251:17 - 251:21)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  250 |       loadBalancerPort: '1000',
+  251 |       protocol: 'tcp', // Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |                 ~~~~~
+  252 |       sslCertificateId: ''
+
+Diagnostic 24: noSSLTLS (268:17 - 268:22)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  267 |       loadBalancerPort: '1000',
+  268 |       protocol: 'HTTP', // Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |                 ~~~~~~
+  269 |       //        ^^^^^^
+
+Diagnostic 25: noSSLTLS (274:17 - 274:21)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  273 |       loadBalancerPort: '1000',
+  274 |       protocol: 'tcp', // Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |                 ~~~~~
+  275 |       //        ^^^^^
+
+Diagnostic 26: noSSLTLS (297:11 - 297:14)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  296 |   alb.addListener('listener-http-default', {
+  297 |     port: 8080,// Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |           ~~~~
+  298 |     //    ^^^^
+
+Diagnostic 27: noSSLTLS (303:15 - 303:38)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  302 |   alb.addListener('listener-http-explicit', {
+  303 |     protocol: ApplicationProtocol.HTTP, // Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |               ~~~~~~~~~~~~~~~~~~~~~~~~
+  304 | //            ^^^^^^^^^^^^^^^^^^^^^^^^
+
+Diagnostic 28: noSSLTLS (321:45 - 321:58)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  320 | 
+  321 |   alb.addListener('listener-http-explicit', listenerParams); //NonCompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |                                             ~~~~~~~~~~~~~~
+  322 |   //                                        ^^^^^^^^^^^^^^
+
+Diagnostic 29: noSSLTLS (324:45 - 324:59)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  323 |   alb.addListener('listener-http-explicit', listenerParams2);
+  324 |   alb.addListener('listener-http-explicit', listenerParams3); //NonCompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |                                             ~~~~~~~~~~~~~~~
+  325 |   //                                        ^^^^^^^^^^^^^^^
+
+Diagnostic 30: noSSLTLS (335:11 - 335:14)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  334 |     loadBalancer: alb,
+  335 |     port: 8080, //Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |           ~~~~
+  336 | //        ^^^^
+
+Diagnostic 31: noSSLTLS (340:71 - 340:84)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  339 | 
+  340 |   new ApplicationListener(this, 'listener-http-implicit-constructor', listenerParams); //NonCompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |                                                                       ~~~~~~~~~~~~~~
+  341 |   //                                                                  ^^^^^^^^^^^^^^
+
+Diagnostic 32: noSSLTLS (343:71 - 343:85)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  342 |   new ApplicationListener(this, 'listener-http-implicit-constructor', listenerParams2);
+  343 |   new ApplicationListener(this, 'listener-http-implicit-constructor', listenerParams3); //NonCompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |                                                                       ~~~~~~~~~~~~~~~
+  344 |   //                                                                  ^^^^^^^^^^^^^^^
+
+Diagnostic 33: noSSLTLS (348:15 - 348:38)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  347 |     loadBalancer: alb,
+  348 |     protocol: ApplicationProtocol.HTTP, // Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |               ~~~~~~~~~~~~~~~~~~~~~~~~
+  349 | //            ^^^^^^^^^^^^^^^^^^^^^^^^
+
+Diagnostic 34: noSSLTLS (359:43 - 361:3)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  358 | 
+  359 |   nlb.addListener('listener-tcp-default', {// Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  360 |     port: 1234
+      | ~~~~~~~~~~~~~~
+  361 |   });
+      | ~~~
+  362 | 
+
+Diagnostic 35: noSSLTLS (370:43 - 370:51)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  369 | 
+  370 |   nlb.addListener('listener-tcp-default', nlbParams);// Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |                                           ~~~~~~~~~
+  371 |   nlb.addListener('listener-tcp-default', nlbParams2);
+
+Diagnostic 36: noSSLTLS (373:43 - 373:52)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  372 |   nlb.addListener('listener-tcp-default', nlbParams3);
+  373 |   nlb.addListener('listener-tcp-default', nlbParams4);// Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |                                           ~~~~~~~~~~
+  374 |   nlb.addListener('listener-tcp-default', nlbParams5);
+
+Diagnostic 37: noSSLTLS (375:43 - 375:52)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  374 |   nlb.addListener('listener-tcp-default', nlbParams5);
+  375 |   nlb.addListener('listener-tcp-default', nlbParams6);// Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |                                           ~~~~~~~~~~
+  376 |   nlb.addListener('listener-tcp-default', nlbParams7);
+
+Diagnostic 38: noSSLTLS (377:3 - 377:17)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  376 |   nlb.addListener('listener-tcp-default', nlbParams7);
+  377 |   nlb.addListener('listener-tcp-default');// Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |   ~~~~~~~~~~~~~~~
+  378 | 
+
+Diagnostic 39: noSSLTLS (380:15 - 380:26)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  379 |   nlb.addListener('listener-tcp-explicit', {
+  380 |     protocol: Protocol.TCP,// Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |               ~~~~~~~~~~~~
+  381 |     port: 1234
+
+Diagnostic 40: noSSLTLS (385:19 - 385:20)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  384 |   nlb.addListener('listener-tcp-implicit', {
+  385 |     certificates: [], // Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |                   ~~
+  386 | //                ^^
+
+Diagnostic 41: noSSLTLS (393:19 - 393:28)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  392 |   nlb.addListener('listener-tcp-implicit', {
+  393 |     certificates: emptyArray, // Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |                   ~~~~~~~~~~
+  394 | //                ^^^^^^^^^^
+
+Diagnostic 42: noSSLTLS (403:54 - 406:3)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  402 | 
+  403 |   new NetworkListener(this, 'listener-tcp-implicit', {  // Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  404 |     loadBalancer: nlb,
+      | ~~~~~~~~~~~~~~~~~~~~~~
+  405 |     port: 8080
+      | ~~~~~~~~~~~~~~
+  406 |   });
+      | ~~~
+  407 | 
+
+Diagnostic 43: noSSLTLS (410:15 - 410:26)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  409 |     loadBalancer: nlb,
+  410 |     protocol: Protocol.TCP, //Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |               ~~~~~~~~~~~~
+  411 |     port: 8080
+
+Diagnostic 44: noSSLTLS (413:41 - 413:49)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  412 |   });
+  413 |   new NetworkListener(this, 'listener', nlbParams);// Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |                                         ~~~~~~~~~
+  414 |   new NetworkListener(this, 'listener', nlbParams2);
+
+Diagnostic 45: noSSLTLS (416:41 - 416:50)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  415 |   new NetworkListener(this, 'listener', nlbParams3);
+  416 |   new NetworkListener(this, 'listener', nlbParams4);// Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |                                         ~~~~~~~~~~
+  417 |   new NetworkListener(this, 'listener', nlbParams5);
+
+Diagnostic 46: noSSLTLS (418:41 - 418:50)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  417 |   new NetworkListener(this, 'listener', nlbParams5);
+  418 |   new NetworkListener(this, 'listener', nlbParams6);// Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |                                         ~~~~~~~~~~
+  419 |   new NetworkListener(this, 'listener', nlbParams7);
+
+Diagnostic 47: noSSLTLS (420:7 - 420:21)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  419 |   new NetworkListener(this, 'listener', nlbParams7);
+  420 |   new NetworkListener(this, 'listener');// Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |       ~~~~~~~~~~~~~~~
+  421 | 
+
+Diagnostic 48: noSSLTLS (435:15 - 435:20)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  434 |     loadBalancerArn: alb.loadBalancerArn,
+  435 |     protocol: "HTTP", // Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |               ~~~~~~
+  436 |     port: 80
+
+Diagnostic 49: noSSLTLS (442:15 - 442:19)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  441 |     loadBalancerArn: alb.loadBalancerArn,
+  442 |     protocol: "TCP", // Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |               ~~~~~
+  443 |     port: 80
+
+Diagnostic 50: noSSLTLS (449:15 - 449:19)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  448 |     loadBalancerArn: alb.loadBalancerArn,
+  449 |     protocol: "tcp", // Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |               ~~~~~
+  450 |     port: 80
+
+Diagnostic 51: noSSLTLS (453:37 - 453:53)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  452 | 
+  453 |   new CfnListener(this, 'listener', cfnListenerParams);// Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |                                     ~~~~~~~~~~~~~~~~~
+  454 |   new CfnListener(this, 'listener', cfnListenerParams2);
+
+Diagnostic 52: noSSLTLS (456:37 - 456:54)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  455 |   new CfnListener(this, 'listener', cfnListenerParams3);
+  456 |   new CfnListener(this, 'listener', cfnListenerParams4);// Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |                                     ~~~~~~~~~~~~~~~~~~
+  457 |   new CfnListener(this, 'listener', cfnListenerParams5);
+
+Diagnostic 53: noSSLTLS (459:37 - 459:54)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  458 |   new CfnListener(this, 'listener', cfnListenerParams6);
+  459 |   new CfnListener(this, 'listener', cfnListenerParams7);// Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |                                     ~~~~~~~~~~~~~~~~~~
+  460 |   new CfnListener(this, 'listener', cfnListenerParams8);// Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+
+Diagnostic 54: noSSLTLS (460:37 - 460:54)
+Message: Make sure that using network protocols without an SSL/TLS underlay is safe here.
+  459 |   new CfnListener(this, 'listener', cfnListenerParams7);// Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+  460 |   new CfnListener(this, 'listener', cfnListenerParams8);// Noncompliant {{Make sure that using network protocols without an SSL/TLS underlay is safe here.}}
+      |                                     ~~~~~~~~~~~~~~~~~~
+  461 |   new CfnListener(this, 'listener', cfnListenerParams9);
+---

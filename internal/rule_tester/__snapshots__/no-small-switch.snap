@@ -1,0 +1,93 @@
+
+[TestNoSmallSwitch/invalid-0 - 1]
+Diagnostic 1: replaceSwitch (1:1 - 1:6)
+Message: Replace this "switch" statement by "if" statements to increase readability.
+   1 | switch (a) { case 1: doSomething(); break; default: doSomething(); }
+     | ~~~~~~
+---
+
+[TestNoSmallSwitch/invalid-1 - 1]
+Diagnostic 1: replaceSwitch (1:1 - 1:6)
+Message: Replace this "switch" statement by "if" statements to increase readability.
+   1 | switch (a) { case 1: break; }
+     | ~~~~~~
+---
+
+[TestNoSmallSwitch/invalid-2 - 1]
+Diagnostic 1: replaceSwitch (1:1 - 1:6)
+Message: Replace this "switch" statement by "if" statements to increase readability.
+   1 | switch (a) {}
+     | ~~~~~~
+---
+
+[TestNoSmallSwitch/invalid-3 - 1]
+Diagnostic 1: replaceSwitch (3:15 - 3:20)
+Message: Replace this "switch" statement by "if" statements to increase readability.
+   2 |             function handle(x: string): void {
+   3 |               switch (x) {
+     |               ~~~~~~
+   4 |                 case 'a':
+---
+
+[TestNoSmallSwitch/invalid-4 - 1]
+Diagnostic 1: replaceSwitch (4:15 - 4:20)
+Message: Replace this "switch" statement by "if" statements to increase readability.
+   3 |             function handleStatus(status: Status): string {
+   4 |               switch (status) {
+     |               ~~~~~~
+   5 |                 case 'active':
+---
+
+[TestNoSmallSwitch/invalid-5 - 1]
+Diagnostic 1: replaceSwitch (5:15 - 5:20)
+Message: Replace this "switch" statement by "if" statements to increase readability.
+   4 |             function handleStatus(status: Status): void {
+   5 |               switch (status) {
+     |               ~~~~~~
+   6 |                 case 'active':
+---
+
+[TestNoSmallSwitch/invalid-6 - 1]
+Diagnostic 1: replaceSwitch (4:15 - 4:20)
+Message: Replace this "switch" statement by "if" statements to increase readability.
+   3 |             function handleStatus(status: Status): void {
+   4 |               switch (status) {
+     |               ~~~~~~
+   5 |                 case 'active':
+---
+
+[TestNoSmallSwitch/invalid-7 - 1]
+Diagnostic 1: replaceSwitch (5:15 - 5:20)
+Message: Replace this "switch" statement by "if" statements to increase readability.
+   4 |             function handleStatus(status: Status): void {
+   5 |               switch (status) {
+     |               ~~~~~~
+   6 |                 case 'active':
+---
+
+[TestNoSmallSwitch/invalid-8 - 1]
+Diagnostic 1: replaceSwitch (3:15 - 3:20)
+Message: Replace this "switch" statement by "if" statements to increase readability.
+   2 |             function handle(x: string): void {
+   3 |               switch (x) {
+     |               ~~~~~~
+   4 |                 case 'a':
+---
+
+[TestNoSmallSwitch/invalid-9 - 1]
+Diagnostic 1: replaceSwitch (4:15 - 4:20)
+Message: Replace this "switch" statement by "if" statements to increase readability.
+   3 |             function handle(x: string): void {
+   4 |               switch (x) {
+     |               ~~~~~~
+   5 |                 case 'a':
+---
+
+[TestNoSmallSwitch/invalid-10 - 1]
+Diagnostic 1: replaceSwitch (5:15 - 5:20)
+Message: Replace this "switch" statement by "if" statements to increase readability.
+   4 |             function handle(x: string): void {
+   5 |               switch (x) {
+     |               ~~~~~~
+   6 |                 case 'a':
+---

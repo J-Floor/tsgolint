@@ -1,0 +1,158 @@
+
+[TestTableHeader/invalid-0 - 1]
+Diagnostic 1: message (92:1 - 94:8)
+Message: Add a valid header row or column to this "<table>".
+  91 | 
+  92 | <table> {/* Noncompliant {{Add a valid header row or column to this "<table>".}} */}
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  93 | 
+  94 | </table>
+     | ~~~~~~~~
+  95 | 
+
+Diagnostic 2: message (96:1 - 98:8)
+Message: Add a valid header row or column to this "<table>".
+  95 | 
+  96 | <table> {/* Noncompliant {{Add a valid header row or column to this "<table>".}} */}
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  97 |   <th></th>
+     | ~~~~~~~~~~~
+  98 | </table>
+     | ~~~~~~~~
+  99 | 
+
+Diagnostic 3: message (118:3 - 118:17)
+Message: Add a valid header row or column to this "<table>".
+  117 |   </tr>
+  118 |   <table></table> {/* Noncompliant {{Add a valid header row or column to this "<table>".}} */}
+      |   ~~~~~~~~~~~~~~~
+  119 | </table>
+
+Diagnostic 4: message (121:1 - 127:8)
+Message: Add a valid header row or column to this "<table>".
+  120 | 
+  121 | <table> {/* Noncompliant {{Add a valid header row or column to this "<table>".}} */}
+      | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  122 |   <table>
+      | ~~~~~~~~~
+  123 |     <tr>
+      | ~~~~~~~~
+  124 |       <th></th>
+      | ~~~~~~~~~~~~~~~
+  125 |     </tr>
+      | ~~~~~~~~~
+  126 |   </table>
+      | ~~~~~~~~~~
+  127 | </table>
+      | ~~~~~~~~
+  128 | 
+
+Diagnostic 5: message (152:1 - 154:8)
+Message: Add a valid header row or column to this "<table>".
+  151 | 
+  152 | <table role="dummy"> {/* Noncompliant {{Add a valid header row or column to this "<table>".}} */}
+      | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  153 | 
+  154 | </table>
+      | ~~~~~~~~
+  155 | 
+
+Diagnostic 6: message (157:3 - 157:17)
+Message: Add a valid header row or column to this "<table>".
+  156 | <table role="presentation">
+  157 |   <table></table> {/* Noncompliant {{Add a valid header row or column to this "<table>".}} */}
+      |   ~~~~~~~~~~~~~~~
+  158 | </table>
+
+Diagnostic 7: message (164:1 - 166:8)
+Message: Add a valid header row or column to this "<table>".
+  163 | 
+  164 | <table aria-hidden="false"> {/* Noncompliant {{Add a valid header row or column to this "<table>".}} */}
+      | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  165 |   
+      | ~~
+  166 | </table>
+      | ~~~~~~~~
+  167 | 
+
+Diagnostic 8: message (182:1 - 183:8)
+Message: Add a valid header row or column to this "<table>".
+  181 | 
+  182 | <table style={tableStyle}> {/* Noncompliant {{Add a valid header row or column to this "<table>".}} */}
+      | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  183 | </table>
+      | ~~~~~~~~
+  184 | 
+
+Diagnostic 9: message (185:1 - 193:8)
+Message: Add a valid header row or column to this "<table>".
+  184 | 
+  185 | <table> {/* Noncompliant {{Add a valid header row or column to this "<table>".}} */}
+      | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  186 |   <tbody>
+      | ~~~~~~~~~
+  187 |     <tr><td></td><td></td></tr>
+      | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  188 |     <tr>
+      | ~~~~~~~~
+  189 |       <td></td>
+      | ~~~~~~~~~~~~~~~
+  190 |       <th></th>
+      | ~~~~~~~~~~~~~~~
+  191 |     </tr>
+      | ~~~~~~~~~
+  192 |   </tbody>
+      | ~~~~~~~~~~
+  193 | </table>
+      | ~~~~~~~~
+  194 | 
+
+Diagnostic 10: message (211:1 - 219:8)
+Message: Add a valid header row or column to this "<table>".
+  210 | 
+  211 | <table> {/* Noncompliant {{Add a valid header row or column to this "<table>".}} */}
+      | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  212 |   <tr>
+      | ~~~~~~
+  213 |     <th colspan={2} rowspan="2"></th>
+      | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  214 |     <td rowspan="2"></td>
+      | ~~~~~~~~~~~~~~~~~~~~~~~~~
+  215 |   </tr>
+      | ~~~~~~~
+  216 |   <tr>
+      | ~~~~~~
+  217 |     <td colspan="3"></td>
+      | ~~~~~~~~~~~~~~~~~~~~~~~~~
+  218 |   </tr>
+      | ~~~~~~~
+  219 | </table>
+      | ~~~~~~~~
+  220 | 
+
+Diagnostic 11: message (330:1 - 334:8)
+Message: Add a valid header row or column to this "<table>".
+  329 | {/* Table with spread AND static children but no headers - SHOULD raise issue */}
+  330 | <table {...props}> {/* Noncompliant {{Add a valid header row or column to this "<table>".}} */}
+      | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  331 |   <tbody>
+      | ~~~~~~~~~
+  332 |     <tr><td>Data without headers</td></tr>
+      | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  333 |   </tbody>
+      | ~~~~~~~~~~
+  334 | </table>
+      | ~~~~~~~~
+  335 | 
+
+Diagnostic 12: message (337:1 - 339:8)
+Message: Add a valid header row or column to this "<table>".
+  336 | {/* Table without spread and no headers - SHOULD raise issue (existing behavior) */}
+  337 | <table> {/* Noncompliant {{Add a valid header row or column to this "<table>".}} */}
+      | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  338 |   <tr><td>No headers here</td></tr>
+      | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  339 | </table>
+      | ~~~~~~~~
+  340 | 
+---

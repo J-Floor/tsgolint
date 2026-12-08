@@ -1,0 +1,1881 @@
+
+[TestNoTrivialAssertions/invalid-0 - 1]
+Diagnostic 1: issue (3:35 - 3:35)
+Message: Replace this assertion; it always succeeds.
+   2 |             import assert from 'node:assert';
+   3 |             assert.notStrictEqual(1, 2);
+     |                                   ~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-1 - 1]
+Diagnostic 1: issue (3:20 - 3:20)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(1).not.toBe(2);
+     |                    ~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-2 - 1]
+Diagnostic 1: issue (3:20 - 3:23)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(true).toBeTruthy();
+     |                    ~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-3 - 1]
+Diagnostic 1: issue (3:20 - 3:20)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(0).toBeFalsy();
+     |                    ~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-4 - 1]
+Diagnostic 1: issue (3:20 - 3:28)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(undefined).not.toBeDefined();
+     |                    ~~~~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-5 - 1]
+Diagnostic 1: freshPredicate (3:20 - 3:21)
+Message: Replace this assertion; the value is freshly created here, so the result is independent of the code under test.
+   2 |             import { expect } from 'vitest';
+   3 |             expect({}).toBeTruthy();
+     |                    ~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-6 - 1]
+Diagnostic 1: freshPredicate (3:20 - 3:27)
+Message: Replace this assertion; the value is freshly created here, so the result is independent of the code under test.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(class {}).toBeDefined();
+     |                    ~~~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-7 - 1]
+Diagnostic 1: freshIdentity (3:37 - 3:38)
+Message: Use `toEqual` instead; freshly-created values are never identical to other values.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(getValue()).toBe({});
+     |                                     ~~
+   4 |           
+  Suggestion 1: [suggestDeepEquality] Replace with `toEqual`.
+---
+
+[TestNoTrivialAssertions/invalid-8 - 1]
+Diagnostic 1: freshIdentity (3:20 - 3:21)
+Message: Use `not.toEqual` instead; freshly-created values are never identical to other values.
+   2 |             import { expect } from 'vitest';
+   3 |             expect([]).not.toBe(getValue());
+     |                    ~~
+   4 |           
+  Suggestion 1: [suggestDeepEquality] Replace with `not.toEqual`.
+---
+
+[TestNoTrivialAssertions/invalid-9 - 1]
+Diagnostic 1: issue (1:8 - 1:11)
+Message: Replace this assertion; it always succeeds.
+   1 | expect(true).toBeTruthy();
+     |        ~~~~
+---
+
+[TestNoTrivialAssertions/invalid-10 - 1]
+Diagnostic 1: issue (1:8 - 1:11)
+Message: Replace this assertion; it always succeeds.
+   1 | expect(true).toBeTruthy();
+     |        ~~~~
+---
+
+[TestNoTrivialAssertions/invalid-11 - 1]
+Diagnostic 1: freshIdentity (1:25 - 1:26)
+Message: Use `toEqual` instead; freshly-created values are never identical to other values.
+   1 | expect(getValue()).toBe({});
+     |                         ~~
+  Suggestion 1: [suggestDeepEquality] Replace with `toEqual`.
+---
+
+[TestNoTrivialAssertions/invalid-12 - 1]
+Diagnostic 1: issue (3:23 - 3:29)
+Message: Replace this assertion; it always succeeds.
+   2 |             import assert from 'node:assert';
+   3 |             assert.ok("ready");
+     |                       ~~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-13 - 1]
+Diagnostic 1: freshPredicate (3:23 - 3:43)
+Message: Replace this assertion; the value is freshly created here, so the result is independent of the code under test.
+   2 |             import assert from 'node:assert';
+   3 |             assert.ok(function handler() {});
+     |                       ~~~~~~~~~~~~~~~~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-14 - 1]
+Diagnostic 1: freshIdentity (3:44 - 3:45)
+Message: Use `deepStrictEqual` instead; freshly-created values are never identical to other values.
+   2 |             import assert from 'node:assert';
+   3 |             assert.strictEqual(getValue(), {});
+     |                                            ~~
+   4 |           
+  Suggestion 1: [suggestDeepEquality] Replace with `deepStrictEqual`.
+---
+
+[TestNoTrivialAssertions/invalid-15 - 1]
+Diagnostic 1: freshIdentity (3:47 - 3:48)
+Message: Use `notDeepStrictEqual` instead; freshly-created values are never identical to other values.
+   2 |             import assert from 'node:assert';
+   3 |             assert.notStrictEqual(getItems(), []);
+     |                                               ~~
+   4 |           
+  Suggestion 1: [suggestDeepEquality] Replace with `notDeepStrictEqual`.
+---
+
+[TestNoTrivialAssertions/invalid-16 - 1]
+Diagnostic 1: freshIdentity (3:44 - 3:54)
+Message: Use `deepStrictEqual` instead; freshly-created values are never identical to other values.
+   2 |             import assert from 'node:assert';
+   3 |             assert.strictEqual(getValue(), new Value());
+     |                                            ~~~~~~~~~~~
+   4 |           
+  Suggestion 1: [suggestDeepEquality] Replace with `deepStrictEqual`.
+---
+
+[TestNoTrivialAssertions/invalid-17 - 1]
+Diagnostic 1: freshIdentity (3:30 - 3:31)
+Message: Use `deepStrictEqual` instead; freshly-created values are never identical to other values.
+   2 |             import { strictEqual as same } from 'node:assert';
+   3 |             same(getValue(), {});
+     |                              ~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-18 - 1]
+Diagnostic 1: issue (3:20 - 3:23)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'chai';
+   3 |             expect(true).to.be.true;
+     |                    ~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-19 - 1]
+Diagnostic 1: issue (3:20 - 3:23)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'chai';
+   3 |             expect(true).to.be.ok;
+     |                    ~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-20 - 1]
+Diagnostic 1: freshIdentity (3:41 - 3:42)
+Message: Use `deep.equal` instead; freshly-created values are never identical to other values.
+   2 |             import { expect } from 'chai';
+   3 |             expect(getValue()).to.equal({});
+     |                                         ~~
+   4 |           
+  Suggestion 1: [suggestDeepEquality] Replace with `eql`.
+---
+
+[TestNoTrivialAssertions/invalid-21 - 1]
+Diagnostic 1: issue (3:23 - 3:29)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { assert } from 'chai';
+   3 |             assert.ok("ready");
+     |                       ~~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-22 - 1]
+Diagnostic 1: issue (3:27 - 3:30)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { assert } from 'chai';
+   3 |             assert.isTrue(true);
+     |                           ~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-23 - 1]
+Diagnostic 1: issue (3:28 - 3:32)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { assert } from 'chai';
+   3 |             assert.isFalse(false);
+     |                            ~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-24 - 1]
+Diagnostic 1: freshIdentity (3:44 - 3:45)
+Message: Use `deepEqual` instead; freshly-created values are never identical to other values.
+   2 |             import { assert } from 'chai';
+   3 |             assert.strictEqual(getValue(), {});
+     |                                            ~~
+   4 |           
+  Suggestion 1: [suggestDeepEquality] Replace with `deepEqual`.
+---
+
+[TestNoTrivialAssertions/invalid-25 - 1]
+Diagnostic 1: issue (3:13 - 3:18)
+Message: Replace this assertion; it always succeeds.
+   2 |             import 'chai/register-should';
+   3 |             "done".should.be.ok;
+     |             ~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-26 - 1]
+Diagnostic 1: freshIdentity (3:37 - 3:38)
+Message: Use `deep.equal` instead; freshly-created values are never identical to other values.
+   2 |             import 'chai/register-should';
+   3 |             getValue().should.equal({});
+     |                                     ~~
+   4 |           
+  Suggestion 1: [suggestDeepEquality] Replace with `eql`.
+---
+
+[TestNoTrivialAssertions/invalid-27 - 1]
+Diagnostic 1: freshPredicate (3:14 - 3:15)
+Message: Replace this assertion; the value is freshly created here, so the result is independent of the code under test.
+   2 |             import 'chai/register-should';
+   3 |             ({}).should.be.ok;
+     |              ~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-28 - 1]
+Diagnostic 1: issue (3:20 - 3:23)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from '@playwright/test';
+   3 |             expect(true).toBeTruthy();
+     |                    ~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-29 - 1]
+Diagnostic 1: issue (1:8 - 1:11)
+Message: Replace this assertion; it always succeeds.
+   1 | expect(true).toBeTruthy();
+     |        ~~~~
+---
+
+[TestNoTrivialAssertions/invalid-30 - 1]
+Diagnostic 1: issue (1:8 - 1:11)
+Message: Replace this assertion; it always succeeds.
+   1 | expect(true).to.be.true;
+     |        ~~~~
+---
+
+[TestNoTrivialAssertions/invalid-31 - 1]
+Diagnostic 1: freshIdentity (1:32 - 1:33)
+Message: Use `deepEqual` instead; freshly-created values are never identical to other values.
+   1 | assert.strictEqual(getValue(), {});
+     |                                ~~
+  Suggestion 1: [suggestDeepEquality] Replace with `deepEqual`.
+---
+
+[TestNoTrivialAssertions/invalid-32 - 1]
+Diagnostic 1: issue (1:9 - 1:12)
+Message: Replace this assertion; it always succeeds.
+   1 | cy.wrap(true).should('be.true');
+     |         ~~~~
+---
+
+[TestNoTrivialAssertions/invalid-33 - 1]
+Diagnostic 1: issue (1:9 - 1:12)
+Message: Replace this assertion; it always succeeds.
+   1 | cy.wrap(null).should('be.null');
+     |         ~~~~
+---
+
+[TestNoTrivialAssertions/invalid-34 - 1]
+Diagnostic 1: issue (1:9 - 1:17)
+Message: Replace this assertion; it always succeeds.
+   1 | cy.wrap(undefined).should('be.undefined');
+     |         ~~~~~~~~~
+---
+
+[TestNoTrivialAssertions/invalid-35 - 1]
+Diagnostic 1: issue (1:9 - 1:13)
+Message: Replace this assertion; it always succeeds.
+   1 | cy.wrap(false).should('not.be.ok');
+     |         ~~~~~
+---
+
+[TestNoTrivialAssertions/invalid-36 - 1]
+Diagnostic 1: issue (1:9 - 1:12)
+Message: Replace this assertion; it always succeeds.
+   1 | cy.wrap(true).should('exist').and('be.true');
+     |         ~~~~
+
+Diagnostic 2: issue (1:9 - 1:12)
+Message: Replace this assertion; it always succeeds.
+   1 | cy.wrap(true).should('exist').and('be.true');
+     |         ~~~~
+---
+
+[TestNoTrivialAssertions/invalid-37 - 1]
+Diagnostic 1: freshIdentity (1:37 - 1:38)
+Message: Use `deep.equal` instead; freshly-created values are never identical to other values.
+   1 | cy.wrap(getValue()).should('equal', {});
+     |                                     ~~
+  Suggestion 1: [suggestDeepEquality] Replace with `deep.equal`.
+---
+
+[TestNoTrivialAssertions/invalid-38 - 1]
+Diagnostic 1: issue (2:20 - 2:23)
+Message: Replace this assertion; it always succeeds.
+   1 | const { expect } = await import('vitest');
+   2 |             expect(true).toBeTruthy();
+     |                    ~~~~
+---
+
+[TestNoTrivialAssertions/invalid-39 - 1]
+Diagnostic 1: freshIdentity (2:37 - 2:38)
+Message: Use `toEqual` instead; freshly-created values are never identical to other values.
+   1 | const { expect } = await import('vitest');
+   2 |             expect(getValue()).toBe({});
+     |                                     ~~
+  Suggestion 1: [suggestDeepEquality] Replace with `toEqual`.
+---
+
+[TestNoTrivialAssertions/invalid-40 - 1]
+Diagnostic 1: freshIdentity (2:44 - 2:45)
+Message: Use `deepStrictEqual` instead; freshly-created values are never identical to other values.
+   1 | const assert = await import('node:assert');
+   2 |             assert.strictEqual(getValue(), {});
+     |                                            ~~
+  Suggestion 1: [suggestDeepEquality] Replace with `deepStrictEqual`.
+---
+
+[TestNoTrivialAssertions/invalid-41 - 1]
+Diagnostic 1: issue (3:20 - 3:25)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(!false).toBeTruthy();
+     |                    ~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-42 - 1]
+Diagnostic 1: issue (3:23 - 3:28)
+Message: Replace this assertion; it always succeeds.
+   2 |             import assert from 'node:assert';
+   3 |             assert.ok(!false);
+     |                       ~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-43 - 1]
+Diagnostic 1: issue (3:20 - 3:32)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(true && false).toBeFalsy();
+     |                    ~~~~~~~~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-44 - 1]
+Diagnostic 1: issue (3:20 - 3:30)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(null ?? 'x').toBeTruthy();
+     |                    ~~~~~~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-45 - 1]
+Diagnostic 1: freshPredicate (3:20 - 3:28)
+Message: Replace this assertion; the value is freshly created here, so the result is independent of the code under test.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(new Map()).toBeTruthy();
+     |                    ~~~~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-46 - 1]
+Diagnostic 1: issue (3:20 - 3:26)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(`hello`).toBeTruthy();
+     |                    ~~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-47 - 1]
+Diagnostic 1: freshIdentity (3:44 - 3:45)
+Message: Use `deepStrictEqual` instead; freshly-created values are never identical to other values.
+   2 |             import assert from 'node:assert/strict';
+   3 |             assert.strictEqual(getValue(), {});
+     |                                            ~~
+   4 |           
+  Suggestion 1: [suggestDeepEquality] Replace with `deepStrictEqual`.
+---
+
+[TestNoTrivialAssertions/invalid-48 - 1]
+Diagnostic 1: freshIdentity (3:35 - 3:36)
+Message: Use `notDeepEqual` instead; freshly-created values are never identical to other values.
+   2 |             import { assert } from 'chai';
+   3 |             assert.notStrictEqual({}, getValue());
+     |                                   ~~
+   4 |           
+  Suggestion 1: [suggestDeepEquality] Replace with `notDeepEqual`.
+---
+
+[TestNoTrivialAssertions/invalid-49 - 1]
+Diagnostic 1: freshIdentity (3:41 - 3:42)
+Message: Use `not.deep.equal` instead; freshly-created values are never identical to other values.
+   2 |             import 'chai/register-should';
+   3 |             getValue().should.not.equal({});
+     |                                         ~~
+   4 |           
+  Suggestion 1: [suggestDeepEquality] Replace with `not.eql`.
+---
+
+[TestNoTrivialAssertions/invalid-50 - 1]
+Diagnostic 1: freshIdentity (3:44 - 3:50)
+Message: Use `deepEqual` instead; freshly-created values are never identical to other values.
+   2 |             import { assert } from 'chai';
+   3 |             assert.strictEqual(getValue(), /value/);
+     |                                            ~~~~~~~
+   4 |           
+  Suggestion 1: [suggestDeepEquality] Replace with `deepEqual`.
+---
+
+[TestNoTrivialAssertions/invalid-51 - 1]
+Diagnostic 1: freshIdentity (3:47 - 3:55)
+Message: Use `notDeepEqual` instead; freshly-created values are never identical to other values.
+   2 |             import { assert } from 'chai';
+   3 |             assert.notStrictEqual(getItems(), new Set());
+     |                                               ~~~~~~~~~
+   4 |           
+  Suggestion 1: [suggestDeepEquality] Replace with `notDeepEqual`.
+---
+
+[TestNoTrivialAssertions/invalid-52 - 1]
+Diagnostic 1: issue (3:20 - 3:23)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'chai';
+   3 |             expect(true, 'should be true').to.be.true;
+     |                    ~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-53 - 1]
+Diagnostic 1: freshIdentity (3:48 - 3:49)
+Message: Use `deep.equal` instead; freshly-created values are never identical to other values.
+   2 |             import { expect } from 'chai';
+   3 |             expect(getValue(), 'msg').to.equal({});
+     |                                                ~~
+   4 |           
+  Suggestion 1: [suggestDeepEquality] Replace with `eql`.
+---
+
+[TestNoTrivialAssertions/invalid-54 - 1]
+Diagnostic 1: issue (3:20 - 3:23)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(true).toBe(true);
+     |                    ~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-55 - 1]
+Diagnostic 1: issue (3:20 - 3:24)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(0 / 0).toBe(0 / 0);
+     |                    ~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-56 - 1]
+Diagnostic 1: issue (3:32 - 3:36)
+Message: Replace this assertion; it always succeeds.
+   2 |             import assert from 'node:assert';
+   3 |             assert.strictEqual(0 / 0, 0 / 0);
+     |                                ~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-57 - 1]
+Diagnostic 1: issue (1:8 - 1:9)
+Message: Replace this assertion; it always succeeds.
+   1 | expect(-0).toBe(0);
+     |        ~~
+---
+
+[TestNoTrivialAssertions/invalid-58 - 1]
+Diagnostic 1: issue (3:30 - 3:30)
+Message: Replace this assertion; it always succeeds.
+   2 |             import assert from 'node:assert';
+   3 |             assert.deepEqual(1, '1');
+     |                              ~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-59 - 1]
+Diagnostic 1: issue (3:33 - 3:33)
+Message: Replace this assertion; it always succeeds.
+   2 |             import assert from 'node:assert';
+   3 |             assert.notDeepEqual(1, 2);
+     |                                 ~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-60 - 1]
+Diagnostic 1: issue (4:30 - 4:30)
+Message: Replace this assertion; it always succeeds.
+   3 |             import assert from 'node:assert';
+   4 |             assert.deepEqual(1, '1');
+     |                              ~
+   5 |           
+---
+
+[TestNoTrivialAssertions/invalid-61 - 1]
+Diagnostic 1: freshPredicate (3:20 - 3:24)
+Message: Replace this assertion; the value is freshly created here, so the result is independent of the code under test.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(/foo/).toBeTruthy();
+     |                    ~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-62 - 1]
+Diagnostic 1: freshIdentity (3:37 - 3:41)
+Message: Use `toEqual` instead; freshly-created values are never identical to other values.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(getValue()).toBe(/foo/);
+     |                                     ~~~~~
+   4 |           
+  Suggestion 1: [suggestDeepEquality] Replace with `toEqual`.
+---
+
+[TestNoTrivialAssertions/invalid-63 - 1]
+Diagnostic 1: issue (3:20 - 3:34)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(void getValue()).toBeUndefined();
+     |                    ~~~~~~~~~~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-64 - 1]
+Diagnostic 1: issue (3:20 - 3:35)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(typeof undefined).toBe('undefined');
+     |                    ~~~~~~~~~~~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-65 - 1]
+Diagnostic 1: freshPredicate (3:20 - 3:21)
+Message: Replace this assertion; the value is freshly created here, so the result is independent of the code under test.
+   2 |             import { expect } from 'chai';
+   3 |             expect({}).to.exist;
+     |                    ~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-66 - 1]
+Diagnostic 1: issue (3:30 - 3:33)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { assert } from 'chai';
+   3 |             assert.notExists(null);
+     |                              ~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-67 - 1]
+Diagnostic 1: issue (1:28 - 1:32)
+Message: Replace this assertion; it always succeeds.
+   1 | const value = true; expect(value).toBeTruthy();
+     |                            ~~~~~
+---
+
+[TestNoTrivialAssertions/invalid-68 - 1]
+Diagnostic 1: issue (1:38 - 1:42)
+Message: Replace this assertion; it always succeeds.
+   1 | const limit: number = 10 + 5; expect(limit).toBeTruthy();
+     |                                      ~~~~~
+---
+
+[TestNoTrivialAssertions/invalid-69 - 1]
+Diagnostic 1: issue (4:20 - 4:26)
+Message: Replace this assertion; it always succeeds.
+   3 |             const negated = !true;
+   4 |             expect(negated).toBeFalsy();
+     |                    ~~~~~~~
+   5 |           
+---
+
+[TestNoTrivialAssertions/invalid-70 - 1]
+Diagnostic 1: issue (4:20 - 4:23)
+Message: Replace this assertion; it always succeeds.
+   3 |             const both = true && false;
+   4 |             expect(both).to.be.false;
+     |                    ~~~~
+   5 |           
+---
+
+[TestNoTrivialAssertions/invalid-71 - 1]
+Diagnostic 1: issue (1:34 - 1:41)
+Message: Replace this assertion; it always succeeds.
+   1 | const greeting = `hello`; expect(greeting).toBeTruthy();
+     |                                  ~~~~~~~~
+---
+
+[TestNoTrivialAssertions/invalid-72 - 1]
+Diagnostic 1: issue (5:20 - 5:20)
+Message: Replace this assertion; it always succeeds.
+   4 |             const b = a;
+   5 |             expect(b).toBe(1);
+     |                    ~
+   6 |           
+---
+
+[TestNoTrivialAssertions/invalid-73 - 1]
+Diagnostic 1: issue (5:20 - 5:20)
+Message: Replace this assertion; it always succeeds.
+   4 |             const x = a + a;
+   5 |             expect(x).toBe(10);
+     |                    ~
+   6 |           
+---
+
+[TestNoTrivialAssertions/invalid-74 - 1]
+Diagnostic 1: issue (4:22 - 4:27)
+Message: Replace this assertion; it always succeeds.
+   3 |             test('x', () => {
+   4 |               expect(answer).toBe(42);
+     |                      ~~~~~~
+   5 |             });
+---
+
+[TestNoTrivialAssertions/invalid-75 - 1]
+Diagnostic 1: issue (4:20 - 4:22)
+Message: Replace this assertion; it always succeeds.
+   3 |             const total = 4 * 25;
+   4 |             expect(100).to.equal(total);
+     |                    ~~~
+   5 |           
+---
+
+[TestNoTrivialAssertions/invalid-76 - 1]
+Diagnostic 1: issue (3:20 - 3:24)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(5 - 2).toBe(3);
+     |                    ~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-77 - 1]
+Diagnostic 1: issue (3:20 - 3:25)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(10 / 2).toBe(5);
+     |                    ~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-78 - 1]
+Diagnostic 1: issue (3:20 - 3:25)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(10 % 3).toBe(1);
+     |                    ~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-79 - 1]
+Diagnostic 1: issue (3:20 - 3:25)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(2 ** 3).toBe(8);
+     |                    ~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-80 - 1]
+Diagnostic 1: issue (3:20 - 3:26)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(2 === 2).toBeTruthy();
+     |                    ~~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-81 - 1]
+Diagnostic 1: issue (3:20 - 3:26)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(2 !== 3).toBeTruthy();
+     |                    ~~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-82 - 1]
+Diagnostic 1: issue (3:20 - 3:27)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(2 == '2').toBeTruthy();
+     |                    ~~~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-83 - 1]
+Diagnostic 1: issue (3:20 - 3:25)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(2 != 3).toBeTruthy();
+     |                    ~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-84 - 1]
+Diagnostic 1: issue (3:20 - 3:24)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(1 < 2).toBeTruthy();
+     |                    ~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-85 - 1]
+Diagnostic 1: issue (3:20 - 3:25)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(2 <= 2).toBeTruthy();
+     |                    ~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-86 - 1]
+Diagnostic 1: issue (3:20 - 3:24)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(2 > 1).toBeTruthy();
+     |                    ~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-87 - 1]
+Diagnostic 1: issue (3:20 - 3:25)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(2 >= 2).toBeTruthy();
+     |                    ~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-88 - 1]
+Diagnostic 1: issue (3:20 - 3:25)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(1 << 2).toBe(4);
+     |                    ~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-89 - 1]
+Diagnostic 1: issue (3:20 - 3:25)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(8 >> 2).toBe(2);
+     |                    ~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-90 - 1]
+Diagnostic 1: issue (3:20 - 3:26)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(8 >>> 1).toBe(4);
+     |                    ~~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-91 - 1]
+Diagnostic 1: issue (3:20 - 3:24)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(6 & 3).toBe(2);
+     |                    ~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-92 - 1]
+Diagnostic 1: issue (3:20 - 3:24)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(4 | 1).toBe(5);
+     |                    ~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-93 - 1]
+Diagnostic 1: issue (3:20 - 3:24)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(5 ^ 1).toBe(4);
+     |                    ~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-94 - 1]
+Diagnostic 1: issue (3:20 - 3:25)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(0 || 5).toBeTruthy();
+     |                    ~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-95 - 1]
+Diagnostic 1: issue (3:20 - 3:23)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(+'5').toBe(5);
+     |                    ~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-96 - 1]
+Diagnostic 1: issue (3:20 - 3:38)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(false && getValue()).toBeFalsy();
+     |                    ~~~~~~~~~~~~~~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-97 - 1]
+Diagnostic 1: issue (3:20 - 3:37)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(true || getValue()).toBeTruthy();
+     |                    ~~~~~~~~~~~~~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertions/invalid-98 - 1]
+Diagnostic 1: issue (3:20 - 3:34)
+Message: Replace this assertion; it always succeeds.
+   2 |             import { expect } from 'vitest';
+   3 |             expect(5 ?? getValue()).toBe(5);
+     |                    ~~~~~~~~~~~~~~~
+   4 |           
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-0 - 1]
+Diagnostic 1: issue (2:8 - 2:14)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect('a' + 1).toBe("a1");
+     |        ~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-1 - 1]
+Diagnostic 1: issue (2:8 - 2:14)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(1 + '2').toBe("12");
+     |        ~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-2 - 1]
+Diagnostic 1: issue (2:8 - 2:15)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(null + 1).toBe(1);
+     |        ~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-3 - 1]
+Diagnostic 1: issue (2:8 - 2:20)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(undefined + 1).toBe((0 / 0));
+     |        ~~~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-4 - 1]
+Diagnostic 1: issue (2:8 - 2:18)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(true + true).toBe(2);
+     |        ~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-5 - 1]
+Diagnostic 1: issue (2:8 - 2:16)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect('5' * '2').toBe(10);
+     |        ~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-6 - 1]
+Diagnostic 1: issue (2:8 - 2:14)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect('5' - 2).toBe(3);
+     |        ~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-7 - 1]
+Diagnostic 1: issue (2:8 - 2:14)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect('x' - 1).toBe((0 / 0));
+     |        ~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-8 - 1]
+Diagnostic 1: issue (2:8 - 2:16)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect('' + null).toBe("null");
+     |        ~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-9 - 1]
+Diagnostic 1: issue (2:8 - 2:21)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect('' + undefined).toBe("undefined");
+     |        ~~~~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-10 - 1]
+Diagnostic 1: issue (2:8 - 2:15)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(1.5 + '' ).toBe("1.5");
+     |        ~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-11 - 1]
+Diagnostic 1: issue (2:8 - 2:16)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(0.1 + 0.2).toBe(0.30000000000000004);
+     |        ~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-12 - 1]
+Diagnostic 1: issue (2:8 - 2:16)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(1e21 + '').toBe("1e+21");
+     |        ~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-13 - 1]
+Diagnostic 1: issue (2:8 - 2:14)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(-0 + '').toBe("0");
+     |        ~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-14 - 1]
+Diagnostic 1: issue (2:8 - 2:17)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(1 / 3 + '').toBe("0.3333333333333333");
+     |        ~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-15 - 1]
+Diagnostic 1: issue (2:8 - 2:13)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(7 % -3).toBe(1);
+     |        ~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-16 - 1]
+Diagnostic 1: issue (2:8 - 2:13)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(-7 % 3).toBe(-1);
+     |        ~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-17 - 1]
+Diagnostic 1: issue (2:8 - 2:14)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(5.5 % 2).toBe(1.5);
+     |        ~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-18 - 1]
+Diagnostic 1: issue (2:8 - 2:14)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(2 ** -1).toBe(0.5);
+     |        ~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-19 - 1]
+Diagnostic 1: issue (2:8 - 2:20)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect((-8) ** (1/3)).toBe((0 / 0));
+     |        ~~~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-20 - 1]
+Diagnostic 1: issue (2:8 - 2:13)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(0 ** 0).toBe(1);
+     |        ~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-21 - 1]
+Diagnostic 1: issue (2:8 - 2:16)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect((-2) ** 2).toBe(4);
+     |        ~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-22 - 1]
+Diagnostic 1: issue (2:8 - 2:15)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(2 ** 0.5).toBe(1.4142135623730951);
+     |        ~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-23 - 1]
+Diagnostic 1: issue (2:8 - 2:17)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(1 ** (1/0)).toBe((0 / 0));
+     |        ~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-24 - 1]
+Diagnostic 1: issue (2:8 - 2:24)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(null == undefined).toBe(true);
+     |        ~~~~~~~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-25 - 1]
+Diagnostic 1: issue (2:8 - 2:16)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(null == 0).toBe(false);
+     |        ~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-26 - 1]
+Diagnostic 1: issue (2:8 - 2:20)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(null == false).toBe(false);
+     |        ~~~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-27 - 1]
+Diagnostic 1: issue (2:8 - 2:21)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(undefined == 0).toBe(false);
+     |        ~~~~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-28 - 1]
+Diagnostic 1: issue (2:8 - 2:14)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect('' == 0).toBe(true);
+     |        ~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-29 - 1]
+Diagnostic 1: issue (2:8 - 2:19)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect('0' == false).toBe(true);
+     |        ~~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-30 - 1]
+Diagnostic 1: issue (2:8 - 2:15)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect('1' == 1).toBe(true);
+     |        ~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-31 - 1]
+Diagnostic 1: issue (2:8 - 2:17)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(' 1 ' == 1).toBe(true);
+     |        ~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-32 - 1]
+Diagnostic 1: issue (2:8 - 2:19)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect('0x10' == 16).toBe(true);
+     |        ~~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-33 - 1]
+Diagnostic 1: issue (2:8 - 2:20)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect('1e3' == 1000).toBe(true);
+     |        ~~~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-34 - 1]
+Diagnostic 1: issue (2:8 - 2:16)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(true == 1).toBe(true);
+     |        ~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-35 - 1]
+Diagnostic 1: issue (2:8 - 2:18)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(true == '1').toBe(true);
+     |        ~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-36 - 1]
+Diagnostic 1: issue (2:8 - 2:14)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(1n == 1).toBe(true);
+     |        ~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-37 - 1]
+Diagnostic 1: issue (2:8 - 2:16)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(1n == '1').toBe(true);
+     |        ~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-38 - 1]
+Diagnostic 1: issue (2:8 - 2:17)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(1n == true).toBe(true);
+     |        ~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-39 - 1]
+Diagnostic 1: issue (2:8 - 2:18)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(2n == '0x2').toBe(true);
+     |        ~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-40 - 1]
+Diagnostic 1: issue (2:8 - 2:21)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect('abc' == 'abc').toBe(true);
+     |        ~~~~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-41 - 1]
+Diagnostic 1: issue (2:8 - 2:14)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(0 == -0).toBe(true);
+     |        ~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-42 - 1]
+Diagnostic 1: issue (2:8 - 2:21)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect((0/0) == (0/0)).toBe(false);
+     |        ~~~~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-43 - 1]
+Diagnostic 1: issue (2:8 - 2:15)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(1n === 1).toBe(false);
+     |        ~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-44 - 1]
+Diagnostic 1: issue (2:8 - 2:16)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(1n === 1n).toBe(true);
+     |        ~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-45 - 1]
+Diagnostic 1: issue (2:8 - 2:15)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect('1' != 1).toBe(false);
+     |        ~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-46 - 1]
+Diagnostic 1: issue (2:8 - 2:24)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(null != undefined).toBe(false);
+     |        ~~~~~~~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-47 - 1]
+Diagnostic 1: issue (2:8 - 2:16)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect('b' > 'a').toBe(true);
+     |        ~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-48 - 1]
+Diagnostic 1: issue (2:8 - 2:16)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect('a' < 'B').toBe(false);
+     |        ~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-49 - 1]
+Diagnostic 1: issue (2:8 - 2:17)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect('10' < '9').toBe(true);
+     |        ~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-50 - 1]
+Diagnostic 1: issue (2:8 - 2:15)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(10 < '9').toBe(false);
+     |        ~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-51 - 1]
+Diagnostic 1: issue (2:8 - 2:20)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect('abc' < 'abd').toBe(true);
+     |        ~~~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-52 - 1]
+Diagnostic 1: issue (2:8 - 2:17)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect('a' <= 'a').toBe(true);
+     |        ~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-53 - 1]
+Diagnostic 1: issue (2:8 - 2:16)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(null >= 0).toBe(true);
+     |        ~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-54 - 1]
+Diagnostic 1: issue (2:8 - 2:15)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(null > 0).toBe(false);
+     |        ~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-55 - 1]
+Diagnostic 1: issue (2:8 - 2:20)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(undefined < 1).toBe(false);
+     |        ~~~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-56 - 1]
+Diagnostic 1: issue (2:8 - 2:21)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(undefined >= 0).toBe(false);
+     |        ~~~~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-57 - 1]
+Diagnostic 1: issue (2:8 - 2:13)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(1n < 2).toBe(true);
+     |        ~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-58 - 1]
+Diagnostic 1: issue (2:8 - 2:13)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(2 > 1n).toBe(true);
+     |        ~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-59 - 1]
+Diagnostic 1: issue (2:8 - 2:15)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(1n < 1.5).toBe(true);
+     |        ~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-60 - 1]
+Diagnostic 1: issue (2:8 - 2:14)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(1n <= 1).toBe(true);
+     |        ~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-61 - 1]
+Diagnostic 1: issue (2:8 - 2:15)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect('1' < 2n).toBe(true);
+     |        ~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-62 - 1]
+Diagnostic 1: issue (2:8 - 2:15)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect('x' < 1n).toBe(false);
+     |        ~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-63 - 1]
+Diagnostic 1: issue (2:8 - 2:17)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect((0/0) <= 1).toBe(false);
+     |        ~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-64 - 1]
+Diagnostic 1: issue (2:8 - 2:16)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(1 < (1/0)).toBe(true);
+     |        ~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-65 - 1]
+Diagnostic 1: issue (2:8 - 2:17)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(1n < (1/0)).toBe(true);
+     |        ~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-66 - 1]
+Diagnostic 1: issue (2:8 - 2:43)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(9007199254740993n > 9007199254740992).toBe(true);
+     |        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-67 - 1]
+Diagnostic 1: issue (2:8 - 2:15)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(2n ** 3n).toBe(8n);
+     |        ~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-68 - 1]
+Diagnostic 1: issue (2:8 - 2:14)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(7n / 2n).toBe(3n);
+     |        ~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-69 - 1]
+Diagnostic 1: issue (2:8 - 2:15)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(-7n / 2n).toBe(-3n);
+     |        ~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-70 - 1]
+Diagnostic 1: issue (2:8 - 2:15)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(-7n % 3n).toBe(-1n);
+     |        ~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-71 - 1]
+Diagnostic 1: issue (2:8 - 2:15)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(1n << 3n).toBe(8n);
+     |        ~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-72 - 1]
+Diagnostic 1: issue (2:8 - 2:16)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(-8n >> 1n).toBe(-4n);
+     |        ~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-73 - 1]
+Diagnostic 1: issue (2:8 - 2:14)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(5n & 3n).toBe(1n);
+     |        ~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-74 - 1]
+Diagnostic 1: issue (2:8 - 2:15)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(-5n & 3n).toBe(3n);
+     |        ~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-75 - 1]
+Diagnostic 1: issue (2:8 - 2:14)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(5n | 3n).toBe(7n);
+     |        ~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-76 - 1]
+Diagnostic 1: issue (2:8 - 2:14)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(5n ^ 3n).toBe(6n);
+     |        ~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-77 - 1]
+Diagnostic 1: issue (2:8 - 2:14)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(1n + 2n).toBe(3n);
+     |        ~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-78 - 1]
+Diagnostic 1: issue (2:8 - 2:14)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(2n * 3n).toBe(6n);
+     |        ~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-79 - 1]
+Diagnostic 1: issue (2:8 - 2:14)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(3n - 5n).toBe(-2n);
+     |        ~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-80 - 1]
+Diagnostic 1: issue (2:8 - 2:12)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(-(1n)).toBe(-1n);
+     |        ~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-81 - 1]
+Diagnostic 1: issue (2:8 - 2:16)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(typeof 1n).toBe("bigint");
+     |        ~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-82 - 1]
+Diagnostic 1: issue (2:8 - 2:18)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(typeof null).toBe("object");
+     |        ~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-83 - 1]
+Diagnostic 1: issue (2:8 - 2:17)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(typeof 'a').toBe("string");
+     |        ~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-84 - 1]
+Diagnostic 1: issue (2:8 - 2:20)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(typeof void 0).toBe("undefined");
+     |        ~~~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-85 - 1]
+Diagnostic 1: issue (2:8 - 2:14)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(1 << 33).toBe(2);
+     |        ~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-86 - 1]
+Diagnostic 1: issue (2:8 - 2:15)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(-1 >>> 0).toBe(4294967295);
+     |        ~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-87 - 1]
+Diagnostic 1: issue (2:8 - 2:15)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(-1 >> 31).toBe(-1);
+     |        ~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-88 - 1]
+Diagnostic 1: issue (2:8 - 2:21)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(2147483648 | 0).toBe(-2147483648);
+     |        ~~~~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-89 - 1]
+Diagnostic 1: issue (2:8 - 2:14)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(1.9 | 0).toBe(1);
+     |        ~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-90 - 1]
+Diagnostic 1: issue (2:8 - 2:14)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(5 & '3').toBe(1);
+     |        ~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-91 - 1]
+Diagnostic 1: issue (2:8 - 2:15)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect('8' >> 1).toBe(4);
+     |        ~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-92 - 1]
+Diagnostic 1: issue (2:8 - 2:15)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(null | 5).toBe(5);
+     |        ~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-93 - 1]
+Diagnostic 1: issue (2:8 - 2:20)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(undefined | 5).toBe(5);
+     |        ~~~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-94 - 1]
+Diagnostic 1: issue (2:8 - 2:16)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect((0/0) | 1).toBe(1);
+     |        ~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-95 - 1]
+Diagnostic 1: issue (2:8 - 2:15)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(1e10 | 0).toBe(1410065408);
+     |        ~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-96 - 1]
+Diagnostic 1: issue (2:8 - 2:16)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(+'  12  ').toBe(12);
+     |        ~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-97 - 1]
+Diagnostic 1: issue (2:8 - 2:10)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(+'').toBe(0);
+     |        ~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-98 - 1]
+Diagnostic 1: issue (2:8 - 2:13)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(+'abc').toBe((0 / 0));
+     |        ~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-99 - 1]
+Diagnostic 1: issue (2:8 - 2:12)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(+null).toBe(0);
+     |        ~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-100 - 1]
+Diagnostic 1: issue (2:8 - 2:17)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(+undefined).toBe((0 / 0));
+     |        ~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-101 - 1]
+Diagnostic 1: issue (2:8 - 2:12)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(+true).toBe(1);
+     |        ~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-102 - 1]
+Diagnostic 1: issue (2:8 - 2:11)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(-'3').toBe(-3);
+     |        ~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-103 - 1]
+Diagnostic 1: issue (2:8 - 2:12)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(-null).toBe(-0);
+     |        ~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-104 - 1]
+Diagnostic 1: issue (2:8 - 2:10)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(!'').toBe(true);
+     |        ~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-105 - 1]
+Diagnostic 1: issue (2:8 - 2:11)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(!'0').toBe(false);
+     |        ~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-106 - 1]
+Diagnostic 1: issue (2:8 - 2:10)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(!0n).toBe(true);
+     |        ~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-107 - 1]
+Diagnostic 1: issue (2:8 - 2:12)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(!!'a').toBe(true);
+     |        ~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-108 - 1]
+Diagnostic 1: issue (2:8 - 2:14)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(+'0b11').toBe(3);
+     |        ~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-109 - 1]
+Diagnostic 1: issue (2:8 - 2:13)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(+'1_0').toBe((0 / 0));
+     |        ~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-110 - 1]
+Diagnostic 1: issue (2:8 - 2:18)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(+'Infinity').toBe((1 / 0));
+     |        ~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-111 - 1]
+Diagnostic 1: issue (2:8 - 2:19)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(+'-Infinity').toBe((-1 / 0));
+     |        ~~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-112 - 1]
+Diagnostic 1: issue (2:8 - 2:12)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(+'.5').toBe(0.5);
+     |        ~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-113 - 1]
+Diagnostic 1: issue (2:8 - 2:12)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(+'5.').toBe(5);
+     |        ~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-114 - 1]
+Diagnostic 1: issue (2:8 - 2:12)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(+'+5').toBe(5);
+     |        ~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-115 - 1]
+Diagnostic 1: issue (2:8 - 2:15)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(0 || 'a').toBe("a");
+     |        ~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-116 - 1]
+Diagnostic 1: issue (2:8 - 2:16)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect('' ?? 'a').toBe("");
+     |        ~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-117 - 1]
+Diagnostic 1: issue (2:8 - 2:24)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(null ?? undefined).toBe(undefined);
+     |        ~~~~~~~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-118 - 1]
+Diagnostic 1: issue (2:8 - 2:13)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(0 && 1).toBe(0);
+     |        ~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-119 - 1]
+Diagnostic 1: issue (2:8 - 2:13)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(1 && 0).toBe(0);
+     |        ~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-120 - 1]
+Diagnostic 1: issue (2:8 - 2:19)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(null || null).toBe(null);
+     |        ~~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-121 - 1]
+Diagnostic 1: issue (2:8 - 2:21)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(1n * 2n === 2n).toBe(true);
+     |        ~~~~~~~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-122 - 1]
+Diagnostic 1: issue (2:8 - 2:15)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect('a' + 1n).toBe("a1");
+     |        ~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-123 - 1]
+Diagnostic 1: issue (2:8 - 2:15)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(1n + '1').toBe("11");
+     |        ~~~~~~~~
+---
+
+[TestNoTrivialAssertionsJSSemantics/invalid-124 - 1]
+Diagnostic 1: issue (2:8 - 2:21)
+Message: Replace this assertion; it always succeeds.
+   1 | import { expect } from 'vitest';
+   2 | expect(1 + null + '1').toBe("11");
+     |        ~~~~~~~~~~~~~~
+---

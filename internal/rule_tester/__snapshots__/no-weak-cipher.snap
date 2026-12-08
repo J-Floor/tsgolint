@@ -1,0 +1,69 @@
+
+[TestNoWeakCipher/invalid-0 - 1]
+Diagnostic 1: strongerCipher (4:29 - 4:33)
+Message: Use a strong cipher algorithm.
+   3 | 
+   4 |       crypto.createCipheriv("DES", key, iv);
+     |                             ~~~~~
+   5 |             
+---
+
+[TestNoWeakCipher/invalid-1 - 1]
+Diagnostic 1: strongerCipher (4:29 - 4:33)
+Message: Use a strong cipher algorithm.
+   3 | 
+   4 |       crypto.createCipheriv("DES", key, iv);
+     |                             ~~~~~
+   5 |             
+---
+
+[TestNoWeakCipher/invalid-2 - 1]
+Diagnostic 1: strongerCipher (4:29 - 4:33)
+Message: Use a strong cipher algorithm.
+   3 | 
+   4 |       crypto.createCipheriv("DES", key, iv);
+     |                             ~~~~~
+   5 |       crypto.createCipheriv("DES-EDE", key, "");
+
+Diagnostic 2: strongerCipher (5:29 - 5:37)
+Message: Use a strong cipher algorithm.
+   4 |       crypto.createCipheriv("DES", key, iv);
+   5 |       crypto.createCipheriv("DES-EDE", key, "");
+     |                             ~~~~~~~~~
+   6 |       crypto.createCipheriv("DES-EDE3", key, "");
+
+Diagnostic 3: strongerCipher (6:29 - 6:38)
+Message: Use a strong cipher algorithm.
+   5 |       crypto.createCipheriv("DES-EDE", key, "");
+   6 |       crypto.createCipheriv("DES-EDE3", key, "");
+     |                             ~~~~~~~~~~
+   7 |       crypto.createCipheriv("RC2", key, iv);
+
+Diagnostic 4: strongerCipher (7:29 - 7:33)
+Message: Use a strong cipher algorithm.
+   6 |       crypto.createCipheriv("DES-EDE3", key, "");
+   7 |       crypto.createCipheriv("RC2", key, iv);
+     |                             ~~~~~
+   8 |       crypto.createCipheriv("RC4", key, "");
+
+Diagnostic 5: strongerCipher (8:29 - 8:33)
+Message: Use a strong cipher algorithm.
+   7 |       crypto.createCipheriv("RC2", key, iv);
+   8 |       crypto.createCipheriv("RC4", key, "");
+     |                             ~~~~~
+   9 |       crypto.createCipheriv("BF", key, iv);
+
+Diagnostic 6: strongerCipher (9:29 - 9:32)
+Message: Use a strong cipher algorithm.
+   8 |       crypto.createCipheriv("RC4", key, "");
+   9 |       crypto.createCipheriv("BF", key, iv);
+     |                             ~~~~
+  10 |       crypto.createCipheriv("blowfish", key, iv);
+
+Diagnostic 7: strongerCipher (10:29 - 10:38)
+Message: Use a strong cipher algorithm.
+   9 |       crypto.createCipheriv("BF", key, iv);
+  10 |       crypto.createCipheriv("blowfish", key, iv);
+     |                             ~~~~~~~~~~
+  11 |             
+---

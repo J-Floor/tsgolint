@@ -1,0 +1,79 @@
+
+[TestTestingLibraryPreferQueryByDisappearance/invalid-0 - 1]
+Diagnostic 1: throwingQuery (11:27 - 11:35)
+Message: Use a queryBy* callback so waitForElementToBeRemoved can report a clear error when the element is already absent.
+  10 | 
+  11 | await wait(() => tlScreen.getByRole('alert')); // Noncompliant [[get_by!]] {{Use a queryBy* callback so waitForElementToBeRemoved can report a clear error when the element is already absent.}}
+     |                           ~~~~~~~~~
+  12 | //                        ^^^^^^^^^
+
+Diagnostic 2: throwingQuery (15:19 - 15:30)
+Message: Use a queryBy* callback so waitForElementToBeRemoved can report a clear error when the element is already absent.
+  14 | await wait(() => {
+  15 |   return tlScreen.getAllByRole('alert'); // Noncompliant [[get_all_by!]] {{Use a queryBy* callback so waitForElementToBeRemoved can report a clear error when the element is already absent.}}
+     |                   ~~~~~~~~~~~~
+  16 | });
+
+Diagnostic 3: throwingQuery (19:19 - 19:27)
+Message: Use a queryBy* callback so waitForElementToBeRemoved can report a clear error when the element is already absent.
+  18 | await wait(function () {
+  19 |   return tlScreen.getByText('alert'); // Noncompliant [[get_by_text!]] {{Use a queryBy* callback so waitForElementToBeRemoved can report a clear error when the element is already absent.}}
+     |                   ~~~~~~~~~
+  20 |   // edit@get_by_text [[sc=18;ec=21]] {{query}}
+
+Diagnostic 4: asyncQuery (23:21 - 23:30)
+Message: A findBy* query returns a promise, not the element required by this disappearance wait.
+  22 | 
+  23 | await wait(tlScreen.findByRole('alert')); // Noncompliant {{A findBy* query returns a promise, not the element required by this disappearance wait.}}
+     |                     ~~~~~~~~~~
+  24 | await wait(tlScreen.findAllByRole('alert')); // Noncompliant {{A findBy* query returns a promise, not the element required by this disappearance wait.}}
+
+Diagnostic 5: asyncQuery (24:21 - 24:33)
+Message: A findBy* query returns a promise, not the element required by this disappearance wait.
+  23 | await wait(tlScreen.findByRole('alert')); // Noncompliant {{A findBy* query returns a promise, not the element required by this disappearance wait.}}
+  24 | await wait(tlScreen.findAllByRole('alert')); // Noncompliant {{A findBy* query returns a promise, not the element required by this disappearance wait.}}
+     |                     ~~~~~~~~~~~~~
+  25 | await wait(() => tlScreen.findByText('alert')); // Noncompliant {{A findBy* query returns a promise, not the element required by this disappearance wait.}}
+
+Diagnostic 6: asyncQuery (25:27 - 25:36)
+Message: A findBy* query returns a promise, not the element required by this disappearance wait.
+  24 | await wait(tlScreen.findAllByRole('alert')); // Noncompliant {{A findBy* query returns a promise, not the element required by this disappearance wait.}}
+  25 | await wait(() => tlScreen.findByText('alert')); // Noncompliant {{A findBy* query returns a promise, not the element required by this disappearance wait.}}
+     |                           ~~~~~~~~~~
+  26 | await wait(function () {
+
+Diagnostic 7: asyncQuery (27:19 - 27:31)
+Message: A findBy* query returns a promise, not the element required by this disappearance wait.
+  26 | await wait(function () {
+  27 |   return tlScreen.findAllByText('alert'); // Noncompliant {{A findBy* query returns a promise, not the element required by this disappearance wait.}}
+     |                   ~~~~~~~~~~~~~
+  28 | });
+
+Diagnostic 8: throwingQuery (29:27 - 29:35)
+Message: Use a queryBy* callback so waitForElementToBeRemoved can report a clear error when the element is already absent.
+  28 | });
+  29 | await wait(() => tlScreen.getByRole('alert')!); // Noncompliant [[get_by_non_null!]] {{Use a queryBy* callback so waitForElementToBeRemoved can report a clear error when the element is already absent.}}
+     |                           ~~~~~~~~~
+  30 | // edit@get_by_non_null [[sc=26;ec=29]] {{query}}
+
+Diagnostic 9: asyncQuery (31:21 - 31:30)
+Message: A findBy* query returns a promise, not the element required by this disappearance wait.
+  30 | // edit@get_by_non_null [[sc=26;ec=29]] {{query}}
+  31 | await wait(tlScreen.findByRole('alert') as HTMLElement); // Noncompliant {{A findBy* query returns a promise, not the element required by this disappearance wait.}}
+     |                     ~~~~~~~~~~
+  32 | await vueTestingLibrary.waitForElementToBeRemoved(
+
+Diagnostic 10: asyncQuery (33:34 - 33:43)
+Message: A findBy* query returns a promise, not the element required by this disappearance wait.
+  32 | await vueTestingLibrary.waitForElementToBeRemoved(
+  33 |   () => vueTestingLibrary.screen.findByRole('alert'), // Noncompliant {{A findBy* query returns a promise, not the element required by this disappearance wait.}}
+     |                                  ~~~~~~~~~~
+  34 | );
+
+Diagnostic 11: throwingQuery (35:33 - 35:44)
+Message: Use a queryBy* callback so waitForElementToBeRemoved can report a clear error when the element is already absent.
+  34 | );
+  35 | await pureWait(() => pureScreen.getAllByRole('alert')); // Noncompliant [[pure_get_all_by!]] {{Use a queryBy* callback so waitForElementToBeRemoved can report a clear error when the element is already absent.}}
+     |                                 ~~~~~~~~~~~~
+  36 | // edit@pure_get_all_by [[sc=32;ec=35]] {{query}}
+---

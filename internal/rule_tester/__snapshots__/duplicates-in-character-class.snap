@@ -1,0 +1,323 @@
+
+[TestDuplicatesInCharacterClass/invalid-0 - 1]
+Diagnostic 1: message (1:3 - 1:5)
+Message: Remove duplicates in this character class.
+   1 | /[0-99]/
+     |   ~~~
+  Label: Additional duplicate (1:6 - 1:6)
+   1 | /[0-99]/
+     |      ^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-1 - 1]
+Diagnostic 1: message (1:3 - 1:3)
+Message: Remove duplicates in this character class.
+   1 | /[90-9]/
+     |   ~
+  Label: Additional duplicate (1:4 - 1:6)
+   1 | /[90-9]/
+     |    ^^^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-2 - 1]
+Diagnostic 1: message (1:3 - 1:5)
+Message: Remove duplicates in this character class.
+   1 | /[0-73-9]/
+     |   ~~~
+  Label: Additional duplicate (1:6 - 1:8)
+   1 | /[0-73-9]/
+     |      ^^^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-3 - 1]
+Diagnostic 1: message (1:3 - 1:5)
+Message: Remove duplicates in this character class.
+   1 | /[0-93-57]/
+     |   ~~~
+  Label: Additional duplicate (1:6 - 1:8)
+   1 | /[0-93-57]/
+     |      ^^^ Additional duplicate
+  Label: Additional duplicate (1:9 - 1:9)
+   1 | /[0-93-57]/
+     |         ^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-4 - 1]
+Diagnostic 1: message (1:3 - 1:5)
+Message: Remove duplicates in this character class.
+   1 | /[4-92-68]/
+     |   ~~~
+  Label: Additional duplicate (1:6 - 1:8)
+   1 | /[4-92-68]/
+     |      ^^^ Additional duplicate
+  Label: Additional duplicate (1:9 - 1:9)
+   1 | /[4-92-68]/
+     |         ^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-5 - 1]
+Diagnostic 1: message (1:3 - 1:5)
+Message: Remove duplicates in this character class.
+   1 | /[0-33-9]/
+     |   ~~~
+  Label: Additional duplicate (1:6 - 1:8)
+   1 | /[0-33-9]/
+     |      ^^^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-6 - 1]
+Diagnostic 1: message (1:3 - 1:5)
+Message: Remove duplicates in this character class.
+   1 | /[0-70-9]/
+     |   ~~~
+  Label: Additional duplicate (1:6 - 1:8)
+   1 | /[0-70-9]/
+     |      ^^^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-7 - 1]
+Diagnostic 1: message (1:3 - 1:5)
+Message: Remove duplicates in this character class.
+   1 | /[3-90-7]/
+     |   ~~~
+  Label: Additional duplicate (1:6 - 1:8)
+   1 | /[3-90-7]/
+     |      ^^^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-8 - 1]
+Diagnostic 1: message (1:3 - 1:5)
+Message: Remove duplicates in this character class.
+   1 | /[3-50-9]/
+     |   ~~~
+  Label: Additional duplicate (1:6 - 1:8)
+   1 | /[3-50-9]/
+     |      ^^^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-9 - 1]
+Diagnostic 1: message (1:3 - 1:3)
+Message: Remove duplicates in this character class.
+   1 | /[xxx]/
+     |   ~
+  Label: Additional duplicate (1:4 - 1:4)
+   1 | /[xxx]/
+     |    ^ Additional duplicate
+  Label: Additional duplicate (1:5 - 1:5)
+   1 | /[xxx]/
+     |     ^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-10 - 1]
+Diagnostic 1: message (1:3 - 1:5)
+Message: Remove duplicates in this character class.
+   1 | /[A-z_]/
+     |   ~~~
+  Label: Additional duplicate (1:6 - 1:6)
+   1 | /[A-z_]/
+     |      ^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-11 - 1]
+Diagnostic 1: message (1:3 - 1:5)
+Message: Remove duplicates in this character class.
+   1 | /[A-Za-z]/i
+     |   ~~~
+  Label: Additional duplicate (1:6 - 1:8)
+   1 | /[A-Za-z]/i
+     |      ^^^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-12 - 1]
+Diagnostic 1: message (1:3 - 1:5)
+Message: Remove duplicates in this character class.
+   1 | /[A-_d]/i
+     |   ~~~
+  Label: Additional duplicate (1:6 - 1:6)
+   1 | /[A-_d]/i
+     |      ^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-13 - 1]
+Diagnostic 1: message (1:3 - 1:6)
+Message: Remove duplicates in this character class.
+   1 | /[Ä-Üä]/iu
+     |   ~~~
+  Label: Additional duplicate (1:6 - 1:7)
+   1 | /[Ä-Üä]/iu
+     |      ^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-14 - 1]
+Diagnostic 1: message (1:3 - 1:6)
+Message: Remove duplicates in this character class.
+   1 | /[a-Öö]/iu
+     |   ~~~
+  Label: Additional duplicate (1:6 - 1:7)
+   1 | /[a-Öö]/iu
+     |      ^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-15 - 1]
+Diagnostic 1: message (1:4 - 1:4)
+Message: Remove duplicates in this character class.
+   1 | /[  ]/
+  Label: Additional duplicate (1:5 - 1:5)
+   1 | /[  ]/
+---
+
+[TestDuplicatesInCharacterClass/invalid-16 - 1]
+Diagnostic 1: message (1:4 - 1:4)
+Message: Remove duplicates in this character class.
+   1 | /[  ]/i
+  Label: Additional duplicate (1:5 - 1:5)
+   1 | /[  ]/i
+---
+
+[TestDuplicatesInCharacterClass/invalid-17 - 1]
+Diagnostic 1: message (1:4 - 1:4)
+Message: Remove duplicates in this character class.
+   1 | /[  ]iu/
+  Label: Additional duplicate (1:5 - 1:5)
+   1 | /[  ]iu/
+---
+
+[TestDuplicatesInCharacterClass/invalid-18 - 1]
+Diagnostic 1: message (1:3 - 1:5)
+Message: Remove duplicates in this character class.
+   1 | /[A-_D]/i
+     |   ~~~
+  Label: Additional duplicate (1:6 - 1:6)
+   1 | /[A-_D]/i
+     |      ^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-19 - 1]
+Diagnostic 1: message (1:3 - 1:5)
+Message: Remove duplicates in this character class.
+   1 | /[A-_D]iu/
+     |   ~~~
+  Label: Additional duplicate (1:6 - 1:6)
+   1 | /[A-_D]iu/
+     |      ^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-20 - 1]
+Diagnostic 1: message (1:3 - 1:3)
+Message: Remove duplicates in this character class.
+   1 | /[xX]/i
+     |   ~
+  Label: Additional duplicate (1:4 - 1:4)
+   1 | /[xX]/i
+     |    ^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-21 - 1]
+Diagnostic 1: message (1:3 - 1:3)
+Message: Remove duplicates in this character class.
+   1 | /[xX]/iu
+     |   ~
+  Label: Additional duplicate (1:4 - 1:4)
+   1 | /[xX]/iu
+     |    ^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-22 - 1]
+Diagnostic 1: message (1:3 - 1:4)
+Message: Remove duplicates in this character class.
+   1 | /[äÄ]/iu
+     |   ~
+  Label: Additional duplicate (1:4 - 1:5)
+   1 | /[äÄ]/iu
+     |    ^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-23 - 1]
+Diagnostic 1: message (1:3 - 1:4)
+Message: Remove duplicates in this character class.
+   1 | /[\"\".]"/
+     |   ~~
+  Label: Additional duplicate (1:5 - 1:6)
+   1 | /[\"\".]"/
+     |     ^^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-24 - 1]
+Diagnostic 1: message (1:5 - 1:5)
+Message: Remove duplicates in this character class.
+   1 | /[\Qxx\E]/
+     |     ~
+  Label: Additional duplicate (1:6 - 1:6)
+   1 | /[\Qxx\E]/
+     |      ^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-25 - 1]
+Diagnostic 1: message (1:5 - 1:6)
+Message: Remove duplicates in this character class.
+   1 | /[\s\Sx]/
+     |     ~~
+  Label: Additional duplicate (1:7 - 1:7)
+   1 | /[\s\Sx]/
+     |       ^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-26 - 1]
+Diagnostic 1: message (1:5 - 1:6)
+Message: Remove duplicates in this character class.
+   1 | /[\s\Sx]/u
+     |     ~~
+  Label: Additional duplicate (1:7 - 1:7)
+   1 | /[\s\Sx]/u
+     |       ^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-27 - 1]
+Diagnostic 1: message (1:3 - 1:4)
+Message: Remove duplicates in this character class.
+   1 | /[\w\d]"/
+     |   ~~
+  Label: Additional duplicate (1:5 - 1:6)
+   1 | /[\w\d]"/
+     |     ^^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-28 - 1]
+Diagnostic 1: message (1:3 - 1:4)
+Message: Remove duplicates in this character class.
+   1 | /[\wa]/
+     |   ~~
+  Label: Additional duplicate (1:5 - 1:5)
+   1 | /[\wa]/
+     |     ^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-29 - 1]
+Diagnostic 1: message (1:3 - 1:4)
+Message: Remove duplicates in this character class.
+   1 | /[\d1]/
+     |   ~~
+  Label: Additional duplicate (1:5 - 1:5)
+   1 | /[\d1]/
+     |     ^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-30 - 1]
+Diagnostic 1: message (1:3 - 1:4)
+Message: Remove duplicates in this character class.
+   1 | /[\d1-3]/
+     |   ~~
+  Label: Additional duplicate (1:5 - 1:7)
+   1 | /[\d1-3]/
+     |     ^^^ Additional duplicate
+---
+
+[TestDuplicatesInCharacterClass/invalid-31 - 1]
+Diagnostic 1: message (1:3 - 1:4)
+Message: Remove duplicates in this character class.
+   1 | /[\wa]/u
+     |   ~~
+  Label: Additional duplicate (1:5 - 1:5)
+   1 | /[\wa]/u
+     |     ^ Additional duplicate
+---

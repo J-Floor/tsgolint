@@ -1,0 +1,283 @@
+
+[TestPseudoRandom/invalid-0 - 1]
+Diagnostic 1: safeGenerator (1:55 - 1:67)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | function f() { const token = [1].map(() => 1); return Math.random(); }
+     |                                                       ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-1 - 1]
+Diagnostic 1: safeGenerator (1:39 - 1:51)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | function f() { const insecureRandom = Math.random(); }
+     |                                       ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-2 - 1]
+Diagnostic 1: safeGenerator (1:40 - 1:52)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | class AuthService { shuffle() { return Math.random(); } }
+     |                                        ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-3 - 1]
+Diagnostic 1: safeGenerator (1:65 - 1:77)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | const token = Array.from({ length: 16 }, () => chars[Math.floor(Math.random() * 62)]).join('');
+     |                                                                 ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-4 - 1]
+Diagnostic 1: safeGenerator (1:67 - 1:79)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | function build() { const token = Array.from({ length: 16 }, () => Math.random()); }
+     |                                                                   ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-5 - 1]
+Diagnostic 1: safeGenerator (1:38 - 1:50)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | import AES from 'crypto-js/aes'; foo(Math.random());
+     |                                      ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-6 - 1]
+Diagnostic 1: safeGenerator (1:51 - 1:63)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | import { useSession } from 'next-auth/react'; foo(Math.random());
+     |                                                   ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-7 - 1]
+Diagnostic 1: safeGenerator (1:43 - 1:55)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | const aes = require('crypto-js/aes'); foo(Math.random());
+     |                                           ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-8 - 1]
+Diagnostic 1: safeGenerator (1:35 - 1:47)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | function f() { const AES256_KEY = Math.random(); }
+     |                                   ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-9 - 1]
+Diagnostic 1: safeGenerator (1:32 - 1:44)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | function f() { const RSA2048 = Math.random(); }
+     |                                ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-10 - 1]
+Diagnostic 1: safeGenerator (1:32 - 1:44)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | function f() { const HMAC256 = Math.random(); }
+     |                                ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-11 - 1]
+Diagnostic 1: safeGenerator (1:36 - 1:48)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | function f() { const AES_256_KEY = Math.random(); }
+     |                                    ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-12 - 1]
+Diagnostic 1: safeGenerator (1:34 - 1:46)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | function f() { const SHA256RSA = Math.random(); }
+     |                                  ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-13 - 1]
+Diagnostic 1: safeGenerator (1:34 - 1:46)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | function f() { const aes256key = Math.random(); }
+     |                                  ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-14 - 1]
+Diagnostic 1: safeGenerator (1:31 - 1:43)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | function f() { const pbkdf2 = Math.random(); const ChaCha20 = 1; }
+     |                               ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-15 - 1]
+Diagnostic 1: safeGenerator (1:35 - 1:47)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | function f() { const PBKDF2SALT = Math.random(); }
+     |                                   ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-16 - 1]
+Diagnostic 1: safeGenerator (1:50 - 1:62)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | class A { generateToken() { return [1].map(() => Math.random()); } }
+     |                                                  ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-17 - 1]
+Diagnostic 1: safeGenerator (1:88 - 1:100)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | function generatePassword(n) { return Array.from({ length: n }, () => chars[Math.floor(Math.random() * chars.length)]).join(''); }
+     |                                                                                        ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-18 - 1]
+Diagnostic 1: safeGenerator (1:60 - 1:72)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | function generateToken() { return [...Array(16)].map(() => Math.random().toString(36)[2]).join(''); }
+     |                                                            ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-19 - 1]
+Diagnostic 1: safeGenerator (1:95 - 1:107)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | const f = () => [1].map(() => Math.random()); const g = { makeSecret() { return [1].map(() => Math.random()); } };
+     |                                                                                               ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-20 - 1]
+Diagnostic 1: safeGenerator (1:55 - 1:67)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | const h = require('crypto').createHash('sha256'); foo(Math.random());
+     |                                                       ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-21 - 1]
+Diagnostic 1: safeGenerator (1:39 - 1:51)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | require('crypto').randomBytes(8); foo(Math.random());
+     |                                       ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-22 - 1]
+Diagnostic 1: safeGenerator (1:29 - 1:41)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | export * from 'crypto'; foo(Math.random());
+     |                             ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-23 - 1]
+Diagnostic 1: safeGenerator (2:38 - 2:50)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | import { createCipheriv } from 'node:crypto';
+   2 | export function pickColor() { return Math.random(); }
+     |                                      ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-24 - 1]
+Diagnostic 1: safeGenerator (1:34 - 1:46)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | const c = require('crypto'); foo(Math.random());
+     |                                  ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-25 - 1]
+Diagnostic 1: safeGenerator (1:47 - 1:59)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | import { x } from '@noble/hashes/sha256'; foo(Math.random());
+     |                                               ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-26 - 1]
+Diagnostic 1: safeGenerator (1:42 - 1:54)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | function generateSessionToken() { return Math.random().toString(36); }
+     |                                          ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-27 - 1]
+Diagnostic 1: safeGenerator (1:57 - 1:69)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | function resetPassword(email) { const code = Math.floor(Math.random() * 1000000); send(email, code); }
+     |                                                         ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-28 - 1]
+Diagnostic 1: safeGenerator (1:40 - 1:52)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | function sign(payload) { const nonce = Math.random(); return hash(payload + nonce); }
+     |                                        ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-29 - 1]
+Diagnostic 1: safeGenerator (1:29 - 1:41)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | const generateToken = () => Math.random();
+     |                             ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-30 - 1]
+Diagnostic 1: safeGenerator (1:48 - 1:60)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | const obj = { makeSecret: function () { return Math.random(); } };
+     |                                                ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-31 - 1]
+Diagnostic 1: safeGenerator (1:15 - 1:27)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | const token = Math.random();
+     |               ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-32 - 1]
+Diagnostic 1: safeGenerator (1:34 - 1:46)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | function f() { const sessionId = Math.random(); }
+     |                                  ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-33 - 1]
+Diagnostic 1: safeGenerator (1:36 - 1:48)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | function f() { const randomBytes = Math.random(); }
+     |                                    ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-34 - 1]
+Diagnostic 1: safeGenerator (1:32 - 1:44)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | function f() { const AES_KEY = Math.random(); }
+     |                                ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-35 - 1]
+Diagnostic 1: safeGenerator (5:20 - 5:32)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   4 |     for (let i = 0; i < 5; i++)
+   5 |       numbers.push(Math.random())
+     |                    ~~~~~~~~~~~~~
+   6 |     return numbers
+---
+
+[TestPseudoRandom/invalid-36 - 1]
+Diagnostic 1: safeGenerator (1:30 - 1:42)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | const generateToken = (() => Math.random()) as () => number;
+     |                              ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-37 - 1]
+Diagnostic 1: safeGenerator (1:30 - 1:42)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | const generateToken = (() => Math.random()) satisfies () => number;
+     |                              ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-38 - 1]
+Diagnostic 1: safeGenerator (1:30 - 1:42)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | const generateToken = (() => Math.random())!;
+     |                              ~~~~~~~~~~~~~
+---
+
+[TestPseudoRandom/invalid-39 - 1]
+Diagnostic 1: safeGenerator (1:40 - 1:52)
+Message: Make sure that using this pseudorandom number generator is safe here.
+   1 | import crypto = require('crypto'); foo(Math.random());
+     |                                        ~~~~~~~~~~~~~
+---

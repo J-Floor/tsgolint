@@ -1,0 +1,86 @@
+
+[TestNoNestedFunctionsRule/invalid-0 - 1]
+Diagnostic 1: message (7:28 - 7:29)
+Message: Refactor this code to not nest functions more than 5 levels deep.
+   6 |                 function f5() {
+   7 |                   function f6() {
+     |                            ~~
+   8 | 
+  Label: Nesting +1 (2:18 - 2:19)
+   1 | 
+   2 |         function f1() {
+     |                  ^^ Nesting +1
+   3 |           function f2() {
+  Label: Nesting +1 (3:20 - 3:21)
+   2 |         function f1() {
+   3 |           function f2() {
+     |                    ^^ Nesting +1
+   4 |             function f3() {
+  Label: Nesting +1 (4:22 - 4:23)
+   3 |           function f2() {
+   4 |             function f3() {
+     |                      ^^ Nesting +1
+   5 |               function f4() {
+  Label: Nesting +1 (5:24 - 5:25)
+   4 |             function f3() {
+   5 |               function f4() {
+     |                        ^^ Nesting +1
+   6 |                 function f5() {
+  Label: Nesting +1 (6:26 - 6:27)
+   5 |               function f4() {
+   6 |                 function f5() {
+     |                          ^^ Nesting +1
+   7 |                   function f6() {
+---
+
+[TestNoNestedFunctionsRule/invalid-1 - 1]
+Diagnostic 1: message (4:26 - 4:27)
+Message: Refactor this code to not nest functions more than 2 levels deep.
+   3 |             function f2() {
+   4 |                 function f3() {
+     |                          ~~
+   5 | 
+  Label: Nesting +1 (2:18 - 2:19)
+   1 | 
+   2 |         function f1() {
+     |                  ^^ Nesting +1
+   3 |             function f2() {
+  Label: Nesting +1 (3:22 - 3:23)
+   2 |         function f1() {
+   3 |             function f2() {
+     |                      ^^ Nesting +1
+   4 |                 function f3() {
+---
+
+[TestNoNestedFunctionsRule/invalid-2 - 1]
+Diagnostic 1: message (11:30 - 11:31)
+Message: Refactor this code to not nest functions more than 5 levels deep.
+  10 | //                       ^^> {{Nesting +1}}
+  11 |                     function f6() { // Noncompliant {{Refactor this code to not nest functions more than 5 levels deep.}}
+     |                              ~~
+  12 | //                           ^^
+  Label: Nesting +1 (1:10 - 1:11)
+   1 | function f1() {
+     |          ^^ Nesting +1
+   2 | //       ^^> {{Nesting +1}}
+  Label: Nesting +1 (3:14 - 3:15)
+   2 | //       ^^> {{Nesting +1}}
+   3 |     function f2() {
+     |              ^^ Nesting +1
+   4 | //           ^^> {{Nesting +1}}
+  Label: Nesting +1 (5:18 - 5:19)
+   4 | //           ^^> {{Nesting +1}}
+   5 |         function f3() {
+     |                  ^^ Nesting +1
+   6 | //               ^^> {{Nesting +1}}
+  Label: Nesting +1 (7:22 - 7:23)
+   6 | //               ^^> {{Nesting +1}}
+   7 |             function f4() {
+     |                      ^^ Nesting +1
+   8 | //                   ^^> {{Nesting +1}}
+  Label: Nesting +1 (9:26 - 9:27)
+   8 | //                   ^^> {{Nesting +1}}
+   9 |                 function f5() {
+     |                          ^^ Nesting +1
+  10 | //                       ^^> {{Nesting +1}}
+---

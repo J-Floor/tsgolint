@@ -1,0 +1,114 @@
+
+[TestTableHeaderReference/invalid-0 - 1]
+Diagnostic 1: noReference (37:5 - 37:27)
+Message: id "bar" in "headers" does not reference any <th> header.
+  36 |   <tr>
+  37 |     <td headers="bar"></td> {/* Noncompliant {{id "bar" in "headers" does not reference any <th> header.}} */}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~
+  38 |   </tr>
+
+Diagnostic 2: noReference (58:5 - 58:27)
+Message: id "bar" in "headers" does not reference any <th> header.
+  57 |     <th id="foo"></th>
+  58 |     <td headers="bar"></td> {/* Noncompliant {{id "bar" in "headers" does not reference any <th> header.}} */}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~
+  59 |   </tr>
+
+Diagnostic 3: noReference (80:5 - 80:27)
+Message: id "oof" in "headers" does not reference any <th> header.
+  79 |   <tr>
+  80 |     <td headers="oof"></td> {/* Noncompliant {{id "oof" in "headers" does not reference any <th> header.}} */}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~
+  81 |     <td headers="bar"></td> {/* Compliant */}
+
+Diagnostic 4: referencesOtherHeader (91:5 - 91:27)
+Message: id "bar" in "headers" references the header of another column/row.
+  90 |   <tr>
+  91 |     <td headers="bar"></td> {/* Noncompliant {{id "bar" in "headers" references the header of another column/row.}} */}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~
+  92 |     <td headers="foo"></td> {/* Noncompliant {{id "foo" in "headers" references the header of another column/row.}} */}
+
+Diagnostic 5: referencesOtherHeader (92:5 - 92:27)
+Message: id "foo" in "headers" references the header of another column/row.
+  91 |     <td headers="bar"></td> {/* Noncompliant {{id "bar" in "headers" references the header of another column/row.}} */}
+  92 |     <td headers="foo"></td> {/* Noncompliant {{id "foo" in "headers" references the header of another column/row.}} */}
+     |     ~~~~~~~~~~~~~~~~~~~~~~~
+  93 |   </tr>
+
+Diagnostic 6: noReference (110:5 - 110:27)
+Message: id "oof" in "headers" does not reference any <th> header.
+  109 |     <th id="foo"></th>
+  110 |     <td headers="oof"></td> {/* Noncompliant {{id "oof" in "headers" does not reference any <th> header.}} */}
+      |     ~~~~~~~~~~~~~~~~~~~~~~~
+  111 |   </tr>
+
+Diagnostic 7: referencesOtherHeader (121:5 - 121:27)
+Message: id "bar" in "headers" references the header of another column/row.
+  120 |     <th id="foo"></th>
+  121 |     <td headers="bar"></td> {/* Noncompliant {{id "bar" in "headers" references the header of another column/row.}} */}
+      |     ~~~~~~~~~~~~~~~~~~~~~~~
+  122 |   </tr>
+
+Diagnostic 8: referencesOtherHeader (125:5 - 125:27)
+Message: id "foo" in "headers" references the header of another column/row.
+  124 |     <th id="bar"></th>
+  125 |     <td headers="foo"></td> {/* Noncompliant {{id "foo" in "headers" references the header of another column/row.}} */}
+      |     ~~~~~~~~~~~~~~~~~~~~~~~
+  126 |   </tr>
+
+Diagnostic 9: noReference (154:5 - 154:27)
+Message: id "bar" in "headers" does not reference any <th> header.
+  153 |   <tr>
+  154 |     <td headers="bar"></td> {/* Noncompliant {{id "bar" in "headers" does not reference any <th> header.}} */}
+      |     ~~~~~~~~~~~~~~~~~~~~~~~
+  155 |     <td></td>
+
+Diagnostic 10: noReference (222:5 - 222:27)
+Message: id "bar" in "headers" does not reference any <th> header.
+  221 |   <tr>
+  222 |     <td headers="bar"></td> {/* Noncompliant {{id "bar" in "headers" does not reference any <th> header.}} */}
+      |     ~~~~~~~~~~~~~~~~~~~~~~~
+  223 |   </tr>
+
+Diagnostic 11: noReference (229:5 - 229:27)
+Message: id "bar" in "headers" does not reference any <th> header.
+  228 |     <th colspan="2" rowspan="2" id="foo"></th>
+  229 |     <td headers="bar"></td> {/* Noncompliant {{id "bar" in "headers" does not reference any <th> header.}} */}
+      |     ~~~~~~~~~~~~~~~~~~~~~~~
+  230 |   </tr>
+
+Diagnostic 12: noReference (277:5 - 277:39)
+Message: id "foo" in "headers" does not reference any <th> header.
+  276 |   <tr>
+  277 |     <td rowspan="4" headers="foo"></td> {/* Noncompliant {{id "foo" in "headers" does not reference any <th> header.}} */}
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  278 |   </tr>
+
+Diagnostic 13: noReference (283:5 - 283:39)
+Message: id "foo" in "headers" does not reference any <th> header.
+  282 |   <tr>
+  283 |     <td colspan="4" headers="foo"></td> {/* Noncompliant {{id "foo" in "headers" does not reference any <th> header.}} */}
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  284 |   </tr>
+
+Diagnostic 14: noReference (325:5 - 325:27)
+Message: id "bar" in "headers" does not reference any <th> header.
+  324 |     <th id="foo" rowspan="-1"></th>
+  325 |     <td headers="bar"></td> {/* Noncompliant {{id "bar" in "headers" does not reference any <th> header.}} */}
+      |     ~~~~~~~~~~~~~~~~~~~~~~~
+  326 |   </tr>
+
+Diagnostic 15: noReference (366:5 - 366:31)
+Message: id "{foo()}" in "headers" does not reference any <th> header.
+  365 |   <tr>
+  366 |     <td headers="{foo()}"></td> {/* Noncompliant {{id "{foo()}" in "headers" does not reference any <th> header.}}*/}
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  367 |   </tr>
+
+Diagnostic 16: noReference (385:7 - 385:29)
+Message: id "foo" in "headers" does not reference any <th> header.
+  384 |     <tr>
+  385 |       <td headers="foo"></td> {/* Noncompliant {{id "foo" in "headers" does not reference any <th> header.}} */}
+      |       ~~~~~~~~~~~~~~~~~~~~~~~
+  386 |     </tr>
+---

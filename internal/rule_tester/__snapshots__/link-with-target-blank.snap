@@ -1,0 +1,43 @@
+
+[TestLinkWithTargetBlankRule/invalid-0 - 1]
+Diagnostic 1: missingNoopener (1:8 - 1:11)
+Message: Make sure not using "noopener" is safe here.
+   1 | window.open('https://example.com/dangerous1'); // Noncompliant {{Make sure not using "noopener" is safe here.}}
+     |        ~~~~
+   2 |     // ^^^^
+
+Diagnostic 2: missingNoopener (3:8 - 3:11)
+Message: Make sure not using "noopener" is safe here.
+   2 |     // ^^^^
+   3 | window.open('http://example.com/dangerous2'); // Noncompliant {{Make sure not using "noopener" is safe here.}}
+     |        ~~~~
+   4 | 
+
+Diagnostic 3: missingNoopener (5:8 - 5:11)
+Message: Make sure not using "noopener" is safe here.
+   4 | 
+   5 | window.open('https://example.com/dangerous3', 'windowname', 'resizable'); // Noncompliant {{Make sure not using "noopener" is safe here.}}
+     |        ~~~~
+   6 | 
+
+Diagnostic 4: missingNoopener (7:8 - 7:11)
+Message: Make sure not using "noopener" is safe here.
+   6 | 
+   7 | window.open('https://example.com/dangerous4', 'windowname', 123); // Noncompliant {{Make sure not using "noopener" is safe here.}}
+     |        ~~~~
+   8 | 
+
+Diagnostic 5: missingNoopener (32:8 - 32:11)
+Message: Make sure not using "noopener" is safe here.
+  31 | 
+  32 | window.open(httpUrl, 'windowname', missingRequiredOption); // Noncompliant {{Make sure not using "noopener" is safe here.}}
+     |        ~~~~
+  33 | 
+
+Diagnostic 6: missingNoopener (40:13 - 40:16)
+Message: Make sure not using "noopener" is safe here.
+  39 | 
+  40 | this.window.open('https://example.com/dangerous10', 'windowname', 'resizable'); // Noncompliant {{Make sure not using "noopener" is safe here.}}
+     |             ~~~~
+  41 | 
+---

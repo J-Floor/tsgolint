@@ -1,0 +1,740 @@
+
+[TestNoInvariantReturnsRule/invalid-0 - 1]
+Diagnostic 1: message (2:18 - 2:24)
+Message: Refactor this function to not always return the same value.
+   1 | 
+   2 |         function numbers(a: number) {
+     |                  ~~~~~~~
+   3 |           if (a == 1) {
+  Label: Returned value. (4:22 - 4:23)
+   3 |           if (a == 1) {
+   4 |               return 42;
+     |                      ^^ Returned value.
+   5 |           }
+  Label: Returned value. (6:18 - 6:19)
+   5 |           }
+   6 |           return 42;
+     |                  ^^ Returned value.
+   7 |         }
+---
+
+[TestNoInvariantReturnsRule/invalid-1 - 1]
+Diagnostic 1: message (2:18 - 2:24)
+Message: Refactor this function to not always return the same value.
+   1 | 
+   2 |         function strings(a: number) {
+     |                  ~~~~~~~
+   3 |             if (a == 1) {
+  Label: Returned value. (4:22 - 4:26)
+   3 |             if (a == 1) {
+   4 |               return "foo";
+     |                      ^^^^^ Returned value.
+   5 |             } else if (a > 10) {
+  Label: Returned value. (6:22 - 6:26)
+   5 |             } else if (a > 10) {
+   6 |               return "foo";
+     |                      ^^^^^ Returned value.
+   7 |             }
+  Label: Returned value. (8:20 - 8:24)
+   7 |             }
+   8 |             return "foo";
+     |                    ^^^^^ Returned value.
+   9 |         }
+---
+
+[TestNoInvariantReturnsRule/invalid-2 - 1]
+Diagnostic 1: message (1:20 - 1:21)
+Message: Refactor this function to not always return the same value.
+   1 | var arrowNok = (p) => { if (p) { return "foo"; } return "foo"; };
+     |                    ~~
+  Label: Returned value. (1:41 - 1:45)
+   1 | var arrowNok = (p) => { if (p) { return "foo"; } return "foo"; };
+     |                                         ^^^^^ Returned value.
+  Label: Returned value. (1:57 - 1:61)
+   1 | var arrowNok = (p) => { if (p) { return "foo"; } return "foo"; };
+     |                                                         ^^^^^ Returned value.
+---
+
+[TestNoInvariantReturnsRule/invalid-3 - 1]
+Diagnostic 1: message (2:18 - 2:28)
+Message: Refactor this function to not always return the same value.
+   1 | 
+   2 |         function identifiers(a: number) {
+     |                  ~~~~~~~~~~~
+   3 |           const c = "foo";
+  Label: Returned value. (5:22 - 5:22)
+   4 |           if (a == 1) {
+   5 |               return c;
+     |                      ^ Returned value.
+   6 |           }
+  Label: Returned value. (7:18 - 7:18)
+   6 |           }
+   7 |           return c;
+     |                  ^ Returned value.
+   8 |         }
+---
+
+[TestNoInvariantReturnsRule/invalid-4 - 1]
+Diagnostic 1: message (2:18 - 2:28)
+Message: Refactor this function to not always return the same value.
+   1 | 
+   2 |         function identifiers(count) {
+     |                  ~~~~~~~~~~~
+   3 |           count -= 1;
+  Label: Returned value. (5:20 - 5:24)
+   4 |           if (count <= 0) {
+   5 |             return count;
+     |                    ^^^^^ Returned value.
+   6 |           }
+  Label: Returned value. (9:18 - 9:22)
+   8 |           const var2 = doSomethingElse();
+   9 |           return count;
+     |                  ^^^^^ Returned value.
+  10 |         }
+---
+
+[TestNoInvariantReturnsRule/invalid-5 - 1]
+Diagnostic 1: message (2:18 - 2:24)
+Message: Refactor this function to not always return the same value.
+   1 | 
+   2 |         function numbers(a: number) {
+     |                  ~~~~~~~
+   3 |           if (a == 1) {
+  Label: Returned value. (4:22 - 4:23)
+   3 |           if (a == 1) {
+   4 |               return 42;
+     |                      ^^ Returned value.
+   5 |           }
+  Label: Returned value. (7:18 - 7:19)
+   6 |           var arrowNull = (p) => { if (p) { return null; } return ""; };
+   7 |           return 42;
+     |                  ^^ Returned value.
+   8 |         }
+---
+
+[TestNoInvariantReturnsRule/invalid-6 - 1]
+Diagnostic 1: message (6:31 - 6:32)
+Message: Refactor this function to not always return the same value.
+   5 |           }
+   6 |           var arrowNull = (p) => { if (p) { return ""; } return ""; };
+     |                               ~~
+   7 |           return "";
+  Label: Returned value. (6:52 - 6:53)
+   5 |           }
+   6 |           var arrowNull = (p) => { if (p) { return ""; } return ""; };
+     |                                                    ^^ Returned value.
+   7 |           return "";
+  Label: Returned value. (6:65 - 6:66)
+   5 |           }
+   6 |           var arrowNull = (p) => { if (p) { return ""; } return ""; };
+     |                                                                 ^^ Returned value.
+   7 |           return "";
+---
+
+[TestNoInvariantReturnsRule/invalid-7 - 1]
+Diagnostic 1: message (2:18 - 2:28)
+Message: Refactor this function to not always return the same value.
+   1 | 
+   2 |         function identifiers(a: number) {
+     |                  ~~~~~~~~~~~
+   3 |           let c;
+  Label: Returned value. (6:22 - 6:22)
+   5 |           if (a == 1) {
+   6 |               return c;
+     |                      ^ Returned value.
+   7 |           }
+  Label: Returned value. (8:18 - 8:18)
+   7 |           }
+   8 |           return c;
+     |                  ^ Returned value.
+   9 |         }
+---
+
+[TestNoInvariantReturnsRule/invalid-8 - 1]
+Diagnostic 1: message (2:18 - 2:43)
+Message: Refactor this function to not always return the same value.
+   1 | 
+   2 |         function withThrowAndExplicitReturn(cond: boolean, cond2: boolean) {
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |           try {
+  Label: Returned value. (8:22 - 8:23)
+   7 |           if (cond2) {
+   8 |               return 42;
+     |                      ^^ Returned value.
+   9 |           }
+  Label: Returned value. (10:18 - 10:19)
+   9 |           }
+  10 |           return 42;
+     |                  ^^ Returned value.
+  11 |         }
+---
+
+[TestNoInvariantReturnsRule/invalid-9 - 1]
+Diagnostic 1: message (3:11 - 3:18)
+Message: Refactor this function to not always return the same value.
+   2 |         registerFunction(
+   3 |           function() {
+     |           ~~~~~~~~
+   4 |             const c = "foo";
+  Label: Returned value. (6:24 - 6:24)
+   5 |             if (a == 1) {
+   6 |                 return c;
+     |                        ^ Returned value.
+   7 |             }
+  Label: Returned value. (8:20 - 8:20)
+   7 |             }
+   8 |             return c;
+     |                    ^ Returned value.
+   9 |           });
+---
+
+[TestNoInvariantReturnsRule/invalid-10 - 1]
+Diagnostic 1: message (2:29 - 2:30)
+Message: Refactor this function to not always return the same value.
+   1 | 
+   2 |         var arrowNull = (p) => { if (p) { return null; } return null; };
+     |                             ~~
+   3 |         var arrowBoolean = (p) => { if (p) { return true; } return true; };
+  Label: Returned value. (2:50 - 2:53)
+   1 | 
+   2 |         var arrowNull = (p) => { if (p) { return null; } return null; };
+     |                                                  ^^^^ Returned value.
+   3 |         var arrowBoolean = (p) => { if (p) { return true; } return true; };
+  Label: Returned value. (2:65 - 2:68)
+   1 | 
+   2 |         var arrowNull = (p) => { if (p) { return null; } return null; };
+     |                                                                 ^^^^ Returned value.
+   3 |         var arrowBoolean = (p) => { if (p) { return true; } return true; };
+
+Diagnostic 2: message (3:32 - 3:33)
+Message: Refactor this function to not always return the same value.
+   2 |         var arrowNull = (p) => { if (p) { return null; } return null; };
+   3 |         var arrowBoolean = (p) => { if (p) { return true; } return true; };
+     |                                ~~
+   4 |         var arrowEquivalent1 = (p) => { if (p) { return !true; } return false; };
+  Label: Returned value. (3:53 - 3:56)
+   2 |         var arrowNull = (p) => { if (p) { return null; } return null; };
+   3 |         var arrowBoolean = (p) => { if (p) { return true; } return true; };
+     |                                                     ^^^^ Returned value.
+   4 |         var arrowEquivalent1 = (p) => { if (p) { return !true; } return false; };
+  Label: Returned value. (3:68 - 3:71)
+   2 |         var arrowNull = (p) => { if (p) { return null; } return null; };
+   3 |         var arrowBoolean = (p) => { if (p) { return true; } return true; };
+     |                                                                    ^^^^ Returned value.
+   4 |         var arrowEquivalent1 = (p) => { if (p) { return !true; } return false; };
+
+Diagnostic 3: message (4:36 - 4:37)
+Message: Refactor this function to not always return the same value.
+   3 |         var arrowBoolean = (p) => { if (p) { return true; } return true; };
+   4 |         var arrowEquivalent1 = (p) => { if (p) { return !true; } return false; };
+     |                                    ~~
+   5 |         var arrowEquivalent2 = (p) => { if (p) { return 2; } return +2; };
+  Label: Returned value. (4:57 - 4:61)
+   3 |         var arrowBoolean = (p) => { if (p) { return true; } return true; };
+   4 |         var arrowEquivalent1 = (p) => { if (p) { return !true; } return false; };
+     |                                                         ^^^^^ Returned value.
+   5 |         var arrowEquivalent2 = (p) => { if (p) { return 2; } return +2; };
+  Label: Returned value. (4:73 - 4:77)
+   3 |         var arrowBoolean = (p) => { if (p) { return true; } return true; };
+   4 |         var arrowEquivalent1 = (p) => { if (p) { return !true; } return false; };
+     |                                                                         ^^^^^ Returned value.
+   5 |         var arrowEquivalent2 = (p) => { if (p) { return 2; } return +2; };
+
+Diagnostic 4: message (5:36 - 5:37)
+Message: Refactor this function to not always return the same value.
+   4 |         var arrowEquivalent1 = (p) => { if (p) { return !true; } return false; };
+   5 |         var arrowEquivalent2 = (p) => { if (p) { return 2; } return +2; };
+     |                                    ~~
+   6 |         var arrowEquivalent3 = (p) => { if (p) { return 2; } return +(+2); };
+  Label: Returned value. (5:57 - 5:57)
+   4 |         var arrowEquivalent1 = (p) => { if (p) { return !true; } return false; };
+   5 |         var arrowEquivalent2 = (p) => { if (p) { return 2; } return +2; };
+     |                                                         ^ Returned value.
+   6 |         var arrowEquivalent3 = (p) => { if (p) { return 2; } return +(+2); };
+  Label: Returned value. (5:69 - 5:70)
+   4 |         var arrowEquivalent1 = (p) => { if (p) { return !true; } return false; };
+   5 |         var arrowEquivalent2 = (p) => { if (p) { return 2; } return +2; };
+     |                                                                     ^^ Returned value.
+   6 |         var arrowEquivalent3 = (p) => { if (p) { return 2; } return +(+2); };
+
+Diagnostic 5: message (6:36 - 6:37)
+Message: Refactor this function to not always return the same value.
+   5 |         var arrowEquivalent2 = (p) => { if (p) { return 2; } return +2; };
+   6 |         var arrowEquivalent3 = (p) => { if (p) { return 2; } return +(+2); };
+     |                                    ~~
+   7 |         var arrowEquivalent4 = (p) => { if (p) { return !1; } return false; };
+  Label: Returned value. (6:57 - 6:57)
+   5 |         var arrowEquivalent2 = (p) => { if (p) { return 2; } return +2; };
+   6 |         var arrowEquivalent3 = (p) => { if (p) { return 2; } return +(+2); };
+     |                                                         ^ Returned value.
+   7 |         var arrowEquivalent4 = (p) => { if (p) { return !1; } return false; };
+  Label: Returned value. (6:69 - 6:73)
+   5 |         var arrowEquivalent2 = (p) => { if (p) { return 2; } return +2; };
+   6 |         var arrowEquivalent3 = (p) => { if (p) { return 2; } return +(+2); };
+     |                                                                     ^^^^^ Returned value.
+   7 |         var arrowEquivalent4 = (p) => { if (p) { return !1; } return false; };
+
+Diagnostic 6: message (7:36 - 7:37)
+Message: Refactor this function to not always return the same value.
+   6 |         var arrowEquivalent3 = (p) => { if (p) { return 2; } return +(+2); };
+   7 |         var arrowEquivalent4 = (p) => { if (p) { return !1; } return false; };
+     |                                    ~~
+   8 |         var arrowEquivalent5 = (p) => { if (p) { return "boolean"; } return typeof false; };
+  Label: Returned value. (7:57 - 7:58)
+   6 |         var arrowEquivalent3 = (p) => { if (p) { return 2; } return +(+2); };
+   7 |         var arrowEquivalent4 = (p) => { if (p) { return !1; } return false; };
+     |                                                         ^^ Returned value.
+   8 |         var arrowEquivalent5 = (p) => { if (p) { return "boolean"; } return typeof false; };
+  Label: Returned value. (7:70 - 7:74)
+   6 |         var arrowEquivalent3 = (p) => { if (p) { return 2; } return +(+2); };
+   7 |         var arrowEquivalent4 = (p) => { if (p) { return !1; } return false; };
+     |                                                                      ^^^^^ Returned value.
+   8 |         var arrowEquivalent5 = (p) => { if (p) { return "boolean"; } return typeof false; };
+
+Diagnostic 7: message (8:36 - 8:37)
+Message: Refactor this function to not always return the same value.
+   7 |         var arrowEquivalent4 = (p) => { if (p) { return !1; } return false; };
+   8 |         var arrowEquivalent5 = (p) => { if (p) { return "boolean"; } return typeof false; };
+     |                                    ~~
+   9 |         var arrowEquivalent6 = (p) => { if (p) { return ~4; } return -5; };
+  Label: Returned value. (8:57 - 8:65)
+   7 |         var arrowEquivalent4 = (p) => { if (p) { return !1; } return false; };
+   8 |         var arrowEquivalent5 = (p) => { if (p) { return "boolean"; } return typeof false; };
+     |                                                         ^^^^^^^^^ Returned value.
+   9 |         var arrowEquivalent6 = (p) => { if (p) { return ~4; } return -5; };
+  Label: Returned value. (8:77 - 8:88)
+   7 |         var arrowEquivalent4 = (p) => { if (p) { return !1; } return false; };
+   8 |         var arrowEquivalent5 = (p) => { if (p) { return "boolean"; } return typeof false; };
+     |                                                                             ^^^^^^^^^^^^ Returned value.
+   9 |         var arrowEquivalent6 = (p) => { if (p) { return ~4; } return -5; };
+
+Diagnostic 8: message (9:36 - 9:37)
+Message: Refactor this function to not always return the same value.
+   8 |         var arrowEquivalent5 = (p) => { if (p) { return "boolean"; } return typeof false; };
+   9 |         var arrowEquivalent6 = (p) => { if (p) { return ~4; } return -5; };
+     |                                    ~~
+  Label: Returned value. (9:57 - 9:58)
+   8 |         var arrowEquivalent5 = (p) => { if (p) { return "boolean"; } return typeof false; };
+   9 |         var arrowEquivalent6 = (p) => { if (p) { return ~4; } return -5; };
+     |                                                         ^^ Returned value.
+  Label: Returned value. (9:70 - 9:71)
+   8 |         var arrowEquivalent5 = (p) => { if (p) { return "boolean"; } return typeof false; };
+   9 |         var arrowEquivalent6 = (p) => { if (p) { return ~4; } return -5; };
+     |                                                                      ^^ Returned value.
+---
+
+[TestNoInvariantReturnsRule/invalid-11 - 1]
+Diagnostic 1: message (2:10 - 2:10)
+Message: Refactor this function to not always return the same value.
+   1 | 
+   2 | function f(a, g) {
+     |          ~
+   3 |   if (a < 0) { return false; }
+  Label: Returned value. (3:23 - 3:27)
+   2 | function f(a, g) {
+   3 |   if (a < 0) { return false; }
+     |                       ^^^^^ Returned value.
+   4 |   if (a > 10) { g(a); }
+  Label: Returned value. (5:10 - 5:14)
+   4 |   if (a > 10) { g(a); }
+   5 |   return false;
+     |          ^^^^^ Returned value.
+   6 | }
+---
+
+[TestNoInvariantReturnsRule/invalid-12 - 1]
+Diagnostic 1: message (2:10 - 2:37)
+Message: Refactor this function to not always return the same value.
+   1 | 
+   2 | function dispatchInTheMiddleOfReducer(state = [], action) {
+     |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |   switch (action.type) {
+  Label: Returned value. (6:14 - 6:18)
+   5 |       sideEffect()
+   6 |       return state
+     |              ^^^^^ Returned value.
+   7 |     default:
+  Label: Returned value. (8:14 - 8:18)
+   7 |     default:
+   8 |       return state
+     |              ^^^^^ Returned value.
+   9 |   }
+---
+
+[TestNoInvariantReturnsRule/invalid-13 - 1]
+Diagnostic 1: message (2:10 - 2:10)
+Message: Refactor this function to not always return the same value.
+   1 | 
+   2 | function f(a, g) {
+     |          ~
+   3 |   if (a < 0) { return false; }
+  Label: Returned value. (3:23 - 3:27)
+   2 | function f(a, g) {
+   3 |   if (a < 0) { return false; }
+     |                       ^^^^^ Returned value.
+   4 |   if (a > 10) { g(a); return false; }
+  Label: Returned value. (4:30 - 4:34)
+   3 |   if (a < 0) { return false; }
+   4 |   if (a > 10) { g(a); return false; }
+     |                              ^^^^^ Returned value.
+   5 |   return false;
+  Label: Returned value. (5:10 - 5:14)
+   4 |   if (a > 10) { g(a); return false; }
+   5 |   return false;
+     |          ^^^^^ Returned value.
+   6 | }
+---
+
+[TestNoInvariantReturnsRule/invalid-14 - 1]
+Diagnostic 1: message (2:10 - 2:10)
+Message: Refactor this function to not always return the same value.
+   1 | 
+   2 | function f(a, b) {
+     |          ~
+   3 |   while (true) {
+  Label: Returned value. (4:21 - 4:21)
+   3 |   while (true) {
+   4 |     if (a) { return 1; }
+     |                     ^ Returned value.
+   5 |     if (b) { return 1; }
+  Label: Returned value. (5:21 - 5:21)
+   4 |     if (a) { return 1; }
+   5 |     if (b) { return 1; }
+     |                     ^ Returned value.
+   6 |   }
+
+Diagnostic 2: message (8:10 - 8:10)
+Message: Refactor this function to not always return the same value.
+   7 | }
+   8 | function g(a, b) {
+     |          ~
+   9 |   for (;;) {
+  Label: Returned value. (10:21 - 10:21)
+   9 |   for (;;) {
+  10 |     if (a) { return 1; }
+     |                     ^ Returned value.
+  11 |     if (b) { return 1; }
+  Label: Returned value. (11:21 - 11:21)
+  10 |     if (a) { return 1; }
+  11 |     if (b) { return 1; }
+     |                     ^ Returned value.
+  12 |   }
+---
+
+[TestNoInvariantReturnsRule/invalid-15 - 1]
+Diagnostic 1: message (2:10 - 2:10)
+Message: Refactor this function to not always return the same value.
+   1 | 
+   2 | function f(a) {
+     |          ~
+   3 |   try { foo(); throw 1; } catch (e) { }
+  Label: Returned value. (4:19 - 4:19)
+   3 |   try { foo(); throw 1; } catch (e) { }
+   4 |   if (a) { return 1; }
+     |                   ^ Returned value.
+   5 |   return 1;
+  Label: Returned value. (5:10 - 5:10)
+   4 |   if (a) { return 1; }
+   5 |   return 1;
+     |          ^ Returned value.
+   6 | }
+---
+
+[TestNoInvariantReturnsRule/invalid-16 - 1]
+Diagnostic 1: message (2:10 - 2:10)
+Message: Refactor this function to not always return the same value.
+   1 | 
+   2 | function f(a) {
+     |          ~
+   3 |   try { try { throw 1; } catch (e) { } } finally { }
+  Label: Returned value. (4:19 - 4:19)
+   3 |   try { try { throw 1; } catch (e) { } } finally { }
+   4 |   if (a) { return 1; }
+     |                   ^ Returned value.
+   5 |   return 1;
+  Label: Returned value. (5:10 - 5:10)
+   4 |   if (a) { return 1; }
+   5 |   return 1;
+     |          ^ Returned value.
+   6 | }
+---
+
+[TestNoInvariantReturnsRule/invalid-17 - 1]
+Diagnostic 1: message (2:10 - 2:10)
+Message: Refactor this function to not always return the same value.
+   1 | 
+   2 | function f(a) {
+     |          ~
+   3 |   if (a) { return 1; }
+  Label: Returned value. (3:19 - 3:19)
+   2 | function f(a) {
+   3 |   if (a) { return 1; }
+     |                   ^ Returned value.
+   4 |   return 1;
+  Label: Returned value. (4:10 - 4:10)
+   3 |   if (a) { return 1; }
+   4 |   return 1;
+     |          ^ Returned value.
+   5 |   throw 1;
+---
+
+[TestNoInvariantReturnsRule/invalid-18 - 1]
+Diagnostic 1: message (2:10 - 2:10)
+Message: Refactor this function to not always return the same value.
+   1 | 
+   2 | function f(a) {
+     |          ~
+   3 |   const c = foo();
+  Label: Returned value. (5:19 - 5:19)
+   4 |   class B { static { if (a) { g(); } } }
+   5 |   if (a) { return c; }
+     |                   ^ Returned value.
+   6 |   return c;
+  Label: Returned value. (6:10 - 6:10)
+   5 |   if (a) { return c; }
+   6 |   return c;
+     |          ^ Returned value.
+   7 | }
+---
+
+[TestNoInvariantReturnsRule/invalid-19 - 1]
+Diagnostic 1: message (2:10 - 2:10)
+Message: Refactor this function to not always return the same value.
+   1 | 
+   2 | function f(a, g) {
+     |          ~
+   3 |   const c = h();
+  Label: Returned value. (4:19 - 4:19)
+   3 |   const c = h();
+   4 |   if (a) { return c; }
+     |                   ^ Returned value.
+   5 |   if (g) { g?.(); }
+  Label: Returned value. (6:10 - 6:10)
+   5 |   if (g) { g?.(); }
+   6 |   return c;
+     |          ^ Returned value.
+   7 | }
+---
+
+[TestNoInvariantReturnsRule/invalid-20 - 1]
+Diagnostic 1: message (2:10 - 2:10)
+Message: Refactor this function to not always return the same value.
+   1 | 
+   2 | function f(a) {
+     |          ~
+   3 |   if (a) { return 1n; }
+  Label: Returned value. (3:19 - 3:20)
+   2 | function f(a) {
+   3 |   if (a) { return 1n; }
+     |                   ^^ Returned value.
+   4 |   return 1n;
+  Label: Returned value. (4:10 - 4:11)
+   3 |   if (a) { return 1n; }
+   4 |   return 1n;
+     |          ^^ Returned value.
+   5 | }
+---
+
+[TestNoInvariantReturnsRule/invalid-21 - 1]
+Diagnostic 1: message (2:10 - 2:10)
+Message: Refactor this function to not always return the same value.
+   1 | 
+   2 | function f(a) {
+     |          ~
+   3 |   var b = c;
+  Label: Returned value. (5:19 - 5:19)
+   4 |   var c = b;
+   5 |   if (a) { return b; }
+     |                   ^ Returned value.
+   6 |   return b;
+  Label: Returned value. (6:10 - 6:10)
+   5 |   if (a) { return b; }
+   6 |   return b;
+     |          ^ Returned value.
+   7 | }
+---
+
+[TestNoInvariantReturnsRule/invalid-22 - 1]
+Diagnostic 1: message (3:3 - 3:3)
+Message: Refactor this function to not always return the same value.
+   2 | class A {
+   3 |   m(a) {
+     |   ~
+   4 |     if (a) { return 1; }
+  Label: Returned value. (4:21 - 4:21)
+   3 |   m(a) {
+   4 |     if (a) { return 1; }
+     |                     ^ Returned value.
+   5 |     return 1;
+  Label: Returned value. (5:12 - 5:12)
+   4 |     if (a) { return 1; }
+   5 |     return 1;
+     |            ^ Returned value.
+   6 |   }
+
+Diagnostic 2: message (8:13 - 8:14)
+Message: Refactor this function to not always return the same value.
+   7 | }
+   8 | var g = (a) => { if (a) { return 1; } return 1; };
+     |             ~~
+  Label: Returned value. (8:34 - 8:34)
+   7 | }
+   8 | var g = (a) => { if (a) { return 1; } return 1; };
+     |                                  ^ Returned value.
+  Label: Returned value. (8:46 - 8:46)
+   7 | }
+   8 | var g = (a) => { if (a) { return 1; } return 1; };
+     |                                              ^ Returned value.
+---
+
+[TestNoInvariantReturnsRule/invalid-23 - 1]
+Diagnostic 1: message (2:10 - 2:10)
+Message: Refactor this function to not always return the same value.
+   1 | 
+   2 | function f(a, b) {
+     |          ~
+   3 |   if (a) { return 1; }
+  Label: Returned value. (3:19 - 3:19)
+   2 | function f(a, b) {
+   3 |   if (a) { return 1; }
+     |                   ^ Returned value.
+   4 |   while (1) { if (b) { return 1; } }
+  Label: Returned value. (4:31 - 4:31)
+   3 |   if (a) { return 1; }
+   4 |   while (1) { if (b) { return 1; } }
+     |                               ^ Returned value.
+   5 | }
+---
+
+[TestNoInvariantReturnsRule/invalid-24 - 1]
+Diagnostic 1: message (2:10 - 2:10)
+Message: Refactor this function to not always return the same value.
+   1 | 
+   2 | function f(a, b) {
+     |          ~
+   3 |   if (a) { return 1; }
+  Label: Returned value. (3:19 - 3:19)
+   2 | function f(a, b) {
+   3 |   if (a) { return 1; }
+     |                   ^ Returned value.
+   4 |   while ((true)) { if (b) { return 1; } }
+  Label: Returned value. (4:36 - 4:36)
+   3 |   if (a) { return 1; }
+   4 |   while ((true)) { if (b) { return 1; } }
+     |                                    ^ Returned value.
+   5 | }
+---
+
+[TestNoInvariantReturnsRule/invalid-25 - 1]
+Diagnostic 1: message (2:10 - 2:10)
+Message: Refactor this function to not always return the same value.
+   1 | 
+   2 | function f(a, b) {
+     |          ~
+   3 |   if (a) { return 1; }
+  Label: Returned value. (3:19 - 3:19)
+   2 | function f(a, b) {
+   3 |   if (a) { return 1; }
+     |                   ^ Returned value.
+   4 |   do { if (b) { return 1; } } while (1);
+  Label: Returned value. (4:24 - 4:24)
+   3 |   if (a) { return 1; }
+   4 |   do { if (b) { return 1; } } while (1);
+     |                        ^ Returned value.
+   5 | }
+---
+
+[TestNoInvariantReturnsRule/invalid-26 - 1]
+Diagnostic 1: message (2:10 - 2:10)
+Message: Refactor this function to not always return the same value.
+   1 | 
+   2 | function f(a, b) {
+     |          ~
+   3 |   if (a) { return 1; }
+  Label: Returned value. (3:19 - 3:19)
+   2 | function f(a, b) {
+   3 |   if (a) { return 1; }
+     |                   ^ Returned value.
+   4 |   do { if (b) { return 1; } } while ((true));
+  Label: Returned value. (4:24 - 4:24)
+   3 |   if (a) { return 1; }
+   4 |   do { if (b) { return 1; } } while ((true));
+     |                        ^ Returned value.
+   5 | }
+---
+
+[TestNoInvariantReturnsRule/invalid-27 - 1]
+Diagnostic 1: message (2:10 - 2:10)
+Message: Refactor this function to not always return the same value.
+   1 | 
+   2 | function f(a, b) {
+     |          ~
+   3 |   if (a) { return 1; }
+  Label: Returned value. (3:19 - 3:19)
+   2 | function f(a, b) {
+   3 |   if (a) { return 1; }
+     |                   ^ Returned value.
+   4 |   for (;1;) { if (b) { return 1; } }
+  Label: Returned value. (4:31 - 4:31)
+   3 |   if (a) { return 1; }
+   4 |   for (;1;) { if (b) { return 1; } }
+     |                               ^ Returned value.
+   5 | }
+---
+
+[TestNoInvariantReturnsRule/invalid-28 - 1]
+Diagnostic 1: message (2:10 - 2:10)
+Message: Refactor this function to not always return the same value.
+   1 | 
+   2 | function f(a, b) {
+     |          ~
+   3 |   if (a) { return 1; }
+  Label: Returned value. (3:19 - 3:19)
+   2 | function f(a, b) {
+   3 |   if (a) { return 1; }
+     |                   ^ Returned value.
+   4 |   for (;"x";) { if (b) { return 1; } }
+  Label: Returned value. (4:33 - 4:33)
+   3 |   if (a) { return 1; }
+   4 |   for (;"x";) { if (b) { return 1; } }
+     |                                 ^ Returned value.
+   5 | }
+---
+
+[TestNoInvariantReturnsRule/invalid-29 - 1]
+Diagnostic 1: message (2:10 - 2:10)
+Message: Refactor this function to not always return the same value.
+   1 | 
+   2 | function f(a, b) {
+     |          ~
+   3 |   if (a) { return 1; }
+  Label: Returned value. (3:19 - 3:19)
+   2 | function f(a, b) {
+   3 |   if (a) { return 1; }
+     |                   ^ Returned value.
+   4 |   try { while (1) { } foo(); } finally { }
+  Label: Returned value. (5:10 - 5:10)
+   4 |   try { while (1) { } foo(); } finally { }
+   5 |   return 1;
+     |          ^ Returned value.
+   6 | }
+---
+
+[TestNoInvariantReturnsRule/invalid-30 - 1]
+Diagnostic 1: message (2:10 - 2:10)
+Message: Refactor this function to not always return the same value.
+   1 | 
+   2 | function f(a, b) {
+     |          ~
+   3 |   if (a) { return 1; }
+  Label: Returned value. (3:19 - 3:19)
+   2 | function f(a, b) {
+   3 |   if (a) { return 1; }
+     |                   ^ Returned value.
+   4 |   try { class A { x = foo(); static y = bar(); } return 1; } finally { }
+  Label: Returned value. (4:57 - 4:57)
+   3 |   if (a) { return 1; }
+   4 |   try { class A { x = foo(); static y = bar(); } return 1; } finally { }
+     |                                                         ^ Returned value.
+   5 | }
+---

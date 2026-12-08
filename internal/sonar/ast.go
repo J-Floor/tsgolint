@@ -24,7 +24,14 @@
 // getLhsVariable, getVariableFromScope, getVariableFromName, resolveIdentifiers,
 // resolveFromFunctionReference, resolveFunction, isStringLiteral, isRegexLiteral,
 // isDotNotation, isIndexNotation, isObjectDestructuring, isStaticTemplateLiteral,
-// isSimpleRawString, getSimpleRawStringValue, hasParent.
+// isSimpleRawString, getSimpleRawStringValue, hasParent, getProperty,
+// getPropertyWithValue, getReturnedExpression, getStaticExpressionValue,
+// cookTemplateLiteral, getProgramStatements, isElementWrite, isReferenceTo,
+// isRequireModule, isNumberLiteral, isUndefined,
+// isOnEnclosingTemplateDelimiterLine (and the internal isProperty,
+// getPropertyFromSpreadElement, isMemberExpressionReference,
+// isModuleDeclaration).
+// Go-only additions: PropertyValue (ESTree `Property.value`).
 //
 // DIVERGENCES:
 //   - Nodes are typescript-go nodes; see CONTRACT.md for the ESTree mapping. Kind
@@ -55,14 +62,52 @@
 //   - getSimpleRawStringValue reads the raw text from the source file (typescript-go
 //     does not store the raw text of a NoSubstitutionTemplateLiteral); the text is
 //     not CRLF-normalised, like typescript-estree.
+//   - getProperty's `Property | null | undefined` result is (node, found): a
+//     Property is (node, true), TS null is (nil, true) and TS undefined (an
+//     unresolved spread) is (nil, false). An ESTree Property is a
+//     PropertyAssignment, ShorthandPropertyAssignment, or a method / accessor of an
+//     object literal. As in the TS code, `computed` is not checked: `{[foo]: 1}`
+//     and `{['foo']: 1}` match the key "foo". The `seen` parameter is internal.
+//     The expression is unparenthesised and an object literal that is a
+//     destructuring target (ESTree ObjectPattern) is not an ObjectExpression.
+//   - getPropertyWithValue takes the literal value as `any`: string, bool,
+//     float64 / int (a numeric literal) or nil (the null literal; TS `undefined`
+//     cannot be expressed, it never matches a Literal anyway). A bigint or RegExp
+//     value never matches. It returns nil for TS undefined.
+//   - getReturnedExpression returns nil for TS undefined (also for a function
+//     without a body) and unparenthesises the returned expression.
+//   - getStaticExpressionValue / cookTemplateLiteral return (string, ok); ok=false
+//     is TS undefined. A bigint literal prints its decimal value (String(1n) is
+//     "1"); a number prints with the JS Number-to-string algorithm (jsnum).
+//     cookTemplateLiteral reads the cooked text of a NoSubstitutionTemplateLiteral
+//     and returns ok=false when it contains an invalid escape (cooked is null).
+//   - getProgramStatements takes the SourceFile and returns the ESTree
+//     Program.body entries that are not Import/Export declarations: TS statements
+//     with an `export` modifier (also `export default function/class`), TS
+//     ExportDeclaration, ImportDeclaration and `export default <expr>` are removed;
+//     `export =`, a non-exported `import x = require()` and `export as namespace`
+//     stay, as in ESTree; an exported `export import x = a.b` is dropped, because
+//     typescript-estree wraps it in an ExportNamedDeclaration.
+//   - isElementWrite takes `recursive` explicitly (TS default true). The statement is
+//     a TS ExpressionStatement; the assignment and its left side are
+//     unparenthesised; a chain such as `a?.b = 1` is not valid JS and is not special
+//     cased.
+//   - isRequireModule: `String(argument.value)` is applied to every Literal kind
+//     (number, boolean, null, regex, bigint) like the TS code.
+//   - isOnEnclosingTemplateDelimiterLine: the enclosing TemplateLiteral is a TS
+//     TemplateExpression or NoSubstitutionTemplateLiteral; the type-level
+//     TemplateLiteralType is not an ESTree TemplateLiteral. Lines come from the
+//     trimmed node range (ESTree loc).
 
 package sonar
 
 import (
+	"math/big"
 	"slices"
 	"strings"
 
 	"github.com/microsoft/typescript-go/shim/ast"
+	"github.com/microsoft/typescript-go/shim/jsnum"
 	"github.com/typescript-eslint/tsgolint/internal/rule"
 	"github.com/typescript-eslint/tsgolint/internal/utils"
 )
@@ -141,6 +186,10 @@ func isTypeScriptExpressionWrapper(node *ast.Node) bool {
 
 // UnwrapTypeScriptExpression is the Go form of `unwrapTypeScriptExpression(node)`;
 // it also skips parentheses, which ESTree does not have.
+// It cannot model ESTree's ChainExpression: for a call or member that ends an
+// optional chain, the TS result is the ChainExpression while the Go result is the
+// call/member itself; callers comparing the result to a node must check
+// HasChainExpressionParent / ast.IsOptionalChain themselves.
 func UnwrapTypeScriptExpression(node *ast.Node) *ast.Node {
 	unwrapped := Unparen(node)
 	for unwrapped != nil && isTypeScriptExpressionWrapper(unwrapped) {
@@ -599,4 +648,357 @@ func GetSimpleRawStringValue(node *ast.Node) string {
 // HasParent is the Go form of `hasParent(node)`.
 func HasParent(node *ast.Node) bool {
 	return node != nil && node.Parent != nil
+}
+
+// GetProgramStatements is the Go form of `getProgramStatements(program)`: the
+// statements of the file that are not module declarations (ESTree
+// ImportDeclaration, ExportNamedDeclaration, ExportDefaultDeclaration,
+// ExportAllDeclaration).
+func GetProgramStatements(file *ast.SourceFile) []*ast.Node {
+	var statements []*ast.Node
+	if file == nil || file.Statements == nil {
+		return statements
+	}
+	for _, node := range file.Statements.Nodes {
+		if !isModuleDeclaration(node) {
+			statements = append(statements, node)
+		}
+	}
+	return statements
+}
+
+// isModuleDeclaration is the Go form of `isModuleDeclaration(node)` for a
+// top-level statement.
+func isModuleDeclaration(node *ast.Node) bool {
+	switch node.Kind {
+	case ast.KindImportDeclaration, ast.KindExportDeclaration:
+		return true
+	case ast.KindExportAssignment:
+		// `export default <expr>` is an ExportDefaultDeclaration; `export =` is a
+		// TSExportAssignment.
+		return !node.AsExportAssignment().IsExportEquals
+	case ast.KindNamespaceExportDeclaration:
+		return false
+	}
+	// `export import a = b` is wrapped in an ExportNamedDeclaration by typescript-estree
+	// (fixExports), like every other exported declaration.
+	return ast.HasSyntacticModifier(node, ast.ModifierFlagsExport)
+}
+
+// IsElementWrite is the Go form of `isElementWrite(statement, ref, recursive)`;
+// pass true for the TS default. It detects expression statements such as
+// `myArray[1] = 42;`, `myArray[1] += 42;`, `myObj.prop1 = 3;`.
+func IsElementWrite(statement *ast.Node, ref *Reference, recursive bool) bool {
+	if statement == nil || statement.Kind != ast.KindExpressionStatement {
+		return false
+	}
+	assignment := Unparen(statement.Expression())
+	if !IsAssignmentExpression(assignment) {
+		return false
+	}
+	lhs := Unparen(assignment.AsBinaryExpression().Left)
+	return isMemberExpressionReference(lhs, ref, recursive)
+}
+
+func isMemberExpressionReference(lhs *ast.Node, ref *Reference, recursive bool) bool {
+	return IsMemberExpression(lhs) &&
+		(IsReferenceTo(ref, MemberObject(lhs)) ||
+			(recursive && isMemberExpressionReference(MemberObject(lhs), ref, recursive)))
+}
+
+// IsReferenceTo is the Go form of `isReferenceTo(ref, node)`.
+func IsReferenceTo(ref *Reference, node *ast.Node) bool {
+	return node != nil && node.Kind == ast.KindIdentifier && ref != nil && node == ref.Identifier
+}
+
+// IsRequireModule is the Go form of `isRequireModule(node, ...moduleNames)`:
+// `require('moduleName')` with exactly one Literal argument.
+func IsRequireModule(node *ast.Node, moduleNames ...string) bool {
+	if !isCallLike(node) {
+		return false
+	}
+	if IsIdentifier(Callee(node), "require") && len(node.Arguments()) == 1 {
+		argument := Unparen(node.Arguments()[0])
+		if IsLiteral(argument) {
+			return slices.Contains(moduleNames, literalToString(argument))
+		}
+	}
+	return false
+}
+
+// literalToString is JS `String(literal.value)` for an ESTree Literal.
+func literalToString(node *ast.Node) string {
+	switch node.Kind {
+	case ast.KindStringLiteral:
+		return node.Text()
+	case ast.KindNumericLiteral:
+		return jsnum.FromString(node.Text()).String()
+	case ast.KindBigIntLiteral:
+		return bigIntLiteralString(node.Text())
+	case ast.KindTrueKeyword:
+		return "true"
+	case ast.KindFalseKeyword:
+		return "false"
+	case ast.KindNullKeyword:
+		return "null"
+	case ast.KindRegularExpressionLiteral:
+		return node.Text()
+	}
+	return ""
+}
+
+// bigIntLiteralString is `String(BigInt)` of a bigint literal text such as "10n",
+// "0x1Fn" or "1_000n".
+func bigIntLiteralString(text string) string {
+	text = strings.ReplaceAll(strings.TrimSuffix(text, "n"), "_", "")
+	value, ok := new(big.Int).SetString(text, 0)
+	if !ok {
+		return text
+	}
+	return value.String()
+}
+
+// IsNumberLiteral is the Go form of `isNumberLiteral(node)`: an ESTree Literal
+// with a number value (a bigint is not a number).
+func IsNumberLiteral(node *ast.Node) bool {
+	return node != nil && node.Kind == ast.KindNumericLiteral
+}
+
+// IsUndefined is the Go form of `isUndefined(node)`: the identifier `undefined`.
+func IsUndefined(node *ast.Node) bool {
+	return IsIdentifier(node, "undefined")
+}
+
+// IsOnEnclosingTemplateDelimiterLine is the Go form of
+// `isOnEnclosingTemplateDelimiterLine(node)`: the node shares its start or end
+// line with an enclosing template literal.
+func IsOnEnclosingTemplateDelimiterLine(node *ast.Node) bool {
+	if node == nil {
+		return false
+	}
+	file := ast.GetSourceFileOfNode(node)
+	if file == nil {
+		return false
+	}
+	enclosingTemplate := FindFirstMatchingAncestor(node, func(ancestor *ast.Node) bool {
+		return IsTemplateLiteral(ancestor)
+	})
+	if enclosingTemplate == nil {
+		return false
+	}
+	nodeRange := utils.TrimNodeTextRange(file, node)
+	templateRange := utils.TrimNodeTextRange(file, enclosingTemplate)
+	nodeStartLine, _ := GetLineAndColumn(file, nodeRange.Pos())
+	nodeEndLine, _ := GetLineAndColumn(file, nodeRange.End())
+	templateStartLine, _ := GetLineAndColumn(file, templateRange.Pos())
+	templateEndLine, _ := GetLineAndColumn(file, templateRange.End())
+	return nodeStartLine == templateStartLine || nodeEndLine == templateEndLine
+}
+
+// CookTemplateLiteral is the Go form of `cookTemplateLiteral(node)`: the cooked
+// text of a template literal without `${}`; ok=false (TS undefined) when it has a
+// `${...}` part or an invalid escape.
+func CookTemplateLiteral(node *ast.Node) (string, bool) {
+	if !IsStaticTemplateLiteral(node) {
+		return "", false
+	}
+	if node.AsNoSubstitutionTemplateLiteral().TemplateFlags&ast.TokenFlagsContainsInvalidEscape != 0 {
+		return "", false
+	}
+	return node.Text(), true
+}
+
+// GetStaticExpressionValue is the Go form of `getStaticExpressionValue(expression)`:
+// resolves a literal or an expression-free template literal to its static string;
+// ok=false (TS undefined) when dynamic.
+func GetStaticExpressionValue(expression *ast.Node) (string, bool) {
+	expression = Unparen(expression)
+	if expression == nil {
+		return "", false
+	}
+	if IsLiteral(expression) {
+		switch expression.Kind {
+		case ast.KindStringLiteral:
+			return expression.Text(), true
+		case ast.KindNumericLiteral, ast.KindBigIntLiteral:
+			// Numbers render as visible text; null/booleans render nothing.
+			return literalToString(expression), true
+		}
+		return "", true
+	}
+	if IsTemplateLiteral(expression) {
+		return CookTemplateLiteral(expression)
+	}
+	return "", false
+}
+
+// GetReturnedExpression is the Go form of `getReturnedExpression(factory)`:
+// accepts an expression body or one return statement; nil for TS undefined.
+func GetReturnedExpression(factory *ast.Node) *ast.Node {
+	if factory == nil || !isFunctionLikeWithBody(factory) {
+		return nil
+	}
+	body := factory.Body()
+	if body == nil {
+		return nil
+	}
+	if body.Kind != ast.KindBlock {
+		return Unparen(body)
+	}
+	statements := body.AsBlock().Statements.Nodes
+	if len(statements) == 1 && statements[0].Kind == ast.KindReturnStatement {
+		return Unparen(statements[0].Expression())
+	}
+	return nil
+}
+
+// isFunctionLikeWithBody reports whether node is a TS function-like node that
+// can have a body (so Body() is safe to call).
+func isFunctionLikeWithBody(node *ast.Node) bool {
+	switch node.Kind {
+	case ast.KindFunctionDeclaration, ast.KindFunctionExpression, ast.KindArrowFunction,
+		ast.KindMethodDeclaration, ast.KindGetAccessor, ast.KindSetAccessor, ast.KindConstructor:
+		return true
+	}
+	return false
+}
+
+// PropertyValue is ESTree `Property.value` for a TS object literal member
+// (PropertyAssignment: the initializer; ShorthandPropertyAssignment: the name;
+// method or accessor: the member itself, the ESTree FunctionExpression); nil for a
+// node that is not a Property. Go-only.
+func PropertyValue(property *ast.Node) *ast.Node {
+	if property == nil {
+		return nil
+	}
+	switch property.Kind {
+	case ast.KindPropertyAssignment:
+		return Unparen(property.AsPropertyAssignment().Initializer)
+	case ast.KindShorthandPropertyAssignment:
+		return property.Name()
+	case ast.KindMethodDeclaration, ast.KindGetAccessor, ast.KindSetAccessor:
+		return property
+	}
+	return nil
+}
+
+func isObjectExpression(node *ast.Node) bool {
+	return node != nil && node.Kind == ast.KindObjectLiteralExpression && !IsDestructuringPattern(node)
+}
+
+// GetPropertyWithValue is the Go form of
+// `getPropertyWithValue(context, objectExpression, propertyName, propertyValue)`;
+// nil for TS undefined. propertyValue is a string, bool, float64, int or nil (null).
+func GetPropertyWithValue(ctx rule.RuleContext, objectExpression *ast.Node, propertyName string, propertyValue any) *ast.Node {
+	maybeProperty, _ := GetProperty(ctx, objectExpression, propertyName)
+	if maybeProperty != nil {
+		maybePropertyValue := GetValueOfExpression(ctx, PropertyValue(maybeProperty), IsLiteral, false)
+		if maybePropertyValue != nil && literalValueEquals(maybePropertyValue, propertyValue) {
+			return maybeProperty
+		}
+	}
+	return nil
+}
+
+// literalValueEquals is JS `literal.value === value`.
+func literalValueEquals(literal *ast.Node, value any) bool {
+	switch literal.Kind {
+	case ast.KindStringLiteral:
+		s, ok := value.(string)
+		return ok && s == literal.Text()
+	case ast.KindTrueKeyword, ast.KindFalseKeyword:
+		b, ok := value.(bool)
+		return ok && b == (literal.Kind == ast.KindTrueKeyword)
+	case ast.KindNullKeyword:
+		return value == nil
+	case ast.KindNumericLiteral:
+		var f float64
+		switch v := value.(type) {
+		case float64:
+			f = v
+		case int:
+			f = float64(v)
+		default:
+			return false
+		}
+		return float64(jsnum.FromString(literal.Text())) == f
+	}
+	return false
+}
+
+// GetProperty is the Go form of `getProperty(expr, key, ctx)`: retrieves the
+// property with the specified key from the given object expression. The result is
+// (property, true) if found, (nil, true) for TS null (no such property), and
+// (nil, false) for TS undefined (not found and one of the properties is an
+// unresolved SpreadElement).
+func GetProperty(ctx rule.RuleContext, expr *ast.Node, key string) (*ast.Node, bool) {
+	return getProperty(ctx, expr, key, nil)
+}
+
+func getProperty(ctx rule.RuleContext, expr *ast.Node, key string, seen map[*ast.Node]struct{}) (*ast.Node, bool) {
+	expr = Unparen(expr)
+	if !isObjectExpression(expr) {
+		return nil, true
+	}
+	unresolvedSpreadElement := false
+	properties := expr.AsObjectLiteralExpression().Properties.Nodes
+	for i := len(properties) - 1; i >= 0; i-- {
+		property := properties[i]
+		if isProperty(property, key) {
+			return property, true
+		}
+		if property.Kind == ast.KindSpreadAssignment {
+			prop, found := getPropertyFromSpreadElement(ctx, property, key, seen)
+			if !found {
+				unresolvedSpreadElement = true
+			} else if prop != nil {
+				return prop, true
+			}
+		}
+	}
+	if unresolvedSpreadElement {
+		return nil, false
+	}
+	return nil, true
+}
+
+// isProperty is the local `isProperty(node, key)` of getProperty. `computed` is
+// not checked, as in the TS code.
+func isProperty(node *ast.Node, key string) bool {
+	switch node.Kind {
+	case ast.KindPropertyAssignment, ast.KindShorthandPropertyAssignment,
+		ast.KindMethodDeclaration, ast.KindGetAccessor, ast.KindSetAccessor:
+	default:
+		return false
+	}
+	name := node.Name()
+	if name != nil && name.Kind == ast.KindComputedPropertyName {
+		name = Unparen(name.Expression())
+	}
+	return IsIdentifier(name, key) || (IsStringLiteral(name) && name.Text() == key)
+}
+
+func getPropertyFromSpreadElement(ctx rule.RuleContext, spreadElement *ast.Node, key string, seen map[*ast.Node]struct{}) (*ast.Node, bool) {
+	argument := Unparen(spreadElement.AsSpreadAssignment().Expression)
+	props := GetValueOfExpression(ctx, argument, isObjectExpression, false)
+	recursiveDefinition := FindFirstMatchingAncestor(argument, func(node *ast.Node) bool {
+		return node == props
+	})
+	// `seen` additionally cuts mutually recursive definitions (`const a = {...b};
+	// const b = {...a}`), which `recursiveDefinition` cannot see because neither
+	// object is an ancestor of the other.
+	if recursiveDefinition != nil || props == nil {
+		return nil, false
+	}
+	if _, ok := seen[props]; ok {
+		return nil, false
+	}
+	chain := seen
+	if chain == nil {
+		chain = make(map[*ast.Node]struct{})
+	}
+	chain[props] = struct{}{}
+	property, found := getProperty(ctx, props, key, chain)
+	delete(chain, props)
+	return property, found
 }

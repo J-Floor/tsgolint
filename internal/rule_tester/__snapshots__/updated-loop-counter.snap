@@ -1,0 +1,590 @@
+
+[TestProbe/invalid-0 - 1]
+Diagnostic 1: message (1:28 - 1:28)
+Message: Remove this assignment of "i".
+   1 | var i; for (i=0;i<5;i++){ [i] = [5]; }
+     |                            ~
+  Label: Counter variable update (1:21 - 1:21)
+   1 | var i; for (i=0;i<5;i++){ [i] = [5]; }
+     |                     ^ Counter variable update
+---
+
+[TestProbe/invalid-1 - 1]
+Diagnostic 1: message (1:32 - 1:32)
+Message: Remove this assignment of "i".
+   1 | var i; for (i=0;i<5;i++){ for (i of x){} }
+     |                                ~
+  Label: Counter variable update (1:21 - 1:21)
+   1 | var i; for (i=0;i<5;i++){ for (i of x){} }
+     |                     ^ Counter variable update
+---
+
+[TestProbe/invalid-2 - 1]
+Diagnostic 1: message (1:34 - 1:34)
+Message: Remove this assignment of "i".
+   1 | var i,o; for (i=0;i<5;i++){ ({a: i} = o); }
+     |                                  ~
+  Label: Counter variable update (1:23 - 1:23)
+   1 | var i,o; for (i=0;i<5;i++){ ({a: i} = o); }
+     |                       ^ Counter variable update
+---
+
+[TestProbe/invalid-3 - 1]
+Diagnostic 1: message (1:31 - 1:31)
+Message: Remove this assignment of "i".
+   1 | var i,o; for (i=0;i<5;i++){ ({i} = o); }
+     |                               ~
+  Label: Counter variable update (1:23 - 1:23)
+   1 | var i,o; for (i=0;i<5;i++){ ({i} = o); }
+     |                       ^ Counter variable update
+---
+
+[TestProbe/invalid-4 - 1]
+Diagnostic 1: message (1:31 - 1:31)
+Message: Remove this assignment of "i".
+   1 | var i,o; for (i=0;i<5;i++){ ({i = 1} = o); }
+     |                               ~
+  Label: Counter variable update (1:23 - 1:23)
+   1 | var i,o; for (i=0;i<5;i++){ ({i = 1} = o); }
+     |                       ^ Counter variable update
+
+Diagnostic 2: message (1:31 - 1:31)
+Message: Remove this assignment of "i".
+   1 | var i,o; for (i=0;i<5;i++){ ({i = 1} = o); }
+     |                               ~
+  Label: Counter variable update (1:23 - 1:23)
+   1 | var i,o; for (i=0;i<5;i++){ ({i = 1} = o); }
+     |                       ^ Counter variable update
+---
+
+[TestProbe/invalid-5 - 1]
+Diagnostic 1: message (1:49 - 1:49)
+Message: Remove this assignment of "i".
+   1 | var i,o; for (i=0;i<5;i++){ items.splice(i,1); [i = 1] = o; }
+     |                                                 ~
+  Label: Counter variable update (1:23 - 1:23)
+   1 | var i,o; for (i=0;i<5;i++){ items.splice(i,1); [i = 1] = o; }
+     |                       ^ Counter variable update
+
+Diagnostic 2: message (1:49 - 1:49)
+Message: Remove this assignment of "i".
+   1 | var i,o; for (i=0;i<5;i++){ items.splice(i,1); [i = 1] = o; }
+     |                                                 ~
+  Label: Counter variable update (1:23 - 1:23)
+   1 | var i,o; for (i=0;i<5;i++){ items.splice(i,1); [i = 1] = o; }
+     |                       ^ Counter variable update
+---
+
+[TestProbe/invalid-6 - 1]
+Diagnostic 1: message (1:53 - 1:53)
+Message: Remove this assignment of "i".
+   1 | var i,o; for (i=0;i<5;i++){ items.splice(i,1); ({a: i = 1} = o); }
+     |                                                     ~
+  Label: Counter variable update (1:23 - 1:23)
+   1 | var i,o; for (i=0;i<5;i++){ items.splice(i,1); ({a: i = 1} = o); }
+     |                       ^ Counter variable update
+
+Diagnostic 2: message (1:53 - 1:53)
+Message: Remove this assignment of "i".
+   1 | var i,o; for (i=0;i<5;i++){ items.splice(i,1); ({a: i = 1} = o); }
+     |                                                     ~
+  Label: Counter variable update (1:23 - 1:23)
+   1 | var i,o; for (i=0;i<5;i++){ items.splice(i,1); ({a: i = 1} = o); }
+     |                       ^ Counter variable update
+---
+
+[TestProbe/invalid-7 - 1]
+Diagnostic 1: message (1:40 - 1:40)
+Message: Remove this assignment of "i".
+   1 | for(var i=0;;i++){ items?.splice(i,1); i = 0; }
+     |                                        ~
+  Label: Counter variable update (1:14 - 1:14)
+   1 | for(var i=0;;i++){ items?.splice(i,1); i = 0; }
+     |              ^ Counter variable update
+---
+
+[TestProbe/invalid-8 - 1]
+Diagnostic 1: message (1:41 - 1:41)
+Message: Remove this assignment of "i".
+   1 | for(var i=0;;i++){ items.splice?.(i,1); i = 0; }
+     |                                         ~
+  Label: Counter variable update (1:14 - 1:14)
+   1 | for(var i=0;;i++){ items.splice?.(i,1); i = 0; }
+     |              ^ Counter variable update
+---
+
+[TestProbe/invalid-9 - 1]
+Diagnostic 1: message (1:42 - 1:42)
+Message: Remove this assignment of "i".
+   1 | for(var i=0;;i++){ (items?.splice)(i,1); i = 0; }
+     |                                          ~
+  Label: Counter variable update (1:14 - 1:14)
+   1 | for(var i=0;;i++){ (items?.splice)(i,1); i = 0; }
+     |              ^ Counter variable update
+---
+
+[TestProbe/invalid-10 - 1]
+Diagnostic 1: message (1:23 - 1:23)
+Message: Remove this assignment of "i".
+   1 | for(var i=0;;(i)++){ (i) = 0 }
+     |                       ~
+  Label: Counter variable update (1:15 - 1:15)
+   1 | for(var i=0;;(i)++){ (i) = 0 }
+     |               ^ Counter variable update
+---
+
+[TestProbe/invalid-11 - 1]
+Diagnostic 1: message (1:27 - 1:27)
+Message: Remove this assignment of "i".
+   1 | for(var i=0;;(i++, j++)){ i = 0 }
+     |                           ~
+  Label: Counter variable update (1:15 - 1:15)
+   1 | for(var i=0;;(i++, j++)){ i = 0 }
+     |               ^ Counter variable update
+---
+
+[TestProbe/invalid-12 - 1]
+Diagnostic 1: message (1:27 - 1:27)
+Message: Remove this assignment of "i".
+   1 | for(var i=0;;i++){ for(;;(i)++){} }
+     |                           ~
+  Label: Counter variable update (1:14 - 1:14)
+   1 | for(var i=0;;i++){ for(;;(i)++){} }
+     |              ^ Counter variable update
+---
+
+[TestProbe/invalid-13 - 1]
+Diagnostic 1: message (1:27 - 1:27)
+Message: Remove this assignment of "i".
+   1 | for(var i=0;;i++){ for(;;(i++)){} }
+     |                           ~
+  Label: Counter variable update (1:14 - 1:14)
+   1 | for(var i=0;;i++){ for(;;(i++)){} }
+     |              ^ Counter variable update
+---
+
+[TestProbe/invalid-14 - 1]
+Diagnostic 1: message (1:24 - 1:24)
+Message: Remove this assignment of "i".
+   1 | for(var i=0;;i++){ let i = 5; }
+     |                        ~
+  Label: Counter variable update (1:14 - 1:14)
+   1 | for(var i=0;;i++){ let i = 5; }
+     |              ^ Counter variable update
+---
+
+[TestProbe/invalid-15 - 1]
+Diagnostic 1: message (1:30 - 1:30)
+Message: Remove this assignment of "i".
+   1 | for(let i=0;;i++){ f(() => { i = 3; }) }
+     |                              ~
+  Label: Counter variable update (1:14 - 1:14)
+   1 | for(let i=0;;i++){ f(() => { i = 3; }) }
+     |              ^ Counter variable update
+---
+
+[TestProbe/invalid-16 - 1]
+Diagnostic 1: message (1:24 - 1:24)
+Message: Remove this assignment of "i".
+   1 | for(var i=0;;i++){ var i = 3; }
+     |                        ~
+  Label: Counter variable update (1:14 - 1:14)
+   1 | for(var i=0;;i++){ var i = 3; }
+     |              ^ Counter variable update
+---
+
+[TestProbe/invalid-17 - 1]
+Diagnostic 1: message (1:58 - 1:58)
+Message: Remove this assignment of "i".
+   1 | for(var i=0;;i++){ class A { static { items.splice(i,1); i = 0; } } }
+     |                                                          ~
+  Label: Counter variable update (1:14 - 1:14)
+   1 | for(var i=0;;i++){ class A { static { items.splice(i,1); i = 0; } } }
+     |              ^ Counter variable update
+---
+
+[TestProbe/invalid-18 - 1]
+Diagnostic 1: message (1:41 - 1:41)
+Message: Remove this assignment of "i".
+   1 | for(var i=0;;i++){ items.splice(i,1); { i = 0; } }
+     |                                         ~
+  Label: Counter variable update (1:14 - 1:14)
+   1 | for(var i=0;;i++){ items.splice(i,1); { i = 0; } }
+     |              ^ Counter variable update
+---
+
+[TestProbe/invalid-19 - 1]
+Diagnostic 1: message (1:50 - 1:50)
+Message: Remove this assignment of "i".
+   1 | for(var i=0;;i++){ if (a) { items.splice(i,1); } i = 0; }
+     |                                                  ~
+  Label: Counter variable update (1:14 - 1:14)
+   1 | for(var i=0;;i++){ if (a) { items.splice(i,1); } i = 0; }
+     |              ^ Counter variable update
+---
+
+[TestProbe/invalid-20 - 1]
+Diagnostic 1: message (1:43 - 1:43)
+Message: Remove this assignment of "i".
+   1 | for(var i=0;;i++){ items.splice(i + 0,1); i = 0; }
+     |                                           ~
+  Label: Counter variable update (1:14 - 1:14)
+   1 | for(var i=0;;i++){ items.splice(i + 0,1); i = 0; }
+     |              ^ Counter variable update
+---
+
+[TestProbe/invalid-21 - 1]
+Diagnostic 1: message (1:36 - 1:36)
+Message: Remove this assignment of "i".
+   1 | for(var i=0;;i++){ items.splice(); i = 0; }
+     |                                    ~
+  Label: Counter variable update (1:14 - 1:14)
+   1 | for(var i=0;;i++){ items.splice(); i = 0; }
+     |              ^ Counter variable update
+---
+
+[TestProbe/invalid-22 - 1]
+Diagnostic 1: message (1:36 - 1:36)
+Message: Remove this assignment of "i".
+   1 | for(var i=0;;i++){ items.foo(i,1); i = 0; }
+     |                                    ~
+  Label: Counter variable update (1:14 - 1:14)
+   1 | for(var i=0;;i++){ items.foo(i,1); i = 0; }
+     |              ^ Counter variable update
+---
+
+[TestProbe/invalid-23 - 1]
+Diagnostic 1: message (1:20 - 1:20)
+Message: Remove this assignment of "i".
+   1 | for(var i=0;;i++){ i = i = 0; }
+     |                    ~
+  Label: Counter variable update (1:14 - 1:14)
+   1 | for(var i=0;;i++){ i = i = 0; }
+     |              ^ Counter variable update
+
+Diagnostic 2: message (1:24 - 1:24)
+Message: Remove this assignment of "i".
+   1 | for(var i=0;;i++){ i = i = 0; }
+     |                        ~
+  Label: Counter variable update (1:14 - 1:14)
+   1 | for(var i=0;;i++){ i = i = 0; }
+     |              ^ Counter variable update
+---
+
+[TestProbe/invalid-24 - 1]
+Diagnostic 1: message (1:31 - 1:31)
+Message: Remove this assignment of "i".
+   1 | for(var i=0;;i++){ import(i); i = 0; }
+     |                               ~
+  Label: Counter variable update (1:14 - 1:14)
+   1 | for(var i=0;;i++){ import(i); i = 0; }
+     |              ^ Counter variable update
+---
+
+[TestProbe/invalid-25 - 1]
+Diagnostic 1: message (1:34 - 1:34)
+Message: Remove this assignment of "i".
+   1 | for(var i=0;;i++){ function f(){ i = 0 } }
+     |                                  ~
+  Label: Counter variable update (1:14 - 1:14)
+   1 | for(var i=0;;i++){ function f(){ i = 0 } }
+     |              ^ Counter variable update
+---
+
+[TestProbe/invalid-26 - 1]
+Diagnostic 1: message (1:20 - 1:20)
+Message: Remove this assignment of "i".
+   1 | for(var i=0;;i++){ i = 0; i = 1 }
+     |                    ~
+  Label: Counter variable update (1:14 - 1:14)
+   1 | for(var i=0;;i++){ i = 0; i = 1 }
+     |              ^ Counter variable update
+
+Diagnostic 2: message (1:27 - 1:27)
+Message: Remove this assignment of "i".
+   1 | for(var i=0;;i++){ i = 0; i = 1 }
+     |                           ~
+  Label: Counter variable update (1:14 - 1:14)
+   1 | for(var i=0;;i++){ i = 0; i = 1 }
+     |              ^ Counter variable update
+---
+
+[TestProbe/invalid-27 - 1]
+Diagnostic 1: message (1:25 - 1:25)
+Message: Remove this assignment of "i".
+   1 | for(var i=0;;i++){ ({i: i} = o); }
+     |                         ~
+  Label: Counter variable update (1:14 - 1:14)
+   1 | for(var i=0;;i++){ ({i: i} = o); }
+     |              ^ Counter variable update
+---
+
+[TestUpdatedLoopCounterRule/invalid-0 - 1]
+Diagnostic 1: message (3:11 - 3:11)
+Message: Remove this assignment of "i".
+   2 |         for (var i = 0, j = 2; i < 5; i++) {
+   3 |           i = 5;      // Noncompliant
+     |           ~
+   4 |           j = 5;      // compliant, not in update section
+  Label: Counter variable update (2:39 - 2:39)
+   1 | 
+   2 |         for (var i = 0, j = 2; i < 5; i++) {
+     |                                       ^ Counter variable update
+   3 |           i = 5;      // Noncompliant
+---
+
+[TestUpdatedLoopCounterRule/invalid-1 - 1]
+Diagnostic 1: message (3:11 - 3:11)
+Message: Remove this assignment of "i".
+   2 |         for (var i; i < 5; i++) {
+   3 |           i = 5;     // Noncompliant
+     |           ~
+   4 |         }
+  Label: Counter variable update (2:28 - 2:28)
+   1 | 
+   2 |         for (var i; i < 5; i++) {
+     |                            ^ Counter variable update
+   3 |           i = 5;     // Noncompliant
+---
+
+[TestUpdatedLoopCounterRule/invalid-2 - 1]
+Diagnostic 1: message (5:11 - 5:11)
+Message: Remove this assignment of "i".
+   4 |         for (; i < 5; i++) {
+   5 |           i = 5;     // Noncompliant
+     |           ~
+   6 |         }
+  Label: Counter variable update (4:23 - 4:23)
+   3 |         i = 0;
+   4 |         for (; i < 5; i++) {
+     |                       ^ Counter variable update
+   5 |           i = 5;     // Noncompliant
+---
+
+[TestUpdatedLoopCounterRule/invalid-3 - 1]
+Diagnostic 1: message (4:11 - 4:11)
+Message: Remove this assignment of "k".
+   3 |         for (k = 0, t = 6, l = 2; k < 5; k++) {
+   4 |           k = 5;      // Noncompliant
+     |           ~
+   5 |           l = 5;      // Compliant
+  Label: Counter variable update (3:42 - 3:42)
+   2 |         var k, t, l, m;
+   3 |         for (k = 0, t = 6, l = 2; k < 5; k++) {
+     |                                          ^ Counter variable update
+   4 |           k = 5;      // Noncompliant
+
+Diagnostic 2: message (9:11 - 9:11)
+Message: Remove this assignment of "m".
+   8 |         for (m = 0; m < 5; m++) {
+   9 |           m = 5;      // Noncompliant
+     |           ~
+  10 |         }
+  Label: Counter variable update (8:28 - 8:28)
+   7 | 
+   8 |         for (m = 0; m < 5; m++) {
+     |                            ^ Counter variable update
+   9 |           m = 5;      // Noncompliant
+---
+
+[TestUpdatedLoopCounterRule/invalid-4 - 1]
+Diagnostic 1: message (5:11 - 5:11)
+Message: Remove this assignment of "x".
+   4 |         for (x += 2; x < 5; x++) {
+   5 |           x = 5;      // Noncompliant
+     |           ~
+   6 |         }
+  Label: Counter variable update (4:29 - 4:29)
+   3 | 
+   4 |         for (x += 2; x < 5; x++) {
+     |                             ^ Counter variable update
+   5 |           x = 5;      // Noncompliant
+---
+
+[TestUpdatedLoopCounterRule/invalid-5 - 1]
+Diagnostic 1: message (4:9 - 4:9)
+Message: Remove this assignment of "i".
+   3 |       for (;; ++i, j--, k++) {
+   4 |         i = 5; // Noncompliant: simple assignment
+     |         ~
+   5 |         j = 5; // Noncompliant: simple assignment
+  Label: Counter variable update (3:17 - 3:17)
+   2 |       let i = 0, j = 0, k = 0;
+   3 |       for (;; ++i, j--, k++) {
+     |                 ^ Counter variable update
+   4 |         i = 5; // Noncompliant: simple assignment
+
+Diagnostic 2: message (5:9 - 5:9)
+Message: Remove this assignment of "j".
+   4 |         i = 5; // Noncompliant: simple assignment
+   5 |         j = 5; // Noncompliant: simple assignment
+     |         ~
+   6 |         k = 5; // Noncompliant: simple assignment
+  Label: Counter variable update (3:20 - 3:20)
+   2 |       let i = 0, j = 0, k = 0;
+   3 |       for (;; ++i, j--, k++) {
+     |                    ^ Counter variable update
+   4 |         i = 5; // Noncompliant: simple assignment
+
+Diagnostic 3: message (6:9 - 6:9)
+Message: Remove this assignment of "k".
+   5 |         j = 5; // Noncompliant: simple assignment
+   6 |         k = 5; // Noncompliant: simple assignment
+     |         ~
+   7 |       }
+  Label: Counter variable update (3:25 - 3:25)
+   2 |       let i = 0, j = 0, k = 0;
+   3 |       for (;; ++i, j--, k++) {
+     |                         ^ Counter variable update
+   4 |         i = 5; // Noncompliant: simple assignment
+---
+
+[TestUpdatedLoopCounterRule/invalid-6 - 1]
+Diagnostic 1: message (3:9 - 3:9)
+Message: Remove this assignment of "x".
+   2 |       for (var x = foo(); ; x=next()) {
+   3 |         x = next(); // Noncompliant
+     |         ~
+   4 |       }
+  Label: Counter variable update (2:29 - 2:29)
+   1 | 
+   2 |       for (var x = foo(); ; x=next()) {
+     |                             ^ Counter variable update
+   3 |         x = next(); // Noncompliant
+---
+
+[TestUpdatedLoopCounterRule/invalid-7 - 1]
+Diagnostic 1: message (6:13 - 6:13)
+Message: Remove this assignment of "i".
+   5 |           if (!names[i]) {
+   6 |             i = names.length;       // Noncompliant
+     |             ~
+   7 |           } else {
+  Label: Counter variable update (4:43 - 4:43)
+   3 |         var names = [ "Jack", "Jim", "", "John" ];
+   4 |         for (var i = 0; i < names.length; i++) {
+     |                                           ^ Counter variable update
+   5 |           if (!names[i]) {
+---
+
+[TestUpdatedLoopCounterRule/invalid-8 - 1]
+Diagnostic 1: message (4:40 - 4:40)
+Message: Remove this assignment of "i".
+   3 |         for (var i = 0; i < 10; i++) {
+   4 |           for (var j = 0; j < 10; j++, i++) {  // Noncompliant
+     |                                        ~
+   5 |             i = 10;    // Noncompliant x2
+  Label: Counter variable update (3:33 - 3:33)
+   2 |       function used_several_times(obj) {
+   3 |         for (var i = 0; i < 10; i++) {
+     |                                 ^ Counter variable update
+   4 |           for (var j = 0; j < 10; j++, i++) {  // Noncompliant
+
+Diagnostic 2: message (5:13 - 5:13)
+Message: Remove this assignment of "i".
+   4 |           for (var j = 0; j < 10; j++, i++) {  // Noncompliant
+   5 |             i = 10;    // Noncompliant x2
+     |             ~
+   6 |           }
+  Label: Counter variable update (3:33 - 3:33)
+   2 |       function used_several_times(obj) {
+   3 |         for (var i = 0; i < 10; i++) {
+     |                                 ^ Counter variable update
+   4 |           for (var j = 0; j < 10; j++, i++) {  // Noncompliant
+
+Diagnostic 3: message (5:13 - 5:13)
+Message: Remove this assignment of "i".
+   4 |           for (var j = 0; j < 10; j++, i++) {  // Noncompliant
+   5 |             i = 10;    // Noncompliant x2
+     |             ~
+   6 |           }
+  Label: Counter variable update (4:40 - 4:40)
+   3 |         for (var i = 0; i < 10; i++) {
+   4 |           for (var j = 0; j < 10; j++, i++) {  // Noncompliant
+     |                                        ^ Counter variable update
+   5 |             i = 10;    // Noncompliant x2
+---
+
+[TestUpdatedLoopCounterRule/invalid-9 - 1]
+Diagnostic 1: message (3:37 - 3:37)
+Message: Remove this assignment of "i".
+   2 |       for (var i = 0; i < 10; i++) {
+   3 |         for (var j = 0; j < 5; j++, i += 2) {  // Noncompliant
+     |                                     ~
+   4 |           console.log(i, j);
+  Label: Counter variable update (2:31 - 2:31)
+   1 | 
+   2 |       for (var i = 0; i < 10; i++) {
+     |                               ^ Counter variable update
+   3 |         for (var j = 0; j < 5; j++, i += 2) {  // Noncompliant
+---
+
+[TestUpdatedLoopCounterRule/invalid-10 - 1]
+Diagnostic 1: message (4:11 - 4:11)
+Message: Remove this assignment of "i".
+   3 |         for (var j = 0; j < 5; j++) {
+   4 |           i = j; // Noncompliant: simple assignment in nested loop body
+     |           ~
+   5 |         }
+  Label: Counter variable update (2:31 - 2:31)
+   1 | 
+   2 |       for (var i = 0; i < 10; i++) {
+     |                               ^ Counter variable update
+   3 |         for (var j = 0; j < 5; j++) {
+---
+
+[TestUpdatedLoopCounterRule/invalid-11 - 1]
+Diagnostic 1: message (7:11 - 7:11)
+Message: Remove this assignment of "i".
+   6 |           }
+   7 |           i = i - 1; // Noncompliant: runs unconditionally, not just when splice happened
+     |           ~
+   8 |         }
+  Label: Counter variable update (3:43 - 3:43)
+   2 |       function removeIfMatching(items, predicate) {
+   3 |         for (let i = 0; i < items.length; i++) {
+     |                                           ^ Counter variable update
+   4 |           if (predicate(items[i])) {
+---
+
+[TestUpdatedLoopCounterRule/invalid-12 - 1]
+Diagnostic 1: message (9:11 - 9:11)
+Message: Remove this assignment of "i".
+   8 |           }
+   9 |           i = i - 1; // Noncompliant: runs unconditionally
+     |           ~
+  10 |         }
+  Label: Counter variable update (3:43 - 3:43)
+   2 |       function keepOrRemove(items, predicate) {
+   3 |         for (let i = 0; i < items.length; i++) {
+     |                                           ^ Counter variable update
+   4 |           if (!predicate(items[i])) {
+---
+
+[TestUpdatedLoopCounterRule/invalid-13 - 1]
+Diagnostic 1: message (5:11 - 5:11)
+Message: Remove this assignment of "i".
+   4 |           if (predicate(items[i])) items.splice(i, 1);
+   5 |           i = i - 1; // Noncompliant: runs unconditionally
+     |           ~
+   6 |         }
+  Label: Counter variable update (3:43 - 3:43)
+   2 |       function removeSingleStatement(items, predicate) {
+   3 |         for (let i = 0; i < items.length; i++) {
+     |                                           ^ Counter variable update
+   4 |           if (predicate(items[i])) items.splice(i, 1);
+---
+
+[TestUpdatedLoopCounterRule/invalid-14 - 1]
+Diagnostic 1: message (6:11 - 6:11)
+Message: Remove this assignment of "i".
+   5 |           else items.splice(i, 1);
+   6 |           i = i - 1; // Noncompliant: runs unconditionally
+     |           ~
+   7 |         }
+  Label: Counter variable update (3:43 - 3:43)
+   2 |       function keepOrRemoveSingleStatement(items, predicate) {
+   3 |         for (let i = 0; i < items.length; i++) {
+     |                                           ^ Counter variable update
+   4 |           if (!predicate(items[i])) console.log('keeping');
+---

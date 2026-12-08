@@ -1,0 +1,279 @@
+
+[TestNoFloatingPointEqualityRule/invalid-0 - 1]
+Diagnostic 1: noExactFloatEquality (1:5 - 1:17)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   1 | if (total === 0.3) { publish(total); }
+     |     ~~~~~~~~~~~~~
+---
+
+[TestNoFloatingPointEqualityRule/invalid-1 - 1]
+Diagnostic 1: noExactFloatEquality (1:5 - 1:18)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   1 | if (total === +0.3) { publish(total); }
+     |     ~~~~~~~~~~~~~~
+---
+
+[TestNoFloatingPointEqualityRule/invalid-2 - 1]
+Diagnostic 1: noExactFloatEquality (1:5 - 1:20)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   1 | if (delta !== -1e-12) { publish(delta); }
+     |     ~~~~~~~~~~~~~~~~
+---
+
+[TestNoFloatingPointEqualityRule/invalid-3 - 1]
+Diagnostic 1: noExactFloatEquality (1:21 - 1:33)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   1 | const retryStatus = total !== 0.3 ? 'retry' : 'settled';
+     |                     ~~~~~~~~~~~~~
+---
+
+[TestNoFloatingPointEqualityRule/invalid-4 - 1]
+Diagnostic 1: noExactFloatEquality (1:34 - 1:53)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   1 | function isUnexpected() { return getRatio() != 10 / 3; }
+     |                                  ~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoFloatingPointEqualityRule/invalid-5 - 1]
+Diagnostic 1: noExactFloatEquality (1:14 - 1:34)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   1 | const same = 0.1 + 0.2 == expected;
+     |              ~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoFloatingPointEqualityRule/invalid-6 - 1]
+Diagnostic 1: noExactFloatEquality (1:14 - 1:44)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   1 | const same = amount * 0.0825 === expectedTax;
+     |              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoFloatingPointEqualityRule/invalid-7 - 1]
+Diagnostic 1: noExactFloatEquality (1:34 - 1:54)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   1 | function isUnexpected() { return getRatio() != -10 / 3; }
+     |                                  ~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoFloatingPointEqualityRule/invalid-8 - 1]
+Diagnostic 1: noExactFloatEquality (1:5 - 1:36)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   1 | if (average <= 1.1 && average >= 1.1) { publish(average); }
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoFloatingPointEqualityRule/invalid-9 - 1]
+Diagnostic 1: noExactFloatEquality (1:5 - 1:36)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   1 | if (average >= 1.1 && average <= 1.1) { publish(average); }
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoFloatingPointEqualityRule/invalid-10 - 1]
+Diagnostic 1: noExactFloatEquality (1:5 - 1:36)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   1 | if (1.1 >= average && 1.1 <= average) { publish(average); }
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoFloatingPointEqualityRule/invalid-11 - 1]
+Diagnostic 1: noExactFloatEquality (1:5 - 1:36)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   1 | if (1.1 <= average && average <= 1.1) { publish(average); }
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoFloatingPointEqualityRule/invalid-12 - 1]
+Diagnostic 1: noExactFloatEquality (1:5 - 1:54)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   1 | if (conversionRate < 10 / 3 || conversionRate > 10 / 3) { retry(); }
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoFloatingPointEqualityRule/invalid-13 - 1]
+Diagnostic 1: noExactFloatEquality (1:5 - 1:54)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   1 | if (conversionRate > 10 / 3 || conversionRate < 10 / 3) { retry(); }
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoFloatingPointEqualityRule/invalid-14 - 1]
+Diagnostic 1: noExactFloatEquality (1:5 - 1:54)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   1 | if (10 / 3 < conversionRate || conversionRate < 10 / 3) { retry(); }
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoFloatingPointEqualityRule/invalid-15 - 1]
+Diagnostic 1: noExactFloatEquality (3:17 - 3:60)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   2 |             const averageScore = (0.8 + 0.3) / 2;
+   3 |             if (averageScore <= 0.55 && averageScore >= 0.55) {
+     |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |               publish(averageScore);
+---
+
+[TestNoFloatingPointEqualityRule/invalid-16 - 1]
+Diagnostic 1: noExactFloatEquality (3:17 - 3:45)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   2 |             const expectedTotal = 0.1 + 0.2;
+   3 |             if (actualTotal === expectedTotal) {
+     |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |               publish(actualTotal);
+---
+
+[TestNoFloatingPointEqualityRule/invalid-17 - 1]
+Diagnostic 1: noExactFloatEquality (4:17 - 4:45)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   3 |             const expectedTotal = rawTotal;
+   4 |             if (actualTotal === expectedTotal) {
+     |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |               publish(actualTotal);
+---
+
+[TestNoFloatingPointEqualityRule/invalid-18 - 1]
+Diagnostic 1: noExactFloatEquality (4:33 - 4:36)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   3 |             test('computes a total', () => {
+   4 |               expect(0.1 + 0.2).toBe(0.3);
+     |                                 ~~~~
+   5 |             });
+---
+
+[TestNoFloatingPointEqualityRule/invalid-19 - 1]
+Diagnostic 1: noExactFloatEquality (4:37 - 4:40)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   3 |             test('computes a total', () => {
+   4 |               expect(0.1 + 0.2).not.toBe(0.4);
+     |                                     ~~~~
+   5 |             });
+---
+
+[TestNoFloatingPointEqualityRule/invalid-20 - 1]
+Diagnostic 1: noExactFloatEquality (3:13 - 3:30)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   2 |             import assert from 'node:assert/strict';
+   3 |             assert.strictEqual(taxAmount(1), 1 / 12);
+     |             ~~~~~~~~~~~~~~~~~~
+   4 |           
+---
+
+[TestNoFloatingPointEqualityRule/invalid-21 - 1]
+Diagnostic 1: noExactFloatEquality (3:13 - 3:33)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   2 |             import assert from 'node:assert/strict';
+   3 |             assert.notStrictEqual(taxAmount(1), 1 / 12);
+     |             ~~~~~~~~~~~~~~~~~~~~~
+   4 |           
+---
+
+[TestNoFloatingPointEqualityRule/invalid-22 - 1]
+Diagnostic 1: noExactFloatEquality (3:38 - 3:42)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   2 |             import { expect as chaiExpect } from 'chai';
+   3 |             chaiExpect(0.1 + 0.2).to.equal(0.3);
+     |                                      ~~~~~
+   4 |           
+---
+
+[TestNoFloatingPointEqualityRule/invalid-23 - 1]
+Diagnostic 1: noExactFloatEquality (3:13 - 3:30)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   2 |             import { assert } from 'chai';
+   3 |             assert.strictEqual(total, 0.3);
+     |             ~~~~~~~~~~~~~~~~~~
+   4 |           
+---
+
+[TestNoFloatingPointEqualityRule/invalid-24 - 1]
+Diagnostic 1: noExactFloatEquality (3:30 - 3:35)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   2 |             import 'cypress';
+   3 |             cy.wrap(price()).should('equal', 0.3);
+     |                              ~~~~~~
+   4 |           
+---
+
+[TestNoFloatingPointEqualityRule/invalid-25 - 1]
+Diagnostic 1: noExactFloatEquality (3:20 - 3:22)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   2 |             switch (total) {
+   3 |               case 0.3:
+     |                    ~~~
+   4 |                 publish(total);
+
+Diagnostic 2: noExactFloatEquality (6:20 - 6:24)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   5 |                 break;
+   6 |               case 1 / 3:
+     |                    ~~~~~
+   7 |                 retry();
+---
+
+[TestProbe/invalid-0 - 1]
+Diagnostic 1: noExactFloatEquality (1:1 - 1:11)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   1 | x === 0.1_5;
+     | ~~~~~~~~~~~
+---
+
+[TestProbe/invalid-1 - 1]
+Diagnostic 1: noExactFloatEquality (1:1 - 1:10)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   1 | x === 1E-1;
+     | ~~~~~~~~~~
+---
+
+[TestProbe/invalid-2 - 1]
+Diagnostic 1: noExactFloatEquality (1:1 - 1:11)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   1 | x === (0.3);
+     | ~~~~~~~~~~~
+---
+
+[TestProbe/invalid-3 - 1]
+Diagnostic 1: noExactFloatEquality (1:1 - 1:12)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   1 | x === -(0.3);
+     | ~~~~~~~~~~~~
+---
+
+[TestProbe/invalid-4 - 1]
+Diagnostic 1: noExactFloatEquality (1:1 - 1:11)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   1 | x === +-0.3;
+     | ~~~~~~~~~~~
+---
+
+[TestProbe/invalid-5 - 1]
+Diagnostic 1: noExactFloatEquality (1:1 - 1:15)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   1 | x === -(10) / 3;
+     | ~~~~~~~~~~~~~~~
+---
+
+[TestProbe/invalid-6 - 1]
+No diagnostics
+---
+
+[TestProbe/invalid-7 - 1]
+Diagnostic 1: noExactFloatEquality (1:1 - 1:19)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   1 | x === 1e-400 + 1e-1;
+     | ~~~~~~~~~~~~~~~~~~~
+---
+
+[TestProbe/invalid-8 - 1]
+Diagnostic 1: noExactFloatEquality (1:1 - 1:13)
+Message: Do not check floating point equality or inequality with exact values, use a range instead.
+   1 | x === 5 % 0.3;
+     | ~~~~~~~~~~~~~
+---
+
+[TestProbe/invalid-9 - 1]
+No diagnostics
+---
+
+[TestProbe/invalid-10 - 1]
+No diagnostics
+---

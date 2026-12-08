@@ -1,0 +1,78 @@
+
+[TestNoNestedTemplateLiterals/invalid-0 - 1]
+Diagnostic 1: nestedTemplateLiterals (1:33 - 1:68)
+Message: Refactor this code to not use nested template literals.
+   1 | let message = `I have ${color ? `${x ? `indeed 0` : count} ${color}` : count} apples`;
+     |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Diagnostic 2: nestedTemplateLiterals (1:40 - 1:49)
+Message: Refactor this code to not use nested template literals.
+   1 | let message = `I have ${color ? `${x ? `indeed 0` : count} ${color}` : count} apples`;
+     |                                        ~~~~~~~~~~
+---
+
+[TestNoNestedTemplateLiterals/invalid-1 - 1]
+Diagnostic 1: nestedTemplateLiterals (1:33 - 1:51)
+Message: Refactor this code to not use nested template literals.
+   1 | let message = `I have ${color ? `${count} ${color}` : count} apples`;
+     |                                 ~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoNestedTemplateLiterals/invalid-2 - 1]
+Diagnostic 1: nestedTemplateLiterals (1:33 - 1:71)
+Message: Refactor this code to not use nested template literals.
+   1 | let message = `I have ${color ? `${x ? `indeed ${0}` : count} ${color}` : count} apples`;
+     |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Diagnostic 2: nestedTemplateLiterals (1:40 - 1:52)
+Message: Refactor this code to not use nested template literals.
+   1 | let message = `I have ${color ? `${x ? `indeed ${0}` : count} ${color}` : count} apples`;
+     |                                        ~~~~~~~~~~~~~
+---
+
+[TestNoNestedTemplateLiterals/invalid-3 - 1]
+Diagnostic 1: nestedTemplateLiterals (2:37 - 2:55)
+Message: Refactor this code to not use nested template literals.
+   1 | function tag(strings, ...keys) {console.log(strings[2]);}
+   2 | let message1 = tag`I have ${color ? `${count} ${color}` : count} apples`;
+     |                                     ~~~~~~~~~~~~~~~~~~~
+   3 | let message2 = tag`I have ${color ? tag`${count} ${color}` : count} apples`;
+
+Diagnostic 2: nestedTemplateLiterals (3:40 - 3:58)
+Message: Refactor this code to not use nested template literals.
+   2 | let message1 = tag`I have ${color ? `${count} ${color}` : count} apples`;
+   3 | let message2 = tag`I have ${color ? tag`${count} ${color}` : count} apples`;
+     |                                        ~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoNestedTemplateLiterals/invalid-4 - 1]
+Diagnostic 1: nestedTemplateLiterals (1:33 - 1:51)
+Message: Refactor this code to not use nested template literals.
+   1 | let message = `I have ${color ? `${count} ${color}` : `this is ${count}`} apples`;
+     |                                 ~~~~~~~~~~~~~~~~~~~
+
+Diagnostic 2: nestedTemplateLiterals (1:55 - 1:72)
+Message: Refactor this code to not use nested template literals.
+   1 | let message = `I have ${color ? `${count} ${color}` : `this is ${count}`} apples`;
+     |                                                       ~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoNestedTemplateLiterals/invalid-5 - 1]
+Diagnostic 1: nestedTemplateLiterals (1:25 - 1:43)
+Message: Refactor this code to not use nested template literals.
+   1 | let message = `I have ${`${count} ${color}`} ${`this is ${count}`} apples`;
+     |                         ~~~~~~~~~~~~~~~~~~~
+
+Diagnostic 2: nestedTemplateLiterals (1:48 - 1:65)
+Message: Refactor this code to not use nested template literals.
+   1 | let message = `I have ${`${count} ${color}`} ${`this is ${count}`} apples`;
+     |                                                ~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoNestedTemplateLiterals/invalid-6 - 1]
+Diagnostic 1: nestedTemplateLiterals (2:11 - 2:29)
+Message: Refactor this code to not use nested template literals.
+   1 | let message = `I have 
+   2 | ${color ? `${count} ${color}` : count} apples`;
+     |           ~~~~~~~~~~~~~~~~~~~
+---

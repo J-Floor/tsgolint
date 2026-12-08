@@ -1,0 +1,98 @@
+
+[TestNoUnusedCollection/invalid-0 - 1]
+Diagnostic 1: unusedCollection (3:13 - 3:13)
+Message: Either use this collection's contents or remove the collection.
+   2 |       function nok() {
+   3 |         let x = [1, 2];
+     |             ~
+   4 |         x.push(1);
+---
+
+[TestNoUnusedCollection/invalid-1 - 1]
+Diagnostic 1: unusedCollection (2:15 - 2:30)
+Message: Either use this collection's contents or remove the collection.
+   1 | function nok2() {
+   2 |           let arrayConstructor = new Array(); // Noncompliant
+     |               ~~~~~~~~~~~~~~~~
+   3 |           arrayConstructor[1] = 42;
+---
+
+[TestNoUnusedCollection/invalid-2 - 1]
+Diagnostic 1: unusedCollection (2:15 - 2:29)
+Message: Either use this collection's contents or remove the collection.
+   1 | function nok3() {
+   2 |           let arrayWithoutNew = Array(); // Noncompliant
+     |               ~~~~~~~~~~~~~~~
+   3 |           arrayWithoutNew[1] = 42;
+---
+
+[TestNoUnusedCollection/invalid-3 - 1]
+Diagnostic 1: unusedCollection (2:15 - 2:25)
+Message: Either use this collection's contents or remove the collection.
+   1 | function nok4() {
+   2 |           let x: number[]; // Noncompliant
+     |               ~~~~~~~~~~~
+   3 |           x = new Array();
+---
+
+[TestNoUnusedCollection/invalid-4 - 1]
+Diagnostic 1: unusedCollection (2:13 - 2:13)
+Message: Either use this collection's contents or remove the collection.
+   1 | function nok41() {
+   2 |         let x; // Noncompliant
+     |             ~
+   3 |         x = [];
+---
+
+[TestNoUnusedCollection/invalid-5 - 1]
+Diagnostic 1: unusedCollection (2:15 - 2:19)
+Message: Either use this collection's contents or remove the collection.
+   1 | function nok5() {
+   2 |           let myMap = new Map(); // Noncompliant
+     |               ~~~~~
+   3 |           myMap.set(1, "foo1");
+---
+
+[TestNoUnusedCollection/invalid-6 - 1]
+Diagnostic 1: unusedCollection (2:15 - 2:19)
+Message: Either use this collection's contents or remove the collection.
+   1 | function nok6() {
+   2 |           let mySet = new Set(); // Noncompliant
+     |               ~~~~~
+   3 |           mySet.add("foo1");
+---
+
+[TestNoUnusedCollection/invalid-7 - 1]
+Diagnostic 1: unusedCollection (2:15 - 2:19)
+Message: Either use this collection's contents or remove the collection.
+   1 | function nok7() {
+   2 |           let mySet = new WeakSet(); // Noncompliant
+     |               ~~~~~
+   3 |           mySet.add({});
+---
+
+[TestNoUnusedCollection/invalid-8 - 1]
+Diagnostic 1: unusedCollection (2:13 - 2:13)
+Message: Either use this collection's contents or remove the collection.
+   1 | function nestedFunctionInVarDeclaration() {
+   2 |         var x = [], // Noncompliant
+     |             ~
+   3 |             f = function() {
+---
+
+[TestNoUnusedCollection/invalid-9 - 1]
+Diagnostic 1: unusedCollection (2:7 - 2:17)
+Message: Either use this collection's contents or remove the collection.
+   1 | function typed() {
+   2 |   let y: string[] = [];
+     |       ~~~~~~~~~~~
+   3 |   y.push("a");
+---
+
+[TestNoUnusedCollection/invalid-10 - 1]
+Diagnostic 1: unusedCollection (1:5 - 1:7)
+Message: Either use this collection's contents or remove the collection.
+   1 | let top = [];
+     |     ~~~
+   2 | top.push(1);
+---

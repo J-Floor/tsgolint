@@ -1,0 +1,114 @@
+
+[TestSuperLinearRegex/invalid-0 - 1]
+Diagnostic 1: message (1:1 - 1:5)
+Message: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.
+   1 | /a+b/
+     | ~~~~~
+---
+
+[TestSuperLinearRegex/invalid-1 - 1]
+Diagnostic 1: message (1:1 - 1:11)
+Message: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.
+   1 | /([^,]*,)*/
+     | ~~~~~~~~~~~
+---
+
+[TestSuperLinearRegex/invalid-2 - 1]
+Diagnostic 1: message (1:12 - 1:16)
+Message: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.
+   1 | new RegExp('x*$');
+     |            ~~~~~
+---
+
+[TestSuperLinearRegex/invalid-3 - 1]
+Diagnostic 1: message (1:1 - 1:6)
+Message: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.
+   1 | /\s*$/
+     | ~~~~~~
+---
+
+[TestSuperLinearRegex/invalid-4 - 1]
+Diagnostic 1: message (1:1 - 1:7)
+Message: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.
+   1 | /.*.*X/
+     | ~~~~~~~
+---
+
+[TestSuperLinearRegex/invalid-5 - 1]
+Diagnostic 1: message (2:29 - 2:35)
+Message: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.
+   1 | 
+   2 |       protocol.trim().split(/ *, */);
+     |                             ~~~~~~~
+   3 |       var matcher = /.+\@.+\..+/;
+
+Diagnostic 2: message (3:21 - 3:32)
+Message: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.
+   2 |       protocol.trim().split(/ *, */);
+   3 |       var matcher = /.+\@.+\..+/;
+     |                     ~~~~~~~~~~~~
+   4 |       enclosure = /[{[].*\/.*[}\]]$/;
+
+Diagnostic 3: message (4:19 - 4:36)
+Message: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.
+   3 |       var matcher = /.+\@.+\..+/;
+   4 |       enclosure = /[{[].*\/.*[}\]]$/;
+     |                   ~~~~~~~~~~~~~~~~~~
+   5 |       f.replace(/\/+$/, '');
+
+Diagnostic 4: message (5:17 - 5:22)
+Message: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.
+   4 |       enclosure = /[{[].*\/.*[}\]]$/;
+   5 |       f.replace(/\/+$/, '');
+     |                 ~~~~~~
+   6 |       regex = /^(?:\r\n|\n|\r)+|(?:\r\n|\n|\r)+$/g;
+
+Diagnostic 5: message (6:15 - 6:50)
+Message: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.
+   5 |       f.replace(/\/+$/, '');
+   6 |       regex = /^(?:\r\n|\n|\r)+|(?:\r\n|\n|\r)+$/g;
+     |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   7 |       /^[s‌]+|[s‌]+$/;
+
+Diagnostic 6: message (7:7 - 7:21)
+Message: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.
+   6 |       regex = /^(?:\r\n|\n|\r)+|(?:\r\n|\n|\r)+$/g;
+   7 |       /^[s‌]+|[s‌]+$/;
+     |       ~~~~~~~~~~~~~~~
+   8 |       str.replace(/s*$/, '');
+
+Diagnostic 7: message (8:19 - 8:23)
+Message: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.
+   7 |       /^[s‌]+|[s‌]+$/;
+   8 |       str.replace(/s*$/, '');
+     |                   ~~~~~
+   9 |       str.replace(/^s+|s+$/g, '');
+
+Diagnostic 8: message (9:19 - 9:28)
+Message: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.
+   8 |       str.replace(/s*$/, '');
+   9 |       str.replace(/^s+|s+$/g, '');
+     |                   ~~~~~~~~~~
+  10 |       const entryPattern1 = /^(.)(.*?)\t(.*?)\t(.*?)\t(.*?)\u000d\u000a$/
+
+Diagnostic 9: message (10:29 - 10:73)
+Message: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.
+   9 |       str.replace(/^s+|s+$/g, '');
+  10 |       const entryPattern1 = /^(.)(.*?)\t(.*?)\t(.*?)\t(.*?)\u000d\u000a$/
+     |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  11 |       const match = /^data:(?<type>.*?),(?<data>.*?)(?:#(?<hash>.*))?$/.exec(urlString);
+
+Diagnostic 10: message (11:21 - 11:71)
+Message: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.
+  10 |       const entryPattern1 = /^(.)(.*?)\t(.*?)\t(.*?)\t(.*?)\u000d\u000a$/
+  11 |       const match = /^data:(?<type>.*?),(?<data>.*?)(?:#(?<hash>.*))?$/.exec(urlString);
+     |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  12 |       
+---
+
+[TestSuperLinearRegex/invalid-6 - 1]
+Diagnostic 1: message (1:12 - 1:25)
+Message: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.
+   1 | new RegExp('[\x09\x0A]*$');
+     |            ~~~~~~~~~~~~~~
+---

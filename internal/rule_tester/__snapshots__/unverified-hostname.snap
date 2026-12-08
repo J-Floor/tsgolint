@@ -1,0 +1,323 @@
+
+[TestUnverifiedHostnameRule/invalid-0 - 1]
+Diagnostic 1: message (20:17 - 20:29)
+Message: Enable server hostname verification on this SSL/TLS connection.
+  19 |       
+  20 |       var req = https.request(options, (res) => {
+     |                 ~~~~~~~~~~~~~
+  21 |         res.on('data', (d) => {});
+  Label:  (5:21 - 18:7)
+   4 |       
+   5 |       var options = {
+     |                     ^
+   6 |         hostname: 'wrong.host.badssl.com',
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   7 |         port: 443,
+     | ^^^^^^^^^^^^^^^^^^
+   8 |         path: '/',
+     | ^^^^^^^^^^^^^^^^^^
+   9 |         method: 'GET',
+     | ^^^^^^^^^^^^^^^^^^^^^^
+  10 |         secureOptions: constants.SSL_OP_NO_SSLv2 | constants.SSL_OP_NO_SSLv3 | constants.SSL_OP_NO_TLSv1,
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  11 |         rejectUnauthorized: false,
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 |         checkServerIdentity: (servername, peer) => {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  13 |           console.log("test1: checkServerIdentity");
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |           if (servername !== "www.google.com") {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 |             return new Error ('Error');
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  16 |           }
+     | ^^^^^^^^^^^
+  17 |         }
+     | ^^^^^^^^^
+  18 |       };
+     | ^^^^^^^
+  19 |       
+  Label: Set "rejectUnauthorized" to "true". (11:9 - 11:33)
+  10 |         secureOptions: constants.SSL_OP_NO_SSLv2 | constants.SSL_OP_NO_SSLv3 | constants.SSL_OP_NO_TLSv1,
+  11 |         rejectUnauthorized: false,
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^ Set "rejectUnauthorized" to "true".
+  12 |         checkServerIdentity: (servername, peer) => {
+---
+
+[TestUnverifiedHostnameRule/invalid-1 - 1]
+Diagnostic 1: message (20:17 - 20:29)
+Message: Enable server hostname verification on this SSL/TLS connection.
+  19 | 
+  20 |       var req = https.request(options, (res) => {
+     |                 ~~~~~~~~~~~~~
+  21 |         res.on('data', (d) => {});
+  Label:  (5:21 - 18:7)
+   4 | 
+   5 |       var options = {
+     |                     ^
+   6 |         hostname: 'wrong.host.badssl.com',
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   7 |         port: 443,
+     | ^^^^^^^^^^^^^^^^^^
+   8 |         path: '/',
+     | ^^^^^^^^^^^^^^^^^^
+   9 |         method: 'GET',
+     | ^^^^^^^^^^^^^^^^^^^^^^
+  10 |         secureOptions: constants.SSL_OP_NO_SSLv2 | constants.SSL_OP_NO_SSLv3 | constants.SSL_OP_NO_TLSv1,
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  11 |         rejectUnauthorized: false,
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 |         checkServerIdentity: (servername, peer) => {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  13 |           console.log("test1: checkServerIdentity");
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |           if (servername !== "www.google.com") {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  15 |             return new Error ('Error');
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  16 |           }
+     | ^^^^^^^^^^^
+  17 |         }
+     | ^^^^^^^^^
+  18 |       };
+     | ^^^^^^^
+  19 | 
+  Label: Set "rejectUnauthorized" to "true". (11:9 - 11:33)
+  10 |         secureOptions: constants.SSL_OP_NO_SSLv2 | constants.SSL_OP_NO_SSLv3 | constants.SSL_OP_NO_TLSv1,
+  11 |         rejectUnauthorized: false,
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^ Set "rejectUnauthorized" to "true".
+  12 |         checkServerIdentity: (servername, peer) => {
+---
+
+[TestUnverifiedHostnameRule/invalid-2 - 1]
+Diagnostic 1: message (14:17 - 14:29)
+Message: Enable server hostname verification on this SSL/TLS connection.
+  13 |       
+  14 |       var req = https.request(options, (res) => {
+     |                 ~~~~~~~~~~~~~
+  15 |         res.on('data', (d) => {});
+  Label:  (5:21 - 12:7)
+   4 | 
+   5 |       var options = {
+     |                     ^
+   6 |         hostname: 'wrong.host.badssl.com',
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   7 |         port: 443,
+     | ^^^^^^^^^^^^^^^^^^
+   8 |         path: '/',
+     | ^^^^^^^^^^^^^^^^^^
+   9 |         method: 'GET',
+     | ^^^^^^^^^^^^^^^^^^^^^^
+  10 |         secureOptions: constants.SSL_OP_NO_SSLv2 | constants.SSL_OP_NO_SSLv3 | constants.SSL_OP_NO_TLSv1,
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  11 |         checkServerIdentity: function() {} // Noncompliant: there is no test cases
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 |       };
+     | ^^^^^^^
+  13 |       
+  Label:  (11:9 - 11:42)
+  10 |         secureOptions: constants.SSL_OP_NO_SSLv2 | constants.SSL_OP_NO_SSLv3 | constants.SSL_OP_NO_TLSv1,
+  11 |         checkServerIdentity: function() {} // Noncompliant: there is no test cases
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 |       };
+---
+
+[TestUnverifiedHostnameRule/invalid-3 - 1]
+Diagnostic 1: message (18:17 - 18:29)
+Message: Enable server hostname verification on this SSL/TLS connection.
+  17 |       
+  18 |       var req = https.request(options, (res) => {
+     |                 ~~~~~~~~~~~~~
+  19 |         res.on('data', (d) => {});
+  Label:  (5:21 - 16:7)
+   4 | 
+   5 |       var options = {
+     |                     ^
+   6 |         hostname: 'wrong.host.badssl.com',
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   7 |         port: 443,
+     | ^^^^^^^^^^^^^^^^^^
+   8 |         path: '/',
+     | ^^^^^^^^^^^^^^^^^^
+   9 |         method: 'GET',
+     | ^^^^^^^^^^^^^^^^^^^^^^
+  10 |         secureOptions: constants.SSL_OP_NO_SSLv2 | constants.SSL_OP_NO_SSLv3 | constants.SSL_OP_NO_TLSv1,
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  11 |         checkServerIdentity: function() {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 |           function doSomething() {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  13 |             return new Error();
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |           }
+     | ^^^^^^^^^^^
+  15 |         } // Noncompliant: there is no test cases
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  16 |       };
+     | ^^^^^^^
+  17 |       
+  Label:  (11:9 - 15:9)
+  10 |         secureOptions: constants.SSL_OP_NO_SSLv2 | constants.SSL_OP_NO_SSLv3 | constants.SSL_OP_NO_TLSv1,
+  11 |         checkServerIdentity: function() {
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 |           function doSomething() {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  13 |             return new Error();
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |           }
+     | ^^^^^^^^^^^
+  15 |         } // Noncompliant: there is no test cases
+     | ^^^^^^^^^
+  16 |       };
+---
+
+[TestUnverifiedHostnameRule/invalid-4 - 1]
+Diagnostic 1: message (4:20 - 4:30)
+Message: Enable server hostname verification on this SSL/TLS connection.
+   3 | 
+   4 |       var socket = request.get({
+     |                    ~~~~~~~~~~~
+   5 |         url: 'https://wrong.host.badssl.com',
+  Label: Set "rejectUnauthorized" to "true". (7:9 - 7:33)
+   6 |         secureProtocol: 'TLSv1_2_method',
+   7 |         rejectUnauthorized: false,  // Noncompliant
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^ Set "rejectUnauthorized" to "true".
+   8 |         checkServerIdentity: (servername, peer) => {
+---
+
+[TestUnverifiedHostnameRule/invalid-5 - 1]
+Diagnostic 1: message (4:20 - 4:30)
+Message: Enable server hostname verification on this SSL/TLS connection.
+   3 | 
+   4 |       var socket = request.get({
+     |                    ~~~~~~~~~~~
+   5 |         url: 'https://wrong.host.badssl.com',
+  Label:  (7:9 - 7:42)
+   6 |         secureProtocol: 'TLSv1_2_method',
+   7 |         checkServerIdentity: function() {}  // Noncompliant: there is no test cases
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   8 |       });
+---
+
+[TestUnverifiedHostnameRule/invalid-6 - 1]
+Diagnostic 1: message (4:20 - 4:30)
+Message: Enable server hostname verification on this SSL/TLS connection.
+   3 | 
+   4 |       var socket = request.get({
+     |                    ~~~~~~~~~~~
+   5 |         url: 'https://wrong.host.badssl.com',
+  Label:  (7:9 - 9:9)
+   6 |         secureProtocol: 'TLSv1_2_method',
+   7 |         checkServerIdentity: function() {
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   8 |           return true;
+     | ^^^^^^^^^^^^^^^^^^^^^^
+   9 |         }  // Noncompliant: there is no test cases
+     | ^^^^^^^^^
+  10 |       });
+---
+
+[TestUnverifiedHostnameRule/invalid-7 - 1]
+Diagnostic 1: message (14:20 - 14:30)
+Message: Enable server hostname verification on this SSL/TLS connection.
+  13 | 
+  14 |       var socket = tls.connect(443, "www.google.fr", options, () => {
+     |                    ~~~~~~~~~~~
+  15 |         process.stdin.pipe(socket);
+  Label:  (4:21 - 12:7)
+   3 | 
+   4 |       var options = {
+     |                     ^
+   5 |         checkServerIdentity: (servername, peer) => {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   6 |             console.log("checkServerIdentity");
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   7 |             if (servername !== "www.google.com") {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   8 |                 return new Error ('Error');
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 |             }
+     | ^^^^^^^^^^^^^
+  10 |         },
+     | ^^^^^^^^^^
+  11 |         rejectUnauthorized: false // Noncompliant
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 |       };
+     | ^^^^^^^
+  13 | 
+  Label: Set "rejectUnauthorized" to "true". (11:9 - 11:33)
+  10 |         },
+  11 |         rejectUnauthorized: false // Noncompliant
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^ Set "rejectUnauthorized" to "true".
+  12 |       };
+---
+
+[TestUnverifiedHostnameRule/invalid-8 - 1]
+Diagnostic 1: message (14:20 - 14:30)
+Message: Enable server hostname verification on this SSL/TLS connection.
+  13 | 
+  14 |       var socket = tls.connect(443, "www.google.fr", options, () => {
+     |                    ~~~~~~~~~~~
+  15 |         process.stdin.pipe(socket);
+  Label:  (4:21 - 12:7)
+   3 | 
+   4 |       var options = {
+     |                     ^
+   5 |         checkServerIdentity: (servername, peer) => {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   6 |             console.log("checkServerIdentity");
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   7 |             if (servername !== "www.google.com") {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   8 |                 return new Error ('Error');
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 |             }
+     | ^^^^^^^^^^^^^
+  10 |         },
+     | ^^^^^^^^^^
+  11 |         rejectUnauthorized: false // Noncompliant
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 |       };
+     | ^^^^^^^
+  13 | 
+  Label: Set "rejectUnauthorized" to "true". (11:9 - 11:33)
+  10 |         },
+  11 |         rejectUnauthorized: false // Noncompliant
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^ Set "rejectUnauthorized" to "true".
+  12 |       };
+---
+
+[TestUnverifiedHostnameRule/invalid-9 - 1]
+Diagnostic 1: message (8:20 - 8:30)
+Message: Enable server hostname verification on this SSL/TLS connection.
+   7 |     
+   8 |       var socket = tls.connect(443, "www.google.fr", options, () => {
+     |                    ~~~~~~~~~~~
+   9 |         process.stdin.pipe(socket);
+  Label:  (4:21 - 6:7)
+   3 | 
+   4 |       var options = {
+     |                     ^
+   5 |         checkServerIdentity: function() {}  // Noncompliant: there is no test cases
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   6 |       };
+     | ^^^^^^^
+   7 |     
+  Label:  (5:9 - 5:42)
+   4 |       var options = {
+   5 |         checkServerIdentity: function() {}  // Noncompliant: there is no test cases
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   6 |       };
+---
+
+[TestUnverifiedHostnameRule/invalid-10 - 1]
+Diagnostic 1: message (2:2 - 2:14)
+Message: Enable server hostname verification on this SSL/TLS connection.
+   1 | const https = require('https');
+   2 | (https.request)({ checkServerIdentity: () => {} });
+     |  ~~~~~~~~~~~~~
+  Label:  (2:19 - 2:47)
+   1 | const https = require('https');
+   2 | (https.request)({ checkServerIdentity: () => {} });
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+---

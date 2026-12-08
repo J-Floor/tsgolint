@@ -1,0 +1,156 @@
+
+[TestScratch/invalid-0 - 1]
+Diagnostic 1: message (1:29 - 1:31)
+Message: Replace this alternation with a character class.
+   1 | const s = '😀'; const re = /a|b/;
+     |                             ~~~
+---
+
+[TestScratch/invalid-1 - 1]
+Diagnostic 1: message (1:15 - 1:19)
+Message: Replace this alternation with a character class.
+   1 | const re = /😀(a|b)/u;
+     |               ~~~~~
+---
+
+[TestScratch/invalid-2 - 1]
+Diagnostic 1: message (1:15 - 1:19)
+Message: Replace this alternation with a character class.
+   1 | const re = /😀(a|b)/;
+     |               ~~~~~
+---
+
+[TestScratch/invalid-3 - 1]
+Diagnostic 1: message (1:14 - 1:18)
+Message: Replace this alternation with a character class.
+   1 | const re = /é(a|b)/;
+     |              ~~~~~
+---
+
+[TestScratch/invalid-4 - 1]
+Diagnostic 1: message (1:16 - 1:20)
+Message: Replace this alternation with a character class.
+   1 | new RegExp('\\d(a|b)');
+     |                ~~~~~
+---
+
+[TestScratch/invalid-5 - 1]
+Diagnostic 1: message (1:16 - 1:19)
+Message: Replace this alternation with a character class.
+   1 | new RegExp('😀(a|b)');
+     |                ~~~~
+---
+
+[TestScratch/invalid-6 - 1]
+Diagnostic 1: message (1:13 - 1:15)
+Message: Replace this alternation with a character class.
+   1 | new RegExp('a|b', 'u');
+     |             ~~~
+---
+
+[TestScratch/invalid-7 - 1]
+Diagnostic 1: message (1:17 - 1:19)
+Message: Replace this alternation with a character class.
+   1 | /😀a/.test(x); /a|b/;
+     |                 ~~~
+---
+
+[TestScratch/invalid-8 - 1]
+Diagnostic 1: message (1:12 - 1:14)
+Message: Replace this alternation with a character class.
+   1 | 'x'.match('a|b');
+     |            ~~~
+---
+
+[TestScratch/invalid-9 - 1]
+Diagnostic 1: message (1:18 - 1:22)
+Message: Replace this alternation with a character class.
+   1 | const re = /[😀]|(a|b)/u;
+     |                  ~~~~~
+---
+
+[TestScratch/invalid-10 - 1]
+Diagnostic 1: message (1:22 - 1:26)
+Message: Replace this alternation with a character class.
+   1 | const re = /\u{1F600}(a|b)/u;
+     |                      ~~~~~
+---
+
+[TestSingleCharacterAlternation/invalid-0 - 1]
+Diagnostic 1: message (2:23 - 2:27)
+Message: Replace this alternation with a character class.
+   1 | 
+   2 |           const re = /a|b|c/;
+     |                       ~~~~~
+   3 |                    //^^^^^^^
+---
+
+[TestSingleCharacterAlternation/invalid-1 - 1]
+Diagnostic 1: message (1:15 - 1:19)
+Message: Replace this alternation with a character class.
+   1 | const re = /a|(b|c)/;
+     |               ~~~~~
+---
+
+[TestSingleCharacterAlternation/invalid-2 - 1]
+Diagnostic 1: message (1:18 - 1:22)
+Message: Replace this alternation with a character class.
+   1 | const re = /abcd|(e|f)gh/;
+     |                  ~~~~~
+---
+
+[TestSingleCharacterAlternation/invalid-3 - 1]
+Diagnostic 1: message (1:13 - 1:19)
+Message: Replace this alternation with a character class.
+   1 | const re = /(a|b|c)*/;
+     |             ~~~~~~~
+---
+
+[TestSingleCharacterAlternation/invalid-4 - 1]
+Diagnostic 1: message (1:13 - 1:19)
+Message: Replace this alternation with a character class.
+   1 | const re = /(?:a|b)/;
+     |             ~~~~~~~
+---
+
+[TestSingleCharacterAlternation/invalid-5 - 1]
+Diagnostic 1: message (1:14 - 1:20)
+Message: Replace this alternation with a character class.
+   1 | const re = /a(?=b|c)/;
+     |              ~~~~~~~
+---
+
+[TestSingleCharacterAlternation/invalid-6 - 1]
+Diagnostic 1: message (1:14 - 1:20)
+Message: Replace this alternation with a character class.
+   1 | const re = /a(?!b|c)/;
+     |              ~~~~~~~
+---
+
+[TestSingleCharacterAlternation/invalid-7 - 1]
+Diagnostic 1: message (1:13 - 1:20)
+Message: Replace this alternation with a character class.
+   1 | const re = /(?<=a|b)c/;
+     |             ~~~~~~~~
+---
+
+[TestSingleCharacterAlternation/invalid-8 - 1]
+Diagnostic 1: message (1:13 - 1:20)
+Message: Replace this alternation with a character class.
+   1 | const re = /(?<!a|b)c/;
+     |             ~~~~~~~~
+---
+
+[TestSingleCharacterAlternation/invalid-9 - 1]
+Diagnostic 1: message (1:13 - 1:15)
+Message: Replace this alternation with a character class.
+   1 | const re = /d|x/;
+     |             ~~~
+---
+
+[TestSingleCharacterAlternation/invalid-10 - 1]
+Diagnostic 1: message (1:13 - 1:18)
+Message: Replace this alternation with a character class.
+   1 | const re = /ሴ|𒍅/u;
+     |             ~~~~
+---

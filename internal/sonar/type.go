@@ -19,7 +19,7 @@
 // isThenableOrThenableUnion,
 // hasThenMethod, isAny, isAnyOrUnknownType, getTypeFromTreeNode, getTypeAsString,
 // getSignatureFromCallee, isBooleanLiteralType (internal), isBooleanTrueType,
-// isBooleanType.
+// isBooleanType, isTypeAlias.
 //
 // DIVERGENCES:
 //   - `services: RequiredParserServices` is `ctx rule.RuleContext`;
@@ -30,6 +30,15 @@
 //   - GetTypeAsString uses typescript-go's TypeToString, whose output can differ
 //     in details from TypeScript 5's typeToString (e.g. Float32Array<ArrayBuffer>
 //     vs Float32Array); rules comparing type strings inherit those differences.
+//   - IsTypeAlias takes a TS TypeReference node (ESTree TSTypeReference); `undefined`
+//     (no variable) is false. It relies on the scope model of scope.go, where a
+//     type alias is a variable with a DefinitionTypeType definition whose Node is the
+//     TypeAliasDeclaration. scope.go does not define type parameters (typescript-eslint
+//     gives `function f<A>(x: A)` a TypeVariable with a TSTypeParameter definition),
+//     so IsTypeAlias walks the ancestors of the reference itself and returns false
+//     when one declares a type parameter of the same name (function-like, class,
+//     interface, type alias, mapped type). An `infer X` used in the true branch of its
+//     conditional type is not detected.
 //   - GetSignatureFromCallee must be given a call-like node (CallExpression,
 //     NewExpression, TaggedTemplateExpression, Decorator, JSX opening element), as
 //     the TS cast to ts.CallLikeExpression assumes; it may return nil.
@@ -177,4 +186,57 @@ func IsBooleanTrueType(t *checker.Type) bool {
 // IsBooleanType is the Go form of `isBooleanType(type)`.
 func IsBooleanType(t *checker.Type) bool {
 	return t.Flags()&checker.TypeFlagsBooleanLike != 0
+}
+
+// IsTypeAlias is the Go form of `isTypeAlias(node, context)`: node is a type
+// reference `T` (no type arguments, plain identifier) that resolves to a type alias
+// declared in the file.
+func IsTypeAlias(ctx rule.RuleContext, node *ast.Node) bool {
+	if node == nil || node.Kind != ast.KindTypeReference {
+		return false
+	}
+	reference := node.AsTypeReferenceNode()
+	if reference.TypeName == nil || reference.TypeName.Kind != ast.KindIdentifier ||
+		(reference.TypeArguments != nil && len(reference.TypeArguments.Nodes) > 0) {
+		return false
+	}
+	name := reference.TypeName.Text()
+	if isShadowedByTypeParameter(node, name) {
+		return false
+	}
+	scope := GetScope(ctx, node)
+	variable := GetVariableFromScope(scope, name)
+	if variable == nil {
+		return false
+	}
+	for _, def := range variable.Defs {
+		if def.Node != nil && def.Node.Kind == ast.KindTypeAliasDeclaration {
+			return true
+		}
+	}
+	return false
+}
+
+// isShadowedByTypeParameter reports whether an ancestor of node declares a type
+// parameter called name (see the IsTypeAlias DIVERGENCES).
+func isShadowedByTypeParameter(node *ast.Node, name string) bool {
+	for ancestor := node.Parent; ancestor != nil; ancestor = ancestor.Parent {
+		var parameters []*ast.Node
+		switch ancestor.Kind {
+		case ast.KindMappedType:
+			parameters = []*ast.Node{ancestor.AsMappedTypeNode().TypeParameter}
+		case ast.KindClassDeclaration, ast.KindClassExpression, ast.KindInterfaceDeclaration, ast.KindTypeAliasDeclaration:
+			parameters = ancestor.TypeParameters()
+		default:
+			if ancestor.FunctionLikeData() != nil {
+				parameters = ancestor.TypeParameters()
+			}
+		}
+		for _, parameter := range parameters {
+			if parameter != nil && parameter.Name() != nil && parameter.Name().Text() == name {
+				return true
+			}
+		}
+	}
+	return false
 }

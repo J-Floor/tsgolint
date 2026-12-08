@@ -1,0 +1,35 @@
+
+[TestClassName/invalid-0 - 1]
+Diagnostic 1: renameClass (1:7 - 1:14)
+Message: Rename class "my_class" to match the regular expression ^\$?[A-Z][a-zA-Z0-9]*$.
+   1 | class my_class {}
+     |       ~~~~~~~~
+---
+
+[TestClassName/invalid-1 - 1]
+Diagnostic 1: renameClass (1:11 - 1:22)
+Message: Rename interface "my_interface" to match the regular expression ^\$?[A-Z][a-zA-Z0-9]*$.
+   1 | interface my_interface {}
+     |           ~~~~~~~~~~~~
+---
+
+[TestClassName/invalid-2 - 1]
+Diagnostic 1: renameClass (1:11 - 1:23)
+Message: Rename interface "$my_interface" to match the regular expression ^\$?[A-Z][a-zA-Z0-9]*$.
+   1 | interface $my_interface {}
+     |           ~~~~~~~~~~~~~
+---
+
+[TestClassName/invalid-3 - 1]
+Diagnostic 1: renameClass (1:7 - 1:15)
+Message: Rename class "__MyClass" to match the regular expression ^[_A-Z][a-zA-Z0-9]*$.
+   1 | class __MyClass {}
+     |       ~~~~~~~~~
+---
+
+[TestClassName/invalid-4 - 1]
+Diagnostic 1: renameClass (1:11 - 1:23)
+Message: Rename interface "__MyInterface" to match the regular expression ^[_A-Z][a-zA-Z0-9]*$.
+   1 | interface __MyInterface {}
+     |           ~~~~~~~~~~~~~
+---

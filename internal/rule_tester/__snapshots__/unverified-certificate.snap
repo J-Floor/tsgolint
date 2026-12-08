@@ -1,0 +1,138 @@
+
+[TestUnverifiedCertificateRule/invalid-0 - 1]
+Diagnostic 1: message (14:15 - 14:27)
+Message: Enable server certificate validation on this SSL/TLS connection.
+  13 | 
+  14 |     var req = https.request(options, (res) => {
+     |               ~~~~~~~~~~~~~
+  15 |       res.on('data', (d) => {});
+  Label:  (5:19 - 12:5)
+   4 | 
+   5 |     var options = {
+     |                   ^
+   6 |       hostname: 'self-signed.badssl.com',
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   7 |       port: 443,
+     | ^^^^^^^^^^^^^^^^
+   8 |       path: '/',
+     | ^^^^^^^^^^^^^^^^
+   9 |       method: 'GET',
+     | ^^^^^^^^^^^^^^^^^^^^
+  10 |       secureOptions: constants.SSL_OP_NO_SSLv2 | constants.SSL_OP_NO_SSLv3 | constants.SSL_OP_NO_TLSv1,
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  11 |       rejectUnauthorized: false  // Noncompliant
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 |     };
+     | ^^^^^
+  13 | 
+  Label: Set "rejectUnauthorized" to "true". (11:7 - 11:31)
+  10 |       secureOptions: constants.SSL_OP_NO_SSLv2 | constants.SSL_OP_NO_SSLv3 | constants.SSL_OP_NO_TLSv1,
+  11 |       rejectUnauthorized: false  // Noncompliant
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^ Set "rejectUnauthorized" to "true".
+  12 |     };
+---
+
+[TestUnverifiedCertificateRule/invalid-1 - 1]
+Diagnostic 1: message (14:15 - 14:27)
+Message: Enable server certificate validation on this SSL/TLS connection.
+  13 | 
+  14 |     var req = https.request(options, (res) => {
+     |               ~~~~~~~~~~~~~
+  15 |       res.on('data', (d) => {});
+  Label:  (5:19 - 12:5)
+   4 | 
+   5 |     var options = {
+     |                   ^
+   6 |       hostname: 'self-signed.badssl.com',
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   7 |       port: 443,
+     | ^^^^^^^^^^^^^^^^
+   8 |       path: '/',
+     | ^^^^^^^^^^^^^^^^
+   9 |       method: 'GET',
+     | ^^^^^^^^^^^^^^^^^^^^
+  10 |       secureOptions: constants.SSL_OP_NO_SSLv2 | constants.SSL_OP_NO_SSLv3 | constants.SSL_OP_NO_TLSv1,
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  11 |       rejectUnauthorized: false  // Noncompliant
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 |     };
+     | ^^^^^
+  13 | 
+  Label: Set "rejectUnauthorized" to "true". (11:7 - 11:31)
+  10 |       secureOptions: constants.SSL_OP_NO_SSLv2 | constants.SSL_OP_NO_SSLv3 | constants.SSL_OP_NO_TLSv1,
+  11 |       rejectUnauthorized: false  // Noncompliant
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^ Set "rejectUnauthorized" to "true".
+  12 |     };
+---
+
+[TestUnverifiedCertificateRule/invalid-2 - 1]
+Diagnostic 1: message (4:20 - 4:30)
+Message: Enable server certificate validation on this SSL/TLS connection.
+   3 | 
+   4 |       var socket = request.get({
+     |                    ~~~~~~~~~~~
+   5 |           url: 'https://self-signed.badssl.com',
+  Label: Set "rejectUnauthorized" to "true". (7:11 - 7:35)
+   6 |           secureProtocol: 'TLSv1_2_method',
+   7 |           rejectUnauthorized: false  // Noncompliant
+     |           ^^^^^^^^^^^^^^^^^^^^^^^^^ Set "rejectUnauthorized" to "true".
+   8 |       }); // Noncompliant
+---
+
+[TestUnverifiedCertificateRule/invalid-3 - 1]
+Diagnostic 1: message (7:20 - 7:30)
+Message: Enable server certificate validation on this SSL/TLS connection.
+   6 |       };
+   7 |       var socket = tls.connect(443, "self-signed.badssl.com", options, () => {}); // Noncompliant
+     |                    ~~~~~~~~~~~
+   8 |             
+  Label:  (4:21 - 6:7)
+   3 | 
+   4 |       var options = {
+     |                     ^
+   5 |           rejectUnauthorized: false  // Noncompliant
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   6 |       };
+     | ^^^^^^^
+   7 |       var socket = tls.connect(443, "self-signed.badssl.com", options, () => {}); // Noncompliant
+  Label: Set "rejectUnauthorized" to "true". (5:11 - 5:35)
+   4 |       var options = {
+   5 |           rejectUnauthorized: false  // Noncompliant
+     |           ^^^^^^^^^^^^^^^^^^^^^^^^^ Set "rejectUnauthorized" to "true".
+   6 |       };
+---
+
+[TestUnverifiedCertificateRule/invalid-4 - 1]
+Diagnostic 1: message (7:20 - 7:30)
+Message: Enable server certificate validation on this SSL/TLS connection.
+   6 |       };
+   7 |       var socket = tls.connect(443, "self-signed.badssl.com", options, () => {}); // Noncompliant
+     |                    ~~~~~~~~~~~
+   8 |             
+  Label:  (4:21 - 6:7)
+   3 | 
+   4 |       var options = {
+     |                     ^
+   5 |           rejectUnauthorized: false  // Noncompliant
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   6 |       };
+     | ^^^^^^^
+   7 |       var socket = tls.connect(443, "self-signed.badssl.com", options, () => {}); // Noncompliant
+  Label: Set "rejectUnauthorized" to "true". (5:11 - 5:35)
+   4 |       var options = {
+   5 |           rejectUnauthorized: false  // Noncompliant
+     |           ^^^^^^^^^^^^^^^^^^^^^^^^^ Set "rejectUnauthorized" to "true".
+   6 |       };
+---
+
+[TestUnverifiedCertificateRule/invalid-5 - 1]
+Diagnostic 1: message (2:2 - 2:14)
+Message: Enable server certificate validation on this SSL/TLS connection.
+   1 | const https = require('https');
+   2 | (https.request)({ rejectUnauthorized: false });
+     |  ~~~~~~~~~~~~~
+  Label: Set "rejectUnauthorized" to "true". (2:19 - 2:43)
+   1 | const https = require('https');
+   2 | (https.request)({ rejectUnauthorized: false });
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^ Set "rejectUnauthorized" to "true".
+---

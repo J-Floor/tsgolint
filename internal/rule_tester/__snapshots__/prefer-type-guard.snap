@@ -1,0 +1,110 @@
+
+[TestPreferTypeGuardRule/invalid-0 - 1]
+Diagnostic 1: useTypePredicate (1:10 - 1:15)
+Message: Declare this function return type using type predicate "animal is Fish".
+   1 | function isFish(animal: Animal) {
+     |          ~~~~~~
+   2 |                 return (animal as Fish).swim !== undefined;
+  Suggestion 1: [suggestTypePredicate] Use type predicate
+---
+
+[TestPreferTypeGuardRule/invalid-1 - 1]
+Diagnostic 1: useTypePredicate (2:18 - 2:23)
+Message: Declare this function return type using type predicate "animal is Fish".
+   1 | // With explicit return type
+   2 |         function isFish(animal: Animal) : boolean { // Noncompliant
+     |                  ~~~~~~
+   3 |             return (animal as Fish).swim !== undefined;
+  Suggestion 1: [suggestTypePredicate] Use type predicate
+---
+
+[TestPreferTypeGuardRule/invalid-2 - 1]
+Diagnostic 1: useTypePredicate (1:10 - 1:15)
+Message: Declare this function return type using type predicate "animal is Fish".
+   1 | function isFish(animal: Animal) { // Noncompliant
+     |          ~~~~~~
+   2 |             return undefined !== (animal as Fish).swim;
+  Suggestion 1: [suggestTypePredicate] Use type predicate
+---
+
+[TestPreferTypeGuardRule/invalid-3 - 1]
+Diagnostic 1: useTypePredicate (2:18 - 2:23)
+Message: Declare this function return type using type predicate "animal is Fish".
+   1 | // With loose inequality
+   2 |         function isFish(animal: Animal) { // Noncompliant
+     |                  ~~~~~~
+   3 |             return (animal as Fish).swim != undefined;
+  Suggestion 1: [suggestTypePredicate] Use type predicate
+---
+
+[TestPreferTypeGuardRule/invalid-4 - 1]
+Diagnostic 1: useTypePredicate (1:10 - 1:15)
+Message: Declare this function return type using type predicate "animal is Fish".
+   1 | function isFish(animal: Animal) { // Noncompliant
+     |          ~~~~~~
+   2 |             return (<Fish> animal).swim !== undefined;
+  Suggestion 1: [suggestTypePredicate] Use type predicate
+---
+
+[TestPreferTypeGuardRule/invalid-5 - 1]
+Diagnostic 1: useTypePredicate (1:10 - 1:15)
+Message: Declare this function return type using type predicate "animal is Fish".
+   1 | function isFish(animal: Animal) { // Noncompliant
+     |          ~~~~~~
+   2 |             return Boolean((animal as Fish).swim);
+  Suggestion 1: [suggestTypePredicate] Use type predicate
+---
+
+[TestPreferTypeGuardRule/invalid-6 - 1]
+Diagnostic 1: useTypePredicate (1:10 - 1:15)
+Message: Declare this function return type using type predicate "animal is Fish".
+   1 | function isFish(animal: Animal) { // Noncompliant
+     |          ~~~~~~
+   2 |             return !!((animal as Fish).swim);
+  Suggestion 1: [suggestTypePredicate] Use type predicate
+---
+
+[TestPreferTypeGuardRule/invalid-7 - 1]
+Diagnostic 1: useTypePredicate (1:10 - 1:15)
+Message: Declare this function return type using type predicate "animal is Fish".
+   1 | function isFish(animal: Animal) { // Noncompliant
+     |          ~~~~~~
+   2 |             return (<Fish>animal).swim !== undefined;
+  Suggestion 1: [suggestTypePredicate] Use type predicate
+---
+
+[TestPreferTypeGuardRule/invalid-8 - 1]
+Diagnostic 1: useTypePredicate (4:13 - 4:18)
+Message: Declare this function return type using type predicate "this is Fish".
+   3 |             swim?: Function;
+   4 |             isFish(): boolean { // Noncompliant
+     |             ~~~~~~
+   5 |                 return !!(this as Fish).swim;
+  Suggestion 1: [suggestTypePredicate] Use type predicate
+---
+
+[TestPreferTypeGuardRule/invalid-9 - 1]
+Diagnostic 1: useTypePredicate (3:13 - 3:18)
+Message: Declare this function return type using type predicate "animal is Fish".
+   2 |         class Farm {
+   3 |             isFish(animal: Animal) { // Noncompliant
+     |             ~~~~~~
+   4 |                 return !!((animal as Fish).swim);
+  Suggestion 1: [suggestTypePredicate] Use type predicate
+---
+
+[TestPreferTypeGuardRule/invalid-10 - 1]
+Diagnostic 1: useTypePredicate (1:10 - 1:17)
+Message: Declare this function return type using type predicate "animal is Fish".
+   1 | function isAnimal(animal: Animal) { return Boolean((animal as Fish).swim); }
+     |          ~~~~~~~~
+  Suggestion 1: [suggestTypePredicate] Use type predicate
+---
+
+[TestPreferTypeGuardRule/invalid-11 - 1]
+Diagnostic 1: useTypePredicate (1:10 - 1:17)
+Message: Declare this function return type using type predicate "animal is Fish".
+   1 | function isAnimal(animal: Animal): boolean { return Boolean((animal as Fish).swim); }
+     |          ~~~~~~~~
+  Suggestion 1: [suggestTypePredicate] Use type predicate
+---

@@ -1,0 +1,86 @@
+
+[TestTestingLibraryQueryAssertion/invalid-0 - 1]
+Diagnostic 1: presence (3:15 - 3:25)
+Message: A presence assertion should use a `getBy*` query so a missing element produces Testing Library diagnostics.
+   2 | 
+   3 | expect(screen.queryByRole('dialog')).toBeInTheDocument(); // Noncompliant [[presence!]] {{A presence assertion should use a `getBy*` query so a missing element produces Testing Library diagnostics.}}
+     |               ~~~~~~~~~~~
+   4 | // edit@presence [[sc=14;ec=19]] {{get}}
+
+Diagnostic 2: absence (6:15 - 6:23)
+Message: An absence assertion should use a `queryBy*` so it can observe a missing element.
+   5 | 
+   6 | expect(screen.getByRole('dialog')).not.toBeInTheDocument(); // Noncompliant [[absence!]] {{An absence assertion should use a `queryBy*` so it can observe a missing element.}}
+     |               ~~~~~~~~~
+   7 | // edit@absence [[sc=14;ec=17]] {{query}}
+
+Diagnostic 3: absence (9:15 - 9:26)
+Message: An absence assertion should use a `queryBy*` so it can observe a missing element.
+   8 | 
+   9 | expect(screen.getAllByText('item')[0]).not.toBeDefined(); // Noncompliant [[all!]] {{An absence assertion should use a `queryBy*` so it can observe a missing element.}}
+     |               ~~~~~~~~~~~~
+  10 | // edit@all [[sc=14;ec=17]] {{query}}
+
+Diagnostic 4: absence (13:15 - 13:26)
+Message: An absence assertion should use a `queryBy*` so it can observe a missing element.
+  12 | const itemIndex = 0;
+  13 | expect(screen.getAllByText('item')[itemIndex]).not.toBeDefined(); // Noncompliant [[variable_index!]] {{An absence assertion should use a `queryBy*` so it can observe a missing element.}}
+     |               ~~~~~~~~~~~~
+  14 | // edit@variable_index [[sc=14;ec=17]] {{query}}
+
+Diagnostic 5: presence (16:15 - 16:25)
+Message: A presence assertion should use a `getBy*` query so a missing element produces Testing Library diagnostics.
+  15 | 
+  16 | expect(screen.queryByRole('dialog')!).toBeInTheDocument(); // Noncompliant [[non_null!]] {{A presence assertion should use a `getBy*` query so a missing element produces Testing Library diagnostics.}}
+     |               ~~~~~~~~~~~
+  17 | // edit@non_null [[sc=14;ec=19]] {{get}}
+
+Diagnostic 6: presence (19:15 - 19:25)
+Message: A presence assertion should use a `getBy*` query so a missing element produces Testing Library diagnostics.
+  18 | 
+  19 | expect(screen.queryByRole('dialog') as HTMLElement).toBeInTheDocument(); // Noncompliant [[as_assertion!]] {{A presence assertion should use a `getBy*` query so a missing element produces Testing Library diagnostics.}}
+     |               ~~~~~~~~~~~
+  20 | // edit@as_assertion [[sc=14;ec=19]] {{get}}
+
+Diagnostic 7: presence (22:15 - 22:25)
+Message: A presence assertion should use a `getBy*` query so a missing element produces Testing Library diagnostics.
+  21 | 
+  22 | expect(screen.queryByRole('dialog') satisfies HTMLElement).toBeInTheDocument(); // Noncompliant [[satisfies!]] {{A presence assertion should use a `getBy*` query so a missing element produces Testing Library diagnostics.}}
+     |               ~~~~~~~~~~~
+  23 | // edit@satisfies [[sc=14;ec=19]] {{get}}
+
+Diagnostic 8: presence (25:15 - 25:28)
+Message: A presence assertion should use a `getBy*` query so a missing element produces Testing Library diagnostics.
+  24 | 
+  25 | expect(screen.queryAllByRole('dialog').length).toBeTruthy(); // Noncompliant [[length!]] {{A presence assertion should use a `getBy*` query so a missing element produces Testing Library diagnostics.}}
+     |               ~~~~~~~~~~~~~~
+  26 | // edit@length [[sc=14;ec=19]] {{get}}
+
+Diagnostic 9: presence (28:15 - 28:25)
+Message: A presence assertion should use a `getBy*` query so a missing element produces Testing Library diagnostics.
+  27 | 
+  28 | expect(screen.queryByRole('dialog')).toBeDefined(); // Noncompliant [[defined!]] {{A presence assertion should use a `getBy*` query so a missing element produces Testing Library diagnostics.}}
+     |               ~~~~~~~~~~~
+  29 | // edit@defined [[sc=14;ec=19]] {{get}}
+
+Diagnostic 10: presence (31:15 - 31:25)
+Message: A presence assertion should use a `getBy*` query so a missing element produces Testing Library diagnostics.
+  30 | 
+  31 | expect(screen.queryByRole('dialog')).not.toBeNull(); // Noncompliant [[null!]] {{A presence assertion should use a `getBy*` query so a missing element produces Testing Library diagnostics.}}
+     |               ~~~~~~~~~~~
+  32 | // edit@null [[sc=14;ec=19]] {{get}}
+
+Diagnostic 11: absence (34:15 - 34:23)
+Message: An absence assertion should use a `queryBy*` so it can observe a missing element.
+  33 | 
+  34 | expect(screen.getByRole('dialog')).toBeFalsy(); // Noncompliant [[falsy!]] {{An absence assertion should use a `queryBy*` so it can observe a missing element.}}
+     |               ~~~~~~~~~
+  35 | // edit@falsy [[sc=14;ec=17]] {{query}}
+
+Diagnostic 12: presence (43:17 - 43:27)
+Message: A presence assertion should use a `getBy*` query so a missing element produces Testing Library diagnostics.
+  42 | import { screen as tlScreen } from '@testing-library/vue';
+  43 | expect(tlScreen.queryByText('ready')).toBeTruthy(); // Noncompliant [[alias!]] {{A presence assertion should use a `getBy*` query so a missing element produces Testing Library diagnostics.}}
+     |                 ~~~~~~~~~~~
+  44 | // edit@alias [[sc=16;ec=21]] {{get}}
+---

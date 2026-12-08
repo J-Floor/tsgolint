@@ -1,0 +1,135 @@
+
+[TestAnchorPrecedence/invalid-0 - 1]
+Diagnostic 1: message (1:2 - 1:8)
+Message: Group parts of the regex together to make the intended operator precedence explicit.
+   1 | /^a|b|c$/
+     |  ~~~~~~~
+---
+
+[TestAnchorPrecedence/invalid-1 - 1]
+Diagnostic 1: message (1:2 - 1:8)
+Message: Group parts of the regex together to make the intended operator precedence explicit.
+   1 | /^a|b|cd/
+     |  ~~~~~~~
+---
+
+[TestAnchorPrecedence/invalid-2 - 1]
+Diagnostic 1: message (1:2 - 1:7)
+Message: Group parts of the regex together to make the intended operator precedence explicit.
+   1 | /a|b|c$/
+     |  ~~~~~~
+---
+
+[TestAnchorPrecedence/invalid-3 - 1]
+Diagnostic 1: message (1:2 - 1:9)
+Message: Group parts of the regex together to make the intended operator precedence explicit.
+   1 | /^a|(b|c)/
+     |  ~~~~~~~~
+---
+
+[TestAnchorPrecedence/invalid-4 - 1]
+Diagnostic 1: message (1:2 - 1:9)
+Message: Group parts of the regex together to make the intended operator precedence explicit.
+   1 | /(a|b)|c$/
+     |  ~~~~~~~~
+---
+
+[TestAnchorPrecedence/invalid-5 - 1]
+Diagnostic 1: message (1:2 - 1:5)
+Message: Group parts of the regex together to make the intended operator precedence explicit.
+   1 | /^a|b/
+     |  ~~~~
+---
+
+[TestAnchorPrecedence/invalid-6 - 1]
+Diagnostic 1: message (1:2 - 1:5)
+Message: Group parts of the regex together to make the intended operator precedence explicit.
+   1 | /a|b$/
+     |  ~~~~
+---
+
+[TestAnchorPrecedence/invalid-7 - 1]
+Diagnostic 1: message (1:2 - 1:27)
+Message: Group parts of the regex together to make the intended operator precedence explicit.
+   1 | /^active|warn-[1-4]|locked$/
+     |  ~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestAnchorPrecedence/invalid-8 - 1]
+Diagnostic 1: message (1:2 - 1:28)
+Message: Group parts of the regex together to make the intended operator precedence explicit.
+   1 | /^index|examples\/|ptore2e\//
+     |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestAnchorPrecedence/invalid-9 - 1]
+Diagnostic 1: message (1:2 - 1:19)
+Message: Group parts of the regex together to make the intended operator precedence explicit.
+   1 | /.+(?:\r\n?|\n)|.*$/g
+     |  ~~~~~~~~~~~~~~~~~~
+---
+
+[TestAnchorPrecedence/invalid-10 - 1]
+Diagnostic 1: message (1:2 - 1:47)
+Message: Group parts of the regex together to make the intended operator precedence explicit.
+   1 | /^(?:mouse|pointer|contextmenu|drag|drop)|click/
+     |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestAnchorPrecedence/invalid-11 - 1]
+Diagnostic 1: message (1:2 - 1:17)
+Message: Group parts of the regex together to make the intended operator precedence explicit.
+   1 | /\s\S| \t|\t |\s$/
+     |  ~~~~~~~~~~~~~~~~
+---
+
+[TestAnchorPrecedence/invalid-12 - 1]
+Diagnostic 1: message (62:13 - 62:19)
+Message: Group parts of the regex together to make the intended operator precedence explicit.
+  61 |   {
+  62 |     regex: /^a|b|c$/,    // Noncompliant {{Group parts of the regex together to make the intended operator precedence explicit.}}
+     |             ~~~~~~~
+  63 |     //      ^^^^^^^
+
+Diagnostic 2: message (76:13 - 76:19)
+Message: Group parts of the regex together to make the intended operator precedence explicit.
+  75 |   {
+  76 |     regex: /^a|b|cd/,    // Noncompliant {{Group parts of the regex together to make the intended operator precedence explicit.}}
+     |             ~~~~~~~
+  77 |     //      ^^^^^^^
+
+Diagnostic 3: message (81:13 - 81:18)
+Message: Group parts of the regex together to make the intended operator precedence explicit.
+  80 |   {
+  81 |     regex: /a|b|c$/,   // Noncompliant {{Group parts of the regex together to make the intended operator precedence explicit.}}
+     |             ~~~~~~
+  82 |     //      ^^^^^^
+
+Diagnostic 4: message (86:13 - 86:20)
+Message: Group parts of the regex together to make the intended operator precedence explicit.
+  85 |   {
+  86 |     regex: /^a|(b|c)/,   // Noncompliant {{Group parts of the regex together to make the intended operator precedence explicit.}}
+     |             ~~~~~~~~
+  87 |     //      ^^^^^^^^
+
+Diagnostic 5: message (91:13 - 91:20)
+Message: Group parts of the regex together to make the intended operator precedence explicit.
+  90 |   {
+  91 |     regex: /(a|b)|c$/,   // Noncompliant {{Group parts of the regex together to make the intended operator precedence explicit.}}
+     |             ~~~~~~~~
+  92 |     //      ^^^^^^^^
+
+Diagnostic 6: message (97:13 - 97:16)
+Message: Group parts of the regex together to make the intended operator precedence explicit.
+  96 |   {
+  97 |     regex: /^a|b/,   // Noncompliant {{Group parts of the regex together to make the intended operator precedence explicit.}}
+     |             ~~~~
+  98 |     //      ^^^^
+
+Diagnostic 7: message (102:13 - 102:16)
+Message: Group parts of the regex together to make the intended operator precedence explicit.
+  101 |   {
+  102 |     regex: /a|b$/,   // Noncompliant {{Group parts of the regex together to make the intended operator precedence explicit.}}
+      |             ~~~~
+  103 |     //      ^^^^
+---

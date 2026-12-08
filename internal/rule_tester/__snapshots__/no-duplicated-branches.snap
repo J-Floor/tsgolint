@@ -1,0 +1,389 @@
+
+[TestNoDuplicatedBranchesRule/invalid-0 - 1]
+Diagnostic 1: sameConditionalBlock (5:14 - 8:7)
+Message: Merge this branch with the identical one on line 2, or update it if it should differ.
+   4 |         second();
+   5 |       } else {
+     |              ~
+   6 |         first();
+     | ~~~~~~~~~~~~~~~~
+   7 |         second();
+     | ~~~~~~~~~~~~~~~~~
+   8 |       }
+     | ~~~~~~~
+  Label: Original (2:14 - 5:7)
+   1 | 
+   2 |       if (a) {
+     |              ^ Original
+   3 |         first();
+     | ^^^^^^^^^^^^^^^^ Original
+   4 |         second();
+     | ^^^^^^^^^^^^^^^^^ Original
+   5 |       } else {
+     | ^^^^^^^ Original
+   6 |         first();
+---
+
+[TestNoDuplicatedBranchesRule/invalid-1 - 1]
+Diagnostic 1: sameConditionalBlock (5:21 - 8:7)
+Message: Merge this branch with the identical one on line 2, or update it if it should differ.
+   4 |         second();
+   5 |       } else if (b) {
+     |                     ~
+   6 |         first();
+     | ~~~~~~~~~~~~~~~~
+   7 |         second();
+     | ~~~~~~~~~~~~~~~~~
+   8 |       }
+     | ~~~~~~~
+  Label: Original (2:14 - 5:7)
+   1 | 
+   2 |       if (a) {
+     |              ^ Original
+   3 |         first();
+     | ^^^^^^^^^^^^^^^^ Original
+   4 |         second();
+     | ^^^^^^^^^^^^^^^^^ Original
+   5 |       } else if (b) {
+     | ^^^^^^^ Original
+   6 |         first();
+---
+
+[TestNoDuplicatedBranchesRule/invalid-2 - 1]
+Diagnostic 1: sameConditionalBlock (8:14 - 11:7)
+Message: Merge this branch with the identical one on line 2, or update it if it should differ.
+   7 |         third();
+   8 |       } else {
+     |              ~
+   9 |         first();
+     | ~~~~~~~~~~~~~~~~
+  10 |         second();
+     | ~~~~~~~~~~~~~~~~~
+  11 |       }
+     | ~~~~~~~
+  Label: Original (2:14 - 5:7)
+   1 | 
+   2 |       if (a) {
+     |              ^ Original
+   3 |         first();
+     | ^^^^^^^^^^^^^^^^ Original
+   4 |         second();
+     | ^^^^^^^^^^^^^^^^^ Original
+   5 |       } else if (b) {
+     | ^^^^^^^ Original
+   6 |         second();
+---
+
+[TestNoDuplicatedBranchesRule/invalid-3 - 1]
+Diagnostic 1: sameConditionalBlock (4:26 - 6:7)
+Message: Merge this branch with the identical one on line 2, or update it if it should differ.
+   3 |         doSomething();
+   4 |       } else if (a == 2) {
+     |                          ~
+   5 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   6 |       }
+     | ~~~~~~~
+  Label: Original (2:18 - 4:7)
+   1 | 
+   2 |       if(a == 1) {
+     |                  ^ Original
+   3 |         doSomething();
+     | ^^^^^^^^^^^^^^^^^^^^^^ Original
+   4 |       } else if (a == 2) {
+     | ^^^^^^^ Original
+   5 |         doSomething();
+---
+
+[TestNoDuplicatedBranchesRule/invalid-4 - 1]
+Diagnostic 1: sameConditionalBlock (4:26 - 6:7)
+Message: Merge this branch with the identical one on line 2, or update it if it should differ.
+   3 |         doSomething();
+   4 |       } else if (a == 2) {
+     |                          ~
+   5 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   6 |       } else if (a == 3) {
+     | ~~~~~~~
+   7 |         doSomething();
+  Label: Original (2:18 - 4:7)
+   1 | 
+   2 |       if(a == 1) {
+     |                  ^ Original
+   3 |         doSomething();
+     | ^^^^^^^^^^^^^^^^^^^^^^ Original
+   4 |       } else if (a == 2) {
+     | ^^^^^^^ Original
+   5 |         doSomething();
+
+Diagnostic 2: sameConditionalBlock (6:26 - 8:7)
+Message: Merge this branch with the identical one on line 4, or update it if it should differ.
+   5 |         doSomething();
+   6 |       } else if (a == 3) {
+     |                          ~
+   7 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   8 |       }
+     | ~~~~~~~
+  Label: Original (4:26 - 6:7)
+   3 |         doSomething();
+   4 |       } else if (a == 2) {
+     |                          ^ Original
+   5 |         doSomething();
+     | ^^^^^^^^^^^^^^^^^^^^^^ Original
+   6 |       } else if (a == 3) {
+     | ^^^^^^^ Original
+   7 |         doSomething();
+---
+
+[TestNoDuplicatedBranchesRule/invalid-5 - 1]
+Diagnostic 1: sameConditionalBlock (8:9 - 11:16)
+Message: Merge this case with the identical one on line 4, or update it if it should differ.
+   7 |           break;
+   8 |         case 3:
+     |         ~~~~~~~
+   9 |           first();
+     | ~~~~~~~~~~~~~~~~~~
+  10 |           second();
+     | ~~~~~~~~~~~~~~~~~~~
+  11 |           break;
+     | ~~~~~~~~~~~~~~~~
+  12 |       }
+  Label: Original (4:9 - 7:16)
+   3 |         case 2:
+   4 |         case 1:
+     |         ^^^^^^^ Original
+   5 |           first();
+     | ^^^^^^^^^^^^^^^^^^ Original
+   6 |           second();
+     | ^^^^^^^^^^^^^^^^^^^ Original
+   7 |           break;
+     | ^^^^^^^^^^^^^^^^ Original
+   8 |         case 3:
+---
+
+[TestNoDuplicatedBranchesRule/invalid-6 - 1]
+Diagnostic 1: sameConditionalBlock (7:9 - 9:19)
+Message: Merge this case with the identical one on line 3, or update it if it should differ.
+   6 |           break;
+   7 |         default:
+     |         ~~~~~~~~
+   8 |           first();
+     | ~~~~~~~~~~~~~~~~~~
+   9 |           second();
+     | ~~~~~~~~~~~~~~~~~~~
+  10 |       }
+  Label: Original (3:9 - 6:16)
+   2 |       switch (a) {
+   3 |         case 1:
+     |         ^^^^^^^ Original
+   4 |           first();
+     | ^^^^^^^^^^^^^^^^^^ Original
+   5 |           second();
+     | ^^^^^^^^^^^^^^^^^^^ Original
+   6 |           break;
+     | ^^^^^^^^^^^^^^^^ Original
+   7 |         default:
+---
+
+[TestNoDuplicatedBranchesRule/invalid-7 - 1]
+Diagnostic 1: sameConditionalBlock (7:9 - 10:16)
+Message: Merge this case with the identical one on line 3, or update it if it should differ.
+   6 |           break;
+   7 |         case 2:
+     |         ~~~~~~~
+   8 |           first();
+     | ~~~~~~~~~~~~~~~~~~
+   9 |           second();
+     | ~~~~~~~~~~~~~~~~~~~
+  10 |           break;
+     | ~~~~~~~~~~~~~~~~
+  11 |       }
+  Label: Original (3:9 - 6:16)
+   2 |       switch (a) {
+   3 |         case 1:
+     |         ^^^^^^^ Original
+   4 |           first();
+     | ^^^^^^^^^^^^^^^^^^ Original
+   5 |           second();
+     | ^^^^^^^^^^^^^^^^^^^ Original
+   6 |           break;
+     | ^^^^^^^^^^^^^^^^ Original
+   7 |         case 2:
+---
+
+[TestNoDuplicatedBranchesRule/invalid-8 - 1]
+Diagnostic 1: sameConditionalBlock (11:9 - 14:16)
+Message: Merge this case with the identical one on line 3, or update it if it should differ.
+  10 |           break;
+  11 |         case 3:
+     |         ~~~~~~~
+  12 |           first();
+     | ~~~~~~~~~~~~~~~~~~
+  13 |           first();
+     | ~~~~~~~~~~~~~~~~~~
+  14 |           break;
+     | ~~~~~~~~~~~~~~~~
+  15 |       }
+  Label: Original (3:9 - 6:16)
+   2 |       switch (a) {
+   3 |         case 1:
+     |         ^^^^^^^ Original
+   4 |           first();
+     | ^^^^^^^^^^^^^^^^^^ Original
+   5 |           first();
+     | ^^^^^^^^^^^^^^^^^^ Original
+   6 |           break;
+     | ^^^^^^^^^^^^^^^^ Original
+   7 |         case 2:
+---
+
+[TestNoDuplicatedBranchesRule/invalid-9 - 1]
+Diagnostic 1: sameConditionalBlock (8:9 - 11:9)
+Message: Merge this case with the identical one on line 3, or update it if it should differ.
+   7 |         }
+   8 |         default: {
+     |         ~~~~~~~~~~
+   9 |           first();
+     | ~~~~~~~~~~~~~~~~~~
+  10 |           second();
+     | ~~~~~~~~~~~~~~~~~~~
+  11 |         }
+     | ~~~~~~~~~
+  12 |       }
+  Label: Original (3:9 - 7:9)
+   2 |       switch (a) {
+   3 |         case 1: {
+     |         ^^^^^^^^^ Original
+   4 |           first();
+     | ^^^^^^^^^^^^^^^^^^ Original
+   5 |           second();
+     | ^^^^^^^^^^^^^^^^^^^ Original
+   6 |           break;
+     | ^^^^^^^^^^^^^^^^ Original
+   7 |         }
+     | ^^^^^^^^^ Original
+   8 |         default: {
+---
+
+[TestNoDuplicatedBranchesRule/invalid-10 - 1]
+Diagnostic 1: sameConditionalBlock (7:9 - 10:16)
+Message: Merge this case with the identical one on line 3, or update it if it should differ.
+   6 |           break;
+   7 |         case 2:
+     |         ~~~~~~~
+   8 |           first();
+     | ~~~~~~~~~~~~~~~~~~
+   9 |           second();
+     | ~~~~~~~~~~~~~~~~~~~
+  10 |           break;
+     | ~~~~~~~~~~~~~~~~
+  11 |         case 3:
+  Label: Original (3:9 - 6:16)
+   2 |       switch (a) {
+   3 |         case 1:
+     |         ^^^^^^^ Original
+   4 |           first();
+     | ^^^^^^^^^^^^^^^^^^ Original
+   5 |           second();
+     | ^^^^^^^^^^^^^^^^^^^ Original
+   6 |           break;
+     | ^^^^^^^^^^^^^^^^ Original
+   7 |         case 2:
+
+Diagnostic 2: sameConditionalBlock (11:9 - 14:16)
+Message: Merge this case with the identical one on line 7, or update it if it should differ.
+  10 |           break;
+  11 |         case 3:
+     |         ~~~~~~~
+  12 |           first();
+     | ~~~~~~~~~~~~~~~~~~
+  13 |           second();
+     | ~~~~~~~~~~~~~~~~~~~
+  14 |           break;
+     | ~~~~~~~~~~~~~~~~
+  15 |         case 4:
+  Label: Original (7:9 - 10:16)
+   6 |           break;
+   7 |         case 2:
+     |         ^^^^^^^ Original
+   8 |           first();
+     | ^^^^^^^^^^^^^^^^^^ Original
+   9 |           second();
+     | ^^^^^^^^^^^^^^^^^^^ Original
+  10 |           break;
+     | ^^^^^^^^^^^^^^^^ Original
+  11 |         case 3:
+
+Diagnostic 3: sameConditionalBlock (15:9 - 18:16)
+Message: Merge this case with the identical one on line 11, or update it if it should differ.
+  14 |           break;
+  15 |         case 4:
+     |         ~~~~~~~
+  16 |           first();
+     | ~~~~~~~~~~~~~~~~~~
+  17 |           second();
+     | ~~~~~~~~~~~~~~~~~~~
+  18 |           break;
+     | ~~~~~~~~~~~~~~~~
+  19 |       }
+  Label: Original (11:9 - 14:16)
+  10 |           break;
+  11 |         case 3:
+     |         ^^^^^^^ Original
+  12 |           first();
+     | ^^^^^^^^^^^^^^^^^^ Original
+  13 |           second();
+     | ^^^^^^^^^^^^^^^^^^^ Original
+  14 |           break;
+     | ^^^^^^^^^^^^^^^^ Original
+  15 |         case 4:
+---
+
+[TestNoDuplicatedBranchesRule/invalid-11 - 1]
+Diagnostic 1: sameConditionalBlock (6:9 - 8:16)
+Message: Merge this case with the identical one on line 3, or update it if it should differ.
+   5 |           break;
+   6 |         case 2:
+     |         ~~~~~~~
+   7 |           doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~
+   8 |           break;
+     | ~~~~~~~~~~~~~~~~
+   9 |       }
+  Label: Original (3:9 - 5:16)
+   2 |       switch(a) {
+   3 |         case 1:
+     |         ^^^^^^^ Original
+   4 |           doSomething();
+     | ^^^^^^^^^^^^^^^^^^^^^^^^ Original
+   5 |           break;
+     | ^^^^^^^^^^^^^^^^ Original
+   6 |         case 2:
+---
+
+[TestNoDuplicatedBranchesRule/invalid-12 - 1]
+Diagnostic 1: sameConditionalBlock (12:9 - 15:16)
+Message: Merge this case with the identical one on line 8, or update it if it should differ.
+  11 |           break;
+  12 |         case 3:
+     |         ~~~~~~~
+  13 |           first();
+     | ~~~~~~~~~~~~~~~~~~
+  14 |           second();
+     | ~~~~~~~~~~~~~~~~~~~
+  15 |           break;
+     | ~~~~~~~~~~~~~~~~
+  16 |       }
+  Label: Original (8:9 - 11:16)
+   7 |         case 2:
+   8 |         case 1:
+     |         ^^^^^^^ Original
+   9 |           first();
+     | ^^^^^^^^^^^^^^^^^^ Original
+  10 |           second();
+     | ^^^^^^^^^^^^^^^^^^^ Original
+  11 |           break;
+     | ^^^^^^^^^^^^^^^^ Original
+  12 |         case 3:
+---

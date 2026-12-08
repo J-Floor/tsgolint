@@ -1,0 +1,163 @@
+
+[TestNoWeakKeys/invalid-0 - 1]
+Diagnostic 1: modulusLength (3:11 - 3:29)
+Message: Use a modulus length of at least 2048 bits for rsa cipher algorithm.
+   2 |         var { privateKey, publicKey } = crypto.generateKeyPairSync('rsa', {
+   3 |           modulusLength: 1024,  // Noncompliant
+     |           ~~~~~~~~~~~~~~~~~~~
+   4 |           publicKeyEncoding:  { type: 'spki', format: 'pem' },
+---
+
+[TestNoWeakKeys/invalid-1 - 1]
+Diagnostic 1: modulusLength (4:11 - 4:29)
+Message: Use a modulus length of at least 2048 bits for rsa cipher algorithm.
+   3 |         var { privateKey, publicKey } = crypto.generateKeyPairSync(alg, {
+   4 |           modulusLength: 1024,  // Noncompliant
+     |           ~~~~~~~~~~~~~~~~~~~
+   5 |           publicKeyEncoding:  { type: 'spki', format: 'pem' },
+---
+
+[TestNoWeakKeys/invalid-2 - 1]
+Diagnostic 1: modulusLength (3:11 - 3:29)
+Message: Use a modulus length of at least 2048 bits for rsa cipher algorithm.
+   2 |         var options = {
+   3 |           modulusLength: 1024,  // Noncompliant
+     |           ~~~~~~~~~~~~~~~~~~~
+   4 |           publicKeyEncoding:  { type: 'spki', format: 'pem' },
+---
+
+[TestNoWeakKeys/invalid-3 - 1]
+Diagnostic 1: modulusLength (3:11 - 3:29)
+Message: Use a modulus length of at least 2048 bits for dsa cipher algorithm.
+   2 |         var { privateKey, publicKey } = crypto.generateKeyPairSync('dsa', {
+   3 |           modulusLength: 1024,  // Noncompliant
+     |           ~~~~~~~~~~~~~~~~~~~
+   4 |           publicKeyEncoding:  { type: 'spki', format: 'pem' },
+---
+
+[TestNoWeakKeys/invalid-4 - 1]
+Diagnostic 1: divisorLength (4:11 - 4:28)
+Message: Use a divisor length of at least 224 bits for dsa cipher algorithm.
+   3 |           modulusLength: 2048,  // Compliant
+   4 |           divisorLength: 112, // Noncompliant
+     |           ~~~~~~~~~~~~~~~~~~
+   5 |           publicKeyEncoding:  { type: 'spki', format: 'pem' },
+---
+
+[TestNoWeakKeys/invalid-5 - 1]
+Diagnostic 1: strongerCurve (4:11 - 4:33)
+Message: secp112r2 doesn't provide enough security. Use a stronger curve.
+   3 |         crypto.generateKeyPair('ec', {
+   4 |           namedCurve: 'secp112r2', 
+     |           ~~~~~~~~~~~~~~~~~~~~~~~
+   5 |           publicKeyEncoding:  { type: 'spki', format: 'pem' },
+---
+
+[TestScratchInvalid/invalid-0 - 1]
+Diagnostic 1: modulusLength (1:33 - 1:52)
+Message: Use a modulus length of at least 2048 bits for rsa cipher algorithm.
+   1 | crypto.generateKeyPair('rsa', { modulusLength: 0x7ff });
+     |                                 ~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestScratchInvalid/invalid-1 - 1]
+Diagnostic 1: modulusLength (1:33 - 1:50)
+Message: Use a modulus length of at least 2048 bits for rsa cipher algorithm.
+   1 | crypto.generateKeyPair('rsa', { modulusLength: 1_0 });
+     |                                 ~~~~~~~~~~~~~~~~~~
+---
+
+[TestScratchInvalid/invalid-2 - 1]
+Diagnostic 1: modulusLength (1:33 - 1:50)
+Message: Use a modulus length of at least 2048 bits for rsa cipher algorithm.
+   1 | crypto.generateKeyPair('rsa', { modulusLength: 1e3 });
+     |                                 ~~~~~~~~~~~~~~~~~~
+---
+
+[TestScratchInvalid/invalid-3 - 1]
+Diagnostic 1: modulusLength (1:33 - 1:50)
+Message: Use a modulus length of at least 2048 bits for rsa cipher algorithm.
+   1 | crypto.generateKeyPair('rsa', { modulusLength: 0b1 });
+     |                                 ~~~~~~~~~~~~~~~~~~
+---
+
+[TestScratchInvalid/invalid-4 - 1]
+Diagnostic 1: modulusLength (1:33 - 1:50)
+Message: Use a modulus length of at least 2048 bits for rsa cipher algorithm.
+   1 | crypto.generateKeyPair('rsa', { modulusLength: 0o7 });
+     |                                 ~~~~~~~~~~~~~~~~~~
+---
+
+[TestScratchInvalid/invalid-5 - 1]
+Diagnostic 1: modulusLength (1:33 - 1:51)
+Message: Use a modulus length of at least 2048 bits for rsa cipher algorithm.
+   1 | crypto.generateKeyPair('rsa', { modulusLength: 0777 });
+     |                                 ~~~~~~~~~~~~~~~~~~~
+---
+
+[TestScratchInvalid/invalid-6 - 1]
+Diagnostic 1: modulusLength (1:33 - 1:49)
+Message: Use a modulus length of at least 2048 bits for rsa cipher algorithm.
+   1 | crypto.generateKeyPair('rsa', { modulusLength: .5 });
+     |                                 ~~~~~~~~~~~~~~~~~
+---
+
+[TestScratchInvalid/invalid-7 - 1]
+Diagnostic 1: modulusLength (1:33 - 1:50)
+Message: Use a modulus length of at least 2048 bits for rsa cipher algorithm.
+   1 | crypto.generateKeyPair('rsa', { 'modulusLength': 1 });
+     |                                 ~~~~~~~~~~~~~~~~~~
+---
+
+[TestScratchInvalid/invalid-8 - 1]
+Diagnostic 1: modulusLength (1:33 - 1:50)
+Message: Use a modulus length of at least 2048 bits for rsa cipher algorithm.
+   1 | crypto.generateKeyPair('rsa', { modulusLength: (1) });
+     |                                 ~~~~~~~~~~~~~~~~~~
+---
+
+[TestScratchInvalid/invalid-9 - 1]
+Diagnostic 1: modulusLength (1:46 - 1:61)
+Message: Use a modulus length of at least 2048 bits for rsa cipher algorithm.
+   1 | const m = 5; crypto.generateKeyPair('rsa', { modulusLength: m });
+     |                                              ~~~~~~~~~~~~~~~~
+---
+
+[TestScratchInvalid/invalid-10 - 1]
+Diagnostic 1: modulusLength (1:49 - 1:64)
+Message: Use a modulus length of at least 2048 bits for rsa cipher algorithm.
+   1 | const m = 5; crypto.generateKeyPair('rsa', { m, modulusLength: m });
+     |                                                 ~~~~~~~~~~~~~~~~
+---
+
+[TestScratchInvalid/invalid-11 - 1]
+Diagnostic 1: modulusLength (1:33 - 1:48)
+Message: Use a modulus length of at least 2048 bits for rsa cipher algorithm.
+   1 | crypto?.generateKeyPair('rsa', {modulusLength: 1});
+     |                                 ~~~~~~~~~~~~~~~~
+---
+
+[TestScratchInvalid/invalid-12 - 1]
+Diagnostic 1: modulusLength (1:33 - 1:48)
+Message: Use a modulus length of at least 2048 bits for rsa cipher algorithm.
+   1 | crypto[generateKeyPair]('rsa', {modulusLength: 1});
+     |                                 ~~~~~~~~~~~~~~~~
+---
+
+[TestScratchInvalid/invalid-13 - 1]
+Diagnostic 1: modulusLength (1:33 - 1:48)
+Message: Use a modulus length of at least 2048 bits for rsa cipher algorithm.
+   1 | crypto.generateKeyPair('rsa', ({modulusLength: 1}));
+     |                                 ~~~~~~~~~~~~~~~~
+---
+
+[TestScratchInvalid/invalid-14 - 1]
+Diagnostic 1: modulusLength (1:12 - 1:27)
+Message: Use a modulus length of at least 2048 bits for rsa cipher algorithm.
+   1 | const o = {modulusLength: 1}; crypto.generateKeyPair('rsa', {...o});
+     |            ~~~~~~~~~~~~~~~~
+---
+
+[TestScratchInvalid/invalid-15 - 1]
+No diagnostics
+---

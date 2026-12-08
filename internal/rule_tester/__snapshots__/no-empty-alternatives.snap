@@ -1,0 +1,111 @@
+
+[TestNoEmptyAlternatives/invalid-0 - 1]
+Diagnostic 1: message (1:2 - 1:2)
+Message: Remove this empty alternative.
+   1 | /|/
+     |  ~
+
+Diagnostic 2: message (1:2 - 1:2)
+Message: Remove this empty alternative.
+   1 | /|/
+     |  ~
+---
+
+[TestNoEmptyAlternatives/invalid-1 - 1]
+Diagnostic 1: message (1:3 - 1:3)
+Message: Remove this empty alternative.
+   1 | /a|/
+     |   ~
+---
+
+[TestNoEmptyAlternatives/invalid-2 - 1]
+Diagnostic 1: message (1:2 - 1:2)
+Message: Remove this empty alternative.
+   1 | /|a/
+     |  ~
+---
+
+[TestNoEmptyAlternatives/invalid-3 - 1]
+Diagnostic 1: message (1:5 - 1:5)
+Message: Remove this empty alternative.
+   1 | /a|b|/
+     |     ~
+---
+
+[TestNoEmptyAlternatives/invalid-4 - 1]
+Diagnostic 1: message (1:4 - 1:4)
+Message: Remove this empty alternative.
+   1 | /a||b/
+     |    ~
+---
+
+[TestNoEmptyAlternatives/invalid-5 - 1]
+Diagnostic 1: message (1:2 - 1:2)
+Message: Remove this empty alternative.
+   1 | /||/
+     |  ~
+
+Diagnostic 2: message (1:3 - 1:3)
+Message: Remove this empty alternative.
+   1 | /||/
+     |   ~
+
+Diagnostic 3: message (1:3 - 1:3)
+Message: Remove this empty alternative.
+   1 | /||/
+     |   ~
+---
+
+[TestNoEmptyAlternatives/invalid-6 - 1]
+Diagnostic 1: message (1:3 - 1:3)
+Message: Remove this empty alternative.
+   1 | /(|)/
+     |   ~
+---
+
+[TestNoEmptyAlternatives/invalid-7 - 1]
+Diagnostic 1: message (1:5 - 1:5)
+Message: Remove this empty alternative.
+   1 | /(?:|)/;
+     |     ~
+---
+
+[TestNoEmptyAlternatives/invalid-8 - 1]
+Diagnostic 1: message (1:4 - 1:4)
+Message: Remove this empty alternative.
+   1 | /(a|)?/
+     |    ~
+---
+
+[TestNoEmptyAlternatives/invalid-9 - 1]
+Diagnostic 1: message (1:4 - 1:4)
+Message: Remove this empty alternative.
+   1 | /(a|)*/
+     |    ~
+---
+
+[TestNoEmptyAlternatives/invalid-10 - 1]
+Diagnostic 1: message (1:4 - 1:4)
+Message: Remove this empty alternative.
+   1 | /(a|){1,3}/
+     |    ~
+---
+
+[TestNoEmptyAlternatives/invalid-11 - 1]
+Diagnostic 1: message (1:13 - 1:13)
+Message: Remove this empty alternative.
+   1 | new RegExp('|')
+     |             ~
+
+Diagnostic 2: message (1:13 - 1:13)
+Message: Remove this empty alternative.
+   1 | new RegExp('|')
+     |             ~
+---
+
+[TestNoEmptyAlternatives/invalid-12 - 1]
+Diagnostic 1: message (1:18 - 1:18)
+Message: Remove this empty alternative.
+   1 | new RegExp('a\n(|)')
+     |                  ~
+---

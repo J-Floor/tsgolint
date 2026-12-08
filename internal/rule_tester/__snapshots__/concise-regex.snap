@@ -1,0 +1,147 @@
+
+[TestConciseRegex/invalid-0 - 1]
+Diagnostic 1: message (1:2 - 1:7)
+Message: Use concise character class syntax '.' instead of '[\s\S]'.
+   1 | /[\s\S]/s
+     |  ~~~~~~
+---
+
+[TestConciseRegex/invalid-1 - 1]
+Diagnostic 1: message (1:2 - 1:7)
+Message: Use concise character class syntax '.' instead of '[\d\D]'.
+   1 | /[\d\D]/
+     |  ~~~~~~
+---
+
+[TestConciseRegex/invalid-2 - 1]
+Diagnostic 1: message (1:2 - 1:7)
+Message: Use concise character class syntax '.' instead of '[\w\W]'.
+   1 | /[\w\W]/
+     |  ~~~~~~
+---
+
+[TestConciseRegex/invalid-3 - 1]
+Diagnostic 1: message (1:2 - 1:6)
+Message: Use concise character class syntax '\d' instead of '[0-9]'.
+   1 | /[0-9]/
+     |  ~~~~~
+---
+
+[TestConciseRegex/invalid-4 - 1]
+Diagnostic 1: message (1:2 - 1:7)
+Message: Use concise character class syntax '\D' instead of '[^0-9]'.
+   1 | /[^0-9]/
+     |  ~~~~~~
+---
+
+[TestConciseRegex/invalid-5 - 1]
+Diagnostic 1: message (1:2 - 1:13)
+Message: Use concise character class syntax '\w' instead of '[A-Za-z0-9_]'.
+   1 | /[A-Za-z0-9_]/
+     |  ~~~~~~~~~~~~
+---
+
+[TestConciseRegex/invalid-6 - 1]
+Diagnostic 1: message (1:2 - 1:13)
+Message: Use concise character class syntax '\w' instead of '[0-9_A-Za-z]'.
+   1 | /[0-9_A-Za-z]/
+     |  ~~~~~~~~~~~~
+---
+
+[TestConciseRegex/invalid-7 - 1]
+Diagnostic 1: message (1:2 - 1:14)
+Message: Use concise character class syntax '\W' instead of '[^A-Za-z0-9_]'.
+   1 | /[^A-Za-z0-9_]/
+     |  ~~~~~~~~~~~~~
+---
+
+[TestConciseRegex/invalid-8 - 1]
+Diagnostic 1: message (1:2 - 1:14)
+Message: Use concise character class syntax '\W' instead of '[^0-9_A-Za-z]'.
+   1 | /[^0-9_A-Za-z]/
+     |  ~~~~~~~~~~~~~
+---
+
+[TestConciseRegex/invalid-9 - 1]
+Diagnostic 1: message (1:2 - 1:7)
+Message: Use concise quantifier syntax '?' instead of '{0,1}'.
+   1 | /x{0,1}/
+     |  ~~~~~~
+---
+
+[TestConciseRegex/invalid-10 - 1]
+Diagnostic 1: message (1:2 - 1:8)
+Message: Use concise quantifier syntax '?' instead of '{0,1}'.
+   1 | /x{0,1}?/
+     |  ~~~~~~~
+---
+
+[TestConciseRegex/invalid-11 - 1]
+Diagnostic 1: message (1:2 - 1:6)
+Message: Use concise quantifier syntax '*' instead of '{0,}'.
+   1 | /x{0,}/
+     |  ~~~~~
+---
+
+[TestConciseRegex/invalid-12 - 1]
+Diagnostic 1: message (1:2 - 1:10)
+Message: Remove redundant (x\w+){0}.
+   1 | /(x\w+){0}/
+     |  ~~~~~~~~~
+---
+
+[TestConciseRegex/invalid-13 - 1]
+Diagnostic 1: message (1:2 - 1:7)
+Message: Remove redundant x{0,0}.
+   1 | /x{0,0}/
+     |  ~~~~~~
+---
+
+[TestConciseRegex/invalid-14 - 1]
+Diagnostic 1: message (1:2 - 1:10)
+Message: Remove redundant quantifier {1}.
+   1 | /(x\w+){1}/
+     |  ~~~~~~~~~
+---
+
+[TestConciseRegex/invalid-15 - 1]
+Diagnostic 1: message (1:2 - 1:7)
+Message: Remove redundant quantifier {1,1}.
+   1 | /x{1,1}/
+     |  ~~~~~~
+---
+
+[TestConciseRegex/invalid-16 - 1]
+Diagnostic 1: message (1:2 - 1:7)
+Message: Use concise quantifier syntax '*' instead of '{0,}'.
+   1 | /x{0,}?/
+     |  ~~~~~~
+---
+
+[TestConciseRegex/invalid-17 - 1]
+Diagnostic 1: message (1:2 - 1:6)
+Message: Use concise quantifier syntax '+' instead of '{1,}'.
+   1 | /x{1,}/
+     |  ~~~~~
+---
+
+[TestConciseRegex/invalid-18 - 1]
+Diagnostic 1: message (1:2 - 1:7)
+Message: Use concise quantifier syntax '+' instead of '{1,}'.
+   1 | /x{1,}?/
+     |  ~~~~~~
+---
+
+[TestConciseRegex/invalid-19 - 1]
+Diagnostic 1: message (1:2 - 1:7)
+Message: Use concise quantifier syntax '{2}' instead of '{2,2}'.
+   1 | /x{2,2}/
+     |  ~~~~~~
+---
+
+[TestConciseRegex/invalid-20 - 1]
+Diagnostic 1: message (1:2 - 1:8)
+Message: Use concise quantifier syntax '{2}' instead of '{2,2}'.
+   1 | /x{2,2}?/
+     |  ~~~~~~~
+---

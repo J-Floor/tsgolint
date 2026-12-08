@@ -1,0 +1,54 @@
+
+[TestNoEmptyAfterReluctant/invalid-0 - 1]
+Diagnostic 1: removeReluctance (1:2 - 1:4)
+Message: Remove the '?' from this unnecessarily reluctant quantifier.
+   1 | /a*?$/
+     |  ~~~
+---
+
+[TestNoEmptyAfterReluctant/invalid-1 - 1]
+Diagnostic 1: fixReluctantQuantifier (1:2 - 1:4)
+Message: Fix this reluctant quantifier that will only ever match 0 repetitions.
+   1 | /a*?x?/
+     |  ~~~
+---
+
+[TestNoEmptyAfterReluctant/invalid-2 - 1]
+Diagnostic 1: fixReluctantQuantifier (1:2 - 1:4)
+Message: Fix this reluctant quantifier that will only ever match 0 repetitions.
+   1 | /a*?x*/
+     |  ~~~
+---
+
+[TestNoEmptyAfterReluctant/invalid-3 - 1]
+Diagnostic 1: fixReluctantQuantifier (1:2 - 1:9)
+Message: Fix this reluctant quantifier that will only ever match 5 repetitions.
+   1 | /a{5,25}?/
+     |  ~~~~~~~~
+---
+
+[TestNoEmptyAfterReluctant/invalid-4 - 1]
+Diagnostic 1: fixReluctantQuantifier (1:2 - 1:4)
+Message: Fix this reluctant quantifier that will only ever match 0 repetitions.
+   1 | /a*?|a*?x?/
+     |  ~~~
+
+Diagnostic 2: fixReluctantQuantifier (1:6 - 1:8)
+Message: Fix this reluctant quantifier that will only ever match 0 repetitions.
+   1 | /a*?|a*?x?/
+     |      ~~~
+---
+
+[TestNoEmptyAfterReluctant/invalid-5 - 1]
+Diagnostic 1: fixReluctantQuantifier (1:2 - 1:4)
+Message: Fix this reluctant quantifier that will only ever match 1 repetition.
+   1 | /a+?(x)?/
+     |  ~~~
+---
+
+[TestNoEmptyAfterReluctant/invalid-6 - 1]
+Diagnostic 1: fixReluctantQuantifier (1:6 - 1:8)
+Message: Fix this reluctant quantifier that will only ever match 1 repetition.
+   1 | /foo_a+?/
+     |      ~~~
+---

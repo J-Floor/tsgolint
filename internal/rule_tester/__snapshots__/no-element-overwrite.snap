@@ -1,0 +1,345 @@
+
+[TestNoElementOverwriteRule/invalid-0 - 1]
+Diagnostic 1: verifyIntendedIndex (3:7 - 3:25)
+Message: Verify this is the index that was intended; "1" was already set on line 2.
+   2 |       fruits[1] = "banana";
+   3 |       fruits[1] = "apple";
+     |       ~~~~~~~~~~~~~~~~~~~
+  Label: Original value (2:7 - 2:26)
+   1 | 
+   2 |       fruits[1] = "banana";
+     |       ^^^^^^^^^^^^^^^^^^^^ Original value
+   3 |       fruits[1] = "apple";
+---
+
+[TestNoElementOverwriteRule/invalid-1 - 1]
+Diagnostic 1: verifyIntendedIndex (4:7 - 4:25)
+Message: Verify this is the index that was intended; "1" was already set on line 2.
+   3 |     //^^^^^^^^^^^^^^^^^^^^>
+   4 |       fruits[1] = "apple";
+     |       ~~~~~~~~~~~~~~~~~~~
+   5 |     //^^^^^^^^^^^^^^^^^^^
+  Label: Original value (2:7 - 2:26)
+   1 | 
+   2 |       fruits[1] = "banana";
+     |       ^^^^^^^^^^^^^^^^^^^^ Original value
+   3 |     //^^^^^^^^^^^^^^^^^^^^>
+---
+
+[TestNoElementOverwriteRule/invalid-2 - 1]
+Diagnostic 1: verifyIntendedIndex (4:7 - 4:25)
+Message: Verify this is the index that was intended; "1" was already set on line 2.
+   3 |       fruits[2] = "orange";
+   4 |       fruits[1] = "apple";
+     |       ~~~~~~~~~~~~~~~~~~~
+  Label: Original value (2:7 - 2:26)
+   1 | 
+   2 |       fruits[1] = "banana";
+     |       ^^^^^^^^^^^^^^^^^^^^ Original value
+   3 |       fruits[2] = "orange";
+---
+
+[TestNoElementOverwriteRule/invalid-3 - 1]
+Diagnostic 1: verifyIntendedIndex (3:7 - 3:30)
+Message: Verify this is the index that was intended; "1" was already set on line 2.
+   2 |       this.fruits[1] = "banana";
+   3 |       this.fruits[1] = "apple";
+     |       ~~~~~~~~~~~~~~~~~~~~~~~~
+  Label: Original value (2:7 - 2:31)
+   1 | 
+   2 |       this.fruits[1] = "banana";
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^ Original value
+   3 |       this.fruits[1] = "apple";
+---
+
+[TestNoElementOverwriteRule/invalid-4 - 1]
+Diagnostic 1: verifyIntendedIndex (3:7 - 3:36)
+Message: Verify this is the index that was intended; "1" was already set on line 2.
+   2 |       this.fruits[1] = "banana";
+   3 |       this.fruits[1] = foo(this.bar);
+     |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Label: Original value (2:7 - 2:31)
+   1 | 
+   2 |       this.fruits[1] = "banana";
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^ Original value
+   3 |       this.fruits[1] = foo(this.bar);
+---
+
+[TestNoElementOverwriteRule/invalid-5 - 1]
+Diagnostic 1: verifyIntendedIndex (4:9 - 4:26)
+Message: Verify this is the index that was intended; "i" was already set on line 3.
+   3 |         fruits[i] = "melon";
+   4 |         fruits[i] = "pear";
+     |         ~~~~~~~~~~~~~~~~~~
+   5 |         fruits[i++] = "another";
+  Label: Original value (3:9 - 3:27)
+   2 |       for (var i = 0; i < 10; i++) {
+   3 |         fruits[i] = "melon";
+     |         ^^^^^^^^^^^^^^^^^^^ Original value
+   4 |         fruits[i] = "pear";
+---
+
+[TestNoElementOverwriteRule/invalid-6 - 1]
+Diagnostic 1: verifyIntendedIndex (3:9 - 3:27)
+Message: Verify this is the index that was intended; "key" was already set on line 2.
+   2 |         myMap.set("key", 1);
+   3 |         myMap.set("key", 2);
+     |         ~~~~~~~~~~~~~~~~~~~
+   4 |         myMap.clear();
+  Label: Original value (2:9 - 2:27)
+   1 | 
+   2 |         myMap.set("key", 1);
+     |         ^^^^^^^^^^^^^^^^^^^ Original value
+   3 |         myMap.set("key", 2);
+---
+
+[TestNoElementOverwriteRule/invalid-7 - 1]
+Diagnostic 1: verifyIntendedIndex (5:9 - 5:20)
+Message: Verify this is the index that was intended; "2" was already set on line 3.
+   4 |         mySet.add(3);
+   5 |         mySet.add(2);
+     |         ~~~~~~~~~~~~
+   6 |         mySet.clear();
+  Label: Original value (3:9 - 3:20)
+   2 |         mySet.add(1);
+   3 |         mySet.add(2);
+     |         ^^^^^^^^^^^^ Original value
+   4 |         mySet.add(3);
+---
+
+[TestNoElementOverwriteRule/invalid-8 - 1]
+Diagnostic 1: verifyIntendedIndex (7:13 - 7:25)
+Message: Verify this is the index that was intended; "1" was already set on line 6.
+   6 |             result[1] = 1;
+   7 |             result[1] = 2;
+     |             ~~~~~~~~~~~~~
+   8 |             break;
+  Label: Original value (6:13 - 6:25)
+   5 |           case 1:
+   6 |             result[1] = 1;
+     |             ^^^^^^^^^^^^^ Original value
+   7 |             result[1] = 2;
+
+Diagnostic 2: verifyIntendedIndex (11:13 - 11:25)
+Message: Verify this is the index that was intended; "2" was already set on line 10.
+  10 |             result[2] = 1;
+  11 |             result[2] = 2;
+     |             ~~~~~~~~~~~~~
+  12 |             break;
+  Label: Original value (10:13 - 10:25)
+   9 |           case 2:
+  10 |             result[2] = 1;
+     |             ^^^^^^^^^^^^^ Original value
+  11 |             result[2] = 2;
+---
+
+[TestNoElementOverwriteRule/invalid-9 - 1]
+Diagnostic 1: verifyIntendedIndex (3:9 - 3:28)
+Message: Verify this is the index that was intended; "" was already set on line 2.
+   2 |         fruits[''] = "banana";
+   3 |         fruits[''] = "apple";
+     |         ~~~~~~~~~~~~~~~~~~~~
+  Label: Original value (2:9 - 2:29)
+   1 | 
+   2 |         fruits[''] = "banana";
+     |         ^^^^^^^^^^^^^^^^^^^^^ Original value
+   3 |         fruits[''] = "apple";
+---
+
+[TestScratchInvalid/(a?.b).set(1,2);_(a?.b).set(1,2);/invalid-0 - 1]
+Diagnostic 1: verifyIntendedIndex (1:18 - 1:32)
+Message: Verify this is the index that was intended; "1" was already set on line 1.
+   1 | (a?.b).set(1,2); (a?.b).set(1,2);
+     |                  ~~~~~~~~~~~~~~~
+  Label: Original value (1:1 - 1:15)
+   1 | (a?.b).set(1,2); (a?.b).set(1,2);
+     | ^^^^^^^^^^^^^^^ Original value
+---
+
+[TestScratchInvalid/(a?.b)[1]=1;_(a?.b)[1]=2;/invalid-0 - 1]
+Diagnostic 1: verifyIntendedIndex (1:14 - 1:24)
+Message: Verify this is the index that was intended; "1" was already set on line 1.
+   1 | (a?.b)[1]=1; (a?.b)[1]=2;
+     |              ~~~~~~~~~~~
+  Label: Original value (1:1 - 1:11)
+   1 | (a?.b)[1]=1; (a?.b)[1]=2;
+     | ^^^^^^^^^^^ Original value
+---
+
+[TestScratchInvalid/(a[1])_=_1;_(a[1]_=_2);/invalid-0 - 1]
+Diagnostic 1: verifyIntendedIndex (1:14 - 1:21)
+Message: Verify this is the index that was intended; "1" was already set on line 1.
+   1 | (a[1]) = 1; (a[1] = 2);
+     |              ~~~~~~~~
+  Label: Original value (1:1 - 1:10)
+   1 | (a[1]) = 1; (a[1] = 2);
+     | ^^^^^^^^^^ Original value
+---
+
+[TestScratchInvalid/a['x']=1;_a[x]=2;/invalid-0 - 1]
+Diagnostic 1: verifyIntendedIndex (1:11 - 1:16)
+Message: Verify this is the index that was intended; "x" was already set on line 1.
+   1 | a['x']=1; a[x]=2;
+     |           ~~~~~~
+  Label: Original value (1:1 - 1:8)
+   1 | a['x']=1; a[x]=2;
+     | ^^^^^^^^ Original value
+---
+
+[TestScratchInvalid/a[.5]=1;_a[0.5]=2;/invalid-0 - 1]
+Diagnostic 1: verifyIntendedIndex (1:10 - 1:17)
+Message: Verify this is the index that was intended; "0.5" was already set on line 1.
+   1 | a[.5]=1; a[0.5]=2;
+     |          ~~~~~~~~
+  Label: Original value (1:1 - 1:7)
+   1 | a[.5]=1; a[0.5]=2;
+     | ^^^^^^^ Original value
+---
+
+[TestScratchInvalid/a[0.1]=1;_a[0.10]=2;/invalid-0 - 1]
+Diagnostic 1: verifyIntendedIndex (1:11 - 1:19)
+Message: Verify this is the index that was intended; "0.1" was already set on line 1.
+   1 | a[0.1]=1; a[0.10]=2;
+     |           ~~~~~~~~~
+  Label: Original value (1:1 - 1:8)
+   1 | a[0.1]=1; a[0.10]=2;
+     | ^^^^^^^^ Original value
+---
+
+[TestScratchInvalid/a[0b11]=1;_a[3]=2;/invalid-0 - 1]
+Diagnostic 1: verifyIntendedIndex (1:12 - 1:17)
+Message: Verify this is the index that was intended; "3" was already set on line 1.
+   1 | a[0b11]=1; a[3]=2;
+     |            ~~~~~~
+  Label: Original value (1:1 - 1:9)
+   1 | a[0b11]=1; a[3]=2;
+     | ^^^^^^^^^ Original value
+---
+
+[TestScratchInvalid/a[0o7]=1;_a[7]=2;/invalid-0 - 1]
+Diagnostic 1: verifyIntendedIndex (1:11 - 1:16)
+Message: Verify this is the index that was intended; "7" was already set on line 1.
+   1 | a[0o7]=1; a[7]=2;
+     |           ~~~~~~
+  Label: Original value (1:1 - 1:8)
+   1 | a[0o7]=1; a[7]=2;
+     | ^^^^^^^^ Original value
+---
+
+[TestScratchInvalid/a[0x10]=1;_a[16]=2;/invalid-0 - 1]
+Diagnostic 1: verifyIntendedIndex (1:12 - 1:18)
+Message: Verify this is the index that was intended; "16" was already set on line 1.
+   1 | a[0x10]=1; a[16]=2;
+     |            ~~~~~~~
+  Label: Original value (1:1 - 1:9)
+   1 | a[0x10]=1; a[16]=2;
+     | ^^^^^^^^^ Original value
+---
+
+[TestScratchInvalid/a[1.0]=1;_a[1]=2;/invalid-0 - 1]
+Diagnostic 1: verifyIntendedIndex (1:11 - 1:16)
+Message: Verify this is the index that was intended; "1" was already set on line 1.
+   1 | a[1.0]=1; a[1]=2;
+     |           ~~~~~~
+  Label: Original value (1:1 - 1:8)
+   1 | a[1.0]=1; a[1]=2;
+     | ^^^^^^^^ Original value
+---
+
+[TestScratchInvalid/a[1]=1;_export_const_x_=_1;_a[1]=2;/invalid-0 - 1]
+Diagnostic 1: verifyIntendedIndex (1:29 - 1:34)
+Message: Verify this is the index that was intended; "1" was already set on line 1.
+   1 | a[1]=1; export const x = 1; a[1]=2;
+     |                             ~~~~~~
+  Label: Original value (1:1 - 1:6)
+   1 | a[1]=1; export const x = 1; a[1]=2;
+     | ^^^^^^ Original value
+---
+
+[TestScratchInvalid/a[1]=1;_import_'x';_a[1]=2;/invalid-0 - 1]
+Diagnostic 1: verifyIntendedIndex (1:21 - 1:26)
+Message: Verify this is the index that was intended; "1" was already set on line 1.
+   1 | a[1]=1; import 'x'; a[1]=2;
+     |                     ~~~~~~
+  Label: Original value (1:1 - 1:6)
+   1 | a[1]=1; import 'x'; a[1]=2;
+     | ^^^^^^ Original value
+---
+
+[TestScratchInvalid/a[1_0]=1;_a[10]=2;/invalid-0 - 1]
+Diagnostic 1: verifyIntendedIndex (1:11 - 1:17)
+Message: Verify this is the index that was intended; "10" was already set on line 1.
+   1 | a[1_0]=1; a[10]=2;
+     |           ~~~~~~~
+  Label: Original value (1:1 - 1:8)
+   1 | a[1_0]=1; a[10]=2;
+     | ^^^^^^^^ Original value
+---
+
+[TestScratchInvalid/a[1e3]=1;_a[1000]=2;/invalid-0 - 1]
+Diagnostic 1: verifyIntendedIndex (1:11 - 1:19)
+Message: Verify this is the index that was intended; "1000" was already set on line 1.
+   1 | a[1e3]=1; a[1000]=2;
+     |           ~~~~~~~~~
+  Label: Original value (1:1 - 1:8)
+   1 | a[1e3]=1; a[1000]=2;
+     | ^^^^^^^^ Original value
+---
+
+[TestScratchInvalid/a[1e21]=1;_a[1e+21]=2;/invalid-0 - 1]
+Diagnostic 1: verifyIntendedIndex (1:12 - 1:21)
+Message: Verify this is the index that was intended; "1e+21" was already set on line 1.
+   1 | a[1e21]=1; a[1e+21]=2;
+     |            ~~~~~~~~~~
+  Label: Original value (1:1 - 1:9)
+   1 | a[1e21]=1; a[1e+21]=2;
+     | ^^^^^^^^^ Original value
+---
+
+[TestScratchInvalid/a[010]=1;_a[8]=2;/invalid-0 - 1]
+Diagnostic 1: verifyIntendedIndex (1:11 - 1:16)
+Message: Verify this is the index that was intended; "8" was already set on line 1.
+   1 | a[010]=1; a[8]=2;
+     |           ~~~~~~
+  Label: Original value (1:1 - 1:8)
+   1 | a[010]=1; a[8]=2;
+     | ^^^^^^^^ Original value
+---
+
+[TestScratchInvalid/a[123456789012345678901]=1;_a[123456789012345680000]=2;/invalid-0 - 1]
+Diagnostic 1: verifyIntendedIndex (1:29 - 1:54)
+Message: Verify this is the index that was intended; "123456789012345680000" was already set on line 1.
+   1 | a[123456789012345678901]=1; a[123456789012345680000]=2;
+     |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Label: Original value (1:1 - 1:26)
+   1 | a[123456789012345678901]=1; a[123456789012345680000]=2;
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^ Original value
+---
+
+[TestScratchInvalid/invalid-0 - 1]
+Diagnostic 1: verifyIntendedIndex (1:28 - 1:33)
+Message: Verify this is the index that was intended; "1" was already set on line 1.
+   1 | switch(x){ case 1: a[1]=1; a[1]=2; break; default: b[1]=1; b[1]=2 }
+     |                            ~~~~~~
+  Label: Original value (1:20 - 1:25)
+   1 | switch(x){ case 1: a[1]=1; a[1]=2; break; default: b[1]=1; b[1]=2 }
+     |                    ^^^^^^ Original value
+
+Diagnostic 2: verifyIntendedIndex (1:60 - 1:65)
+Message: Verify this is the index that was intended; "1" was already set on line 1.
+   1 | switch(x){ case 1: a[1]=1; a[1]=2; break; default: b[1]=1; b[1]=2 }
+     |                                                            ~~~~~~
+  Label: Original value (1:52 - 1:57)
+   1 | switch(x){ case 1: a[1]=1; a[1]=2; break; default: b[1]=1; b[1]=2 }
+     |                                                    ^^^^^^ Original value
+---
+
+[TestScratchInvalid/m.set(0,1);_m.set(0,2);/invalid-0 - 1]
+Diagnostic 1: verifyIntendedIndex (1:13 - 1:22)
+Message: Verify this is the index that was intended; "0" was already set on line 1.
+   1 | m.set(0,1); m.set(0,2);
+     |             ~~~~~~~~~~
+  Label: Original value (1:1 - 1:10)
+   1 | m.set(0,1); m.set(0,2);
+     | ^^^^^^^^^^ Original value
+---

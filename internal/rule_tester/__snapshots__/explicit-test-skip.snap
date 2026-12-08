@@ -1,0 +1,267 @@
+
+[TestExplicitTestSkip/invalid-0 - 1]
+Diagnostic 1: playwright (5:5 - 5:11)
+Message: Call `test.skip(condition)` instead of returning early.
+   4 |   if (readOnlyMode) {
+   5 |     return; // Noncompliant
+     |     ~~~~~~~
+   6 |   }
+  Suggestion 1: [suggestPlaywrightSkip] Replace with `test.skip(condition)`.
+---
+
+[TestExplicitTestSkip/invalid-1 - 1]
+Diagnostic 1: mocha (5:5 - 5:11)
+Message: Call `this.skip()` instead of returning early.
+   4 |   if (readOnlyMode) {
+   5 |     return; // Noncompliant
+     |     ~~~~~~~
+   6 |   }
+  Suggestion 1: [suggestMochaSkip] Replace with `this.skip()`.
+---
+
+[TestExplicitTestSkip/invalid-2 - 1]
+Diagnostic 1: mocha (5:5 - 5:11)
+Message: Call `this.skip()` instead of returning early.
+   4 |   if (readOnlyMode) {
+   5 |     return; // Noncompliant
+     |     ~~~~~~~
+   6 |   }
+  Suggestion 1: [suggestMochaSkip] Replace with `this.skip()`.
+---
+
+[TestExplicitTestSkip/invalid-3 - 1]
+Diagnostic 1: playwright (5:5 - 5:11)
+Message: Call `test.skip(condition)` instead of returning early.
+   4 |   if (readOnlyMode) {
+   5 |     return; // Noncompliant
+     |     ~~~~~~~
+   6 |   }
+  Suggestion 1: [suggestPlaywrightSkip] Replace with `test.skip(condition)`.
+---
+
+[TestExplicitTestSkip/invalid-4 - 1]
+Diagnostic 1: playwright (5:5 - 5:11)
+Message: Call `test.skip(condition)` instead of returning early.
+   4 |   if (readOnlyMode) {
+   5 |     return; // Noncompliant
+     |     ~~~~~~~
+   6 |   }
+  Suggestion 1: [suggestPlaywrightSkip] Replace with `test.skip(condition)`.
+---
+
+[TestExplicitTestSkip/invalid-5 - 1]
+Diagnostic 1: nodeTest (5:5 - 5:11)
+Message: Call the test context's `skip()` before returning early.
+   4 |   if (readOnlyMode) {
+   5 |     return; // Noncompliant
+     |     ~~~~~~~
+   6 |   }
+  Suggestion 1: [suggestNodeTestSkip] Call the test context's `skip()` before returning.
+---
+
+[TestExplicitTestSkip/invalid-6 - 1]
+Diagnostic 1: nodeTest (5:5 - 5:11)
+Message: Call the test context's `skip()` before returning early.
+   4 |   if (readOnlyMode) {
+   5 |     return; // Noncompliant
+     |     ~~~~~~~
+   6 |   }
+---
+
+[TestExplicitTestSkip/invalid-7 - 1]
+Diagnostic 1: vitest (5:5 - 5:11)
+Message: Call the test context's `skip()` instead of returning early.
+   4 |   if (readOnlyMode) {
+   5 |     return; // Noncompliant
+     |     ~~~~~~~
+   6 |   }
+  Suggestion 1: [suggestVitestSkip] Replace with the test context's `skip()`.
+---
+
+[TestExplicitTestSkip/invalid-8 - 1]
+Diagnostic 1: vitest (5:5 - 5:11)
+Message: Call the test context's `skip()` instead of returning early.
+   4 |   if (readOnlyMode) {
+   5 |     return; // Noncompliant
+     |     ~~~~~~~
+   6 |   }
+  Suggestion 1: [suggestVitestSkip] Replace with the test context's `skip()`.
+---
+
+[TestExplicitTestSkip/invalid-9 - 1]
+Diagnostic 1: vitest (5:5 - 5:11)
+Message: Call the test context's `skip()` instead of returning early.
+   4 |   if (readOnlyMode) {
+   5 |     return; // Noncompliant
+     |     ~~~~~~~
+   6 |   }
+  Suggestion 1: [suggestVitestSkip] Replace with the test context's `skip()`.
+---
+
+[TestExplicitTestSkip/invalid-10 - 1]
+Diagnostic 1: vitest (5:5 - 5:11)
+Message: Call the test context's `skip()` instead of returning early.
+   4 |   if (readOnlyMode) {
+   5 |     return; // Noncompliant
+     |     ~~~~~~~
+   6 |   }
+---
+
+[TestExplicitTestSkip/invalid-11 - 1]
+Diagnostic 1: bun (5:5 - 5:11)
+Message: Move the condition to `test.skipIf()` instead of returning early.
+   4 |   if (readOnlyMode) {
+   5 |     return; // Noncompliant
+     |     ~~~~~~~
+   6 |   }
+  Suggestion 1: [suggestBunSkipIf] Move the condition to `test.skipIf()`.
+---
+
+[TestExplicitTestSkip/invalid-12 - 1]
+Diagnostic 1: bun (5:5 - 5:11)
+Message: Move the condition to `test.skipIf()` instead of returning early.
+   4 |   if (readOnlyMode) {
+   5 |     return; // Noncompliant
+     |     ~~~~~~~
+   6 |   }
+---
+
+[TestExplicitTestSkip/invalid-13 - 1]
+Diagnostic 1: mocha (5:5 - 5:11)
+Message: Call `this.skip()` instead of returning early.
+   4 |   if (readOnlyMode) {
+   5 |     return; // Noncompliant
+     |     ~~~~~~~
+   6 |   }
+  Suggestion 1: [suggestMochaSkip] Replace with `this.skip()`.
+---
+
+[TestExplicitTestSkip/invalid-14 - 1]
+Diagnostic 1: mocha (5:5 - 5:11)
+Message: Call `this.skip()` instead of returning early.
+   4 |   if (readOnlyMode) {
+   5 |     return; // Noncompliant
+     |     ~~~~~~~
+   6 |   }
+---
+
+[TestExplicitTestSkip/invalid-15 - 1]
+Diagnostic 1: bun (5:5 - 5:11)
+Message: Move the condition to `test.skipIf()` instead of returning early.
+   4 |   if (readOnlyMode) {
+   5 |     return; // Noncompliant [[qf1]] {{Move the condition to `test.skipIf()` instead of returning early.}}
+     |     ~~~~~~~
+   6 |   }
+  Suggestion 1: [suggestBunSkipIf] Move the condition to `test.skipIf()`.
+---
+
+[TestExplicitTestSkip/invalid-16 - 1]
+Diagnostic 1: nodeTest (6:5 - 6:11)
+Message: Call the test context's `skip()` before returning early.
+   5 |   if (readOnlyMode) {
+   6 |     return; // Noncompliant [[qf1]] {{Call the test context's `skip()` before returning early.}}
+     |     ~~~~~~~
+   7 |   }
+  Suggestion 1: [suggestNodeTestSkip] Call the test context's `skip()` before returning.
+
+Diagnostic 2: nodeTest (19:5 - 19:11)
+Message: Call the test context's `skip()` before returning early.
+  18 |   if (readOnlyMode) {
+  19 |     return; // Noncompliant [[qf2]] {{Call the test context's `skip()` before returning early.}}
+     |     ~~~~~~~
+  20 |   }
+  Suggestion 1: [suggestNodeTestSkip] Call the test context's `skip()` before returning.
+---
+
+[TestExplicitTestSkip/invalid-17 - 1]
+Diagnostic 1: playwright (5:5 - 5:11)
+Message: Call `test.skip(condition)` instead of returning early.
+   4 |   if (readOnlyMode) {
+   5 |     return; // Noncompliant [[qf1]] {{Call `test.skip(condition)` instead of returning early.}}
+     |     ~~~~~~~
+   6 |   }
+  Suggestion 1: [suggestPlaywrightSkip] Replace with `test.skip(condition)`.
+
+Diagnostic 2: playwright (24:5 - 24:11)
+Message: Call `test.skip(condition)` instead of returning early.
+  23 |   if (readOnlyMode) {
+  24 |     return; // Noncompliant [[qf2]] {{Call `test.skip(condition)` instead of returning early.}}
+     |     ~~~~~~~
+  25 |   }
+  Suggestion 1: [suggestPlaywrightSkip] Replace with `test.skip(condition)`.
+
+Diagnostic 3: playwright (37:5 - 37:11)
+Message: Call `test.skip(condition)` instead of returning early.
+  36 |   if (readOnlyMode) {
+  37 |     return; // Noncompliant [[qf3]] {{Call `test.skip(condition)` instead of returning early.}}
+     |     ~~~~~~~
+  38 |   }
+  Suggestion 1: [suggestPlaywrightSkip] Replace with `test.skip(condition)`.
+---
+
+[TestExplicitTestSkip/invalid-18 - 1]
+Diagnostic 1: vitest (5:5 - 5:11)
+Message: Call the test context's `skip()` instead of returning early.
+   4 |   if (readOnlyMode) {
+   5 |     return; // Noncompliant {{Call the test context's `skip()` instead of returning early.}}
+     |     ~~~~~~~
+   6 |   }
+
+Diagnostic 2: vitest (22:5 - 22:11)
+Message: Call the test context's `skip()` instead of returning early.
+  21 |   if (readOnlyMode) {
+  22 |     return; // Noncompliant {{Call the test context's `skip()` instead of returning early.}}
+     |     ~~~~~~~
+  23 |   }
+
+Diagnostic 3: vitest (31:5 - 31:11)
+Message: Call the test context's `skip()` instead of returning early.
+  30 |   if (readOnlyMode) {
+  31 |     return; // Noncompliant {{Call the test context's `skip()` instead of returning early.}}
+     |     ~~~~~~~
+  32 |   }
+---
+
+[TestExplicitTestSkip/invalid-19 - 1]
+Diagnostic 1: vitest (13:5 - 13:11)
+Message: Call the test context's `skip()` instead of returning early.
+  12 |   if (readOnlyMode) {
+  13 |     return; // Noncompliant {{Call the test context's `skip()` instead of returning early.}}
+     |     ~~~~~~~
+  14 |   }
+---
+
+[TestExplicitTestSkip/invalid-20 - 1]
+Diagnostic 1: mocha (3:5 - 3:11)
+Message: Call `this.skip()` instead of returning early.
+   2 |   if (readOnlyMode) {
+   3 |     return; // Noncompliant [[qf1]] {{Call `this.skip()` instead of returning early.}}
+     |     ~~~~~~~
+   4 |   }
+  Suggestion 1: [suggestMochaSkip] Replace with `this.skip()`.
+---
+
+[TestExplicitTestSkip/invalid-21 - 1]
+Diagnostic 1: mocha (48:5 - 48:11)
+Message: Call `this.skip()` instead of returning early.
+  47 |   if (readOnlyMode) {
+  48 |     return; // Noncompliant {{Call `this.skip()` instead of returning early.}}
+     |     ~~~~~~~
+  49 |   }
+
+Diagnostic 2: mocha (60:5 - 60:11)
+Message: Call `this.skip()` instead of returning early.
+  59 |   if (readOnlyMode) {
+  60 |     return; // Noncompliant [[qf1]] {{Call `this.skip()` instead of returning early.}}
+     |     ~~~~~~~
+  61 |   }
+  Suggestion 1: [suggestMochaSkip] Replace with `this.skip()`.
+
+Diagnostic 3: mocha (82:5 - 82:11)
+Message: Call `this.skip()` instead of returning early.
+  81 |   if (readOnlyMode) {
+  82 |     return; // Noncompliant [[qf2]] {{Call `this.skip()` instead of returning early.}}
+     |     ~~~~~~~
+  83 |   }
+  Suggestion 1: [suggestMochaSkip] Replace with `this.skip()`.
+---

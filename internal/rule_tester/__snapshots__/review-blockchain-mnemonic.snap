@@ -1,0 +1,44 @@
+
+[TestReviewBlockchainMnemonic/invalid-0 - 1]
+Diagnostic 1: reviewBlockchainSeedPhrase (19:34 - 19:91)
+Message: Revoke and change this seed phrase, as it is compromised.
+  18 | // Ethers with hardcoded string literal
+  19 | const wallet = Wallet.fromPhrase("Round Outgoing Yanni Gripped Buoyant Iodine Victoriously"); // Noncompliant {{Revoke and change this seed phrase, as it is compromised.}}
+     |                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  20 | 
+
+Diagnostic 2: reviewBlockchainSeedPhrase (22:35 - 22:95)
+Message: Revoke and change this seed phrase, as it is compromised.
+  21 | // Viem with hardcoded string
+  22 | const account = mnemonicToAccount('test test test test test test test test test test test junk'); // Noncompliant {{Revoke and change this seed phrase, as it is compromised.}}
+     |                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  23 | 
+
+Diagnostic 3: reviewBlockchainSeedPhrase (25:37 - 25:101)
+Message: Revoke and change this seed phrase, as it is compromised.
+  24 | // TronWeb with hardcoded string
+  25 | const wallet = TronWeb.fromMnemonic("candy sugar pudding cream honey rich smooth crumble sweet treat"); // Noncompliant {{Revoke and change this seed phrase, as it is compromised.}}
+     |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  26 | 
+
+Diagnostic 4: reviewBlockchainSeedPhrase (28:34 - 28:104)
+Message: Revoke and change this seed phrase, as it is compromised.
+  27 | // Template literal without expressions
+  28 | const wallet = Wallet.fromPhrase(`abandon abandon abandon abandon abandon abandon abandon abandon about`); // Noncompliant {{Revoke and change this seed phrase, as it is compromised.}}
+     |                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  29 | 
+
+Diagnostic 5: reviewBlockchainSeedPhrase (32:47 - 32:107)
+Message: Revoke and change this seed phrase, as it is compromised.
+  31 | const ethers = require('ethers');
+  32 | const wallet = ethers.HDNodeWallet.fromPhrase("fake test test test test test test test test test test junk"); // Noncompliant {{Revoke and change this seed phrase, as it is compromised.}}
+     |                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  33 | 
+
+Diagnostic 6: reviewBlockchainSeedPhrase (35:18 - 35:80)
+Message: Revoke and change this seed phrase, as it is compromised.
+  34 | // HDNodeWallet with named import and variable assignment
+  35 | const mnemonic = 'Pigeons Petted Bushes Effectively Once Krusty Defeated Grapes'; // Noncompliant {{Revoke and change this seed phrase, as it is compromised.}}
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  36 | const mnemonicWallet = HDNodeWallet.fromPhrase(mnemonic);
+---

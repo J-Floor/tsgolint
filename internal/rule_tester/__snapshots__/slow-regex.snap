@@ -1,0 +1,14 @@
+
+[TestSlowRegex/invalid-0 - 1]
+Diagnostic 1: message (1:1 - 1:8)
+Message: Fix this regular expression that is vulnerable to exponential backtracking, as it can lead to denial of service.
+   1 | /(a+)+$/
+     | ~~~~~~~~
+---
+
+[TestSlowRegex/invalid-1 - 1]
+Diagnostic 1: message (1:14 - 1:29)
+Message: Fix this regular expression that is vulnerable to exponential backtracking, as it can lead to denial of service.
+   1 | text.replace(/\033\[(\d+)*m/g, '');
+     |              ~~~~~~~~~~~~~~~~
+---

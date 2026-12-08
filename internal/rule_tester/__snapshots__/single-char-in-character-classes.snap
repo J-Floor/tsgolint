@@ -1,0 +1,37 @@
+
+[TestSingleCharInCharacterClasses/invalid-0 - 1]
+Diagnostic 1: issue (54:14 - 54:16)
+Message: Replace this character class by the character itself.
+  53 |   {
+  54 |     regex: /a[b]d/, // Noncompliant {{Replace this character class by the character itself.}}
+     |              ~~~
+  55 |     //       ^^^
+
+Diagnostic 2: issue (58:13 - 58:15)
+Message: Replace this character class by the character itself.
+  57 |   {
+  58 |     regex: /[0]/, // Noncompliant {{Replace this character class by the character itself.}}
+     |             ~~~
+  59 |     //      ^^^
+
+Diagnostic 3: issue (62:13 - 62:16)
+Message: Replace this character class by the character itself.
+  61 |   {
+  62 |     regex: /[\w]/, // Noncompliant {{Replace this character class by the character itself.}}
+     |             ~~~~
+  63 |     //      ^^^^
+
+Diagnostic 4: issue (66:13 - 66:20)
+Message: Replace this character class by the character itself.
+  65 |   {
+  66 |     regex: /[\u2028]/, // Noncompliant {{Replace this character class by the character itself.}}
+     |             ~~~~~~~~
+  67 |     //      ^^^^^^^^
+
+Diagnostic 5: issue (70:13 - 70:16)
+Message: Replace this character class by the character itself.
+  69 |   {
+  70 |     regex: /[\^]/, // Noncompliant {{Replace this character class by the character itself.}}
+     |             ~~~~
+  71 |     //      ^^^^
+---

@@ -1,0 +1,198 @@
+
+[TestNoEmptyParameterizedTestDataset/invalid-0 - 1]
+Diagnostic 1: emptyDataset (3:23 - 3:33)
+Message: This parameterized test has no cases, so its body never runs.
+   2 |             import { test } from 'vitest';
+   3 |             test.each([] as const)('case %i', () => {});
+     |                       ~~~~~~~~~~~
+   4 |           
+---
+
+[TestNoEmptyParameterizedTestDataset/invalid-1 - 1]
+Diagnostic 1: emptyDataset (3:23 - 3:44)
+Message: This parameterized test has no cases, so its body never runs.
+   2 |             import { test } from 'vitest';
+   3 |             test.each([] satisfies unknown[])('case %i', () => {});
+     |                       ~~~~~~~~~~~~~~~~~~~~~~
+   4 |           
+---
+
+[TestNoEmptyParameterizedTestDataset/invalid-2 - 1]
+Diagnostic 1: emptyDataset (4:23 - 4:24)
+Message: This parameterized test has no cases, so its body never runs.
+   3 |             function body() {}
+   4 |             test.each([])('case %i', body);
+     |                       ~~
+   5 |           
+---
+
+[TestNoEmptyParameterizedTestDataset/invalid-3 - 1]
+Diagnostic 1: emptyDataset (4:23 - 4:24)
+Message: This parameterized test has no cases, so its body never runs.
+   3 |             const body = () => {};
+   4 |             test.each([])('case %i', body);
+     |                       ~~
+   5 |           
+---
+
+[TestNoEmptyParameterizedTestDataset/invalid-4 - 1]
+Diagnostic 1: emptyDataset (4:23 - 4:24)
+Message: This parameterized test has no cases, so its body never runs.
+   3 |             const body = function () {};
+   4 |             test.each([])('case %i', body);
+     |                       ~~
+   5 |           
+---
+
+[TestNoEmptyParameterizedTestDataset/invalid-5 - 1]
+Diagnostic 1: emptyDataset (3:23 - 3:24)
+Message: This parameterized test has no cases, so its body never runs.
+   2 |             import { describe, test } from 'bun:test';
+   3 |             test.each([])('case %i', () => {});
+     |                       ~~
+   4 |             describe.each([])('case %i', () => {});
+
+Diagnostic 2: emptyDataset (4:27 - 4:28)
+Message: This parameterized test has no cases, so its body never runs.
+   3 |             test.each([])('case %i', () => {});
+   4 |             describe.each([])('case %i', () => {});
+     |                           ~~
+   5 |           
+---
+
+[TestNoEmptyParameterizedTestDataset/invalid-6 - 1]
+Diagnostic 1: emptyDataset (4:26 - 4:30)
+Message: This parameterized test has no cases, so its body never runs.
+   3 |             const cases = [];
+   4 |             bunTest.each(cases)('case %i', () => {});
+     |                          ~~~~~
+   5 |             cases.push(1);
+---
+
+[TestNoEmptyParameterizedTestDataset/invalid-7 - 1]
+Diagnostic 1: emptyDataset (2:23 - 2:24)
+Message: This parameterized test has no cases, so its body never runs.
+   1 | 
+   2 |             test.each([])('case %i', () => {});
+     |                       ~~
+   3 |           
+---
+
+[TestNoEmptyParameterizedTestDataset/invalid-8 - 1]
+Diagnostic 1: emptyDataset (3:23 - 3:24)
+Message: This parameterized test has no cases, so its body never runs.
+   2 |             import { test } from '@jest/globals';
+   3 |             test.each([])('case %i', () => {});
+     |                       ~~
+   4 |           
+---
+
+[TestNoEmptyParameterizedTestDataset/invalid-9 - 1]
+Diagnostic 1: emptyDataset (3:21 - 3:22)
+Message: This parameterized test has no cases, so its body never runs.
+   2 |             import { it } from 'vitest';
+   3 |             it.each([])('case %i', () => {});
+     |                     ~~
+   4 |           
+---
+
+[TestNoEmptyParameterizedTestDataset/invalid-10 - 1]
+Diagnostic 1: emptyDataset (3:27 - 3:28)
+Message: This parameterized test has no cases, so its body never runs.
+   2 |             import { describe } from 'vitest';
+   3 |             describe.each([])('case %i', () => {});
+     |                           ~~
+   4 |           
+---
+
+[TestNoEmptyParameterizedTestDataset/invalid-11 - 1]
+Diagnostic 1: emptyDataset (3:32 - 3:33)
+Message: This parameterized test has no cases, so its body never runs.
+   2 |             import { test as check } from '@jest/globals';
+   3 |             check.failing.each([])('case %i', () => {});
+     |                                ~~
+   4 |           
+---
+
+[TestNoEmptyParameterizedTestDataset/invalid-12 - 1]
+Diagnostic 1: emptyDataset (3:23 - 3:24)
+Message: This parameterized test has no cases, so its body never runs.
+   2 |             const { test } = require('@jest/globals');
+   3 |             test.each([])('case %i', () => {});
+     |                       ~~
+   4 |           
+---
+
+[TestNoEmptyParameterizedTestDataset/invalid-13 - 1]
+Diagnostic 1: emptyDataset (3:38 - 3:39)
+Message: This parameterized test has no cases, so its body never runs.
+   2 |             import { describe } from 'vitest';
+   3 |             describe.concurrent.each([])('case %i', () => {});
+     |                                      ~~
+   4 |             describe.sequential.each([])('case %i', () => {});
+
+Diagnostic 2: emptyDataset (4:38 - 4:39)
+Message: This parameterized test has no cases, so its body never runs.
+   3 |             describe.concurrent.each([])('case %i', () => {});
+   4 |             describe.sequential.each([])('case %i', () => {});
+     |                                      ~~
+   5 |           
+---
+
+[TestNoEmptyParameterizedTestDataset/invalid-14 - 1]
+Diagnostic 1: emptyDataset (4:24 - 4:28)
+Message: This parameterized test has no cases, so its body never runs.
+   3 |             const cases: number[] = [];
+   4 |             suite.each(cases)('case %i', () => {});
+     |                        ~~~~~
+   5 |             cases.push(1);
+---
+
+[TestNoEmptyParameterizedTestDataset/invalid-15 - 1]
+Diagnostic 1: emptyDataset (4:23 - 4:27)
+Message: This parameterized test has no cases, so its body never runs.
+   3 |             let cases = [];
+   4 |             test.each(cases)('case %i', () => {});
+     |                       ~~~~~
+   5 |             cases = [[1]];
+---
+
+[TestNoEmptyParameterizedTestDataset/invalid-16 - 1]
+Diagnostic 1: emptyDataset (7:27 - 7:31)
+Message: This parameterized test has no cases, so its body never runs.
+   6 |                 const marker = 1;
+   7 |                 test.each(cases)('case %i', () => marker);
+     |                           ~~~~~
+   8 |               }
+---
+
+[TestNoEmptyParameterizedTestDataset/invalid-17 - 1]
+Diagnostic 1: emptyDataset (3:28 - 3:29)
+Message: This parameterized test has no cases, so its body never runs.
+   2 |             import { test } from 'vitest';
+   3 |             test.only.each([])('case %i', () => {});
+     |                            ~~
+   4 |             test.concurrent.each([])('case %i', () => {});
+
+Diagnostic 2: emptyDataset (4:34 - 4:35)
+Message: This parameterized test has no cases, so its body never runs.
+   3 |             test.only.each([])('case %i', () => {});
+   4 |             test.concurrent.each([])('case %i', () => {});
+     |                                  ~~
+   5 |             test.fails.each([])('case %i', () => {});
+
+Diagnostic 3: emptyDataset (5:29 - 5:30)
+Message: This parameterized test has no cases, so its body never runs.
+   4 |             test.concurrent.each([])('case %i', () => {});
+   5 |             test.fails.each([])('case %i', () => {});
+     |                             ~~
+   6 |             test.sequential.each([])('case %i', () => {});
+
+Diagnostic 4: emptyDataset (6:34 - 6:35)
+Message: This parameterized test has no cases, so its body never runs.
+   5 |             test.fails.each([])('case %i', () => {});
+   6 |             test.sequential.each([])('case %i', () => {});
+     |                                  ~~
+   7 |           
+---
+

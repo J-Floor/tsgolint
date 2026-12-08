@@ -1,0 +1,177 @@
+[
+ {
+  "name": "shift-operators",
+  "file": "a.ts",
+  "code": "a >> b; a >>> c; a >= d; a >>= e; a >>>= f; a > g; a < h;"
+ },
+ {
+  "name": "generics-close",
+  "file": "a.ts",
+  "code": "let x: Array<Array<number>> = y; let z: Map<string, Set<number>>= w; type T = A<B<C<D>>>;"
+ },
+ {
+  "name": "generic-call-shift",
+  "file": "a.ts",
+  "code": "f<A<B>>(x); a < b >> c;"
+ },
+ {
+  "name": "arrow-and-compare",
+  "file": "a.ts",
+  "code": "const f = (a) => a >= 1 ? a => 2 : 3;"
+ },
+ {
+  "name": "regex",
+  "file": "a.ts",
+  "code": "const r = /ab+c/gi; const s = a / b / c; const q = /=/; const u = x /= 2; const v = /[/]/u.test(y);"
+ },
+ {
+  "name": "regex-after-paren",
+  "file": "a.ts",
+  "code": "if (a) /x/.test(b); const w = (1) / 2 / 3;"
+ },
+ {
+  "name": "templates",
+  "file": "a.ts",
+  "code": "const t = `a${b}c${`d${e}f`}g`; const n = `plain`; const e2 = `${a}${b}`; tag`x${1}y`;"
+ },
+ {
+  "name": "template-braces",
+  "file": "a.ts",
+  "code": "const t = `a${ {x: 1}.x }b${ () => { return 1; } }c`;"
+ },
+ {
+  "name": "jsx-basic",
+  "file": "a.tsx",
+  "code": "const a = <div className=\"x\" id='y' data-foo=\"b\" aria-label={z}>hello 'world' {x} text</div>;"
+ },
+ {
+  "name": "jsx-ws",
+  "file": "a.tsx",
+  "code": "const a = (\n  <div>\n    <span>a</span>\n    {b}\n  </div>\n);"
+ },
+ {
+  "name": "jsx-misc",
+  "file": "a.tsx",
+  "code": "const a = <><A.B.C x:y=\"1\" {...p} /><my-el /><a:b></a:b>&nbsp;&amp;</>;"
+ },
+ {
+  "name": "jsx-attr-escape",
+  "file": "a.tsx",
+  "code": "const a = <a b=\"\\\" c='\\'>t</a>;"
+ },
+ {
+  "name": "jsx-text-special",
+  "file": "a.tsx",
+  "code": "const a = <p>a &gt; b, it's `x` // not comment /* nor */ {'}'}</p>;"
+ },
+ {
+  "name": "jsx-generic-arrow",
+  "file": "a.tsx",
+  "code": "const f = <T,>(x: T) => x; const g = <div>{a < b}</div>;"
+ },
+ {
+  "name": "literals",
+  "file": "a.ts",
+  "code": "x = 0x1F + 1_000 + 1e3 + .5 + 5. + 10n + 0b11 + 0o7 + 'a\\'b' + \"c\\\"d\" + true + false + null + undefined + this;"
+ },
+ {
+  "name": "keywords",
+  "file": "a.ts",
+  "code": "async function* f() { for await (const x of y) { yield x; } } let of = 1; type = 2; static_ = 3; const as = 4; var get = 5, set = 6, from = 7;"
+ },
+ {
+  "name": "ts-syntax",
+  "file": "a.ts",
+  "code": "abstract class A<T> extends B<T> implements C { private readonly x!: number; static #p = 1; declare y?: string; constructor(public a: number) { super(); } get v() { return this.#p; } @dec() m<U>(this: A<T>, ...r: U[]): asserts r is U[] {} } enum E { A = 1 } namespace N.M {} declare module 'm' { export = x; } import type { T } from 'z'; export default class {} let v = <any>w as unknown satisfies object; let n = a!.b!; type K = keyof typeof o; type F = new () => void; type M = { [K in keyof T]?: T[K] };"
+ },
+ {
+  "name": "optional-chaining",
+  "file": "a.ts",
+  "code": "a?.b; a?.[0]; a?.(); a ?? b; a ??= b; a ||= b; a &&= c; a **= 2; a ? .5 : 1; a?.5:1;"
+ },
+ {
+  "name": "private-and-unicode",
+  "file": "a.ts",
+  "code": "class A { #x = 1; m() { return #x in this; } } var \\u0061bc = 1; var d\\u{62} = 2; var \u00e9t\u00e9 = 3;"
+ },
+ {
+  "name": "comments",
+  "file": "a.ts",
+  "code": "/* c1 */ a /* c2 */ + // c3\n b; /** doc */ function f(/* p */) {} // end"
+ },
+ {
+  "name": "strings-multiline",
+  "file": "a.ts",
+  "code": "const s = 'a\\\nb'; const t = \"\\u00e9\\x41\\n\";"
+ },
+ {
+  "name": "non-ascii",
+  "file": "a.ts",
+  "code": "const s = '\u00e9\u4e2d\ud83d\ude00'; const \u00fc = `\u00e9${\u00fc}\u00e9`;"
+ },
+ {
+  "name": "statements",
+  "file": "a.ts",
+  "code": "label: for (let i = 0, j = 1; i < j; i++, j--) { if (i) continue label; else break; } do { x(); } while (y); switch (a) { case 1: case 2: b(); break; default: c(); } try { t(); } catch { } finally { f(); } with_ = 1; throw new Error('x');"
+ },
+ {
+  "name": "arrow-shift-assign",
+  "file": "a.ts",
+  "code": "x >>= 1; y >>>= 2; z = a >> b >> c; w = a>>>b>>>c; v = a>=b>=c;"
+ },
+ {
+  "name": "decl-merge",
+  "file": "a.ts",
+  "code": "function f<T extends Array<number>>(a: T = [] as T) {} const g = async <T,>(a: T): Promise<Array<T>> => a; let h: Array<Array<number>>= [];"
+ },
+ {
+  "name": "class-static",
+  "file": "a.ts",
+  "code": "class A { static { init(); } static async *gen() {} accessor x = 1; 'quoted'() {} [computed]() {} 42() {} }"
+ },
+ {
+  "name": "import-export",
+  "file": "a.ts",
+  "code": "import a, { b as c, type d } from 'x'; import * as ns from \"y\"; export { a as default }; export * from 'z'; export * as q from 'w'; import('m').then(x => x); const m = import.meta.url; import json from './a.json' with { type: 'json' };"
+ },
+ {
+  "name": "keyword-names",
+  "file": "a.ts",
+  "code": "x.default; x.class; ({ default: 1, if: 2, get: 3, await: 4 }); class K { delete() {} static new() {} } function f(this: A, of: number) {} const { default: d, if: e } = y; type T = { default: string; this: number }; import { default as z } from 'q'; export { z as if }; label: while (1) { break label; } x.async; x.of; x.let; x.static; x.yield; x.null; x.true; x.this; x.typeof;"
+ },
+ {
+  "name": "jsx-expressions",
+  "file": "a.tsx",
+  "code": "const a = <div a={x >> 1} b={`t${y}u`} c={/r/.test(z)}>{p >= q ? <b>{`m${n}`}</b> : null}{/* c */}</div>;"
+ },
+ {
+  "name": "compare-chain",
+  "file": "a.ts",
+  "code": "x = a < b > c; y = f<T>(a >= b); z = new Map<string, Array<number>>(); w = a >>> b >= c;"
+ },
+ {
+  "name": "template-in-types",
+  "file": "a.ts",
+  "code": "type T = `a${string}b${number}c`; let u: Array<`x${string}`>= []; const o = { [`k${1}`]: 2 };"
+ },
+ {
+  "name": "decorators",
+  "file": "a.ts",
+  "code": "@a.b(1) class A { @d() @e x = 1; @f m(@g p: number) {} }"
+ },
+ {
+  "name": "line-terminators",
+  "file": "a.ts",
+  "code": "const x = 1\r\nconst y = `a\r\nb${x}\u2028c`\r\n// c\r\nlet z = /a/\r\n"
+ },
+ {
+  "name": "less-than-rescan",
+  "file": "a.ts",
+  "code": "let x: A<<T>(a: T) => void>; let y: B<<U>() => U>= z; a << b; a <<= c; a < <T>d;"
+ },
+ {
+  "name": "jsx-namespaced-hyphen",
+  "file": "a.tsx",
+  "code": "const a = <a:b-c d:e-f=\"1\" g-h:i=\"2\"/>;"
+ }
+]

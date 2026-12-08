@@ -1,0 +1,111 @@
+
+[TestNoOsCommandFromPath/invalid-0 - 1]
+Diagnostic 1: issue (2:9 - 2:18)
+Message: Make sure the "PATH" variable only contains fixed, unwriteable directories.
+   1 | const cp = require('child_process');
+   2 | cp.exec('file.exe');  // Noncompliant {{Make sure the "PATH" variable only contains fixed, unwriteable directories.}}
+     |         ~~~~~~~~~~
+   3 | //      ^^^^^^^^^^
+
+Diagnostic 2: issue (4:13 - 4:22)
+Message: Make sure the "PATH" variable only contains fixed, unwriteable directories.
+   3 | //      ^^^^^^^^^^
+   4 | cp.execSync('file.exe');  // Noncompliant {{Make sure the "PATH" variable only contains fixed, unwriteable directories.}}
+     |             ~~~~~~~~~~
+   5 | //          ^^^^^^^^^^
+
+Diagnostic 3: issue (6:10 - 6:19)
+Message: Make sure the "PATH" variable only contains fixed, unwriteable directories.
+   5 | //          ^^^^^^^^^^
+   6 | cp.spawn('file.exe');  // Noncompliant {{Make sure the "PATH" variable only contains fixed, unwriteable directories.}}
+     |          ~~~~~~~~~~
+   7 | //       ^^^^^^^^^^
+
+Diagnostic 4: issue (8:14 - 8:23)
+Message: Make sure the "PATH" variable only contains fixed, unwriteable directories.
+   7 | //       ^^^^^^^^^^
+   8 | cp.spawnSync('file.exe');  // Noncompliant {{Make sure the "PATH" variable only contains fixed, unwriteable directories.}}
+     |              ~~~~~~~~~~
+   9 | //           ^^^^^^^^^^
+
+Diagnostic 5: issue (10:13 - 10:22)
+Message: Make sure the "PATH" variable only contains fixed, unwriteable directories.
+   9 | //           ^^^^^^^^^^
+  10 | cp.execFile('file.exe');  // Noncompliant {{Make sure the "PATH" variable only contains fixed, unwriteable directories.}}
+     |             ~~~~~~~~~~
+  11 | //          ^^^^^^^^^^
+
+Diagnostic 6: issue (12:17 - 12:26)
+Message: Make sure the "PATH" variable only contains fixed, unwriteable directories.
+  11 | //          ^^^^^^^^^^
+  12 | cp.execFileSync('file.exe');  // Noncompliant {{Make sure the "PATH" variable only contains fixed, unwriteable directories.}}
+     |                 ~~~~~~~~~~
+  13 | //              ^^^^^^^^^^
+
+Diagnostic 7: issue (16:6 - 16:15)
+Message: Make sure the "PATH" variable only contains fixed, unwriteable directories.
+  15 | const { exec, execSync, spawn, spawnSync, execFile, execFileSync } = require('child_process');
+  16 | exec('file.exe');  // Noncompliant {{Make sure the "PATH" variable only contains fixed, unwriteable directories.}}
+     |      ~~~~~~~~~~
+  17 | //   ^^^^^^^^^^
+
+Diagnostic 8: issue (18:10 - 18:19)
+Message: Make sure the "PATH" variable only contains fixed, unwriteable directories.
+  17 | //   ^^^^^^^^^^
+  18 | execSync('file.exe');  // Noncompliant {{Make sure the "PATH" variable only contains fixed, unwriteable directories.}}
+     |          ~~~~~~~~~~
+  19 | //       ^^^^^^^^^^
+
+Diagnostic 9: issue (20:7 - 20:16)
+Message: Make sure the "PATH" variable only contains fixed, unwriteable directories.
+  19 | //       ^^^^^^^^^^
+  20 | spawn('file.exe');  // Noncompliant {{Make sure the "PATH" variable only contains fixed, unwriteable directories.}}
+     |       ~~~~~~~~~~
+  21 | //    ^^^^^^^^^^
+
+Diagnostic 10: issue (22:11 - 22:20)
+Message: Make sure the "PATH" variable only contains fixed, unwriteable directories.
+  21 | //    ^^^^^^^^^^
+  22 | spawnSync('file.exe');  // Noncompliant {{Make sure the "PATH" variable only contains fixed, unwriteable directories.}}
+     |           ~~~~~~~~~~
+  23 | //        ^^^^^^^^^^
+
+Diagnostic 11: issue (24:10 - 24:19)
+Message: Make sure the "PATH" variable only contains fixed, unwriteable directories.
+  23 | //        ^^^^^^^^^^
+  24 | execFile('file.exe');  // Noncompliant {{Make sure the "PATH" variable only contains fixed, unwriteable directories.}}
+     |          ~~~~~~~~~~
+  25 | //       ^^^^^^^^^^
+
+Diagnostic 12: issue (26:14 - 26:23)
+Message: Make sure the "PATH" variable only contains fixed, unwriteable directories.
+  25 | //       ^^^^^^^^^^
+  26 | execFileSync('file.exe');  // Noncompliant {{Make sure the "PATH" variable only contains fixed, unwriteable directories.}}
+     |              ~~~~~~~~~~
+  27 | //           ^^^^^^^^^^
+
+Diagnostic 13: issue (30:6 - 30:12)
+Message: Make sure the "PATH" variable only contains fixed, unwriteable directories.
+  29 | const command = 'file.exe';
+  30 | exec(command);  // Noncompliant {{Make sure the "PATH" variable only contains fixed, unwriteable directories.}}
+     |      ~~~~~~~
+  31 | //   ^^^^^^^
+---
+
+[TestNoOsCommandFromPath/invalid-1 - 1]
+Diagnostic 1: issue (2:10 - 2:19)
+Message: Make sure the "PATH" variable only contains fixed, unwriteable directories.
+   1 | const cp = require('child_process');
+   2 | cp?.exec('file.exe');
+     |          ~~~~~~~~~~
+   3 | 
+---
+
+[TestNoOsCommandFromPath/invalid-2 - 1]
+Diagnostic 1: issue (2:10 - 2:19)
+Message: Make sure the "PATH" variable only contains fixed, unwriteable directories.
+   1 | const cp = require('child_process');
+   2 | cp.exec(('file.exe'));
+     |          ~~~~~~~~~~
+   3 | 
+---

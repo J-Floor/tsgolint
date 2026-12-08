@@ -14,10 +14,14 @@
 // along with this program; if not, see https://sonarsource.com/license/ssal/
 //
 // Go translation of SonarJS rules/helpers/collection.ts (master @ 7d097df4).
-// Only `last` is ported; `flatMap`, `collectionConstructor`, `writingMethods`,
-// `sortLike` and `copyingSortLike` are not reached by the ported rules.
+// Ported symbols: last, collectionConstructor, writingMethods.
+// Not ported: `flatMap`, `sortLike`, `copyingSortLike` (not reached by the ported
+// rules).
 //
 // DIVERGENCES:
+//   - CollectionConstructor and WritingMethods are package-level slices holding the
+//     TS arrays in the same order; they are read-only by convention (use
+//     slices.Contains).
 //   - `last([])` is `undefined` in TS (hidden by the `!`); Last returns the zero
 //     value of T (nil for pointers).
 
@@ -30,4 +34,26 @@ func Last[T any](arr []T) T {
 		return zero
 	}
 	return arr[len(arr)-1]
+}
+
+// CollectionConstructor is the Go form of `collectionConstructor`. Do not modify.
+var CollectionConstructor = []string{"Array", "Map", "Set", "WeakSet", "WeakMap"}
+
+// WritingMethods is the Go form of `writingMethods`. Do not modify.
+var WritingMethods = []string{
+	// array methods
+	"copyWithin",
+	"fill",
+	"pop",
+	"push",
+	"reverse",
+	"set",
+	"shift",
+	"sort",
+	"splice",
+	"unshift",
+	// map, set methods
+	"add",
+	"clear",
+	"delete",
 }

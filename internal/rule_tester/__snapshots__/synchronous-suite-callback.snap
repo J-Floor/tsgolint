@@ -1,0 +1,495 @@
+
+[TestSynchronousSuiteCallback/invalid-0 - 1]
+Diagnostic 1: asyncSuiteCallback (3:3 - 3:15)
+Message: Move this async setup into a lifecycle hook or a test callback; any test declared after this "await" is silently dropped.
+   2 | describe('user service', async () => {
+   3 |   await setup();
+     |   ~~~~~~~~~~~~~
+   4 | });
+---
+
+[TestSynchronousSuiteCallback/invalid-1 - 1]
+Diagnostic 1: removeAsync (2:26 - 2:30)
+Message: Remove the "async" keyword from this test suite callback; a test suite callback must be synchronous.
+   1 | import { describe } from 'mocha';
+   2 | describe('user service', async () => {
+     |                          ~~~~~
+   3 |   it('returns users', () => {});
+  Suggestion 1: [removeAsyncQuickFix] Remove the "async" keyword
+---
+
+[TestSynchronousSuiteCallback/invalid-2 - 1]
+Diagnostic 1: removeAsync (2:21 - 2:25)
+Message: Remove the "async" keyword from this test suite callback; a test suite callback must be synchronous.
+   1 | describe('outer', () => {
+   2 |   describe('inner', async () => {
+     |                     ~~~~~
+   3 |     it('returns users', () => {});
+  Suggestion 1: [removeAsyncQuickFix] Remove the "async" keyword
+---
+
+[TestSynchronousSuiteCallback/invalid-3 - 1]
+Diagnostic 1: asyncSuiteCallback (3:3 - 3:15)
+Message: Move this async setup into a lifecycle hook or a test callback; any test declared after this "await" is silently dropped.
+   2 | describe('outer', async () => {
+   3 |   await setup();
+     |   ~~~~~~~~~~~~~
+   4 |   describe('inner', async () => {
+  Label: This test is declared after the await and is never registered. (4:3 - 4:10)
+   3 |   await setup();
+   4 |   describe('inner', async () => {
+     |   ^^^^^^^^ This test is declared after the await and is never registered.
+   5 |     await innerSetup();
+
+Diagnostic 2: asyncSuiteCallback (5:5 - 5:22)
+Message: Move this async setup into a lifecycle hook or a test callback; any test declared after this "await" is silently dropped.
+   4 |   describe('inner', async () => {
+   5 |     await innerSetup();
+     |     ~~~~~~~~~~~~~~~~~~
+   6 |   });
+---
+
+[TestSynchronousSuiteCallback/invalid-4 - 1]
+Diagnostic 1: asyncSuiteCallback (3:18 - 3:35)
+Message: Move this async setup into a lifecycle hook or a test callback; any test declared after this "await" is silently dropped.
+   2 | describe('user service', async () => {
+   3 |   const config = await loadConfig();
+     |                  ~~~~~~~~~~~~~~~~~~
+   4 |   it('returns users', () => {});
+  Label: This test is declared after the await and is never registered. (4:3 - 4:4)
+   3 |   const config = await loadConfig();
+   4 |   it('returns users', () => {});
+     |   ^^ This test is declared after the await and is never registered.
+   5 | });
+---
+
+[TestSynchronousSuiteCallback/invalid-5 - 1]
+Diagnostic 1: asyncSuiteCallback (3:3 - 3:40)
+Message: Move this async setup into a lifecycle hook or a test callback; any test declared after this "await" is silently dropped.
+   2 | describe('user service', async () => {
+   3 |   for await (const chunk of stream()) {}
+     |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |   it('returns users', () => {});
+  Label: This test is declared after the await and is never registered. (4:3 - 4:4)
+   3 |   for await (const chunk of stream()) {}
+   4 |   it('returns users', () => {});
+     |   ^^ This test is declared after the await and is never registered.
+   5 | });
+---
+
+[TestSynchronousSuiteCallback/invalid-6 - 1]
+Diagnostic 1: asyncSuiteCallback (2:34 - 2:42)
+Message: Move this async setup into a lifecycle hook or a test callback; any test declared after this "await" is silently dropped.
+   1 | 
+   2 | describe.only('a', async () => { await a(); });
+     |                                  ~~~~~~~~~
+   3 | fdescribe('b', async () => { await b(); });
+
+Diagnostic 2: asyncSuiteCallback (3:30 - 3:38)
+Message: Move this async setup into a lifecycle hook or a test callback; any test declared after this "await" is silently dropped.
+   2 | describe.only('a', async () => { await a(); });
+   3 | fdescribe('b', async () => { await b(); });
+     |                              ~~~~~~~~~
+   4 | describe.each([1])('c', async () => { await c(); });
+
+Diagnostic 3: asyncSuiteCallback (4:39 - 4:47)
+Message: Move this async setup into a lifecycle hook or a test callback; any test declared after this "await" is silently dropped.
+   3 | fdescribe('b', async () => { await b(); });
+   4 | describe.each([1])('c', async () => { await c(); });
+     |                                       ~~~~~~~~~
+   5 | describe.only.each([1])('d', async () => { await d(); });
+
+Diagnostic 4: asyncSuiteCallback (5:44 - 5:52)
+Message: Move this async setup into a lifecycle hook or a test callback; any test declared after this "await" is silently dropped.
+   4 | describe.each([1])('c', async () => { await c(); });
+   5 | describe.only.each([1])('d', async () => { await d(); });
+     |                                            ~~~~~~~~~
+   6 | fdescribe.each([1])('e', async () => { await e(); });
+
+Diagnostic 5: asyncSuiteCallback (6:40 - 6:48)
+Message: Move this async setup into a lifecycle hook or a test callback; any test declared after this "await" is silently dropped.
+   5 | describe.only.each([1])('d', async () => { await d(); });
+   6 | fdescribe.each([1])('e', async () => { await e(); });
+     |                                        ~~~~~~~~~
+   7 |           
+---
+
+[TestSynchronousSuiteCallback/invalid-7 - 1]
+Diagnostic 1: asyncSuiteCallback (2:35 - 2:43)
+Message: Move this async setup into a lifecycle hook or a test callback; any test declared after this "await" is silently dropped.
+   1 | 
+   2 | context('checkout', async () => { await a(); });
+     |                                   ~~~~~~~~~
+   3 | suite('billing', async function () { await b(); });
+
+Diagnostic 2: asyncSuiteCallback (3:38 - 3:46)
+Message: Move this async setup into a lifecycle hook or a test callback; any test declared after this "await" is silently dropped.
+   2 | context('checkout', async () => { await a(); });
+   3 | suite('billing', async function () { await b(); });
+     |                                      ~~~~~~~~~
+   4 |           
+---
+
+[TestSynchronousSuiteCallback/invalid-8 - 1]
+Diagnostic 1: asyncSuiteCallback (2:31 - 2:39)
+Message: Move this async setup into a lifecycle hook or a test callback; any test declared after this "await" is silently dropped.
+   1 | 
+   2 | describe('e2e', async () => { await a(); });
+     |                               ~~~~~~~~~
+   3 | context('group', async () => { await b(); });
+
+Diagnostic 2: asyncSuiteCallback (3:32 - 3:40)
+Message: Move this async setup into a lifecycle hook or a test callback; any test declared after this "await" is silently dropped.
+   2 | describe('e2e', async () => { await a(); });
+   3 | context('group', async () => { await b(); });
+     |                                ~~~~~~~~~
+   4 |           
+---
+
+[TestSynchronousSuiteCallback/invalid-9 - 1]
+Diagnostic 1: asyncSuiteCallback (2:3 - 2:20)
+Message: Move this async setup into a lifecycle hook or a test callback; any test declared after this "await" is silently dropped.
+   1 | describe('user service', async () => {
+   2 |   await loadConfig();
+     |   ~~~~~~~~~~~~~~~~~~
+   3 |   it('returns users', () => {});
+  Label: This test is declared after the await and is never registered. (3:3 - 3:4)
+   2 |   await loadConfig();
+   3 |   it('returns users', () => {});
+     |   ^^ This test is declared after the await and is never registered.
+   4 | });
+---
+
+[TestSynchronousSuiteCallback/invalid-10 - 1]
+Diagnostic 1: asyncSuiteCallback (2:3 - 2:20)
+Message: Move this async setup into a lifecycle hook or a test callback; any test declared after this "await" is silently dropped.
+   1 | describe('svc', async () => {
+   2 |   await loadConfig();
+     |   ~~~~~~~~~~~~~~~~~~
+   3 |   if (cond) {
+  Label: This test is declared after the await and is never registered. (4:5 - 4:6)
+   3 |   if (cond) {
+   4 |     it('a', () => {});
+     |     ^^ This test is declared after the await and is never registered.
+   5 |     describe('inner', () => {
+  Label: This test is declared after the await and is never registered. (5:5 - 5:12)
+   4 |     it('a', () => {});
+   5 |     describe('inner', () => {
+     |     ^^^^^^^^ This test is declared after the await and is never registered.
+   6 |       it('b', () => {});
+---
+
+[TestSynchronousSuiteCallback/invalid-11 - 1]
+Diagnostic 1: asyncSuiteCallback (2:3 - 4:3)
+Message: Move this async setup into a lifecycle hook or a test callback; any test declared after this "await" is silently dropped.
+   1 | describe('svc', async () => {
+   2 |   for await (const chunk of stream()) {
+     |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |     it('inside', () => {});
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |   }
+     | ~~~
+   5 |   it('after', () => {});
+  Label: This test is declared after the await and is never registered. (3:5 - 3:6)
+   2 |   for await (const chunk of stream()) {
+   3 |     it('inside', () => {});
+     |     ^^ This test is declared after the await and is never registered.
+   4 |   }
+  Label: This test is declared after the await and is never registered. (5:3 - 5:4)
+   4 |   }
+   5 |   it('after', () => {});
+     |   ^^ This test is declared after the await and is never registered.
+   6 | });
+---
+
+[TestSynchronousSuiteCallback/invalid-12 - 1]
+Diagnostic 1: removeAsync (1:26 - 1:30)
+Message: Remove the "async" keyword from this test suite callback; a test suite callback must be synchronous.
+   1 | describe('user service', async () => {
+     |                          ~~~~~
+   2 |   it('returns users', () => {});
+  Suggestion 1: [removeAsyncQuickFix] Remove the "async" keyword
+---
+
+[TestSynchronousSuiteCallback/invalid-13 - 1]
+Diagnostic 1: removeAsync (2:1 - 2:5)
+Message: Remove the "async" keyword from this test suite callback; a test suite callback must be synchronous.
+   1 | import { describe } from 'mocha';
+   2 | async function register() {
+     | ~~~~~
+   3 |   it('registered', () => {});
+---
+
+[TestSynchronousSuiteCallback/invalid-14 - 1]
+Diagnostic 1: asyncSuiteCallback (3:3 - 3:25)
+Message: Move this async setup into a lifecycle hook or a test callback; any test declared after this "await" is silently dropped.
+   2 | const register = async () => {
+   3 |   await Promise.resolve();
+     |   ~~~~~~~~~~~~~~~~~~~~~~~
+   4 |   it('dropped', () => {});
+  Label: This test is declared after the await and is never registered. (4:3 - 4:4)
+   3 |   await Promise.resolve();
+   4 |   it('dropped', () => {});
+     |   ^^ This test is declared after the await and is never registered.
+   5 | };
+---
+
+[TestSynchronousSuiteCallback/invalid-15 - 1]
+Diagnostic 1: asyncSuiteCallback (3:3 - 3:25)
+Message: Move this async setup into a lifecycle hook or a test callback; any test declared after this "await" is silently dropped.
+   2 | async function register() {
+   3 |   await Promise.resolve();
+     |   ~~~~~~~~~~~~~~~~~~~~~~~
+   4 |   it('dropped', () => {});
+  Label: This test is declared after the await and is never registered. (4:3 - 4:4)
+   3 |   await Promise.resolve();
+   4 |   it('dropped', () => {});
+     |   ^^ This test is declared after the await and is never registered.
+   5 | }
+---
+
+[TestSynchronousSuiteCallback/invalid-16 - 1]
+Diagnostic 1: asyncSuiteCallback (4:3 - 4:25)
+Message: Move this async setup into a lifecycle hook or a test callback; any test declared after this "await" is silently dropped.
+   3 | async function register() {
+   4 |   await Promise.resolve();
+     |   ~~~~~~~~~~~~~~~~~~~~~~~
+   5 |   it('dropped', () => {});
+  Label: This test is declared after the await and is never registered. (5:3 - 5:4)
+   4 |   await Promise.resolve();
+   5 |   it('dropped', () => {});
+     |   ^^ This test is declared after the await and is never registered.
+   6 | }
+---
+
+[TestSynchronousSuiteCallback/invalid-17 - 1]
+Diagnostic 1: asyncHelperCall (7:3 - 7:11)
+Message: This async helper silently drops tests; remove its "async" keyword and move async setup into a lifecycle hook or a test callback.
+   6 | describe('suite', () => {
+   7 |   testing();
+     |   ~~~~~~~~~
+   8 | });
+  Label: This test is declared after the await and is never registered. (4:3 - 4:4)
+   3 |   await Promise.resolve();
+   4 |   it('dropped', () => {});
+     |   ^^ This test is declared after the await and is never registered.
+   5 | }
+---
+
+[TestSynchronousSuiteCallback/invalid-18 - 1]
+Diagnostic 1: asyncHelperCall (17:3 - 17:17)
+Message: This async helper silently drops tests; remove its "async" keyword and move async setup into a lifecycle hook or a test callback.
+  16 |   });
+  17 |   registerTests();
+     |   ~~~~~~~~~~~~~~~
+  18 | });
+  Label: This test is declared after the await and is never registered. (8:3 - 8:4)
+   7 |   await Promise.resolve();
+   8 |   it('dropped', () => {});
+     |   ^^ This test is declared after the await and is never registered.
+   9 | }
+---
+
+[TestSynchronousSuiteCallback/invalid-19 - 1]
+Diagnostic 1: asyncHelperCall (7:3 - 7:10)
+Message: This async helper silently drops tests; remove its "async" keyword and move async setup into a lifecycle hook or a test callback.
+   6 | describe('suite', () => {
+   7 |   before();
+     |   ~~~~~~~~
+   8 | });
+  Label: This test is declared after the await and is never registered. (4:3 - 4:4)
+   3 |   await Promise.resolve();
+   4 |   it('dropped', () => {});
+     |   ^^ This test is declared after the await and is never registered.
+   5 | }
+---
+
+[TestSynchronousSuiteCallback/invalid-20 - 1]
+Diagnostic 1: asyncHelperCall (7:3 - 7:11)
+Message: This async helper silently drops tests; remove its "async" keyword and move async setup into a lifecycle hook or a test callback.
+   6 | describe('suite', () => {
+   7 |   testing();
+     |   ~~~~~~~~~
+   8 | });
+  Label: This test is declared after the await and is never registered. (4:3 - 4:4)
+   3 |   const value = await Promise.resolve();
+   4 |   it('dropped', () => {});
+     |   ^^ This test is declared after the await and is never registered.
+   5 | }
+---
+
+[TestSynchronousSuiteCallback/invalid-21 - 1]
+Diagnostic 1: removeAsync (6:19 - 6:23)
+Message: Remove the "async" keyword from this test suite callback; a test suite callback must be synchronous.
+   5 | }
+   6 | describe('suite', async () => {
+     |                   ~~~~~
+   7 |   testing();
+  Suggestion 1: [removeAsyncQuickFix] Remove the "async" keyword
+
+Diagnostic 2: asyncHelperCall (7:3 - 7:11)
+Message: This async helper silently drops tests; remove its "async" keyword and move async setup into a lifecycle hook or a test callback.
+   6 | describe('suite', async () => {
+   7 |   testing();
+     |   ~~~~~~~~~
+   8 | });
+  Label: This test is declared after the await and is never registered. (4:3 - 4:4)
+   3 |   await Promise.resolve();
+   4 |   it('dropped', () => {});
+     |   ^^ This test is declared after the await and is never registered.
+   5 | }
+---
+
+[TestSynchronousSuiteCallback/invalid-22 - 1]
+Diagnostic 1: asyncHelperCall (7:9 - 7:17)
+Message: This async helper silently drops tests; remove its "async" keyword and move async setup into a lifecycle hook or a test callback.
+   6 | describe('suite', async () => {
+   7 |   await testing();
+     |         ~~~~~~~~~
+   8 | });
+  Label: This test is declared after the await and is never registered. (4:3 - 4:4)
+   3 |   await Promise.resolve();
+   4 |   it('dropped in helper', () => {});
+     |   ^^ This test is declared after the await and is never registered.
+   5 | }
+---
+
+[TestSynchronousSuiteCallback/invalid-23 - 1]
+Diagnostic 1: asyncHelperCall (7:9 - 7:17)
+Message: This async helper silently drops tests; remove its "async" keyword and move async setup into a lifecycle hook or a test callback.
+   6 | describe('suite', async () => {
+   7 |   await testing();
+     |         ~~~~~~~~~
+   8 |   it('dropped in describe', () => {});
+  Label: This test is declared after the await and is never registered. (4:3 - 4:4)
+   3 |   await Promise.resolve();
+   4 |   it('dropped in helper', () => {});
+     |   ^^ This test is declared after the await and is never registered.
+   5 | }
+  Label: This test is declared after the await and is never registered. (8:3 - 8:4)
+   7 |   await testing();
+   8 |   it('dropped in describe', () => {});
+     |   ^^ This test is declared after the await and is never registered.
+   9 | });
+---
+
+[TestSynchronousSuiteCallback/invalid-24 - 1]
+Diagnostic 1: asyncSuiteCallback (7:3 - 7:25)
+Message: Move this async setup into a lifecycle hook or a test callback; any test declared after this "await" is silently dropped.
+   6 | describe('suite', async () => {
+   7 |   await Promise.resolve();
+     |   ~~~~~~~~~~~~~~~~~~~~~~~
+   8 |   it('dropped in describe', () => {});
+  Label: This test is declared after the await and is never registered. (8:3 - 8:4)
+   7 |   await Promise.resolve();
+   8 |   it('dropped in describe', () => {});
+     |   ^^ This test is declared after the await and is never registered.
+   9 |   testing();
+
+Diagnostic 2: asyncHelperCall (9:3 - 9:11)
+Message: This async helper silently drops tests; remove its "async" keyword and move async setup into a lifecycle hook or a test callback.
+   8 |   it('dropped in describe', () => {});
+   9 |   testing();
+     |   ~~~~~~~~~
+  10 | });
+  Label: This test is declared after the await and is never registered. (4:3 - 4:4)
+   3 |   await Promise.resolve();
+   4 |   it('dropped in helper', () => {});
+     |   ^^ This test is declared after the await and is never registered.
+   5 | }
+---
+
+[TestSynchronousSuiteCallback/invalid-25 - 1]
+Diagnostic 1: asyncHelperCall (7:3 - 7:11)
+Message: This async helper silently drops tests; remove its "async" keyword and move async setup into a lifecycle hook or a test callback.
+   6 | describe('suite', () => {
+   7 |   testing();
+     |   ~~~~~~~~~
+   8 | });
+  Label: This test is declared after the await and is never registered. (4:3 - 4:4)
+   3 |   await Promise.resolve();
+   4 |   it('dropped', () => {});
+     |   ^^ This test is declared after the await and is never registered.
+   5 | }
+---
+
+[TestSynchronousSuiteCallback/invalid-26 - 1]
+Diagnostic 1: asyncHelperCall (6:25 - 6:33)
+Message: This async helper silently drops tests; remove its "async" keyword and move async setup into a lifecycle hook or a test callback.
+   5 | }
+   6 | describe('suite', () => testing());
+     |                         ~~~~~~~~~
+  Label: This test is declared after the await and is never registered. (4:3 - 4:4)
+   3 |   await Promise.resolve();
+   4 |   it('dropped', () => {});
+     |   ^^ This test is declared after the await and is never registered.
+   5 | }
+---
+
+[TestSynchronousSuiteCallback/invalid-27 - 1]
+Diagnostic 1: asyncHelperCall (6:37 - 6:45)
+Message: This async helper silently drops tests; remove its "async" keyword and move async setup into a lifecycle hook or a test callback.
+   5 | }
+   6 | describe('suite', async () => await testing());
+     |                                     ~~~~~~~~~
+  Label: This test is declared after the await and is never registered. (4:3 - 4:4)
+   3 |   await Promise.resolve();
+   4 |   it('dropped', () => {});
+     |   ^^ This test is declared after the await and is never registered.
+   5 | }
+---
+
+[TestSynchronousSuiteCallback/invalid-28 - 1]
+Diagnostic 1: asyncHelperCall (7:9 - 7:17)
+Message: This async helper silently drops tests; remove its "async" keyword and move async setup into a lifecycle hook or a test callback.
+   6 | describe('suite', async () => {
+   7 |   await testing();
+     |         ~~~~~~~~~
+   8 |   it('dropped in describe', () => {});
+  Label: This test is declared after the await and is never registered. (4:3 - 4:4)
+   3 |   await Promise.resolve();
+   4 |   it('dropped in helper', () => {});
+     |   ^^ This test is declared after the await and is never registered.
+   5 | }
+  Label: This test is declared after the await and is never registered. (8:3 - 8:4)
+   7 |   await testing();
+   8 |   it('dropped in describe', () => {});
+     |   ^^ This test is declared after the await and is never registered.
+   9 | });
+---
+
+[TestSynchronousSuiteCallback/invalid-29 - 1]
+Diagnostic 1: asyncHelperCall (11:9 - 11:17)
+Message: This async helper silently drops tests; remove its "async" keyword and move async setup into a lifecycle hook or a test callback.
+  10 | describe('suite', async () => {
+  11 |   await helperA();
+     |         ~~~~~~~~~
+  12 |   it('dropped after helperA', () => {});
+  Label: This test is declared after the await and is never registered. (4:3 - 4:4)
+   3 |   await Promise.resolve();
+   4 |   it('dropped in helperA', () => {});
+     |   ^^ This test is declared after the await and is never registered.
+   5 | }
+  Label: This test is declared after the await and is never registered. (12:3 - 12:4)
+  11 |   await helperA();
+  12 |   it('dropped after helperA', () => {});
+     |   ^^ This test is declared after the await and is never registered.
+  13 |   await helperB();
+
+Diagnostic 2: asyncHelperCall (13:9 - 13:17)
+Message: This async helper silently drops tests; remove its "async" keyword and move async setup into a lifecycle hook or a test callback.
+  12 |   it('dropped after helperA', () => {});
+  13 |   await helperB();
+     |         ~~~~~~~~~
+  14 |   it('dropped after helperB', () => {});
+  Label: This test is declared after the await and is never registered. (8:3 - 8:4)
+   7 |   await Promise.resolve();
+   8 |   it('dropped in helperB', () => {});
+     |   ^^ This test is declared after the await and is never registered.
+   9 | }
+  Label: This test is declared after the await and is never registered. (14:3 - 14:4)
+  13 |   await helperB();
+  14 |   it('dropped after helperB', () => {});
+     |   ^^ This test is declared after the await and is never registered.
+  15 | });
+---

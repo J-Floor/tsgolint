@@ -1,0 +1,112 @@
+
+[TestRedundantTypeAliases/invalid-0 - 1]
+Diagnostic 1: redundantTypeAlias (7:6 - 7:10)
+Message: Remove this redundant type alias and replace its occurrences with "any".
+   6 | 
+   7 | type MyAny          = any;          // Noncompliant {{Remove this redundant type alias and replace its occurrences with "any".}}
+     |      ~~~~~
+   8 | //   ^^^^^
+
+Diagnostic 2: redundantTypeAlias (9:6 - 9:13)
+Message: Remove this redundant type alias and replace its occurrences with "bigint".
+   8 | //   ^^^^^
+   9 | type MyBigInt       = bigint;       // Noncompliant {{Remove this redundant type alias and replace its occurrences with "bigint".}}
+     |      ~~~~~~~~
+  10 | type MyBoolean      = boolean;      // Noncompliant {{Remove this redundant type alias and replace its occurrences with "boolean".}}
+
+Diagnostic 3: redundantTypeAlias (10:6 - 10:14)
+Message: Remove this redundant type alias and replace its occurrences with "boolean".
+   9 | type MyBigInt       = bigint;       // Noncompliant {{Remove this redundant type alias and replace its occurrences with "bigint".}}
+  10 | type MyBoolean      = boolean;      // Noncompliant {{Remove this redundant type alias and replace its occurrences with "boolean".}}
+     |      ~~~~~~~~~
+  11 | type MyNever        = never;        // Noncompliant {{Remove this redundant type alias and replace its occurrences with "never".}}
+
+Diagnostic 4: redundantTypeAlias (11:6 - 11:12)
+Message: Remove this redundant type alias and replace its occurrences with "never".
+  10 | type MyBoolean      = boolean;      // Noncompliant {{Remove this redundant type alias and replace its occurrences with "boolean".}}
+  11 | type MyNever        = never;        // Noncompliant {{Remove this redundant type alias and replace its occurrences with "never".}}
+     |      ~~~~~~~
+  12 | type MyNull         = null;         // Noncompliant {{Remove this redundant type alias and replace its occurrences with "null".}}
+
+Diagnostic 5: redundantTypeAlias (12:6 - 12:11)
+Message: Remove this redundant type alias and replace its occurrences with "null".
+  11 | type MyNever        = never;        // Noncompliant {{Remove this redundant type alias and replace its occurrences with "never".}}
+  12 | type MyNull         = null;         // Noncompliant {{Remove this redundant type alias and replace its occurrences with "null".}}
+     |      ~~~~~~
+  13 | type MyNumber       = number;       // Noncompliant {{Remove this redundant type alias and replace its occurrences with "number".}}
+
+Diagnostic 6: redundantTypeAlias (13:6 - 13:13)
+Message: Remove this redundant type alias and replace its occurrences with "number".
+  12 | type MyNull         = null;         // Noncompliant {{Remove this redundant type alias and replace its occurrences with "null".}}
+  13 | type MyNumber       = number;       // Noncompliant {{Remove this redundant type alias and replace its occurrences with "number".}}
+     |      ~~~~~~~~
+  14 | type MyString       = string;       // Noncompliant {{Remove this redundant type alias and replace its occurrences with "string".}}
+
+Diagnostic 7: redundantTypeAlias (14:6 - 14:13)
+Message: Remove this redundant type alias and replace its occurrences with "string".
+  13 | type MyNumber       = number;       // Noncompliant {{Remove this redundant type alias and replace its occurrences with "number".}}
+  14 | type MyString       = string;       // Noncompliant {{Remove this redundant type alias and replace its occurrences with "string".}}
+     |      ~~~~~~~~
+  15 | type MySymbol       = symbol;       // Noncompliant {{Remove this redundant type alias and replace its occurrences with "symbol".}}
+
+Diagnostic 8: redundantTypeAlias (15:6 - 15:13)
+Message: Remove this redundant type alias and replace its occurrences with "symbol".
+  14 | type MyString       = string;       // Noncompliant {{Remove this redundant type alias and replace its occurrences with "string".}}
+  15 | type MySymbol       = symbol;       // Noncompliant {{Remove this redundant type alias and replace its occurrences with "symbol".}}
+     |      ~~~~~~~~
+  16 | type MyUndefined    = undefined;    // Noncompliant {{Remove this redundant type alias and replace its occurrences with "undefined".}}
+
+Diagnostic 9: redundantTypeAlias (16:6 - 16:16)
+Message: Remove this redundant type alias and replace its occurrences with "undefined".
+  15 | type MySymbol       = symbol;       // Noncompliant {{Remove this redundant type alias and replace its occurrences with "symbol".}}
+  16 | type MyUndefined    = undefined;    // Noncompliant {{Remove this redundant type alias and replace its occurrences with "undefined".}}
+     |      ~~~~~~~~~~~
+  17 | type MyUnknown      = unknown;      // Noncompliant {{Remove this redundant type alias and replace its occurrences with "unknown".}}
+
+Diagnostic 10: redundantTypeAlias (17:6 - 17:14)
+Message: Remove this redundant type alias and replace its occurrences with "unknown".
+  16 | type MyUndefined    = undefined;    // Noncompliant {{Remove this redundant type alias and replace its occurrences with "undefined".}}
+  17 | type MyUnknown      = unknown;      // Noncompliant {{Remove this redundant type alias and replace its occurrences with "unknown".}}
+     |      ~~~~~~~~~
+  18 | type MyVoid         = void;         // Noncompliant {{Remove this redundant type alias and replace its occurrences with "void".}}
+
+Diagnostic 11: redundantTypeAlias (18:6 - 18:11)
+Message: Remove this redundant type alias and replace its occurrences with "void".
+  17 | type MyUnknown      = unknown;      // Noncompliant {{Remove this redundant type alias and replace its occurrences with "unknown".}}
+  18 | type MyVoid         = void;         // Noncompliant {{Remove this redundant type alias and replace its occurrences with "void".}}
+     |      ~~~~~~
+  19 | type MyPiAlias      = pi;           // Noncompliant {{Remove this redundant type alias and replace its occurrences with "pi".}}
+
+Diagnostic 12: redundantTypeAlias (19:6 - 19:14)
+Message: Remove this redundant type alias and replace its occurrences with "pi".
+  18 | type MyVoid         = void;         // Noncompliant {{Remove this redundant type alias and replace its occurrences with "void".}}
+  19 | type MyPiAlias      = pi;           // Noncompliant {{Remove this redundant type alias and replace its occurrences with "pi".}}
+     |      ~~~~~~~~~
+  20 | 
+---
+
+[TestRedundantTypeAliases/invalid-1 - 1]
+Diagnostic 1: redundantTypeAlias (1:13 - 1:20)
+Message: Remove this redundant type alias and replace its occurrences with "string".
+   1 | export type MyString = string;
+     |             ~~~~~~~~
+---
+
+[TestRedundantTypeAliases/invalid-2 - 1]
+Diagnostic 1: redundantTypeAlias (1:6 - 1:11)
+Message: Remove this redundant type alias and replace its occurrences with "string".
+   1 | type Parens = (string);
+     |      ~~~~~~
+---
+
+[TestRedundantTypeAliases/invalid-3 - 1]
+Diagnostic 1: redundantTypeAlias (1:6 - 1:12)
+Message: Remove this redundant type alias and replace its occurrences with "null".
+   1 | type Nothing = null; type Ref = Nothing;
+     |      ~~~~~~~
+
+Diagnostic 2: redundantTypeAlias (1:27 - 1:29)
+Message: Remove this redundant type alias and replace its occurrences with "Nothing".
+   1 | type Nothing = null; type Ref = Nothing;
+     |                           ~~~
+---

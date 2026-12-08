@@ -1,0 +1,203 @@
+
+[TestEmptyStringRepetition/invalid-0 - 1]
+Diagnostic 1: message (1:2 - 1:5)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /(?:)*/
+     |  ~~~~
+---
+
+[TestEmptyStringRepetition/invalid-1 - 1]
+Diagnostic 1: message (1:2 - 1:5)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /(?:)?/
+     |  ~~~~
+---
+
+[TestEmptyStringRepetition/invalid-2 - 1]
+Diagnostic 1: message (1:2 - 1:5)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /(?:)+/
+     |  ~~~~
+---
+
+[TestEmptyStringRepetition/invalid-3 - 1]
+Diagnostic 1: message (1:2 - 1:3)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /()*/
+     |  ~~
+---
+
+[TestEmptyStringRepetition/invalid-4 - 1]
+Diagnostic 1: message (1:2 - 1:3)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /()?/
+     |  ~~
+---
+
+[TestEmptyStringRepetition/invalid-5 - 1]
+Diagnostic 1: message (1:2 - 1:3)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /()+/
+     |  ~~
+---
+
+[TestEmptyStringRepetition/invalid-6 - 1]
+Diagnostic 1: message (1:6 - 1:9)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /xyz|(?:)*/
+     |      ~~~~
+---
+
+[TestEmptyStringRepetition/invalid-7 - 1]
+Diagnostic 1: message (1:2 - 1:7)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /(?:|x)*/
+     |  ~~~~~~
+---
+
+[TestEmptyStringRepetition/invalid-8 - 1]
+Diagnostic 1: message (1:2 - 1:7)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /(?:x|)*/
+     |  ~~~~~~
+---
+
+[TestEmptyStringRepetition/invalid-9 - 1]
+Diagnostic 1: message (1:2 - 1:9)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /(?:x|y*)*"/
+     |  ~~~~~~~~
+---
+
+[TestEmptyStringRepetition/invalid-10 - 1]
+Diagnostic 1: message (1:2 - 1:10)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /(?:x*|y*)*/
+     |  ~~~~~~~~~
+---
+
+[TestEmptyStringRepetition/invalid-11 - 1]
+Diagnostic 1: message (1:2 - 1:10)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /(?:x?|y*)*/
+     |  ~~~~~~~~~
+---
+
+[TestEmptyStringRepetition/invalid-12 - 1]
+Diagnostic 1: message (1:2 - 1:7)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /(?:x*)*/
+     |  ~~~~~~
+---
+
+[TestEmptyStringRepetition/invalid-13 - 1]
+Diagnostic 1: message (1:2 - 1:7)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /(?:x?)*/
+     |  ~~~~~~
+---
+
+[TestEmptyStringRepetition/invalid-14 - 1]
+Diagnostic 1: message (1:2 - 1:7)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /(?:x*)?/
+     |  ~~~~~~
+---
+
+[TestEmptyStringRepetition/invalid-15 - 1]
+Diagnostic 1: message (1:2 - 1:7)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /(?:x?)?/
+     |  ~~~~~~
+---
+
+[TestEmptyStringRepetition/invalid-16 - 1]
+Diagnostic 1: message (1:2 - 1:7)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /(?:x*)+/
+     |  ~~~~~~
+---
+
+[TestEmptyStringRepetition/invalid-17 - 1]
+Diagnostic 1: message (1:2 - 1:7)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /(?:x?)+/
+     |  ~~~~~~
+---
+
+[TestEmptyStringRepetition/invalid-18 - 1]
+Diagnostic 1: message (1:2 - 1:5)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /(x*)*/
+     |  ~~~~
+---
+
+[TestEmptyStringRepetition/invalid-19 - 1]
+Diagnostic 1: message (1:2 - 1:7)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /((x*))*/
+     |  ~~~~~~
+---
+
+[TestEmptyStringRepetition/invalid-20 - 1]
+Diagnostic 1: message (1:2 - 1:9)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /(?:x*y*)*/
+     |  ~~~~~~~~
+---
+
+[TestEmptyStringRepetition/invalid-21 - 1]
+Diagnostic 1: message (1:2 - 1:7)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /(?:())*"/
+     |  ~~~~~~
+---
+
+[TestEmptyStringRepetition/invalid-22 - 1]
+Diagnostic 1: message (1:2 - 1:9)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /(?:(?:))*/
+     |  ~~~~~~~~
+---
+
+[TestEmptyStringRepetition/invalid-23 - 1]
+Diagnostic 1: message (1:2 - 1:5)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /(())*/
+     |  ~~~~
+---
+
+[TestEmptyStringRepetition/invalid-24 - 1]
+Diagnostic 1: message (1:2 - 1:7)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /(()x*)*/
+     |  ~~~~~~
+---
+
+[TestEmptyStringRepetition/invalid-25 - 1]
+Diagnostic 1: message (1:2 - 1:7)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /(()|x)*/
+     |  ~~~~~~
+---
+
+[TestEmptyStringRepetition/invalid-26 - 1]
+Diagnostic 1: message (1:2 - 1:4)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /($)*/
+     |  ~~~
+---
+
+[TestEmptyStringRepetition/invalid-27 - 1]
+Diagnostic 1: message (1:2 - 1:5)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /(\b)*/
+     |  ~~~~
+---
+
+[TestEmptyStringRepetition/invalid-28 - 1]
+Diagnostic 1: message (1:2 - 1:8)
+Message: Rework this part of the regex to not match the empty string.
+   1 | /((?!x))*/
+     |  ~~~~~~~
+---

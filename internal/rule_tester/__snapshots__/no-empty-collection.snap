@@ -1,0 +1,150 @@
+
+[TestNoEmptyCollectionRule/invalid-0 - 1]
+Diagnostic 1: reviewUsageOfIdentifier (3:29 - 3:33)
+Message: Review this usage of "array" as it can only be empty here.
+   2 |               export function testElementAccessRead() {
+   3 |                 console.log(array[2]);
+     |                             ~~~~~
+   4 |               }
+---
+
+[TestNoEmptyCollectionRule/invalid-1 - 1]
+Diagnostic 1: reviewUsageOfIdentifier (3:22 - 3:33)
+Message: Review this usage of "initialArray" as it can only be empty here.
+   2 |               const initialArray: number[] = [];
+   3 |               return initialArray.concat(otherArray); // Noncompliant
+     |                      ~~~~~~~~~~~~
+   4 |             }
+---
+
+[TestNoEmptyCollectionRule/invalid-2 - 1]
+Diagnostic 1: reviewUsageOfIdentifier (3:27 - 3:31)
+Message: Review this usage of "array" as it can only be empty here.
+   2 |             export function testElementAccessRead() {
+   3 |               console.log(array[2]);
+     |                           ~~~~~
+   4 |               console.log(array[2]);
+
+Diagnostic 2: reviewUsageOfIdentifier (4:27 - 4:31)
+Message: Review this usage of "array" as it can only be empty here.
+   3 |               console.log(array[2]);
+   4 |               console.log(array[2]);
+     |                           ~~~~~
+   5 |               console.log(array[2]);
+
+Diagnostic 3: reviewUsageOfIdentifier (5:27 - 5:31)
+Message: Review this usage of "array" as it can only be empty here.
+   4 |               console.log(array[2]);
+   5 |               console.log(array[2]);
+     |                           ~~~~~
+   6 |               console.log(array[2]);
+
+Diagnostic 4: reviewUsageOfIdentifier (6:27 - 6:31)
+Message: Review this usage of "array" as it can only be empty here.
+   5 |               console.log(array[2]);
+   6 |               console.log(array[2]);
+     |                           ~~~~~
+   7 |             }
+---
+
+[TestNoEmptyCollectionRule/invalid-3 - 1]
+Diagnostic 1: reviewUsageOfIdentifier (3:31 - 3:35)
+Message: Review this usage of "array" as it can only be empty here.
+   2 |             function testLoopRead() {
+   3 |               for (const _ of array) { // Noncompliant
+     |                               ~~~~~
+   4 |               }
+
+Diagnostic 2: reviewUsageOfIdentifier (5:31 - 5:35)
+Message: Review this usage of "array" as it can only be empty here.
+   4 |               }
+   5 |               for (const _ in array) { // Noncompliant
+     |                               ~~~~~
+   6 |               }
+
+Diagnostic 3: reviewUsageOfIdentifier (9:15 - 9:19)
+Message: Review this usage of "array" as it can only be empty here.
+   8 |             function testIterationMethodsRead() {
+   9 |               array.forEach(item => console.log()); // Noncompliant
+     |               ~~~~~
+  10 |               array[Symbol.iterator](); // Noncompliant
+
+Diagnostic 4: reviewUsageOfIdentifier (10:15 - 10:19)
+Message: Review this usage of "array" as it can only be empty here.
+   9 |               array.forEach(item => console.log()); // Noncompliant
+  10 |               array[Symbol.iterator](); // Noncompliant
+     |               ~~~~~
+  11 |             }
+---
+
+[TestNoEmptyCollectionRule/invalid-4 - 1]
+Diagnostic 1: reviewUsageOfIdentifier (3:15 - 3:30)
+Message: Review this usage of "arrayConstructor" as it can only be empty here.
+   2 |               const arrayConstructor = new Array();
+   3 |               arrayConstructor.forEach(item => console.log()); // Noncompliant
+     |               ~~~~~~~~~~~~~~~~
+   4 | 
+
+Diagnostic 2: reviewUsageOfIdentifier (6:15 - 6:29)
+Message: Review this usage of "arrayWithoutNew" as it can only be empty here.
+   5 |               const arrayWithoutNew = Array();
+   6 |               arrayWithoutNew.map(item => console.log()); // Noncompliant
+     |               ~~~~~~~~~~~~~~~
+   7 | 
+
+Diagnostic 3: reviewUsageOfIdentifier (9:15 - 9:19)
+Message: Review this usage of "myMap" as it can only be empty here.
+   8 |               const myMap = new Map();
+   9 |               myMap.get(1); // Noncompliant
+     |               ~~~~~
+  10 | 
+
+Diagnostic 4: reviewUsageOfIdentifier (12:15 - 12:19)
+Message: Review this usage of "mySet" as it can only be empty here.
+  11 |               const mySet = new Set();
+  12 |               mySet.has(1); // Noncompliant
+     |               ~~~~~
+  13 |             }
+---
+
+[TestNoEmptyCollectionRule/invalid-5 - 1]
+Diagnostic 1: reviewUsageOfIdentifier (3:15 - 3:42)
+Message: Review this usage of "compoundAssignmentEmptyArray" as it can only be empty here.
+   2 |               const compoundAssignmentEmptyArray: number[] = [];
+   3 |               compoundAssignmentEmptyArray[1] += 42; // Noncompliant
+     |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |             }
+---
+
+[TestNoEmptyCollectionRule/invalid-6 - 1]
+Diagnostic 1: reviewUsageOfIdentifier (3:19 - 3:48)
+Message: Review this usage of "elementAccessWithoutAssignment" as it can only be empty here.
+   2 |               const elementAccessWithoutAssignment: number[] = [];
+   3 |               foo(elementAccessWithoutAssignment[1]); // Noncompliant
+     |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |             }
+---
+
+[TestNoEmptyCollectionRule/invalid-7 - 1]
+Diagnostic 1: reviewUsageOfIdentifier (4:15 - 4:36)
+Message: Review this usage of "arrayLatelyInitialized" as it can only be empty here.
+   3 |               arrayLatelyInitialized = [];
+   4 |               arrayLatelyInitialized.forEach(item => console.log()); // Noncompliant
+     |               ~~~~~~~~~~~~~~~~~~~~~~
+   5 |             }
+---
+
+[TestNoEmptyCollectionRule/invalid-8 - 1]
+Diagnostic 1: reviewUsageOfIdentifier (2:17 - 2:29)
+Message: Review this usage of "exportedArray" as it can only be empty here.
+   1 | export let exportedArray: number[] = [];
+   2 |             foo(exportedArray[1]); // Can be a FP, but it's a corner case
+     |                 ~~~~~~~~~~~~~
+---
+
+[TestNoEmptyCollectionRule/invalid-9 - 1]
+Diagnostic 1: reviewUsageOfIdentifier (1:41 - 1:41)
+Message: Review this usage of "a" as it can only be empty here.
+   1 | function optionalCall() { const a = []; a?.map(x); }
+     |                                         ~
+---

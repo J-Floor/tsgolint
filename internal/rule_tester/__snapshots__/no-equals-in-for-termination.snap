@@ -1,0 +1,93 @@
+
+[TestNoEqualsInForTerminationRule/invalid-0 - 1]
+Diagnostic 1: replaceOperator (29:17 - 29:20)
+Message: Replace '!=' operator with one of '<=', '>=', '<', or '>' comparison operators.
+  28 | function non_compliant() {
+  29 |   for (var i=0; i!=2; i+=2){ } // Noncompliant {{Replace '!=' operator with one of '<=', '>=', '<', or '>' comparison operators.}}
+     |                 ~~~~
+  30 | //              ^^^^
+
+Diagnostic 2: replaceOperator (31:13 - 31:16)
+Message: Replace '==' operator with one of '<=', '>=', '<', or '>' comparison operators.
+  30 | //              ^^^^
+  31 |   for (i=0; i==2; i+=2){ }  // Noncompliant {{Replace '==' operator with one of '<=', '>=', '<', or '>' comparison operators.}}
+     |             ~~~~
+  32 | //          ^^^^
+
+Diagnostic 3: replaceOperator (33:14 - 33:17)
+Message: Replace '==' operator with one of '<=', '>=', '<', or '>' comparison operators.
+  32 | //          ^^^^
+  33 |   for (i=10; i==0; i--){ } // Noncompliant  {{Replace '==' operator with one of '<=', '>=', '<', or '>' comparison operators.}}
+     |              ~~~~
+  34 |   for (var i=0; i===10; i++){ } // Noncompliant {{Replace '===' operator with one of '<=', '>=', '<', or '>' comparison operators.}}
+
+Diagnostic 4: replaceOperator (34:17 - 34:22)
+Message: Replace '===' operator with one of '<=', '>=', '<', or '>' comparison operators.
+  33 |   for (i=10; i==0; i--){ } // Noncompliant  {{Replace '==' operator with one of '<=', '>=', '<', or '>' comparison operators.}}
+  34 |   for (var i=0; i===10; i++){ } // Noncompliant {{Replace '===' operator with one of '<=', '>=', '<', or '>' comparison operators.}}
+     |                 ~~~~~~
+  35 | //              ^^^^^^
+
+Diagnostic 5: replaceOperator (37:20 - 37:24)
+Message: Replace '!=' operator with one of '<=', '>=', '<', or '>' comparison operators.
+  36 | 
+  37 |   for(i=from, j=0; i!=to; i+=dir, j++){} // Noncompliant {{Replace '!=' operator with one of '<=', '>=', '<', or '>' comparison operators.}}
+     |                    ~~~~~
+  38 | 
+
+Diagnostic 6: replaceOperator (42:17 - 42:21)
+Message: Replace '!==' operator with one of '<=', '>=', '<', or '>' comparison operators.
+  41 |   //not a trivial update
+  42 |   for (var i=0; i!==2; i+=2){ } // Noncompliant {{Replace '!==' operator with one of '<=', '>=', '<', or '>' comparison operators.}}
+     |                 ~~~~~
+  43 | //              ^^^^^
+
+Diagnostic 7: replaceOperator (46:18 - 46:21)
+Message: Replace '!=' operator with one of '<=', '>=', '<', or '>' comparison operators.
+  45 |   //trivial update, but init is higher than stop and update is increasing
+  46 |   for (var i=10; i!=0; i++){ } // Noncompliant {{Replace '!=' operator with one of '<=', '>=', '<', or '>' comparison operators.}}
+     |                  ~~~~
+  47 | 
+
+Diagnostic 8: replaceOperator (49:17 - 49:21)
+Message: Replace '!=' operator with one of '<=', '>=', '<', or '>' comparison operators.
+  48 |   //trivial update, but init is lower than stop and update is decreasing
+  49 |   for (var i=0; i!=10; i-=1){ } // Noncompliant {{Replace '!=' operator with one of '<=', '>=', '<', or '>' comparison operators.}}
+     |                 ~~~~~
+  50 | 
+
+Diagnostic 9: replaceOperator (52:19 - 52:22)
+Message: Replace '!=' operator with one of '<=', '>=', '<', or '>' comparison operators.
+  51 |   //trivial update operation with wrong init
+  52 |   for (var i="a"; i!=0; i-=1){ } // Noncompliant {{Replace '!=' operator with one of '<=', '>=', '<', or '>' comparison operators.}}
+     |                   ~~~~
+  53 | 
+
+Diagnostic 10: replaceOperator (56:13 - 56:17)
+Message: Replace '!=' operator with one of '<=', '>=', '<', or '>' comparison operators.
+  55 |   var j = 20;
+  56 |   for (j=0; j!=10; j--){ } // Noncompliant {{Replace '!=' operator with one of '<=', '>=', '<', or '>' comparison operators.}}
+     |             ~~~~~
+  57 | 
+
+Diagnostic 11: replaceOperator (59:22 - 59:30)
+Message: Replace '!=' operator with one of '<=', '>=', '<', or '>' comparison operators.
+  58 |   //not a non-trivial condition exception, updated counter is not in the condition
+  59 |   for (i = 0, k = 0; k != null; i++, k--){ } // Noncompliant {{Replace '!=' operator with one of '<=', '>=', '<', or '>' comparison operators.}}
+     |                      ~~~~~~~~~
+  60 | 
+
+Diagnostic 12: replaceOperator (61:17 - 61:21)
+Message: Replace '!=' operator with one of '<=', '>=', '<', or '>' comparison operators.
+  60 | 
+  61 |   for (var i=0; i!=10; i+=1){ // Noncompliant {{Replace '!=' operator with one of '<=', '>=', '<', or '>' comparison operators.}}
+     |                 ~~~~~
+  62 |     i++ // changes to counter -> no exception
+
+Diagnostic 13: replaceOperator (66:17 - 66:23)
+Message: Replace '!=' operator with one of '<=', '>=', '<', or '>' comparison operators.
+  65 |   var iii = 0;
+  66 |   for (var i=0; iii!=10; iii+=1){ // Noncompliant {{Replace '!=' operator with one of '<=', '>=', '<', or '>' comparison operators.}}
+     |                 ~~~~~~~
+  67 |     iii++ // changes to counter -> no exception
+---

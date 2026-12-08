@@ -28,8 +28,8 @@
 //     (isValidLoneUnicodePropertyOfString).
 //
 // DIVERGENCES:
-//   - Data of regexpp 4.12.4, which may differ from the regexpp version SonarJS
-//     pins and from the Unicode version of the JS engine (see regexpp.go).
+//   - Data of regexpp 4.12.4 (the version SonarJS pins), which may differ from
+//     the Unicode version of the JS engine (see regexpp.go).
 
 package regex
 

@@ -1,0 +1,204 @@
+
+[TestNoDuplicateParameterizedTestCase/invalid-0 - 1]
+Diagnostic 1: duplicate (6:15 - 6:40)
+Message: Remove this duplicate test case.
+   5 |               ['Bob', 'Hello, Bob!'],
+   6 |               ['Alice', 'Hello, Alice!'],
+     |               ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   7 |             ])('greets %s', (name, expected) => expect(greet(name)).toBe(expected));
+  Label: Original test case. (4:15 - 4:40)
+   3 |             test.each([
+   4 |               ['Alice', 'Hello, Alice!'],
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^ Original test case.
+   5 |               ['Bob', 'Hello, Bob!'],
+---
+
+[TestNoDuplicateParameterizedTestCase/invalid-1 - 1]
+Diagnostic 1: duplicate (6:15 - 6:32)
+Message: Remove this duplicate test case.
+   5 |               ['Bob', 'user'], // Keep this row
+   6 |               ['Alice', 'admin'],
+     |               ~~~~~~~~~~~~~~~~~~
+   7 |             ])('handles users', () => {});
+  Label: Original test case. (4:15 - 4:32)
+   3 |             test.each([
+   4 |               ['Alice', 'admin'],
+     |               ^^^^^^^^^^^^^^^^^^ Original test case.
+   5 |               ['Bob', 'user'], // Keep this row
+---
+
+[TestNoDuplicateParameterizedTestCase/invalid-2 - 1]
+Diagnostic 1: duplicate (6:15 - 6:32)
+Message: Remove this duplicate test case.
+   5 |               ['Bob', 'user'],
+   6 |               ['Alice', 'admin'], // Remove this row
+     |               ~~~~~~~~~~~~~~~~~~
+   7 |               ['Carol', 'editor'],
+  Label: Original test case. (4:15 - 4:32)
+   3 |             test.each([
+   4 |               ['Alice', 'admin'],
+     |               ^^^^^^^^^^^^^^^^^^ Original test case.
+   5 |               ['Bob', 'user'],
+---
+
+[TestNoDuplicateParameterizedTestCase/invalid-3 - 1]
+Diagnostic 1: duplicate (6:15 - 6:32)
+Message: Remove this duplicate test case.
+   5 |               // Remove this duplicate row
+   6 |               ['Alice', 'admin'],
+     |               ~~~~~~~~~~~~~~~~~~
+   7 |             ])('handles users', () => {});
+  Label: Original test case. (4:15 - 4:32)
+   3 |             test.each([
+   4 |               ['Alice', 'admin'],
+     |               ^^^^^^^^^^^^^^^^^^ Original test case.
+   5 |               // Remove this duplicate row
+---
+
+[TestNoDuplicateParameterizedTestCase/invalid-4 - 1]
+Diagnostic 1: duplicate (6:15 - 6:32)
+Message: Remove this duplicate test case.
+   5 |               ['Bob', 'user'],
+   6 |               ['Alice', 'admin'],
+     |               ~~~~~~~~~~~~~~~~~~
+   7 |             ])('handles users', () => {});
+  Label: Original test case. (4:15 - 4:32)
+   3 |             suite.each([
+   4 |               ['Alice', 'admin'],
+     |               ^^^^^^^^^^^^^^^^^^ Original test case.
+   5 |               ['Bob', 'user'],
+---
+
+[TestNoDuplicateParameterizedTestCase/invalid-5 - 1]
+Diagnostic 1: duplicate (8:15 - 8:30)
+Message: Remove this duplicate test case.
+   7 |               [bob, 'Bob'],
+   8 |               [alice, 'Alice'],
+     |               ~~~~~~~~~~~~~~~~
+   9 |             ])('handles users', (user, expected) => expect(user.name).toBe(expected));
+  Label: Original test case. (6:15 - 6:30)
+   5 |             test.each([
+   6 |               [alice, 'Alice'],
+     |               ^^^^^^^^^^^^^^^^ Original test case.
+   7 |               [bob, 'Bob'],
+---
+
+[TestNoDuplicateParameterizedTestCase/invalid-6 - 1]
+Diagnostic 1: duplicate (7:15 - 7:32)
+Message: Remove this duplicate test case.
+   6 |               ['Bob', 'user'],
+   7 |               ['Alice', 'admin'],
+     |               ~~~~~~~~~~~~~~~~~~
+   8 |             ])('handles users', runCase);
+  Label: Original test case. (5:15 - 5:32)
+   4 |             test.each([
+   5 |               ['Alice', 'admin'],
+     |               ^^^^^^^^^^^^^^^^^^ Original test case.
+   6 |               ['Bob', 'user'],
+---
+
+[TestNoDuplicateParameterizedTestCase/invalid-7 - 1]
+Diagnostic 1: duplicate (6:15 - 6:54)
+Message: Remove this duplicate test case.
+   5 |               [makeGreeting('Bob'), 'Hello, Bob!'],
+   6 |               [makeGreeting('Alice'), 'Hello, Alice!'],
+     |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   7 |             ])('creates greetings', (greeting, expected) => expect(greeting).toBe(expected));
+  Label: Original test case. (4:15 - 4:54)
+   3 |             test.each([
+   4 |               [makeGreeting('Alice'), 'Hello, Alice!'],
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Original test case.
+   5 |               [makeGreeting('Bob'), 'Hello, Bob!'],
+---
+
+[TestNoDuplicateParameterizedTestCase/invalid-8 - 1]
+Diagnostic 1: duplicate (6:15 - 6:32)
+Message: Remove this duplicate test case.
+   5 |               ['Bob', 'user'],
+   6 |               ['Alice', 'admin'],
+     |               ~~~~~~~~~~~~~~~~~~
+   7 |             ] as const)('handles users', () => {});
+  Label: Original test case. (4:15 - 4:32)
+   3 |             test.each([
+   4 |               ['Alice', 'admin'],
+     |               ^^^^^^^^^^^^^^^^^^ Original test case.
+   5 |               ['Bob', 'user'],
+---
+
+[TestNoDuplicateParameterizedTestCase/invalid-9 - 1]
+Diagnostic 1: duplicate (6:15 - 6:32)
+Message: Remove this duplicate test case.
+   5 |               ['Bob', 'user'],
+   6 |               ['Alice', 'admin'],
+     |               ~~~~~~~~~~~~~~~~~~
+   7 |             ] satisfies string[][])('handles users', () => {});
+  Label: Original test case. (4:15 - 4:32)
+   3 |             test.each([
+   4 |               ['Alice', 'admin'],
+     |               ^^^^^^^^^^^^^^^^^^ Original test case.
+   5 |               ['Bob', 'user'],
+---
+
+[TestNoDuplicateParameterizedTestCase/invalid-10 - 1]
+Diagnostic 1: duplicate (6:15 - 6:32)
+Message: Remove this duplicate test case.
+   5 |               ['Bob', 'user'],
+   6 |               ['Alice', 'admin'],
+     |               ~~~~~~~~~~~~~~~~~~
+   7 |             ])('handles users', () => {});
+  Label: Original test case. (4:15 - 4:32)
+   3 |             test.each(<string[][]>[
+   4 |               ['Alice', 'admin'],
+     |               ^^^^^^^^^^^^^^^^^^ Original test case.
+   5 |               ['Bob', 'user'],
+---
+
+[TestNoDuplicateParameterizedTestCase/invalid-11 - 1]
+Diagnostic 1: duplicate (4:3 - 4:11)
+Message: Remove this duplicate test case.
+   3 |   ['Alice'],
+   4 |   ['Alice'],
+     |   ~~~~~~~~~
+   5 |   ['Alice'],
+  Label: Original test case. (3:3 - 3:11)
+   2 | test.each([
+   3 |   ['Alice'],
+     |   ^^^^^^^^^ Original test case.
+   4 |   ['Alice'],
+  Label: Additional duplicate test case. (5:3 - 5:11)
+   4 |   ['Alice'],
+   5 |   ['Alice'],
+     |   ^^^^^^^^^ Additional duplicate test case.
+   6 | ])('handles users', () => {});
+---
+
+[TestNoDuplicateParameterizedTestCase/invalid-12 - 1]
+Diagnostic 1: duplicate (6:9 - 6:26)
+Message: Remove this duplicate test case.
+   5 |         ['Bob', 'user'],
+   6 |         ['Alice', 'admin'],
+     |         ~~~~~~~~~~~~~~~~~~
+   7 |         ['Bob', 'user'],
+  Label: Original test case. (4:9 - 4:26)
+   3 |       test.each([
+   4 |         ['Alice', 'admin'],
+     |         ^^^^^^^^^^^^^^^^^^ Original test case.
+   5 |         ['Bob', 'user'],
+  Label: Additional duplicate test case. (8:9 - 8:26)
+   7 |         ['Bob', 'user'],
+   8 |         ['Alice', 'admin'],
+     |         ^^^^^^^^^^^^^^^^^^ Additional duplicate test case.
+   9 |       ])('handles users', () => {});
+
+Diagnostic 2: duplicate (7:9 - 7:23)
+Message: Remove this duplicate test case.
+   6 |         ['Alice', 'admin'],
+   7 |         ['Bob', 'user'],
+     |         ~~~~~~~~~~~~~~~
+   8 |         ['Alice', 'admin'],
+  Label: Original test case. (5:9 - 5:23)
+   4 |         ['Alice', 'admin'],
+   5 |         ['Bob', 'user'],
+     |         ^^^^^^^^^^^^^^^ Original test case.
+   6 |         ['Alice', 'admin'],
+---

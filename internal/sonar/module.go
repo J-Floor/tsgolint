@@ -15,16 +15,19 @@
 //
 // Go translation of SonarJS rules/helpers/module.ts (master @ 7d097df4).
 // Ported symbols: importsModule, importsOrDependsOnModule, getFullyQualifiedName,
+// getCurrentFileImports (as GetCurrentFileImports),
 // removeNodePrefixIfExists, and the internal computeCurrentFileImports,
 // collectStaticImports, collectScopedVariableImports (+ collectScopeImports,
 // collectVariableImports), getRequireModuleName, getRequireCall,
-// getDynamicImportModuleName, getDynamicImportExpression, isRequire,
+// getDynamicImportModuleName, getDynamicImportExpression, isRequire (as IsRequire),
 // getModuleNameFromRequire, getFullyQualifiedNameRaw, checkFqnFromImport,
 // addImportSpecifierQualifier, checkFqnFromTsImportEquals,
 // isTypeOnlyImportBinding, checkFqnFromRequire, reduceToIdentifier, reduceTo,
 // reduceMemberExpression.
-// Not ported: getImportDeclarations, getCurrentFileModuleReferences and the
-// module-reference telemetry, isGlobalShadowed, clearFileCaches.
+// Also ported: getCurrentFileModuleReferences (with computeCurrentFileModuleReferences,
+// getReferencedModuleName, getUnshadowedRequireModuleName and isGlobalShadowed, all
+// internal).
+// Not ported: getImportDeclarations, clearFileCaches.
 //
 // DIVERGENCES:
 //   - `string | null` results are (string, bool); RemoveNodePrefixIfExists takes a
@@ -40,6 +43,15 @@
 //     (`nodeToCheck.type` on undefined in reduceTo).
 //   - In checkFqnFromRequire, a destructuring key that is not an Identifier
 //     contributes "" (TS: `undefined`, which Array.join renders as "").
+//   - GetCurrentFileModuleReferences returns a sorted, de-duplicated []string instead of
+//     a ReadonlySet, and is NOT cached: the per-file cache lives in cache.go, which is
+//     not part of this change, so every call walks the file again. It visits every
+//     node (type nodes included) with an explicit stack. Matches: import / export
+//     declarations with a string module specifier, `import x = require('m')`,
+//     `import('m')` types, unshadowed `require('m')` calls (also `require('m').x`),
+//     and `import('m')` / `await import('m')` expressions.
+//   - isGlobalShadowed is `getVariableFromScope(getScope(node), name)` with at least
+//     one definition; names that only exist as checker builtins have no definitions.
 //   - The per-file imports cache is keyed by checker + file (cache.go), not by the
 //     ESLint SourceCode object.
 
@@ -52,6 +64,21 @@ import (
 	"github.com/microsoft/typescript-go/shim/ast"
 	"github.com/typescript-eslint/tsgolint/internal/rule"
 )
+
+// GetCurrentFileImports is the Go form of `getCurrentFileImports(context)`: the
+// module names imported by the file (top-level import declarations, and
+// require()/import() calls used as variable initialisers). It returns a sorted
+// copy; the TS Set's insertion order is not kept, so callers must not depend on
+// order.
+func GetCurrentFileImports(ctx rule.RuleContext) []string {
+	imports := getCurrentFileImports(ctx)
+	names := make([]string, 0, len(imports))
+	for name := range imports {
+		names = append(names, name)
+	}
+	slices.Sort(names)
+	return names
+}
 
 func getCurrentFileImports(ctx rule.RuleContext) map[string]struct{} {
 	c := getFileCache(ctx)
@@ -125,10 +152,10 @@ func getRequireModuleName(node *ast.Node) (string, bool) {
 }
 
 func getRequireCall(node *ast.Node) *ast.Node {
-	if isRequire(node) {
+	if IsRequire(node) {
 		return node
 	}
-	if IsMemberExpression(node) && isRequire(MemberObject(node)) {
+	if IsMemberExpression(node) && IsRequire(MemberObject(node)) {
 		return MemberObject(node)
 	}
 	return nil
@@ -196,7 +223,9 @@ func ImportsOrDependsOnModule(ctx rule.RuleContext, imports []string, dependenci
 	return false
 }
 
-func isRequire(node *ast.Node) bool {
+// IsRequire is the Go form of `isRequire(node)`: `require(x)` with exactly one
+// argument.
+func IsRequire(node *ast.Node) bool {
 	return node != nil &&
 		node.Kind == ast.KindCallExpression &&
 		Callee(node).Kind == ast.KindIdentifier &&
@@ -206,7 +235,7 @@ func isRequire(node *ast.Node) bool {
 
 // getModuleNameFromRequire returns the Literal argument of `require(<literal>)`.
 func getModuleNameFromRequire(node *ast.Node) *ast.Node {
-	if isRequire(node) {
+	if IsRequire(node) {
 		moduleName := Unparen(node.Arguments()[0])
 		if IsLiteral(moduleName) {
 			return moduleName
@@ -446,4 +475,97 @@ func reduceMemberExpression(node *ast.Node, fqn *[]string) *ast.Node {
 		unshift(fqn, property.Text())
 	}
 	return MemberObject(node)
+}
+
+// GetCurrentFileModuleReferences is the Go form of
+// `getCurrentFileModuleReferences(sourceCode)`: all literal module references of the
+// file, sorted and without duplicates.
+//
+// Supported patterns:
+//
+//	import foo from 'lodash';
+//	const lodash = require('lodash');
+//	const partition = require('lodash').partition;
+//	const lodash = import('lodash');
+//	const lodash = await import('lodash');
+//	export { partition } from 'lodash';
+//	export * from 'lodash';
+//	import lodash = require('lodash');
+//	require('lodash');
+//	import('lodash').then(lodash => ...);
+//	type Props = import('lodash').SomeType;
+func GetCurrentFileModuleReferences(ctx rule.RuleContext) []string {
+	references := make(map[string]struct{})
+	pending := []*ast.Node{ctx.SourceFile.AsNode()}
+	for len(pending) > 0 {
+		node := pending[len(pending)-1]
+		pending = pending[:len(pending)-1]
+		if moduleName, ok := getReferencedModuleName(ctx, node); ok {
+			references[moduleName] = struct{}{}
+		}
+		node.ForEachChild(func(child *ast.Node) bool {
+			if child != nil {
+				pending = append(pending, child)
+			}
+			return false
+		})
+	}
+	result := make([]string, 0, len(references))
+	for name := range references {
+		result = append(result, name)
+	}
+	slices.Sort(result)
+	return result
+}
+
+func getReferencedModuleName(ctx rule.RuleContext, node *ast.Node) (string, bool) {
+	switch node.Kind {
+	case ast.KindImportDeclaration:
+		if source := node.AsImportDeclaration().ModuleSpecifier; IsStringLiteral(source) {
+			return source.Text(), true
+		}
+	case ast.KindExportDeclaration:
+		if source := node.AsExportDeclaration().ModuleSpecifier; IsStringLiteral(source) {
+			return source.Text(), true
+		}
+	case ast.KindImportEqualsDeclaration:
+		moduleReference := node.AsImportEqualsDeclaration().ModuleReference
+		if moduleReference != nil && moduleReference.Kind == ast.KindExternalModuleReference {
+			if expression := Unparen(moduleReference.AsExternalModuleReference().Expression); IsStringLiteral(expression) {
+				return expression.Text(), true
+			}
+		}
+	case ast.KindImportType:
+		argument := node.AsImportTypeNode().Argument
+		if argument != nil && argument.Kind == ast.KindLiteralType && IsStringLiteral(argument.AsLiteralTypeNode().Literal) {
+			return argument.AsLiteralTypeNode().Literal.Text(), true
+		}
+	}
+	if name, ok := getUnshadowedRequireModuleName(ctx, node); ok {
+		return name, true
+	}
+	return getDynamicImportModuleName(node)
+}
+
+func getUnshadowedRequireModuleName(ctx rule.RuleContext, node *ast.Node) (string, bool) {
+	requireCall := getRequireCall(node)
+	if requireCall == nil {
+		return "", false
+	}
+	if isGlobalShadowed(ctx, requireCall, "require") {
+		return "", false
+	}
+	moduleName := Unparen(requireCall.Arguments()[0])
+	if IsStringLiteral(moduleName) {
+		return moduleName.Text(), true
+	}
+	return "", false
+}
+
+// isGlobalShadowed is true when `name` resolves to a local binding in the scope of
+// `node`, e.g., a test double named `require`, a local `function define(...) {}` or
+// a mocked `sap` object, rather than to the ambient global of that name.
+func isGlobalShadowed(ctx rule.RuleContext, node *ast.Node, name string) bool {
+	variable := GetVariableFromScope(GetScope(ctx, node), name)
+	return variable != nil && len(variable.Defs) > 0
 }

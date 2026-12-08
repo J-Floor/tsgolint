@@ -1,0 +1,275 @@
+
+[TestEncryptionSecureMode/invalid-0 - 1]
+Diagnostic 1: useSecureMode (5:29 - 5:41)
+Message: Use a secure mode and padding scheme.
+   4 |       var iv = Buffer.from(crypto.randomBytes(16));
+   5 |       crypto.createCipheriv("AES-128-CBC", key, iv);
+     |                             ~~~~~~~~~~~~~
+   6 |             
+---
+
+[TestEncryptionSecureMode/invalid-1 - 1]
+Diagnostic 1: useSecureMode (5:29 - 5:41)
+Message: Use a secure mode and padding scheme.
+   4 |       var iv = Buffer.from(crypto.randomBytes(16));
+   5 |       crypto.createCipheriv("AES-128-CBC", key, iv);
+     |                             ~~~~~~~~~~~~~
+   6 |             
+---
+
+[TestEncryptionSecureMode/invalid-2 - 1]
+Diagnostic 1: useSecureMode (6:29 - 6:37)
+Message: Use a secure mode and padding scheme.
+   5 |       const algorithm = "AES-128-CBC";
+   6 |       crypto.createCipheriv(algorithm, key, iv);
+     |                             ~~~~~~~~~
+   7 |             
+---
+
+[TestEncryptionSecureMode/invalid-3 - 1]
+Diagnostic 1: useSecureMode (5:29 - 5:51)
+Message: Use a secure mode and padding scheme.
+   4 |       var iv = Buffer.from(crypto.randomBytes(16));
+   5 |       crypto.createCipheriv("AES-128-CBC-HMAC-SHA1", key, iv);
+     |                             ~~~~~~~~~~~~~~~~~~~~~~~
+   6 |             
+---
+
+[TestEncryptionSecureMode/invalid-4 - 1]
+Diagnostic 1: useSecureMode (5:29 - 5:53)
+Message: Use a secure mode and padding scheme.
+   4 |       var iv = Buffer.from(crypto.randomBytes(16));
+   5 |       crypto.createCipheriv("AES-128-CBC-HMAC-SHA256", key, iv);
+     |                             ~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |             
+---
+
+[TestEncryptionSecureMode/invalid-5 - 1]
+Diagnostic 1: useSecureMode (4:29 - 4:41)
+Message: Use a secure mode and padding scheme.
+   3 |       var key = crypto.randomBytes(16);
+   4 |       crypto.createCipheriv("AES-128-ECB", key, "");
+     |                             ~~~~~~~~~~~~~
+   5 |             
+---
+
+[TestEncryptionSecureMode/invalid-6 - 1]
+Diagnostic 1: useSecureMode (5:29 - 5:36)
+Message: Use a secure mode and padding scheme.
+   4 |       var iv = Buffer.from(crypto.randomBytes(16));
+   5 |       crypto.createCipheriv("AES128", key, iv);
+     |                             ~~~~~~~~
+   6 |             
+---
+
+[TestEncryptionSecureMode/invalid-7 - 1]
+Diagnostic 1: useSecureMode (5:29 - 5:36)
+Message: Use a secure mode and padding scheme.
+   4 |       var iv = Buffer.from(crypto.randomBytes(16));
+   5 |       crypto.createCipheriv("aes128", key, iv);
+     |                             ~~~~~~~~
+   6 |             
+---
+
+[TestEncryptionSecureMode/invalid-8 - 1]
+Diagnostic 1: useSecureMode (4:29 - 4:41)
+Message: Use a secure mode and padding scheme.
+   3 |       var key = crypto.randomBytes(16);
+   4 |       crypto.createCipheriv("AES-192-ECB", key, "");
+     |                             ~~~~~~~~~~~~~
+   5 |             
+---
+
+[TestEncryptionSecureMode/invalid-9 - 1]
+Diagnostic 1: useSecureMode (4:29 - 4:36)
+Message: Use a secure mode and padding scheme.
+   3 |       var key = crypto.randomBytes(16);
+   4 |       crypto.createCipheriv("AES192", key, "");
+     |                             ~~~~~~~~
+   5 |             
+---
+
+[TestEncryptionSecureMode/invalid-10 - 1]
+Diagnostic 1: useSecureMode (5:29 - 5:41)
+Message: Use a secure mode and padding scheme.
+   4 |       var iv = Buffer.from(crypto.randomBytes(16));
+   5 |       crypto.createCipheriv("AES-192-CBC", key, iv);
+     |                             ~~~~~~~~~~~~~
+   6 |             
+---
+
+[TestEncryptionSecureMode/invalid-11 - 1]
+Diagnostic 1: useSecureMode (5:29 - 5:36)
+Message: Use a secure mode and padding scheme.
+   4 |       var iv = Buffer.from(crypto.randomBytes(16));
+   5 |       crypto.createCipheriv("aes192", key, iv);
+     |                             ~~~~~~~~
+   6 |             
+---
+
+[TestEncryptionSecureMode/invalid-12 - 1]
+Diagnostic 1: useSecureMode (5:29 - 5:36)
+Message: Use a secure mode and padding scheme.
+   4 |       var iv = Buffer.from(crypto.randomBytes(16));
+   5 |       crypto.createCipheriv("AES256", key, iv);
+     |                             ~~~~~~~~
+   6 |             
+---
+
+[TestEncryptionSecureMode/invalid-13 - 1]
+Diagnostic 1: useSecureMode (5:29 - 5:32)
+Message: Use a secure mode and padding scheme.
+   4 |       var iv = Buffer.from(crypto.randomBytes(16));
+   5 |       crypto.createCipheriv("BF", key, iv);
+     |                             ~~~~
+   6 |             
+---
+
+[TestEncryptionSecureMode/invalid-14 - 1]
+Diagnostic 1: useSecureMode (5:29 - 5:38)
+Message: Use a secure mode and padding scheme.
+   4 |       var iv = Buffer.from(crypto.randomBytes(16));
+   5 |       crypto.createCipheriv("blowfish", key, iv);
+     |                             ~~~~~~~~~~
+   6 |             
+---
+
+[TestEncryptionSecureMode/invalid-15 - 1]
+Diagnostic 1: useSecureMode (5:29 - 5:41)
+Message: Use a secure mode and padding scheme.
+   4 |       var iv = Buffer.from(crypto.randomBytes(16));
+   5 |       crypto.createCipheriv("CAMELLIA128", key, iv);
+     |                             ~~~~~~~~~~~~~
+   6 |             
+---
+
+[TestEncryptionSecureMode/invalid-16 - 1]
+Diagnostic 1: useSecureMode (5:29 - 5:41)
+Message: Use a secure mode and padding scheme.
+   4 |       var iv = Buffer.from(crypto.randomBytes(16));
+   5 |       crypto.createCipheriv("CAMELLIA192", key, iv);
+     |                             ~~~~~~~~~~~~~
+   6 |             
+---
+
+[TestEncryptionSecureMode/invalid-17 - 1]
+Diagnostic 1: useSecureMode (5:29 - 5:41)
+Message: Use a secure mode and padding scheme.
+   4 |       var iv = Buffer.from(crypto.randomBytes(16));
+   5 |       crypto.createCipheriv("CAMELLIA256", key, iv);
+     |                             ~~~~~~~~~~~~~
+   6 |             
+---
+
+[TestEncryptionSecureMode/invalid-18 - 1]
+Diagnostic 1: useSecureMode (5:29 - 5:34)
+Message: Use a secure mode and padding scheme.
+   4 |       var iv = Buffer.from(crypto.randomBytes(16));
+   5 |       crypto.createCipheriv("CAST", key, iv);
+     |                             ~~~~~~
+   6 |             
+---
+
+[TestEncryptionSecureMode/invalid-19 - 1]
+Diagnostic 1: useSecureMode (5:29 - 5:33)
+Message: Use a secure mode and padding scheme.
+   4 |       var iv = Buffer.from(crypto.randomBytes(16));
+   5 |       crypto.createCipheriv("DES", key, iv);
+     |                             ~~~~~
+   6 |             
+---
+
+[TestEncryptionSecureMode/invalid-20 - 1]
+Diagnostic 1: useSecureMode (5:29 - 5:37)
+Message: Use a secure mode and padding scheme.
+   4 |       var iv = Buffer.from(crypto.randomBytes(16));
+   5 |       crypto.createCipheriv("DES-EDE", key, iv);
+     |                             ~~~~~~~~~
+   6 |             
+---
+
+[TestEncryptionSecureMode/invalid-21 - 1]
+Diagnostic 1: useSecureMode (5:29 - 5:38)
+Message: Use a secure mode and padding scheme.
+   4 |       var iv = Buffer.from(crypto.randomBytes(16));
+   5 |       crypto.createCipheriv("DES-EDE3", key, iv);
+     |                             ~~~~~~~~~~
+   6 |             
+---
+
+[TestEncryptionSecureMode/invalid-22 - 1]
+Diagnostic 1: useSecureMode (5:29 - 5:34)
+Message: Use a secure mode and padding scheme.
+   4 |       var iv = Buffer.from(crypto.randomBytes(16));
+   5 |       crypto.createCipheriv("DES3", key, iv);
+     |                             ~~~~~~
+   6 |             
+---
+
+[TestEncryptionSecureMode/invalid-23 - 1]
+Diagnostic 1: useSecureMode (5:29 - 5:34)
+Message: Use a secure mode and padding scheme.
+   4 |       var iv = Buffer.from(crypto.randomBytes(16));
+   5 |       crypto.createCipheriv("DESX", key, iv);
+     |                             ~~~~~~
+   6 |             
+---
+
+[TestEncryptionSecureMode/invalid-24 - 1]
+Diagnostic 1: useSecureMode (5:29 - 5:33)
+Message: Use a secure mode and padding scheme.
+   4 |       var iv = Buffer.from(crypto.randomBytes(16));
+   5 |       crypto.createCipheriv("RC2", key, iv);
+     |                             ~~~~~
+   6 |             
+---
+
+[TestEncryptionSecureMode/invalid-25 - 1]
+Diagnostic 1: useSecureMode (5:29 - 5:36)
+Message: Use a secure mode and padding scheme.
+   4 |       var iv = Buffer.from(crypto.randomBytes(16));
+   5 |       crypto.createCipheriv("RC2-40", key, iv);
+     |                             ~~~~~~~~
+   6 |             
+---
+
+[TestEncryptionSecureMode/invalid-26 - 1]
+Diagnostic 1: useSecureMode (5:29 - 5:36)
+Message: Use a secure mode and padding scheme.
+   4 |       var iv = Buffer.from(crypto.randomBytes(16));
+   5 |       crypto.createCipheriv("RC2-64", key, iv);
+     |                             ~~~~~~~~
+   6 |             
+---
+
+[TestEncryptionSecureMode/invalid-27 - 1]
+Diagnostic 1: useSecureMode (5:29 - 5:37)
+Message: Use a secure mode and padding scheme.
+   4 |       var iv = Buffer.from(crypto.randomBytes(16));
+   5 |       crypto.createCipheriv("RC2-128", key, iv);
+     |                             ~~~~~~~~~
+   6 |             
+---
+
+[TestEncryptionSecureMode/invalid-28 - 1]
+Diagnostic 1: useSecureMode (5:29 - 5:34)
+Message: Use a secure mode and padding scheme.
+   4 |       var iv = Buffer.from(crypto.randomBytes(16));
+   5 |       crypto.createCipheriv("SEED", key, iv);
+     |                             ~~~~~~
+   6 |             
+---
+
+[TestEncryptionSecureMode/invalid-29 - 1]
+Diagnostic 1: useSecureMode (1:58 - 1:70)
+Message: Use a secure mode and padding scheme.
+   1 | const crypto = require('crypto'); crypto.createCipheriv(("AES-128-CBC"), null, null);
+     |                                                          ~~~~~~~~~~~~~
+---
+
+[TestEncryptionSecureMode/invalid-30 - 1]
+Diagnostic 1: useSecureMode (1:58 - 1:70)
+Message: Use a secure mode and padding scheme.
+   1 | const crypto = require('crypto'); crypto?.createCipheriv("AES-128-CBC", null, null);
+     |                                                          ~~~~~~~~~~~~~
+---

@@ -1,0 +1,56 @@
+
+[TestNoEmptyGroup/invalid-0 - 1]
+Diagnostic 1: message (1:2 - 1:3)
+Message: Remove this empty group.
+   1 | /()/
+     |  ~~
+---
+
+[TestNoEmptyGroup/invalid-1 - 1]
+Diagnostic 1: message (1:29 - 1:30)
+Message: Remove this empty group.
+   1 | new RegExp("\u{000000000061}()")
+     |                             ~~
+---
+
+[TestNoEmptyGroup/invalid-2 - 1]
+Diagnostic 1: message (1:2 - 1:4)
+Message: Remove this empty group.
+   1 | /(|)/
+     |  ~~~
+---
+
+[TestNoEmptyGroup/invalid-3 - 1]
+Diagnostic 1: message (1:2 - 1:5)
+Message: Remove this empty group.
+   1 | /(?:)/
+     |  ~~~~
+---
+
+[TestNoEmptyGroup/invalid-4 - 1]
+Diagnostic 1: message (1:12 - 1:13)
+Message: Remove this empty group.
+   1 | new RegExp('')
+     |            ~~
+---
+
+[TestNoEmptyGroup/invalid-5 - 1]
+Diagnostic 1: message (1:19 - 1:21)
+Message: Remove this empty group.
+   1 | new RegExp('\u0009(|)')
+     |                   ~~~
+---
+
+[TestNoEmptyGroup/invalid-6 - 1]
+Diagnostic 1: message (1:15 - 1:17)
+Message: Remove this empty group.
+   1 | new RegExp('\t(|)')
+     |               ~~~
+---
+
+[TestNoEmptyGroup/invalid-7 - 1]
+Diagnostic 1: message (1:16 - 1:17)
+Message: Remove this empty group.
+   1 | new RegExp('\n(|)')
+     |                ~~
+---
