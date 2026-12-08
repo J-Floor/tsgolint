@@ -1,0 +1,468 @@
+
+[TestUnicornNoUnreadableForOfExpression/invalid-0 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:51 - 1:95)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | const globalThis = {Iterator}; for (const item of globalThis.Iterator.from(items).map(callback)) {}
+     |                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-1 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:57)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const pair of Iterator.zip([names, getScores(seed)])) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-2 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:44)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const pair of Iterator.zip([...inputs])) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-3 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:52)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const pair of Iterator.zip([[first], [second]])) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-4 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:50)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const pair of Iterator.zip([first, , second])) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-5 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:49)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of getItems(createArgument(seed))) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-6 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:49)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of getItems(argument || fallback)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-7 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:38)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of Object.keys({a: 1})) {}
+     |                    ~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-8 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:44)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of (header || "").split(",")) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-9 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:56)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of (condition ? first : second).values()) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-10 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:34)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of items[method]()) {}
+     |                    ~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-11 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:31)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of items[index]) {}
+     |                    ~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-12 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:34)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of items?.values()) {}
+     |                    ~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-13 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:45)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of condition ? first : second) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-14 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:34)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of first || second) {}
+     |                    ~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-15 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:33)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of new Set(items)) {}
+     |                    ~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-16 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:29)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of tag`items`) {}
+     |                    ~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-17 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:59)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of Object.keys(Object.fromEntries(entries))) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-18 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:70)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of Object.values(items.filter(item => item.isEnabled))) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-19 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:49)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of items?.map(item => item.value)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-20 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:39)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of items?.map(callback)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-21 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:57)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of items.filter?.(item => item.isEnabled)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-22 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:43)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of items.filter?.(callback)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-23 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:64)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of globalThis.Iterator.from(items).map(callback)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-24 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:66)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of (globalThis).Iterator.from(items).map(callback)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-25 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:55)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of (Iterator).from(items).map(callback)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-26 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:63)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of Iterator.from(items).map(item => item.value)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-27 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:53)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of Iterator.from(items).map(callback)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-28 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:70)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of Iterator.from(items).filter(item => item.isEnabled)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-29 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:56)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of Iterator.from(items).filter(callback)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-30 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:47)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of Iterator.from(items).take(1)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-31 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:47)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of Iterator.from(items).drop(1)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-32 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:57)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of Iterator.from(items).flatMap(callback)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-33 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:63)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of Iterator.concat(first, second).map(callback)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-34 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:59)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of Iterator.zip(iterables).filter(callback)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-35 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:55)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of Iterator.zipKeyed(iterables).take(1)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-36 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:61)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of Iterator.from(items).take(1).map(callback)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-37 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:57)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of items.values().map(item => item.value)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-38 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:47)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of items.values().map(callback)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-39 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:50)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of items.values().filter(callback)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-40 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:41)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of items.values().take(1)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-41 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:55)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of items.values().take(1).map(callback)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-42 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:45)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of items.keys().map(callback)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-43 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:51)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of items.entries().filter(callback)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-44 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:56)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of items.matchAll(pattern).map(callback)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-45 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:26 - 1:55)
+Message: Move the complex iterable expression out of the `for await…of` loop header.
+   1 | for await (const item of getItems(createArgument(seed))) {}
+     |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-46 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:61)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of getItems(createArgument(seed)) as string[]) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-47 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:74)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of (Iterator as typeof Iterator).from(items).map(callback)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-48 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:75)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of (Iterator.from(items) as Iterator<string>).map(callback)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-49 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:67)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of Iterator.from(items).take(1) as Iterator<string>) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-50 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:21 - 1:59)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const item of (items[index] satisfies Iterable<string>)) {}
+     |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-51 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:66)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const pair of Iterator.zip([names, getScores(seed)] as const)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-52 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:61)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const pair of Iterator.zip([[names], [scores]] as const)) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-53 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:20 - 1:69)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (const pair of Iterator.zip([getNames(seed) as string[], scores])) {}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-54 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (2:16 - 2:45)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | for (
+   2 |     const item of getItems(createArgument(seed))
+     |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 | ) {}
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-55 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:53 - 1:74)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | const iterator = items.values(); for (const item of iterator.map(callback)) {}
+     |                                                     ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNoUnreadableForOfExpression/invalid-56 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:55 - 1:81)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | function * generate() { yield 1; } for (const item of generate().filter(callback)) {}
+     |                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestZZProbe/invalid-0 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:53 - 1:61)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | declare const it: Iterator<number>; for (const x of it.map(f)) {}
+     |                                                     ~~~~~~~~~
+---
+
+[TestZZProbe/invalid-1 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:65 - 1:74)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | declare const it: Iterator<number> | undefined; for (const x of it!.map(f)) {}
+     |                                                                 ~~~~~~~~~~
+---
+
+[TestZZProbe/invalid-2 - 1]
+No diagnostics
+---
+
+[TestZZProbe/invalid-3 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:55 - 1:74)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | declare const m: Map<string, number>; for (const x of m.values().filter(f)) {}
+     |                                                       ~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestZZProbe/invalid-4 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:60 - 1:71)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | declare function gen(): Generator<number>; for (const x of gen().map(f)) {}
+     |                                                            ~~~~~~~~~~~~
+---
+
+[TestZZProbe/invalid-5 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:74 - 1:82)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | declare const it: IterableIterator<number> & {extra: 1}; for (const x of it.map(f)) {}
+     |                                                                          ~~~~~~~~~
+---
+
+[TestZZProbe/invalid-6 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:67 - 1:75)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | function run<T extends Iterator<number>>(it: T) { for (const x of it.map(f)) {} }
+     |                                                                   ~~~~~~~~~
+---
+
+[TestZZProbe/invalid-7 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:60 - 1:68)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | declare const it: Iterator<number> | null; for (const x of it.map(f)) {}
+     |                                                            ~~~~~~~~~
+---
+
+[TestZZProbe/invalid-8 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:58 - 1:67)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | declare const it: ArrayIterator<number>; for (const x of it.take(2)) {}
+     |                                                          ~~~~~~~~~~
+---
+
+[TestZZProbe/invalid-9 - 1]
+Diagnostic 1: no-unreadable-for-of-expression (1:53 - 1:71)
+Message: Move the complex iterable expression out of the `for…of` loop header.
+   1 | declare const it: Iterator<number>; for (const x of it.map(f).toArray()) {}
+     |                                                     ~~~~~~~~~~~~~~~~~~~
+---

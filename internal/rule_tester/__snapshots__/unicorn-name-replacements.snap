@@ -1,0 +1,1174 @@
+
+[TestUnicornNameReplacements/invalid-0 - 1]
+Diagnostic 1: suggestion (1:5 - 1:5)
+Message: Please rename the variable `e`. Suggested names are: `error`, `event`. A more descriptive name will do too.
+   1 | let e
+     |     ~
+  Suggestion 1: [rename] Rename to `error`.
+  Suggestion 2: [rename] Rename to `event`.
+---
+
+[TestUnicornNameReplacements/invalid-1 - 1]
+Diagnostic 1: suggestion (1:5 - 1:11)
+Message: Please rename the variable `eCbOpts`. Suggested names are: `errorCallbackOptions`, `eventCallbackOptions`. A more descriptive name will do too.
+   1 | let eCbOpts
+     |     ~~~~~~~
+  Suggestion 1: [rename] Rename to `errorCallbackOptions`.
+  Suggestion 2: [rename] Rename to `eventCallbackOptions`.
+---
+
+[TestUnicornNameReplacements/invalid-7 - 1]
+Diagnostic 1: suggestion (1:7 - 1:9)
+Message: Please rename the variable `foo`. Suggested names are: `name0`, `name1`, `name10`, ... (99+ more omitted). A more descriptive name will do too.
+   1 | const foo = 1;
+     |       ~~~
+  Suggestion 1: [rename] Rename to `name0`.
+  Suggestion 2: [rename] Rename to `name1`.
+  Suggestion 3: [rename] Rename to `name10`.
+---
+
+[TestUnicornNameReplacements/invalid-9 - 1]
+Diagnostic 1: suggestion (1:7 - 1:7)
+Message: Please rename the variable `a`. Suggested names are: `const_`, `used_`, `var__`. A more descriptive name will do too.
+   1 | const a = 1;
+     |       ~
+   2 | const var_ = 1;
+  Suggestion 1: [rename] Rename to `const_`.
+  Suggestion 2: [rename] Rename to `used_`.
+  Suggestion 3: [rename] Rename to `var__`.
+---
+
+[TestUnicornNameReplacements/invalid-10 - 1]
+Diagnostic 1: replace (1:5 - 1:7)
+Message: The variable `err` should be named `error`. A more descriptive name will do too.
+   1 | let err
+     |     ~~~
+---
+
+[TestUnicornNameReplacements/invalid-11 - 1]
+Diagnostic 1: replace (1:5 - 1:16)
+Message: The variable `errCbOptsObj` should be named `errorCallbackOptionsObject`. A more descriptive name will do too.
+   1 | let errCbOptsObj
+     |     ~~~~~~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-12 - 1]
+Diagnostic 1: replace (1:5 - 1:10)
+Message: The variable `stdDev` should be named `standardDeviation`. A more descriptive name will do too.
+   1 | let stdDev
+     |     ~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-13 - 1]
+Diagnostic 1: replace (1:5 - 1:15)
+Message: The variable `application` should be named `app`. A more descriptive name will do too.
+   1 | let application
+     |     ~~~~~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-14 - 1]
+Diagnostic 1: replace (1:5 - 1:16)
+Message: The variable `applications` should be named `apps`. A more descriptive name will do too.
+   1 | let applications
+     |     ~~~~~~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-15 - 1]
+Diagnostic 1: replace (1:5 - 1:18)
+Message: The variable `webApplication` should be named `webApp`. A more descriptive name will do too.
+   1 | let webApplication
+     |     ~~~~~~~~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-16 - 1]
+Diagnostic 1: replace (1:5 - 1:19)
+Message: The variable `webApplications` should be named `webApps`. A more descriptive name will do too.
+   1 | let webApplications
+     |     ~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-17 - 1]
+Diagnostic 1: replace (1:5 - 1:7)
+Message: The variable `cmd` should be named `command`. A more descriptive name will do too.
+   1 | let cmd
+     |     ~~~
+---
+
+[TestUnicornNameReplacements/invalid-18 - 1]
+Diagnostic 1: replace (1:5 - 1:17)
+Message: The variable `configuration` should be named `config`. A more descriptive name will do too.
+   1 | let configuration
+     |     ~~~~~~~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-19 - 1]
+Diagnostic 1: replace (1:5 - 1:22)
+Message: The variable `buildConfiguration` should be named `buildConfig`. A more descriptive name will do too.
+   1 | let buildConfiguration
+     |     ~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-20 - 1]
+Diagnostic 1: replace (1:5 - 1:7)
+Message: The variable `cfg` should be named `config`. A more descriptive name will do too.
+   1 | let cfg
+     |     ~~~
+---
+
+[TestUnicornNameReplacements/invalid-21 - 1]
+Diagnostic 1: replace (1:5 - 1:7)
+Message: The variable `dep` should be named `dependency`. A more descriptive name will do too.
+   1 | let dep
+     |     ~~~
+---
+
+[TestUnicornNameReplacements/invalid-22 - 1]
+Diagnostic 1: replace (1:5 - 1:8)
+Message: The variable `deps` should be named `dependencies`. A more descriptive name will do too.
+   1 | let deps
+     |     ~~~~
+---
+
+[TestUnicornNameReplacements/invalid-23 - 1]
+Diagnostic 1: replace (1:5 - 1:15)
+Message: The variable `exportDecls` should be named `exportDeclarations`. A more descriptive name will do too.
+   1 | let exportDecls
+     |     ~~~~~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-24 - 1]
+Diagnostic 1: replace (1:5 - 1:11)
+Message: The variable `astExpr` should be named `astExpression`. A more descriptive name will do too.
+   1 | let astExpr
+     |     ~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-25 - 1]
+Diagnostic 1: replace (1:5 - 1:12)
+Message: The variable `astExprs` should be named `astExpressions`. A more descriptive name will do too.
+   1 | let astExprs
+     |     ~~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-26 - 1]
+Diagnostic 1: replace (1:5 - 1:14)
+Message: The variable `exportDecl` should be named `exportDeclaration`. A more descriptive name will do too.
+   1 | let exportDecl
+     |     ~~~~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-27 - 1]
+Diagnostic 1: replace (1:5 - 1:9)
+Message: The variable `ident` should be named `identifier`. A more descriptive name will do too.
+   1 | let ident
+     |     ~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-28 - 1]
+Diagnostic 1: replace (1:5 - 1:10)
+Message: The variable `idents` should be named `identifiers`. A more descriptive name will do too.
+   1 | let idents
+     |     ~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-29 - 1]
+Diagnostic 1: replace (1:5 - 1:12)
+Message: The variable `nodeStmt` should be named `nodeStatement`. A more descriptive name will do too.
+   1 | let nodeStmt
+     |     ~~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-30 - 1]
+Diagnostic 1: replace (1:5 - 1:9)
+Message: The variable `stmts` should be named `statements`. A more descriptive name will do too.
+   1 | let stmts
+     |     ~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-31 - 1]
+Diagnostic 1: replace (1:5 - 1:14)
+Message: The variable `perfBudget` should be named `performanceBudget`. A more descriptive name will do too.
+   1 | let perfBudget
+     |     ~~~~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-32 - 1]
+Diagnostic 1: replace (1:5 - 1:8)
+Message: The variable `repo` should be named `repository`. A more descriptive name will do too.
+   1 | let repo
+     |     ~~~~
+---
+
+[TestUnicornNameReplacements/invalid-33 - 1]
+Diagnostic 1: replace (1:5 - 1:11)
+Message: The variable `repoUrl` should be named `repositoryUrl`. A more descriptive name will do too.
+   1 | let repoUrl
+     |     ~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-34 - 1]
+Diagnostic 1: replace (1:5 - 1:9)
+Message: The variable `proto` should be named `prototype`. A more descriptive name will do too.
+   1 | let proto
+     |     ~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-35 - 1]
+Diagnostic 1: replace (1:5 - 1:13)
+Message: The variable `bufferBuf` should be named `bufferBuffer`. A more descriptive name will do too.
+   1 | let bufferBuf
+     |     ~~~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-42 - 1]
+Diagnostic 1: replace (1:5 - 1:13)
+Message: The variable `successCb` should be named `successCallback`. A more descriptive name will do too.
+   1 | let successCb
+     |     ~~~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-43 - 1]
+Diagnostic 1: replace (1:5 - 1:12)
+Message: The variable `btnColor` should be named `buttonColor`. A more descriptive name will do too.
+   1 | let btnColor
+     |     ~~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-46 - 1]
+Diagnostic 1: replace (1:5 - 1:3076)
+Message: The variable `CbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbE` should be named `CallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackECallbackE`. A more descriptive name will do too.
+   1 | let CbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbECbE
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-47 - 1]
+Diagnostic 1: replace (1:5 - 1:7)
+Message: The variable `evt` should be named `event`. A more descriptive name will do too.
+   1 | let evt
+     |     ~~~
+---
+
+[TestUnicornNameReplacements/invalid-53 - 1]
+Diagnostic 1: replace (1:5 - 1:5)
+Message: The variable `c` should be named `custom`. A more descriptive name will do too.
+   1 | let c
+     |     ~
+---
+
+[TestUnicornNameReplacements/invalid-54 - 1]
+Diagnostic 1: replace (1:10 - 1:11)
+Message: The variable `cb` should be named `callback`. A more descriptive name will do too.
+   1 | function cb() {}
+     |          ~~
+---
+
+[TestUnicornNameReplacements/invalid-55 - 1]
+Diagnostic 1: replace (1:7 - 1:8)
+Message: The variable `cb` should be named `circuitBreacker`. A more descriptive name will do too.
+   1 | class cb {}
+     |       ~~
+---
+
+[TestUnicornNameReplacements/invalid-57 - 1]
+Diagnostic 1: replace (1:5 - 1:7)
+Message: The variable `err` should be named `error`. A more descriptive name will do too.
+   1 | let err
+     |     ~~~
+---
+
+[TestUnicornNameReplacements/invalid-59 - 1]
+Diagnostic 1: replace (1:5 - 1:9)
+Message: The variable `errCb` should be named `errorCallback`. A more descriptive name will do too.
+   1 | let errCb
+     |     ~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-60 - 1]
+Diagnostic 1: replace (1:5 - 1:9)
+Message: The variable `errCb` should be named `errorCircuitBreacker`. A more descriptive name will do too.
+   1 | let errCb
+     |     ~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-63 - 1]
+Diagnostic 1: replace (1:5 - 1:9)
+Message: The variable `ErrCb` should be named `ErrorCircuitBreacker`. A more descriptive name will do too.
+   1 | let ErrCb
+     |     ~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-66 - 1]
+Diagnostic 1: suggestion (1:5 - 1:5)
+Message: Please rename the variable `e`. Suggested names are: `error`, `event`. A more descriptive name will do too.
+   1 | let e;
+     |     ~
+   2 | console.log(e);
+  Suggestion 1: [rename] Rename to `error`.
+  Suggestion 2: [rename] Rename to `event`.
+---
+
+[TestUnicornNameReplacements/invalid-67 - 1]
+Diagnostic 1: replace (1:5 - 1:7)
+Message: The variable `err` should be named `error`. A more descriptive name will do too.
+   1 | let err;
+     |     ~~~
+   2 | console.log(err);
+---
+
+[TestUnicornNameReplacements/invalid-68 - 1]
+Diagnostic 1: replace (3:6 - 3:8)
+Message: The variable `err` should be named `error_`. A more descriptive name will do too.
+   2 | {
+   3 |     let err;
+     |         ~~~
+   4 | }
+---
+
+[TestUnicornNameReplacements/invalid-69 - 1]
+Diagnostic 1: replace (4:6 - 4:8)
+Message: The variable `err` should be named `error__`. A more descriptive name will do too.
+   3 | {
+   4 |     let err;
+     |         ~~~
+   5 | }
+---
+
+[TestUnicornNameReplacements/invalid-70 - 1]
+Diagnostic 1: replace (3:6 - 3:8)
+Message: The variable `err` should be named `error_`. A more descriptive name will do too.
+   2 | {
+   3 |     let err;
+     |         ~~~
+   4 |     console.log(error);
+---
+
+[TestUnicornNameReplacements/invalid-71 - 1]
+Diagnostic 1: replace (3:6 - 3:8)
+Message: The variable `err` should be named `error_`. A more descriptive name will do too.
+   2 | {
+   3 |     let err;
+     |         ~~~
+   4 |     console.log(error, err);
+---
+
+[TestUnicornNameReplacements/invalid-72 - 1]
+Diagnostic 1: replace (1:1 - 1:3)
+Message: The variable `err` should be named `error`. A more descriptive name will do too.
+   1 | err => err
+     | ~~~
+---
+
+[TestUnicornNameReplacements/invalid-73 - 1]
+Diagnostic 1: replace (1:1 - 1:3)
+Message: The variable `ctx` should be named `context`. A more descriptive name will do too.
+   1 | ctx => ctx.body
+     | ~~~
+---
+
+[TestUnicornNameReplacements/invalid-74 - 1]
+Diagnostic 1: replace (1:21 - 1:23)
+Message: The variable `ctx` should be named `context`. A more descriptive name will do too.
+   1 | function middleware(ctx) {
+     |                     ~~~
+   2 |     return ctx.body;
+---
+
+[TestUnicornNameReplacements/invalid-75 - 1]
+Diagnostic 1: replace (4:21 - 4:23)
+Message: The variable `ctx` should be named `context`. A more descriptive name will do too.
+   3 |  */
+   4 | function middleware(ctx) {
+     |                     ~~~
+   5 |     return ctx.body;
+---
+
+[TestUnicornNameReplacements/invalid-76 - 1]
+Diagnostic 1: suggestion (4:17 - 4:17)
+Message: Please rename the variable `e`. Suggested names are: `error`, `event`. A more descriptive name will do too.
+   3 |  */
+   4 | function handle(e) {
+     |                 ~
+   5 |     return e;
+---
+
+[TestUnicornNameReplacements/invalid-78 - 1]
+Diagnostic 1: replace (4:28 - 4:30)
+Message: The variable `ctx` should be named `context`. A more descriptive name will do too.
+   3 |  */
+   4 | export function middleware(ctx) {
+     |                            ~~~
+   5 |     return ctx.body;
+---
+
+[TestUnicornNameReplacements/invalid-79 - 1]
+Diagnostic 1: replace (4:36 - 4:38)
+Message: The variable `ctx` should be named `context`. A more descriptive name will do too.
+   3 |  */
+   4 | export default function middleware(ctx) {
+     |                                    ~~~
+   5 |     return ctx.body;
+---
+
+[TestUnicornNameReplacements/invalid-80 - 1]
+Diagnostic 1: replace (5:9 - 5:11)
+Message: The variable `ctx` should be named `context`. A more descriptive name will do too.
+   4 |      */
+   5 |     handle(ctx) {
+     |            ~~~
+   6 |         return ctx.body;
+---
+
+[TestUnicornNameReplacements/invalid-81 - 1]
+Diagnostic 1: replace (5:9 - 5:11)
+Message: The variable `ctx` should be named `context`. A more descriptive name will do too.
+   4 |      */
+   5 |     handle(ctx) {
+     |            ~~~
+   6 |         return ctx.body;
+---
+
+[TestUnicornNameReplacements/invalid-85 - 1]
+Diagnostic 1: replace (1:7 - 1:10)
+Message: The variable `opts` should be named `options`. A more descriptive name will do too.
+   1 | const opts = {};
+     |       ~~~~
+   2 | console.log(opts);
+---
+
+[TestUnicornNameReplacements/invalid-87 - 1]
+Diagnostic 1: replace (1:7 - 1:9)
+Message: The variable `err` should be named `error`. A more descriptive name will do too.
+   1 | const err = {};
+     |       ~~~
+   2 | const foo = {err};
+---
+
+[TestUnicornNameReplacements/invalid-88 - 1]
+Diagnostic 1: replace (1:7 - 1:9)
+Message: The variable `err` should be named `error`. A more descriptive name will do too.
+   1 | const err = {};
+     |       ~~~
+   2 | const foo = {
+---
+
+[TestUnicornNameReplacements/invalid-100 - 1]
+Diagnostic 1: replace (1:5 - 1:8)
+Message: The variable `err_` should be named `error_`. A more descriptive name will do too.
+   1 | let err_
+     |     ~~~~
+---
+
+[TestUnicornNameReplacements/invalid-101 - 1]
+Diagnostic 1: replace (1:5 - 1:11)
+Message: The variable `__err__` should be named `__error__`. A more descriptive name will do too.
+   1 | let __err__
+     |     ~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-102 - 1]
+Diagnostic 1: suggestion (1:5 - 1:6)
+Message: Please rename the variable `_e`. Suggested names are: `_error`, `_event`. A more descriptive name will do too.
+   1 | let _e
+     |     ~~
+  Suggestion 1: [rename] Rename to `_error`.
+  Suggestion 2: [rename] Rename to `_event`.
+---
+
+[TestUnicornNameReplacements/invalid-104 - 1]
+Diagnostic 1: replace (1:7 - 1:8)
+Message: The variable `Cb` should be named `Callback`. A more descriptive name will do too.
+   1 | class Cb {}
+     |       ~~
+---
+
+[TestUnicornNameReplacements/invalid-105 - 1]
+Diagnostic 1: suggestion (1:7 - 1:9)
+Message: Please rename the variable `Res`. Suggested names are: `Resource`, `Response`, `Result`. A more descriptive name will do too.
+   1 | class Res {}
+     |       ~~~
+  Suggestion 1: [rename] Rename to `Resource`.
+  Suggestion 2: [rename] Rename to `Response`.
+  Suggestion 3: [rename] Rename to `Result`.
+---
+
+[TestUnicornNameReplacements/invalid-107 - 1]
+Diagnostic 1: replace (1:7 - 1:11)
+Message: The variable `_Err_` should be named `_Error_`. A more descriptive name will do too.
+   1 | const _Err_ = 1;
+     |       ~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-110 - 1]
+Diagnostic 1: replace (1:5 - 1:7)
+Message: The variable `doc` should be named `document`. A more descriptive name will do too.
+   1 | let doc
+     |     ~~~
+---
+
+[TestUnicornNameReplacements/invalid-111 - 1]
+Diagnostic 1: replace (1:10 - 1:11)
+Message: The variable `fn` should be named `function_`. A more descriptive name will do too.
+   1 | function fn() {
+     |          ~~
+   2 |     for (let i = 0; i<10; i++) {
+
+Diagnostic 2: replace (2:11 - 2:11)
+Message: The variable `i` should be named `index`. A more descriptive name will do too.
+   1 | function fn() {
+   2 |     for (let i = 0; i<10; i++) {
+     |              ~
+   3 |         for (let j = 0; j<10; j++) {
+
+Diagnostic 3: replace (3:12 - 3:12)
+Message: The variable `j` should be named `index_`. A more descriptive name will do too.
+   2 |     for (let i = 0; i<10; i++) {
+   3 |         for (let j = 0; j<10; j++) {
+     |                  ~
+   4 |             console.log(i, j)
+
+Diagnostic 4: replace (8:7 - 8:10)
+Message: The variable `func` should be named `function__`. A more descriptive name will do too.
+   7 | }
+   8 | const func = fn;
+     |       ~~~~
+---
+
+[TestUnicornNameReplacements/invalid-112 - 1]
+Diagnostic 1: replace (2:11 - 2:11)
+Message: The variable `i` should be named `index`. A more descriptive name will do too.
+   1 | function function_() {
+   2 |     for (let i = 0; i<10; i++) {
+     |              ~
+   3 |         for (let j = 0; j<10; j++) {
+
+Diagnostic 2: replace (3:12 - 3:12)
+Message: The variable `j` should be named `index_`. A more descriptive name will do too.
+   2 |     for (let i = 0; i<10; i++) {
+   3 |         for (let j = 0; j<10; j++) {
+     |                  ~
+   4 |             console.log(i, j)
+
+Diagnostic 3: replace (8:7 - 8:10)
+Message: The variable `func` should be named `function__`. A more descriptive name will do too.
+   7 | }
+   8 | const func = function_;
+     |       ~~~~
+---
+
+[TestUnicornNameReplacements/invalid-113 - 1]
+Diagnostic 1: replace (3:12 - 3:12)
+Message: The variable `j` should be named `index_`. A more descriptive name will do too.
+   2 |     for (let index = 0; index<10; index++) {
+   3 |         for (let j = 0; j<10; j++) {
+     |                  ~
+   4 |             console.log(index, j)
+---
+
+[TestUnicornNameReplacements/invalid-114 - 1]
+Diagnostic 1: replace (1:5 - 1:7)
+Message: The variable `pkg` should be named `package_`. A more descriptive name will do too.
+   1 | let pkg
+     |     ~~~
+---
+
+[TestUnicornNameReplacements/invalid-115 - 1]
+Diagnostic 1: replace (2:5 - 2:7)
+Message: The variable `pkg` should be named `package_`. A more descriptive name will do too.
+   1 | "use strict";
+   2 | let pkg;
+     |     ~~~
+---
+
+[TestUnicornNameReplacements/invalid-116 - 1]
+Diagnostic 1: replace (2:5 - 2:7)
+Message: The variable `pkg` should be named `package__`. A more descriptive name will do too.
+   1 | "use strict";
+   2 | let pkg = 1;
+     |     ~~~
+   3 | let package_ = 2;
+---
+
+[TestUnicornNameReplacements/invalid-117 - 1]
+Diagnostic 1: replace (3:8 - 3:11)
+Message: The variable `args` should be named `arguments_`. A more descriptive name will do too.
+   2 | function foo() {
+   3 |     const args = [...arguments];
+     |           ~~~~
+   4 |     const pkg = 1;
+
+Diagnostic 2: replace (4:8 - 4:10)
+Message: The variable `pkg` should be named `package_`. A more descriptive name will do too.
+   3 |     const args = [...arguments];
+   4 |     const pkg = 1;
+     |           ~~~
+   5 | }
+---
+
+[TestUnicornNameReplacements/invalid-119 - 1]
+Diagnostic 1: replace (1:5 - 1:9)
+Message: The variable `errCb` should be named `errorCallback`. A more descriptive name will do too.
+   1 | let errCb, errorCb
+     |     ~~~~~
+
+Diagnostic 2: replace (1:12 - 1:18)
+Message: The variable `errorCb` should be named `errorCallback_`. A more descriptive name will do too.
+   1 | let errCb, errorCb
+     |            ~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-120 - 1]
+Diagnostic 1: replace (1:7 - 1:11)
+Message: The variable `errCb` should be named `errorCallback`. A more descriptive name will do too.
+   1 | { let errCb }; { let errorCb }
+     |       ~~~~~
+
+Diagnostic 2: replace (1:22 - 1:28)
+Message: The variable `errorCb` should be named `errorCallback`. A more descriptive name will do too.
+   1 | { let errCb }; { let errorCb }
+     |                      ~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-121 - 1]
+Diagnostic 1: replace (1:5 - 1:9)
+Message: The variable `errCb` should be named `errorCallback`. A more descriptive name will do too.
+   1 | let errCb;
+     |     ~~~~~
+   2 | {
+
+Diagnostic 2: replace (3:6 - 3:12)
+Message: The variable `errorCb` should be named `errorCallback_`. A more descriptive name will do too.
+   2 | {
+   3 |     let errorCb;
+     |         ~~~~~~~
+   4 |     console.log(errCb, errorCb);
+---
+
+[TestUnicornNameReplacements/invalid-122 - 1]
+Diagnostic 1: replace (1:5 - 1:7)
+Message: The variable `err` should be named `error`. A more descriptive name will do too.
+   1 | let err;
+     |     ~~~
+   2 | ({a: err = 1} = 2);
+---
+
+[TestUnicornNameReplacements/invalid-124 - 1]
+Diagnostic 1: replace (2:12 - 2:15)
+Message: The variable `args` should be named `arguments_`. A more descriptive name will do too.
+   1 | class A {
+   2 |     method(...args) {
+     |               ~~~~
+   3 |         return super.method(...args) + 1;
+---
+
+[TestUnicornNameReplacements/invalid-125 - 1]
+Diagnostic 1: replace (2:17 - 2:20)
+Message: The variable `args` should be named `arguments_`. A more descriptive name will do too.
+   1 | class A extends B {
+   2 |     constructor(...args) {
+     |                    ~~~~
+   3 |         super(...args);
+---
+
+[TestUnicornNameReplacements/invalid-128 - 1]
+Diagnostic 1: replace (1:5 - 1:8)
+Message: The variable `args` should be named `arguments_`. A more descriptive name will do too.
+   1 | let args;
+     |     ~~~~
+   2 | function f() {
+---
+
+[TestUnicornNameReplacements/invalid-129 - 1]
+Diagnostic 1: replace (1:5 - 1:8)
+Message: The variable `args` should be named `arguments_`. A more descriptive name will do too.
+   1 | let args;
+     |     ~~~~
+   2 | function f() {
+---
+
+[TestUnicornNameReplacements/invalid-130 - 1]
+Diagnostic 1: replace (1:5 - 1:8)
+Message: The variable `args` should be named `arguments_`. A more descriptive name will do too.
+   1 | let args;
+     |     ~~~~
+   2 | function f() {
+---
+
+[TestUnicornNameReplacements/invalid-131 - 1]
+Diagnostic 1: replace (2:9 - 2:12)
+Message: The variable `prop` should be named `property_`. A more descriptive name will do too.
+   1 | function unicorn (unicorn) {
+   2 |     const {prop = {}} = unicorn;
+     |            ~~~~
+   3 |     return property;
+---
+
+[TestUnicornNameReplacements/invalid-132 - 1]
+Diagnostic 1: replace (1:8 - 1:11)
+Message: The variable `prop` should be named `property`. A more descriptive name will do too.
+   1 | const {prop} = {};
+     |        ~~~~
+---
+
+[TestUnicornNameReplacements/invalid-133 - 1]
+Diagnostic 1: replace (1:8 - 1:11)
+Message: The variable `prop` should be named `property`. A more descriptive name will do too.
+   1 | const [prop] = [];
+     |        ~~~~
+---
+
+[TestUnicornNameReplacements/invalid-134 - 1]
+Diagnostic 1: replace (1:14 - 1:17)
+Message: The variable `prop` should be named `property`. A more descriptive name will do too.
+   1 | const {prop: prop} = {};
+     |              ~~~~
+---
+
+[TestUnicornNameReplacements/invalid-135 - 1]
+Diagnostic 1: replace (1:8 - 1:11)
+Message: The variable `prop` should be named `property`. A more descriptive name will do too.
+   1 | const {prop = 1} = {};
+     |        ~~~~
+---
+
+[TestUnicornNameReplacements/invalid-136 - 1]
+Diagnostic 1: replace (1:8 - 1:11)
+Message: The variable `prop` should be named `property`. A more descriptive name will do too.
+   1 | const [prop = 1] = [];
+     |        ~~~~
+---
+
+[TestUnicornNameReplacements/invalid-137 - 1]
+Diagnostic 1: replace (1:14 - 1:17)
+Message: The variable `prop` should be named `property`. A more descriptive name will do too.
+   1 | const {prop: prop = 1} = {};
+     |              ~~~~
+---
+
+[TestUnicornNameReplacements/invalid-138 - 1]
+Diagnostic 1: replace (3:8 - 3:11)
+Message: The variable `prop` should be named `property_`. A more descriptive name will do too.
+   2 | function unicorn() {
+   3 |     const prop = 1;
+     |           ~~~~
+   4 |     return property;
+---
+
+[TestUnicornNameReplacements/invalid-140 - 1]
+Diagnostic 1: replace (3:8 - 3:11)
+Message: The variable `prop` should be named `property_`. A more descriptive name will do too.
+   2 | function unicorn() {
+   3 |     const prop = 1;
+     |           ~~~~
+   4 |     return property;
+---
+
+[TestUnicornNameReplacements/invalid-141 - 1]
+Diagnostic 1: replace (3:8 - 3:11)
+Message: The variable `prop` should be named `property_`. A more descriptive name will do too.
+   2 | function unicorn() {
+   3 |     const prop = 1;
+     |           ~~~~
+   4 |     return property;
+---
+
+[TestUnicornNameReplacements/invalid-142 - 1]
+Diagnostic 1: replace (3:8 - 3:11)
+Message: The variable `prop` should be named `property_`. A more descriptive name will do too.
+   2 | function unicorn() {
+   3 |     const prop = 1;
+     |           ~~~~
+   4 |     return property;
+---
+
+[TestUnicornNameReplacements/invalid-143 - 1]
+Diagnostic 1: replace (1:7 - 1:15)
+Message: The variable `propTypes` should be named `propertyTypes`. A more descriptive name will do too.
+   1 | const propTypes = 2;const err = 2;
+     |       ~~~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-144 - 1]
+Diagnostic 1: replace (1:7 - 1:20)
+Message: The variable `expectedRetVal` should be named `expectedReturnValue`. A more descriptive name will do too.
+   1 | const expectedRetVal = "that should be ok";
+     |       ~~~~~~~~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-145 - 1]
+Diagnostic 1: replace (1:7 - 1:12)
+Message: The variable `retVal` should be named `returnValue`. A more descriptive name will do too.
+   1 | const retVal = "that should be ok";
+     |       ~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-146 - 1]
+Diagnostic 1: replace (1:7 - 1:14)
+Message: The variable `retValue` should be named `returnValue`. A more descriptive name will do too.
+   1 | const retValue = "that should be ok";
+     |       ~~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-147 - 1]
+Diagnostic 1: replace (1:7 - 1:15)
+Message: The variable `returnVal` should be named `returnValue`. A more descriptive name will do too.
+   1 | const returnVal = "that should be ok";
+     |       ~~~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-148 - 1]
+Diagnostic 1: replace (1:7 - 1:19)
+Message: The variable `sendDmMessage` should be named `sendDirectMessage`. A more descriptive name will do too.
+   1 | const sendDmMessage = () => {};
+     |       ~~~~~~~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-149 - 1]
+Diagnostic 1: replace (1:7 - 1:13)
+Message: The variable `ret_val` should be named `returnValue_value`. A more descriptive name will do too.
+   1 | const ret_val = "that should be ok";
+     |       ~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-150 - 1]
+Diagnostic 1: replace (1:5 - 1:8)
+Message: The variable `docs` should be named `documents`. A more descriptive name will do too.
+   1 | let docs
+     |     ~~~~
+---
+
+[TestUnicornNameReplacements/invalid-155 - 1]
+Diagnostic 1: replace (1:16 - 1:17)
+Message: The variable `cb` should be named `callback`. A more descriptive name will do too.
+   1 | import {err as cb} from 'err';
+     |                ~~
+---
+
+[TestUnicornNameReplacements/invalid-156 - 1]
+Diagnostic 1: replace (1:13 - 1:14)
+Message: The variable `cb` should be named `callback`. A more descriptive name will do too.
+   1 | const {err: cb} = foo;
+     |             ~~
+---
+
+[TestUnicornNameReplacements/invalid-157 - 1]
+Diagnostic 1: replace (1:7 - 1:9)
+Message: The variable `err` should be named `error`. A more descriptive name will do too.
+   1 | const err = require("../err")
+     |       ~~~
+---
+
+[TestUnicornNameReplacements/invalid-158 - 1]
+Diagnostic 1: replace (1:7 - 1:9)
+Message: The variable `err` should be named `error`. A more descriptive name will do too.
+   1 | const err = require("/err")
+     |       ~~~
+---
+
+[TestUnicornNameReplacements/invalid-159 - 1]
+Diagnostic 1: replace (1:8 - 1:10)
+Message: The variable `err` should be named `error`. A more descriptive name will do too.
+   1 | import err from "./err"
+     |        ~~~
+---
+
+[TestUnicornNameReplacements/invalid-160 - 1]
+Diagnostic 1: replace (1:8 - 1:10)
+Message: The variable `err` should be named `error`. A more descriptive name will do too.
+   1 | import err, {foo as bar} from "./err"
+     |        ~~~
+---
+
+[TestUnicornNameReplacements/invalid-161 - 1]
+Diagnostic 1: replace (1:20 - 1:22)
+Message: The variable `err` should be named `error`. A more descriptive name will do too.
+   1 | import {default as err, foo as bar} from "./err"
+     |                    ~~~
+---
+
+[TestUnicornNameReplacements/invalid-162 - 1]
+Diagnostic 1: replace (1:13 - 1:15)
+Message: The variable `err` should be named `error`. A more descriptive name will do too.
+   1 | import * as err from "./err"
+     |             ~~~
+---
+
+[TestUnicornNameReplacements/invalid-163 - 1]
+Diagnostic 1: replace (1:18 - 1:20)
+Message: The variable `err` should be named `error`. A more descriptive name will do too.
+   1 | import foo, * as err from "./err"
+     |                  ~~~
+---
+
+[TestUnicornNameReplacements/invalid-164 - 1]
+Diagnostic 1: replace (1:9 - 1:11)
+Message: The variable `err` should be named `error`. A more descriptive name will do too.
+   1 | import {err} from "./err"
+     |         ~~~
+---
+
+[TestUnicornNameReplacements/invalid-165 - 1]
+Diagnostic 1: replace (1:25 - 1:27)
+Message: The variable `err` should be named `error`. A more descriptive name will do too.
+   1 | import {default as foo, err} from "./err"
+     |                         ~~~
+---
+
+[TestUnicornNameReplacements/invalid-167 - 1]
+Diagnostic 1: replace (1:5 - 1:7)
+Message: The variable `err` should be named `error`. A more descriptive name will do too.
+   1 | let err;
+     |     ~~~
+   2 | export {err as err};
+---
+
+[TestUnicornNameReplacements/invalid-168 - 1]
+Diagnostic 1: replace (1:14 - 1:16)
+Message: The variable `err` should be named `error`. A more descriptive name will do too.
+   1 | export const err = {}
+     |              ~~~
+---
+
+[TestUnicornNameReplacements/invalid-169 - 1]
+Diagnostic 1: replace (1:12 - 1:14)
+Message: The variable `err` should be named `error`. A more descriptive name will do too.
+   1 | export let err
+     |            ~~~
+---
+
+[TestUnicornNameReplacements/invalid-170 - 1]
+Diagnostic 1: replace (1:12 - 1:14)
+Message: The variable `err` should be named `error`. A more descriptive name will do too.
+   1 | export var err
+     |            ~~~
+---
+
+[TestUnicornNameReplacements/invalid-171 - 1]
+Diagnostic 1: replace (1:17 - 1:19)
+Message: The variable `err` should be named `error`. A more descriptive name will do too.
+   1 | export function err() {}
+     |                 ~~~
+---
+
+[TestUnicornNameReplacements/invalid-172 - 1]
+Diagnostic 1: replace (1:14 - 1:16)
+Message: The variable `err` should be named `error`. A more descriptive name will do too.
+   1 | export class err {}
+     |              ~~~
+---
+
+[TestUnicornNameReplacements/invalid-173 - 1]
+Diagnostic 1: replace (1:7 - 1:9)
+Message: The variable `err` should be named `error_`. A more descriptive name will do too.
+   1 | const err = {};
+     |       ~~~
+   2 | export const error = err;
+---
+
+[TestUnicornNameReplacements/invalid-174 - 1]
+Diagnostic 1: replace (1:7 - 1:9)
+Message: The variable `err` should be named `error`. A more descriptive name will do too.
+   1 | class err {};
+     |       ~~~
+   2 | console.log(err);
+---
+
+[TestUnicornNameReplacements/invalid-175 - 1]
+Diagnostic 1: replace (1:7 - 1:9)
+Message: The variable `err` should be named `error`. A more descriptive name will do too.
+   1 | class err {
+     |       ~~~
+   2 |     constructor() {
+---
+
+[TestUnicornNameReplacements/invalid-178 - 1]
+Diagnostic 1: replace (1:19 - 1:21)
+Message: The variable `err` should be named `error`. A more descriptive name will do too.
+   1 | function getError(err = 123) {
+     |                   ~~~
+   2 |     return err;
+---
+
+[TestUnicornNameReplacements/invalid-179 - 1]
+Diagnostic 1: replace (1:29 - 1:31)
+Message: The variable `ctx` should be named `context`. A more descriptive name will do too.
+   1 | class Middleware { handle = ctx => ctx.body; }
+     |                             ~~~
+---
+
+[TestUnicornNameReplacements/invalid-181 - 1]
+Diagnostic 1: replace (1:1 - 1:6)
+Message: The filename `http-err.ts` should be named `http-error.ts`. A more descriptive name will do too.
+   1 | foo();
+     | ~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-182 - 1]
+Diagnostic 1: replace (1:1 - 1:6)
+Message: The filename `c.ts` should be named `custom.ts`. A more descriptive name will do too.
+   1 | foo();
+     | ~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-183 - 1]
+Diagnostic 1: suggestion (1:7 - 1:16)
+Message: Please rename the variable `e_at_start`. Suggested names are: `error_at_start`, `event_at_start`. A more descriptive name will do too.
+   1 | const e_at_start = 1;
+     |       ~~~~~~~~~~
+   2 | const end_with_e = 2;
+  Suggestion 1: [rename] Rename to `error_at_start`.
+  Suggestion 2: [rename] Rename to `event_at_start`.
+
+Diagnostic 2: suggestion (2:7 - 2:16)
+Message: Please rename the variable `end_with_e`. Suggested names are: `end_with_error`, `end_with_event`. A more descriptive name will do too.
+   1 | const e_at_start = 1;
+   2 | const end_with_e = 2;
+     |       ~~~~~~~~~~
+  Suggestion 1: [rename] Rename to `end_with_error`.
+  Suggestion 2: [rename] Rename to `end_with_event`.
+---
+
+[TestUnicornNameReplacements/invalid-186 - 1]
+No diagnostics
+---
+
+[TestUnicornNameReplacements/invalid-189 - 1]
+Diagnostic 1: replace (1:1 - 1:8)
+Message: The filename `err.ts` should be named `error.ts`. A more descriptive name will do too.
+   1 | value: 1
+     | ~~~~~~~~
+---
+
+[TestUnicornNameReplacements/invalid-190 - 1]
+Diagnostic 1: replace (1:7 - 1:8)
+Message: The variable `cb` should be named `callback`. A more descriptive name will do too.
+   1 | const cb = require(`.\u002ffile`); cb();
+     |       ~~
+---
+
+[TestUnicornNameReplacementsRegression/invalid-0 - 1]
+Diagnostic 1: replace (1:15 - 1:17)
+Message: The variable `Str` should be named `String_`. A more descriptive name will do too.
+   1 | export type T<Str> = Str[];
+     |               ~~~
+   2 | 
+---
+
+[TestUnicornNameReplacementsRegression/invalid-1 - 1]
+Diagnostic 1: suggestion (1:31 - 1:31)
+Message: Please rename the variable `e`. Suggested names are: `error`, `event`. A more descriptive name will do too.
+   1 | try { console.log(); } catch (e) { console.log(e); }
+     |                               ~
+   2 | 
+  Suggestion 1: [rename] Rename to `error`.
+  Suggestion 2: [rename] Rename to `event`.
+---
+
+[TestUnicornNameReplacementsRegression/invalid-2 - 1]
+Diagnostic 1: replace (1:16 - 1:17)
+Message: The variable `Cb` should be named `Callback`. A more descriptive name will do too.
+   1 | export class K<Cb> { v?: Cb; }
+     |                ~~
+   2 | 
+---
+
+[TestUnicornNameReplacementsRegression/invalid-3 - 1]
+Diagnostic 1: replace (1:19 - 1:22)
+Message: The variable `Opts` should be named `Options`. A more descriptive name will do too.
+   1 | export function f<Opts>(o: Opts) { return o; }
+     |                   ~~~~
+   2 | 
+---
+
+[TestUnicornNameReplacementsRegression/invalid-4 - 1]
+Diagnostic 1: replace (1:42 - 1:45)
+Message: The variable `Elem` should be named `Element`. A more descriptive name will do too.
+   1 | export type U<T> = T extends Array<infer Elem> ? Elem : never;
+     |                                          ~~~~
+   2 | 
+---
+
+[TestUnicornNameReplacementsRegression/invalid-5 - 1]
+Diagnostic 1: replace (1:20 - 1:22)
+Message: The variable `Val` should be named `Value`. A more descriptive name will do too.
+   1 | export interface I<Val> { v: Val }
+     |                    ~~~
+   2 | 
+---
+
+[TestUnicornNameReplacementsRegression/invalid-6 - 1]
+Diagnostic 1: replace (4:19 - 4:29)
+Message: The variable `ctx` should be named `context`. A more descriptive name will do too.
+   3 |  */
+   4 | export const m = (ctx: number) => ctx;
+     |                   ~~~~~~~~~~~
+   5 | 
+---
+
+[TestUnicornNameReplacementsRegression/invalid-7 - 1]
+Diagnostic 1: replace (5:19 - 5:29)
+Message: The variable `ctx` should be named `context`. A more descriptive name will do too.
+   4 | 
+   5 | export const m = (ctx: number) => ctx;
+     |                   ~~~~~~~~~~~
+   6 | 
+---
+
+[TestUnicornNameReplacementsRegression/invalid-8 - 1]
+Diagnostic 1: replace (4:19 - 4:29)
+Message: The variable `ctx` should be named `context`. A more descriptive name will do too.
+   3 |  */
+   4 | export const m = (ctx: number) => ctx;
+     |                   ~~~~~~~~~~~
+   5 | 
+---
+
+[TestUnicornNameReplacementsRegression/invalid-9 - 1]
+Diagnostic 1: suggestion (4:19 - 4:27)
+Message: Please rename the variable `e`. Suggested names are: `error`, `event`. A more descriptive name will do too.
+   3 |  */
+   4 | export function f(e: number) {
+     |                   ~~~~~~~~~
+   5 |   return e;
+---
+
+[TestUnicornNameReplacementsRegression/invalid-10 - 1]
+Diagnostic 1: replace (1:23 - 1:26)
+Message: The variable `Prop` should be named `Property`. A more descriptive name will do too.
+   1 | export type M<T> = { [Prop in keyof T]: T[Prop] };
+     |                       ~~~~
+   2 | 
+---
+
+[TestUnicornNameReplacementsRegression/invalid-11 - 1]
+Diagnostic 1: replace (1:20 - 1:22)
+Message: The variable `Str` should be named `String_`. A more descriptive name will do too.
+   1 | export class A { m<Str>(x: Str) { return x; } }
+     |                    ~~~
+   2 | 
+---
+
+[TestUnicornNameReplacementsRegression/invalid-12 - 1]
+Diagnostic 1: replace (1:16 - 1:20)
+Message: The variable `Utils` should be named `Utilities`. A more descriptive name will do too.
+   1 | declare module Utils { const a: number; }
+     |                ~~~~~
+   2 | 
+---
+
+[TestUnicornNameReplacementsRegression/invalid-13 - 1]
+Diagnostic 1: replace (1:11 - 1:13)
+Message: The variable `Str` should be named `String_`. A more descriptive name will do too.
+   1 | namespace Str { export const a = 1; }
+     |           ~~~
+   2 | export const b = Str.a;
+---
+
+[TestUnicornNameReplacementsRegression/invalid-14 - 1]
+Diagnostic 1: suggestion (1:19 - 1:27)
+Message: Please rename the variable `e`. Suggested names are: `error`, `event`. A more descriptive name will do too.
+   1 | export function g(e: number) {
+     |                   ~~~~~~~~~
+   2 |   return e;
+  Suggestion 1: [rename] Rename to `error`.
+  Suggestion 2: [rename] Rename to `event`.
+---

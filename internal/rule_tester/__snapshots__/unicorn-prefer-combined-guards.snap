@@ -1,0 +1,1507 @@
+
+[TestUnicornPreferCombinedGuards/invalid-0 - 1]
+Diagnostic 1: prefer-combined-guards (1:42 - 1:64)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { throw error; } if (b) { throw error; } }
+     |                                          ~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-1 - 1]
+Diagnostic 1: prefer-combined-guards (5:2 - 7:2)
+Message: Combine this guard with the previous one using `||`.
+   4 |     }
+   5 |     if (!context.hasResult && !context.hasError) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |         return;
+     | ~~~~~~~~~~~~~~~
+   7 |     }
+     | ~~~~~
+   8 | }
+---
+
+[TestUnicornPreferCombinedGuards/invalid-2 - 1]
+Diagnostic 1: prefer-combined-guards (1:40 - 1:91)
+Message: Combine this guard with the previous one using `||`.
+   1 | if (value < 0) { throw invalidValue; } if (!Number.isFinite(value)) { throw invalidValue; }
+     |                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-3 - 1]
+Diagnostic 1: prefer-combined-guards (1:44 - 1:68)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { return result; } if (b) { return result; } }
+     |                                            ~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-4 - 1]
+Diagnostic 1: prefer-combined-guards (1:52 - 1:85)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (first()) { return result(); } if (second()) { return result(); } }
+     |                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-5 - 1]
+Diagnostic 1: prefer-combined-guards (1:33 - 1:46)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) return; if (b) return; }
+     |                                 ~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-6 - 1]
+Diagnostic 1: prefer-combined-guards (1:33 - 1:50)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) return; if (b) { return; } }
+     |                                 ~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-7 - 1]
+Diagnostic 1: prefer-combined-guards (1:37 - 1:50)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { return; } if (b) return; }
+     |                                     ~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-8 - 1]
+Diagnostic 1: prefer-combined-guards (1:44 - 1:67)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { return result; } if (b) { return result } }
+     |                                            ~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-9 - 1]
+Diagnostic 1: prefer-combined-guards (1:43 - 1:67)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { return result } if (b) { return result; } }
+     |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-10 - 1]
+Diagnostic 1: prefer-combined-guards (1:37 - 1:54)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { return; } if (b) { return; } if (c) { return; } }
+     |                                     ~~~~~~~~~~~~~~~~~~
+
+Diagnostic 2: prefer-combined-guards (1:56 - 1:73)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { return; } if (b) { return; } if (c) { return; } }
+     |                                                        ~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-11 - 1]
+Diagnostic 1: prefer-combined-guards (1:43 - 1:66)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { return first; } if (b) { return first; } if (c) { return second; } if (d) { return second; } }
+     |                                           ~~~~~~~~~~~~~~~~~~~~~~~~
+
+Diagnostic 2: prefer-combined-guards (1:94 - 1:118)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { return first; } if (b) { return first; } if (c) { return second; } if (d) { return second; } }
+     |                                                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-12 - 1]
+Diagnostic 1: prefer-combined-guards (1:33 - 1:52)
+Message: Combine this guard with the previous one using `||`.
+   1 | for (;;) { if (a) { continue; } if (b) { continue; } }
+     |                                 ~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-13 - 1]
+Diagnostic 1: prefer-combined-guards (1:30 - 1:46)
+Message: Combine this guard with the previous one using `||`.
+   1 | for (;;) { if (a) { break; } if (b) { break; } }
+     |                              ~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-14 - 1]
+Diagnostic 1: prefer-combined-guards (1:57 - 1:82)
+Message: Combine this guard with the previous one using `||`.
+   1 | outer: for (;;) { for (;;) { if (a) { continue outer; } if (b) { continue outer; } } }
+     |                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-15 - 1]
+Diagnostic 1: prefer-combined-guards (1:34 - 1:56)
+Message: Combine this guard with the previous one using `||`.
+   1 | outer: { if (a) { break outer; } if (b) { break outer; } }
+     |                                  ~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-16 - 1]
+Diagnostic 1: prefer-combined-guards (1:44 - 1:60)
+Message: Combine this guard with the previous one using `||`.
+   1 | switch (value) { case 1: if (a) { break; } if (b) { break; } }
+     |                                            ~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-17 - 1]
+Diagnostic 1: prefer-combined-guards (1:29 - 1:55)
+Message: Combine this guard with the previous one using `||`.
+   1 | if (a) { process.exit(1); } if (b) { process.exit(1); }
+     |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-18 - 1]
+Diagnostic 1: prefer-combined-guards (1:28 - 1:53)
+Message: Combine this guard with the previous one using `||`.
+   1 | if (a) { process.exit(); } if (b) { process.exit(); }
+     |                            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-19 - 1]
+Diagnostic 1: prefer-combined-guards (1:46 - 1:68)
+Message: Combine this guard with the previous one using `||`.
+   1 | class Foo { static { if (a) { throw error; } if (b) { throw error; } } }
+     |                                              ~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-20 - 1]
+Diagnostic 1: prefer-combined-guards (1:62 - 1:98)
+Message: Combine this guard with the previous one using `||`.
+   1 | async function foo() { if (await a) { return await result; } if (await b) { return await result; } }
+     |                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-21 - 1]
+Diagnostic 1: prefer-combined-guards (1:57 - 1:93)
+Message: Combine this guard with the previous one using `||`.
+   1 | function* foo() { if (yield a) { return yield result; } if (yield b) { return yield result; } }
+     |                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-22 - 1]
+Diagnostic 1: prefer-combined-guards (1:42 - 1:64)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a || b) { return; } if (a || b) { return; } }
+     |                                          ~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-23 - 1]
+Diagnostic 1: prefer-combined-guards (1:41 - 1:62)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (((a))) { return; } if (((a))) { return; } }
+     |                                         ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-24 - 1]
+Diagnostic 1: prefer-combined-guards (1:38 - 1:56)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (!a) { return; } if (!a) { return; } }
+     |                                      ~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-25 - 1]
+Diagnostic 1: prefer-combined-guards (1:39 - 1:58)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (!!a) { return; } if (!!a) { return; } }
+     |                                       ~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-26 - 1]
+Diagnostic 1: prefer-combined-guards (1:49 - 1:78)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a || (b || c)) { return; } if (a || (b || c)) { return; } }
+     |                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-27 - 1]
+Diagnostic 1: prefer-combined-guards (1:53 - 1:86)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (predicate(a && b)) { return; } if (predicate(a && b)) { return; } }
+     |                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-28 - 1]
+Diagnostic 1: prefer-combined-guards (1:51 - 1:84)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a?.b) { return result?.(); } if (c?.[d]) { return result?.(); } }
+     |                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-29 - 1]
+Diagnostic 1: prefer-combined-guards (1:58 - 1:97)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (tag`first`) { return [...values]; } if (tag`second`) { return [...values]; } }
+     |                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-30 - 1]
+Diagnostic 1: prefer-combined-guards (1:51 - 1:76)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo({a, b}) { if (a) { return {value}; } if (b) { return {value}; } }
+     |                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-31 - 1]
+Diagnostic 1: prefer-combined-guards (2:1 - 2:23)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) return value
+   2 | if (b) { return value }
+     | ~~~~~~~~~~~~~~~~~~~~~~~
+   3 | [1].forEach(log) }
+---
+
+[TestUnicornPreferCombinedGuards/invalid-32 - 1]
+Diagnostic 1: prefer-combined-guards (2:1 - 2:19)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { return value }
+   2 | if (b) return value
+     | ~~~~~~~~~~~~~~~~~~~
+   3 | done() }
+---
+
+[TestUnicornPreferCombinedGuards/invalid-33 - 1]
+Diagnostic 1: prefer-combined-guards (2:1 - 2:12)
+Message: Combine this guard with the previous one using `||`.
+   1 | for (;;) { if (a) break
+   2 | if (b) break
+     | ~~~~~~~~~~~~
+   3 | done() }
+---
+
+[TestUnicornPreferCombinedGuards/invalid-34 - 1]
+Diagnostic 1: prefer-combined-guards (1:37 - 1:54)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { return; } if (b) { return; } /* Keep trailing comment. */ }
+     |                                     ~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-35 - 1]
+Diagnostic 1: prefer-combined-guards (1:48 - 1:65)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a as boolean) { return; } if (b) { return; } }
+     |                                                ~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-36 - 1]
+Diagnostic 1: prefer-combined-guards (1:46 - 1:63)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (<boolean>a) { return; } if (b) { return; } }
+     |                                              ~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-37 - 1]
+Diagnostic 1: prefer-combined-guards (1:38 - 1:55)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a!) { return; } if (b) { return; } }
+     |                                      ~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-38 - 1]
+Diagnostic 1: prefer-combined-guards (1:55 - 1:72)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a satisfies boolean) { return; } if (b) { return; } }
+     |                                                       ~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-39 - 1]
+Diagnostic 1: prefer-combined-guards (1:56 - 1:73)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (predicate<string>(a)) { return; } if (b) { return; } }
+     |                                                        ~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-40 - 1]
+Diagnostic 1: prefer-combined-guards (1:55 - 1:72)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if ((a || b) as boolean) { return; } if (b) { return; } }
+     |                                                       ~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-41 - 1]
+Diagnostic 1: prefer-combined-guards (1:65 - 1:110)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { return <Component value={value} />; } if (b) { return <Component value={value} />; } }
+     |                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-42 - 1]
+Diagnostic 1: prefer-combined-guards (1:44 - 1:74)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { return result; } if (b) { return (((result))); } }
+     |                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-43 - 1]
+Diagnostic 1: prefer-combined-guards (1:45 - 1:71)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (<First />) { return; } if (<Second />) { return; } }
+     |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-44 - 1]
+Diagnostic 1: prefer-combined-guards (1:29 - 1:55)
+Message: Combine this guard with the previous one using `||`.
+   1 | if (a) { process.exit(1); } if (b) { process.exit(1); }
+     |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-45 - 1]
+Diagnostic 1: prefer-combined-guards (1:43 - 1:66)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { return false; } if (b) { return false; } }
+     |                                           ~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-46 - 1]
+Diagnostic 1: prefer-combined-guards (1:57 - 1:74)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { /* First reason. */ if (a) { return; } if (b) { return; } }
+     |                                                         ~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-47 - 1]
+Diagnostic 1: prefer-combined-guards (1:57 - 1:74)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { /* First reason. */ if (a) { return; } if (b) { return; } }
+     |                                                         ~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-48 - 1]
+Diagnostic 1: prefer-combined-guards (2:20 - 2:37)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { // First reason.
+   2 | if (a) { return; } if (b) { return; } }
+     |                    ~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-49 - 1]
+Diagnostic 1: prefer-combined-guards (2:20 - 2:37)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { // First reason.
+   2 | if (a) { return; } if (b) { return; } }
+     |                    ~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-50 - 1]
+Diagnostic 1: prefer-combined-guards (1:56 - 1:73)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { /* First guard. */ return; } if (b) { return; } }
+     |                                                        ~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-51 - 1]
+Diagnostic 1: prefer-combined-guards (1:56 - 1:73)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { /* First guard. */ return; } if (b) { return; } }
+     |                                                        ~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-52 - 1]
+Diagnostic 1: prefer-combined-guards (1:59 - 1:76)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { return; } /* Between guards. */ if (b) { return; } }
+     |                                                           ~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-53 - 1]
+Diagnostic 1: prefer-combined-guards (1:59 - 1:76)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { return; } /* Between guards. */ if (b) { return; } }
+     |                                                           ~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-54 - 1]
+Diagnostic 1: prefer-combined-guards (1:37 - 1:74)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { return; } if (b) { /* Second guard. */ return; } }
+     |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-55 - 1]
+Diagnostic 1: prefer-combined-guards (1:37 - 1:74)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { return; } if (b) { /* Second guard. */ return; } }
+     |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-56 - 1]
+Diagnostic 1: prefer-combined-guards (1:54 - 1:71)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a /* Condition. */) { return; } if (b) { return; } }
+     |                                                      ~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-57 - 1]
+Diagnostic 1: prefer-combined-guards (1:54 - 1:71)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a /* Condition. */) { return; } if (b) { return; } }
+     |                                                      ~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-58 - 1]
+Diagnostic 1: prefer-combined-guards (1:37 - 1:71)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { return; } if (b /* Condition. */) { return; } }
+     |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-59 - 1]
+Diagnostic 1: prefer-combined-guards (1:37 - 1:71)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { return; } if (b /* Condition. */) { return; } }
+     |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-60 - 1]
+Diagnostic 1: prefer-combined-guards (2:1 - 2:18)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { return; } // First guard.
+   2 | if (b) { return; } }
+     | ~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-61 - 1]
+Diagnostic 1: prefer-combined-guards (2:1 - 2:18)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { return; } // First guard.
+   2 | if (b) { return; } }
+     | ~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-62 - 1]
+Diagnostic 1: prefer-combined-guards (1:46 - 1:89)
+Message: Combine this guard with the previous one using `||`.
+   1 | if (a) { process.exit(/* Exit code. */ 1); } if (b) { process.exit(/* Exit code. */ 1); }
+     |                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-63 - 1]
+Diagnostic 1: prefer-combined-guards (1:46 - 1:89)
+Message: Combine this guard with the previous one using `||`.
+   1 | if (a) { process.exit(/* Exit code. */ 1); } if (b) { process.exit(/* Exit code. */ 1); }
+     |                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-64 - 1]
+Diagnostic 1: prefer-combined-guards (1:42 - 1:63)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a && b) { return; } if (other) { return; } }
+     |                                          ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-65 - 1]
+Diagnostic 1: prefer-combined-guards (1:41 - 1:63)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (other) { return; } if (a && b) { return; } }
+     |                                         ~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-66 - 1]
+Diagnostic 1: prefer-combined-guards (1:42 - 1:63)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a ?? b) { return; } if (other) { return; } }
+     |                                          ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-67 - 1]
+Diagnostic 1: prefer-combined-guards (1:41 - 1:63)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (other) { return; } if (a ?? b) { return; } }
+     |                                         ~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-68 - 1]
+Diagnostic 1: prefer-combined-guards (1:45 - 1:66)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a ? b : c) { return; } if (other) { return; } }
+     |                                             ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-69 - 1]
+Diagnostic 1: prefer-combined-guards (1:41 - 1:66)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (other) { return; } if (a ? b : c) { return; } }
+     |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-70 - 1]
+Diagnostic 1: prefer-combined-guards (1:41 - 1:62)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a = b) { return; } if (other) { return; } }
+     |                                         ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-71 - 1]
+Diagnostic 1: prefer-combined-guards (1:41 - 1:62)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (other) { return; } if (a = b) { return; } }
+     |                                         ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-72 - 1]
+Diagnostic 1: prefer-combined-guards (1:40 - 1:61)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a, b) { return; } if (other) { return; } }
+     |                                        ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-73 - 1]
+Diagnostic 1: prefer-combined-guards (1:41 - 1:61)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (other) { return; } if (a, b) { return; } }
+     |                                         ~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-74 - 1]
+Diagnostic 1: prefer-combined-guards (1:43 - 1:64)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (() => a) { return; } if (other) { return; } }
+     |                                           ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-75 - 1]
+Diagnostic 1: prefer-combined-guards (1:41 - 1:64)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (other) { return; } if (() => a) { return; } }
+     |                                         ~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-76 - 1]
+Diagnostic 1: prefer-combined-guards (1:49 - 1:70)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a || (b && c)) { return; } if (other) { return; } }
+     |                                                 ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-77 - 1]
+Diagnostic 1: prefer-combined-guards (1:41 - 1:70)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (other) { return; } if (a || (b && c)) { return; } }
+     |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-78 - 1]
+Diagnostic 1: prefer-combined-guards (1:49 - 1:70)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if ((a && b) || c) { return; } if (other) { return; } }
+     |                                                 ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-79 - 1]
+Diagnostic 1: prefer-combined-guards (1:41 - 1:70)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (other) { return; } if ((a && b) || c) { return; } }
+     |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-80 - 1]
+Diagnostic 1: prefer-combined-guards (1:45 - 1:66)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (!(a || b)) { return; } if (other) { return; } }
+     |                                             ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-81 - 1]
+Diagnostic 1: prefer-combined-guards (1:41 - 1:66)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (other) { return; } if (!(a || b)) { return; } }
+     |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-82 - 1]
+Diagnostic 1: prefer-combined-guards (1:46 - 1:67)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (!!(a && b)) { return; } if (other) { return; } }
+     |                                              ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-83 - 1]
+Diagnostic 1: prefer-combined-guards (1:41 - 1:67)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (other) { return; } if (!!(a && b)) { return; } }
+     |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-84 - 1]
+Diagnostic 1: prefer-combined-guards (1:48 - 1:69)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (!(a ? b : c)) { return; } if (other) { return; } }
+     |                                                ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-85 - 1]
+Diagnostic 1: prefer-combined-guards (1:41 - 1:69)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (other) { return; } if (!(a ? b : c)) { return; } }
+     |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-86 - 1]
+Diagnostic 1: prefer-combined-guards (1:56 - 1:77)
+Message: Combine this guard with the previous one using `||`.
+   1 | async function foo() { if (await (a && b)) { return; } if (other) { return; } }
+     |                                                        ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-87 - 1]
+Diagnostic 1: prefer-combined-guards (1:56 - 1:77)
+Message: Combine this guard with the previous one using `||`.
+   1 | async function foo() { if (await (a || b)) { return; } if (other) { return; } }
+     |                                                        ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-88 - 1]
+Diagnostic 1: prefer-combined-guards (1:55 - 1:76)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if ((a && b) as boolean) { return; } if (other) { return; } }
+     |                                                       ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-89 - 1]
+Diagnostic 1: prefer-combined-guards (1:53 - 1:74)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (<boolean>(a && b)) { return; } if (other) { return; } }
+     |                                                     ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-90 - 1]
+Diagnostic 1: prefer-combined-guards (1:45 - 1:66)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if ((a && b)!) { return; } if (other) { return; } }
+     |                                             ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-91 - 1]
+Diagnostic 1: prefer-combined-guards (1:62 - 1:83)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if ((a && b) satisfies boolean) { return; } if (other) { return; } }
+     |                                                              ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-92 - 1]
+Diagnostic 1: prefer-combined-guards (1:58 - 1:79)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (!((a || b) as boolean)) { return; } if (other) { return; } }
+     |                                                          ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-93 - 1]
+Diagnostic 1: prefer-combined-guards (1:100 - 1:135)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(value: number, first: boolean, second: boolean) { if (first) { return <>{value}</>; } if (second) { return <>{value}</>; } }
+     |                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-94 - 1]
+Diagnostic 1: prefer-combined-guards (4:2 - 4:30)
+Message: Combine this guard with the previous one using `||`.
+   3 |     if (first) { return value; }
+   4 |     if (second) { return value; }
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 | }
+---
+
+[TestUnicornPreferCombinedGuards/invalid-95 - 1]
+Diagnostic 1: prefer-combined-guards (4:2 - 4:66)
+Message: Combine this guard with the previous one using `||`.
+   3 |     if (first) { const result: Result = {value: 1}; return result; }
+   4 |     if (second) { const result: Result = {value: 1}; return result; }
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 | }
+---
+
+[TestUnicornPreferCombinedGuards/invalid-96 - 1]
+Diagnostic 1: prefer-combined-guards (1:81 - 1:112)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(first: boolean, second: boolean) { if (first) { return <>{1}</>; } if (second) { return <>{1}</>; } }
+     |                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-97 - 1]
+Diagnostic 1: prefer-combined-guards (1:93 - 1:121)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(first: boolean, second: boolean, value: number) { if (first) { return value; } if (second) { return value; } }
+     |                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-98 - 1]
+Diagnostic 1: prefer-combined-guards (1:95 - 1:125)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(first: boolean, second: boolean, value: number) { if (first) { return [value]; } if (second) { return [value]; } }
+     |                                                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-99 - 1]
+Diagnostic 1: prefer-combined-guards (1:95 - 1:125)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(first: boolean, second: boolean, value: number) { if (first) { return {value}; } if (second) { return {value}; } }
+     |                                                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-100 - 1]
+Diagnostic 1: prefer-combined-guards (1:100 - 1:135)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(first: boolean, second: boolean, value: number) { if (first) { return {[value]: 1}; } if (second) { return {[value]: 1}; } }
+     |                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-101 - 1]
+Diagnostic 1: prefer-combined-guards (1:105 - 1:145)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(first: boolean, second: boolean, value: number) { if (first) { return `value: ${value}`; } if (second) { return `value: ${value}`; } }
+     |                                                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-102 - 1]
+Diagnostic 1: prefer-combined-guards (1:98 - 1:131)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(first: boolean, second: boolean, value: number) { if (first) { return this.value; } if (second) { return this.value; } }
+     |                                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-103 - 1]
+Diagnostic 1: prefer-combined-guards (1:103 - 1:141)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(first: boolean, second: boolean, value: number) { if (first) { return (() => value)(); } if (second) { return (() => value)(); } }
+     |                                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-104 - 1]
+Diagnostic 1: prefer-combined-guards (1:114 - 1:163)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(first: boolean, second: boolean, value: number) { if (first) { return new Error('Invalid value'); } if (second) { return new Error('Invalid value'); } }
+     |                                                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-105 - 1]
+Diagnostic 1: prefer-combined-guards (1:82 - 1:114)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(first: boolean, second: boolean) { if (first) { log(); return []; } if (second) { log(); return []; } }
+     |                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-106 - 1]
+Diagnostic 1: prefer-combined-guards (1:40 - 1:78)
+Message: Combine this guard with the previous one using `||`.
+   1 | if (first) { process.exit(1, value); } if (second) { process.exit(1, value); }
+     |                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-107 - 1]
+Diagnostic 1: prefer-combined-guards (1:129 - 1:163)
+Message: Combine this guard with the previous one using `||`.
+   1 | class Base { value = 1; } class Runner extends Base { run(first: boolean, second: boolean) { if (first) { return super.value; } if (second) { return super.value; } } }
+     |                                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-108 - 1]
+Diagnostic 1: prefer-combined-guards (1:86 - 1:122)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(first: boolean, second: boolean) { if (first) { return <Component />; } if (second) { return <Component />; } }
+     |                                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-109 - 1]
+Diagnostic 1: prefer-combined-guards (1:75 - 1:100)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(first: boolean, second: boolean) { if (first) { return []; } if (second) { return []; } }
+     |                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-110 - 1]
+Diagnostic 1: prefer-combined-guards (1:75 - 1:100)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(first: boolean, second: boolean) { if (first) { return {}; } if (second) { return {}; } }
+     |                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-111 - 1]
+Diagnostic 1: prefer-combined-guards (1:83 - 1:116)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(first: boolean, second: boolean) { if (first) { return {value: 1}; } if (second) { return {value: 1}; } }
+     |                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-112 - 1]
+Diagnostic 1: prefer-combined-guards (1:90 - 1:130)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(first: boolean, second: boolean) { if (first) { return [1, {value: `x`}]; } if (second) { return [1, {value: `x`}]; } }
+     |                                                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-113 - 1]
+Diagnostic 1: prefer-combined-guards (1:76 - 1:102)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(first: boolean, second: boolean) { if (first) { return `x`; } if (second) { return `x`; } }
+     |                                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-114 - 1]
+Diagnostic 1: prefer-combined-guards (1:86 - 1:122)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(first: boolean, second: boolean) { if (first) { return `value: ${1}`; } if (second) { return `value: ${1}`; } }
+     |                                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-115 - 1]
+Diagnostic 1: prefer-combined-guards (1:75 - 1:100)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(first: boolean, second: boolean) { if (first) { return -1; } if (second) { return -1; } }
+     |                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-116 - 1]
+Diagnostic 1: prefer-combined-guards (1:89 - 1:128)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(first: boolean, second: boolean) { if (first) { return ([] as number[]); } if (second) { return ([] as number[]); } }
+     |                                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-117 - 1]
+Diagnostic 1: prefer-combined-guards (1:96 - 1:142)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(first: boolean, second: boolean) { if (first) { return ([] satisfies number[]); } if (second) { return ([] satisfies number[]); } }
+     |                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-118 - 1]
+Diagnostic 1: prefer-combined-guards (1:78 - 1:106)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(first: boolean, second: boolean) { if (first) { return ([]!); } if (second) { return ([]!); } }
+     |                                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-119 - 1]
+Diagnostic 1: prefer-combined-guards (1:85 - 1:120)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(first: boolean, second: boolean) { if (first) { return <number[]>[]; } if (second) { return <number[]>[]; } }
+     |                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-120 - 1]
+Diagnostic 1: prefer-combined-guards (1:82 - 1:114)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(first: boolean, second: boolean) { if (first) { throw {value: 1}; } if (second) { throw {value: 1}; } }
+     |                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-121 - 1]
+Diagnostic 1: prefer-combined-guards (1:93 - 1:121)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(value: number, first: boolean, second: boolean) { if (first) { return value; } if (second) { return value; } }
+     |                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-122 - 1]
+Diagnostic 1: prefer-combined-guards (1:89 - 1:159)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(value: number) { if (value < 0) { throw new RangeError('Invalid value'); } if (!Number.isFinite(value)) { throw new RangeError('Invalid value'); } }
+     |                                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-123 - 1]
+Diagnostic 1: prefer-combined-guards (1:110 - 1:145)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(value: {result: number}, first: boolean, second: boolean) { if (first) { return value.result; } if (second) { return value.result; } }
+     |                                                                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-124 - 1]
+Diagnostic 1: prefer-combined-guards (1:83 - 1:110)
+Message: Combine this guard with the previous one using `||`.
+   1 | class Runner { run(first: boolean, second: boolean) { if (first) { return this; } if (second) { return this; } } }
+     |                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-125 - 1]
+Diagnostic 1: prefer-combined-guards (1:34 - 1:66)
+Message: Combine this guard with the previous one using `||`.
+   1 | if (first) { process.exit(-1); } if (second) { process.exit(-1); }
+     |                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-126 - 1]
+Diagnostic 1: prefer-combined-guards (1:45 - 1:88)
+Message: Combine this guard with the previous one using `||`.
+   1 | if (first) { process.exit((1 as number)); } if (second) { process.exit((1 as number)); }
+     |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-127 - 1]
+Diagnostic 1: prefer-combined-guards (1:37 - 1:72)
+Message: Combine this guard with the previous one using `||`.
+   1 | if (first) { process.exit(1 + 1); } if (second) { process.exit(1 + 1); }
+     |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-128 - 1]
+Diagnostic 1: prefer-combined-guards (1:98 - 1:132)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(code: number, first: boolean, second: boolean) { if (first) { process.exit(code); } if (second) { process.exit(code); } }
+     |                                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-129 - 1]
+Diagnostic 1: prefer-combined-guards (1:112 - 1:144)
+Message: Combine this guard with the previous one using `||`.
+   1 | declare function log(): void; function run(first: boolean, second: boolean) { if (first) { log(); return []; } if (second) { log(); return []; } }
+     |                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-130 - 1]
+Diagnostic 1: prefer-combined-guards (1:95 - 1:140)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(first: boolean, second: boolean) { if (first) { return /* Keep comment. */ []; } if (second) { return /* Keep comment. */ []; } }
+     |                                                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-131 - 1]
+Diagnostic 1: prefer-combined-guards (1:65 - 1:98)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(first, second) { if (first) { return {value: 1}; } if (second) { return {value: 1}; } }
+     |                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-132 - 1]
+Diagnostic 1: prefer-combined-guards (1:44 - 1:68)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { log(); return; } if (b) { log(); return; } }
+     |                                            ~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-133 - 1]
+Diagnostic 1: prefer-combined-guards (7:2 - 10:2)
+Message: Combine this guard with the previous one using `||`.
+   6 | 
+   7 |     if (context.cancelled) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~
+   8 |         cleanup();
+     | ~~~~~~~~~~~~~~~~~~
+   9 |         return;
+     | ~~~~~~~~~~~~~~~
+  10 |     }
+     | ~~~~~
+  11 | 
+---
+
+[TestUnicornPreferCombinedGuards/invalid-134 - 1]
+Diagnostic 1: prefer-combined-guards (7:2 - 10:2)
+Message: Combine this guard with the previous one using `||`.
+   6 | 
+   7 |     if (item.disabled) {
+     |     ~~~~~~~~~~~~~~~~~~~~
+   8 |         logSkip(item);
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   9 |         continue;
+     | ~~~~~~~~~~~~~~~~~
+  10 |     }
+     | ~~~~~
+  11 | 
+---
+
+[TestUnicornPreferCombinedGuards/invalid-135 - 1]
+Diagnostic 1: prefer-combined-guards (1:96 - 1:172)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { const message = format(a); log(message); throw new Error(message); } if (b) { const message = format(a); log(message); throw new Error(message); } }
+     |                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-136 - 1]
+Diagnostic 1: prefer-combined-guards (1:69 - 1:118)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { if (c) { return first; } return second; } if (b) { if (c) { return first; } return second; } }
+     |                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-137 - 1]
+Diagnostic 1: prefer-combined-guards (1:44 - 1:68)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { log(); return; } if (b) { log(); return; } if (c) { log(); return; } }
+     |                                            ~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Diagnostic 2: prefer-combined-guards (1:70 - 1:94)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { log(); return; } if (b) { log(); return; } if (c) { log(); return; } }
+     |                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-138 - 1]
+Diagnostic 1: prefer-combined-guards (1:44 - 1:68)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { log(); return; } if (b) { log(); return; } if (c) { return; } if (d) { return; } }
+     |                                            ~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Diagnostic 2: prefer-combined-guards (1:89 - 1:106)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { log(); return; } if (b) { log(); return; } if (c) { return; } if (d) { return; } }
+     |                                                                                         ~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-139 - 1]
+Diagnostic 1: prefer-combined-guards (6:5 - 9:5)
+Message: Combine this guard with the previous one using `||`.
+   5 |     }
+   6 |     if (b) {
+     |     ~~~~~~~~
+   7 |             log();
+     | ~~~~~~~~~~~~~~~~~~
+   8 |             return;
+     | ~~~~~~~~~~~~~~~~~~~
+   9 |     }
+     | ~~~~~
+  10 | }
+---
+
+[TestUnicornPreferCombinedGuards/invalid-140 - 1]
+Diagnostic 1: prefer-combined-guards (1:43 - 1:66)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { log(); return } if (b) { log(); return }
+     |                                           ~~~~~~~~~~~~~~~~~~~~~~~~
+   2 | [1].forEach(log) }
+---
+
+[TestUnicornPreferCombinedGuards/invalid-141 - 1]
+Diagnostic 1: prefer-combined-guards (1:36 - 1:69)
+Message: Combine this guard with the previous one using `||`.
+   1 | if (a) { log(); process.exit(1); } if (b) { log(); process.exit(1); }
+     |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-142 - 1]
+Diagnostic 1: prefer-combined-guards (1:33 - 1:50)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) return; if (b) { return; } }
+     |                                 ~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-143 - 1]
+Diagnostic 1: prefer-combined-guards (1:44 - 1:73)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { log(); return; } if (b && c) { log(); return; } }
+     |                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-144 - 1]
+Diagnostic 1: prefer-combined-guards (1:37 - 1:54)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { return; } if (b) { return; } }
+     |                                     ~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-145 - 1]
+Diagnostic 1: prefer-combined-guards (1:66 - 1:112)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { var value = compute(); return value; } if (b) { var value = compute(); return value; } }
+     |                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-146 - 1]
+Diagnostic 1: prefer-combined-guards (1:75 - 1:130)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { const {x, y: [z]} = value; log(x, z); return; } if (b) { const {x, y: [z]} = value; log(x, z); return; } }
+     |                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-147 - 1]
+Diagnostic 1: prefer-combined-guards (1:78 - 1:136)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { for (const item of items) { log(item); } return; } if (b) { for (const item of items) { log(item); } return; } }
+     |                                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-148 - 1]
+Diagnostic 1: prefer-combined-guards (1:65 - 1:110)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { try { cleanup(); } catch {} return; } if (b) { try { cleanup(); } catch {} return; } }
+     |                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-149 - 1]
+Diagnostic 1: prefer-combined-guards (1:82 - 1:144)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { switch (value) { case 1: { log(); break; } } return; } if (b) { switch (value) { case 1: { log(); break; } } return; } }
+     |                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-150 - 1]
+Diagnostic 1: prefer-combined-guards (1:41 - 1:70)
+Message: Combine this guard with the previous one using `||`.
+   1 | outer: { if (a) { log(); break outer; } if (b) { log(); break outer; } }
+     |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-151 - 1]
+Diagnostic 1: prefer-combined-guards (1:64 - 1:96)
+Message: Combine this guard with the previous one using `||`.
+   1 | outer: for (;;) { for (;;) { if (a) { log(); continue outer; } if (b) { log(); continue outer; } } }
+     |                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-152 - 1]
+Diagnostic 1: prefer-combined-guards (1:51 - 1:74)
+Message: Combine this guard with the previous one using `||`.
+   1 | switch (value) { case 1: if (a) { log(); break; } if (b) { log(); break; } }
+     |                                                   ~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-153 - 1]
+Diagnostic 1: prefer-combined-guards (1:62 - 1:100)
+Message: Combine this guard with the previous one using `||`.
+   1 | class Foo { static { if (a) { this.cleanup(); throw error; } if (b) { this.cleanup(); throw error; } } }
+     |                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-154 - 1]
+Diagnostic 1: prefer-combined-guards (1:66 - 1:106)
+Message: Combine this guard with the previous one using `||`.
+   1 | async function foo() { if (await a) { await cleanup(); return; } if (await b) { await cleanup(); return; } }
+     |                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-155 - 1]
+Diagnostic 1: prefer-combined-guards (1:51 - 1:81)
+Message: Combine this guard with the previous one using `||`.
+   1 | function* foo() { if (a) { yield value; return; } if (b) { yield value; return; } }
+     |                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-156 - 1]
+Diagnostic 1: prefer-combined-guards (1:55 - 1:90)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { this.cleanup?.(); return; } if (b) { this.cleanup?.(); return; } }
+     |                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-157 - 1]
+Diagnostic 1: prefer-combined-guards (1:45 - 1:70)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { log();; return; } if (b) { log();; return; } }
+     |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-158 - 1]
+Diagnostic 1: prefer-combined-guards (1:35 - 1:67)
+Message: Combine this guard with the previous one using `||`.
+   1 | if (a) { log(); process.exit(); } if (b) { log(); process.exit(); }
+     |                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-159 - 1]
+Diagnostic 1: prefer-combined-guards (1:52 - 1:97)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (value < 0) { log(); return; } if (value instanceof Error) { log(); return; } }
+     |                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-160 - 1]
+Diagnostic 1: prefer-combined-guards (3:15 - 5:13)
+Message: Combine this guard with the previous one using `||`.
+   2 | value,
+   3 | }); return; } if (b) { log({
+     |               ~~~~~~~~~~~~~~
+   4 | value,
+     | ~~~~~~
+   5 | }); return; } }
+     | ~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-161 - 1]
+Diagnostic 1: prefer-combined-guards (6:2 - 9:2)
+Message: Combine this guard with the previous one using `||`.
+   5 |     }
+   6 |     if (b) {
+     |     ~~~~~~~~~
+   7 |         log();
+     | ~~~~~~~~~~~~~~~
+   8 |         return;
+     | ~~~~~~~~~~~~~~~~
+   9 |     }
+     | ~~~~~
+  10 | }
+---
+
+[TestUnicornPreferCombinedGuards/invalid-162 - 1]
+Diagnostic 1: prefer-combined-guards (1:44 - 1:68)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { log(); return; } if (b) { log(); return; } /* Keep trailing comment. */ }
+     |                                            ~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-163 - 1]
+Diagnostic 1: prefer-combined-guards (1:43 - 1:66)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { log(); return } if (b) { log(); return }
+     |                                           ~~~~~~~~~~~~~~~~~~~~~~~~
+   2 | (value || other).run() }
+---
+
+[TestUnicornPreferCombinedGuards/invalid-164 - 1]
+Diagnostic 1: prefer-combined-guards (1:58 - 1:96)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { render(<Spinner />); return; } if (b) { render(<Spinner />); return; } }
+     |                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-165 - 1]
+Diagnostic 1: prefer-combined-guards (1:49 - 1:81)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a ?? b) { log(); return; } if (c ? d : e) { log(); return; } }
+     |                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-166 - 1]
+Diagnostic 1: prefer-combined-guards (7:2 - 10:2)
+Message: Combine this guard with the previous one using `||`.
+   6 |     }
+   7 |     if (other > 1) {
+     |     ~~~~~~~~~~~~~~~~
+   8 |         log(other);
+     | ~~~~~~~~~~~~~~~~~~~
+   9 |         return;
+     | ~~~~~~~~~~~~~~~
+  10 |     }
+     | ~~~~~
+  11 | }
+---
+
+[TestUnicornPreferCombinedGuards/invalid-167 - 1]
+Diagnostic 1: prefer-combined-guards (7:2 - 10:2)
+Message: Combine this guard with the previous one using `||`.
+   6 |     }
+   7 |     if (second) {
+     |     ~~~~~~~~~~~~~
+   8 |         cleanup();
+     | ~~~~~~~~~~~~~~~~~~
+   9 |         return;
+     | ~~~~~~~~~~~~~~~
+  10 |     }
+     | ~~~~~
+  11 | }
+---
+
+[TestUnicornPreferCombinedGuards/invalid-168 - 1]
+Diagnostic 1: prefer-combined-guards (10:3 - 14:3)
+Message: Combine this guard with the previous one using `||`.
+   9 |         }
+  10 |         if (second) {
+     |         ~~~~~~~~~~~~~
+  11 |             const message: string = format(item);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  12 |             log(message);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~
+  13 |             continue outer;
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  14 |         }
+     | ~~~~~~~~~
+  15 |     }
+---
+
+[TestUnicornPreferCombinedGuards/invalid-169 - 1]
+Diagnostic 1: prefer-combined-guards (9:3 - 12:3)
+Message: Combine this guard with the previous one using `||`.
+   8 |         }
+   9 |         if (second) {
+     |         ~~~~~~~~~~~~~
+  10 |             log(this.value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  11 |             return;
+     | ~~~~~~~~~~~~~~~~~~~
+  12 |         }
+     | ~~~~~~~~~
+  13 |     }
+---
+
+[TestUnicornPreferCombinedGuards/invalid-170 - 1]
+Diagnostic 1: prefer-combined-guards (10:2 - 13:2)
+Message: Combine this guard with the previous one using `||`.
+   9 |     }
+  10 |     if (value > 1) {
+     |     ~~~~~~~~~~~~~~~~
+  11 |         log(value);
+     | ~~~~~~~~~~~~~~~~~~~
+  12 |         return;
+     | ~~~~~~~~~~~~~~~
+  13 |     }
+     | ~~~~~
+  14 | }
+---
+
+[TestUnicornPreferCombinedGuards/invalid-171 - 1]
+Diagnostic 1: prefer-combined-guards (1:62 - 1:104)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { using resource = open(); return; } if (b) { using resource = open(); return; } }
+     |                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-172 - 1]
+Diagnostic 1: prefer-combined-guards (1:74 - 1:122)
+Message: Combine this guard with the previous one using `||`.
+   1 | async function foo() { if (a) { await using resource = open(); return; } if (b) { await using resource = open(); return; } }
+     |                                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-173 - 1]
+Diagnostic 1: prefer-combined-guards (1:46 - 1:63)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { if (c) { return; } if (d) { return; } return; } if (b) { if (c) { return; } if (d) { return; } return; } }
+     |                                              ~~~~~~~~~~~~~~~~~~
+
+Diagnostic 2: prefer-combined-guards (1:75 - 1:130)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { if (c) { return; } if (d) { return; } return; } if (b) { if (c) { return; } if (d) { return; } return; } }
+     |                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Diagnostic 3: prefer-combined-guards (1:103 - 1:120)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { if (c) { return; } if (d) { return; } return; } if (b) { if (c) { return; } if (d) { return; } return; } }
+     |                                                                                                       ~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-174 - 1]
+Diagnostic 1: prefer-combined-guards (1:53 - 1:86)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { log(...values); return; } if (b) { log(...values); return; } }
+     |                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-175 - 1]
+Diagnostic 1: prefer-combined-guards (7:2 - 10:2)
+Message: Combine this guard with the previous one using `||`.
+   6 |     }
+   7 |     if (first) {
+     |     ~~~~~~~~~~~~
+   8 |         log(other!);
+     | ~~~~~~~~~~~~~~~~~~~~
+   9 |         return;
+     | ~~~~~~~~~~~~~~~
+  10 |     }
+     | ~~~~~
+  11 | }
+---
+
+[TestUnicornPreferCombinedGuards/invalid-176 - 1]
+Diagnostic 1: prefer-combined-guards (11:2 - 14:2)
+Message: Combine this guard with the previous one using `||`.
+  10 |     }
+  11 |     if (second) {
+     |     ~~~~~~~~~~~~~
+  12 |         render(<Spinner size={1} />);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  13 |         return;
+     | ~~~~~~~~~~~~~~~
+  14 |     }
+     | ~~~~~
+  15 | }
+---
+
+[TestUnicornPreferCombinedGuards/invalid-177 - 1]
+Diagnostic 1: prefer-combined-guards (3:2 - 3:46)
+Message: Combine this guard with the previous one using `||`.
+   2 |     if (first) { return {} as {[key]: number}; }
+   3 |     if (second) { return {} as {[key]: number}; }
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 | }
+---
+
+[TestUnicornPreferCombinedGuards/invalid-178 - 1]
+Diagnostic 1: prefer-combined-guards (1:89 - 1:128)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(first: boolean, second: boolean) { if (first) { return {value: () => 1}; } if (second) { return {value: () => 1}; } }
+     |                                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-179 - 1]
+Diagnostic 1: prefer-combined-guards (1:92 - 1:134)
+Message: Combine this guard with the previous one using `||`.
+   1 | function run(first: boolean, second: boolean) { if (first) { return [] as Array<number>; } if (second) { return [] as Array<number>; } }
+     |                                                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-180 - 1]
+Diagnostic 1: prefer-combined-guards (1:121 - 1:163)
+Message: Combine this guard with the previous one using `||`.
+   1 | type Item = {value: number}; function run(first: boolean, second: boolean) { if (first) { return [] satisfies Item[]; } if (second) { return [] satisfies Item[]; } }
+     |                                                                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-181 - 1]
+Diagnostic 1: prefer-combined-guards (1:41 - 1:80)
+Message: Combine this guard with the previous one using `||`.
+   1 | if (first) { process.exit(1, ...[1]); } if (second) { process.exit(1, ...[1]); }
+     |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-182 - 1]
+Diagnostic 1: prefer-combined-guards (3:2 - 3:40)
+Message: Combine this guard with the previous one using `||`.
+   2 |     if (first) { process.exit(1, value); }
+   3 |     if (second) { process.exit(1, value); }
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 | }
+---
+
+[TestUnicornPreferCombinedGuards/invalid-183 - 1]
+Diagnostic 1: prefer-combined-guards (5:2 - 5:56)
+Message: Combine this guard with the previous one using `||`.
+   4 |     if (first) { return <Component handler={() => 1} />; }
+   5 |     if (second) { return <Component handler={() => 1} />; }
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 | }
+---
+
+[TestUnicornPreferCombinedGuards/invalid-184 - 1]
+Diagnostic 1: prefer-combined-guards (6:2 - 6:67)
+Message: Combine this guard with the previous one using `||`.
+   5 |     if (first) { render(<Component value={{nested: 1}} />); return; }
+   6 |     if (second) { render(<Component value={{nested: 1}} />); return; }
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   7 | }
+---
+
+[TestUnicornPreferCombinedGuards/invalid-185 - 1]
+Diagnostic 1: prefer-combined-guards (3:2 - 3:32)
+Message: Combine this guard with the previous one using `||`.
+   2 |     if (first) { return {value}; }
+   3 |     if (second) { return {value}; }
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 | }
+---
+
+[TestUnicornPreferCombinedGuards/invalid-186 - 1]
+Diagnostic 1: prefer-combined-guards (3:2 - 3:37)
+Message: Combine this guard with the previous one using `||`.
+   2 |     if (first) { return {[value]: 1}; }
+   3 |     if (second) { return {[value]: 1}; }
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 | }
+---
+
+[TestUnicornPreferCombinedGuards/invalid-187 - 1]
+Diagnostic 1: prefer-combined-guards (3:2 - 3:46)
+Message: Combine this guard with the previous one using `||`.
+   2 |     if (first) { return {} as {[key]: number}; }
+   3 |     if (second) { return {} as {[key]: number}; }
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 | }
+---
+
+[TestUnicornPreferCombinedGuards/invalid-188 - 1]
+Diagnostic 1: prefer-combined-guards (1:55 - 1:79)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { log(); /* Log. */ return; } if (b) { log(); return; } }
+     |                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-189 - 1]
+Diagnostic 1: prefer-combined-guards (1:44 - 2:16)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { log(); return; } if (b) { // Log.
+     |                                            ~~~~~~~~~~~~~~~~
+   2 | log(); return; } }
+     | ~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-190 - 1]
+Diagnostic 1: prefer-combined-guards (1:44 - 1:85)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { if (a) { log(); return; } if (b /* Condition. */) { log(); return; } }
+     |                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferCombinedGuards/invalid-191 - 1]
+Diagnostic 1: prefer-combined-guards (1:58 - 1:82)
+Message: Combine this guard with the previous one using `||`.
+   1 | function foo() { /* Reason. */ if (a) { log(); return; } if (b) { log(); return; } }
+     |                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~
+---

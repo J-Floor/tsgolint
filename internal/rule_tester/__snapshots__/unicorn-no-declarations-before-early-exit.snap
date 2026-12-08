@@ -1,0 +1,545 @@
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-0 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar) {
+   2 |     const result = 1;
+     |           ~~~~~~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-1 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar) {
+   2 |     const result = getResult();
+     |           ~~~~~~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-2 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar) {
+   2 |     const result = `result`;
+     |           ~~~~~~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-3 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar) {
+   2 |     const result = 1;
+     |           ~~~~~~
+   3 |     console.log(bar);
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-4 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar) {
+   2 |     const result = 1;
+     |           ~~~~~~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-5 - 1]
+Diagnostic 1: no-declarations-before-early-exit (1:7 - 1:12)
+Message: Move this declaration after the early exit.
+   1 | const result = 1;
+     |       ~~~~~~
+   2 | if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-6 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar) {
+   2 |     const result = 1;
+     |           ~~~~~~
+   3 |     if (!bar) return;
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-7 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar) {
+   2 |     const result = 1;
+     |           ~~~~~~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-8 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:6 - 2:11)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar) {
+   2 |     let result;
+     |         ~~~~~~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-9 - 1]
+Diagnostic 1: no-declarations-before-early-exit (3:9 - 3:14)
+Message: Move this declaration after the early exit.
+   2 |     for (const item of items) {
+   3 |         const result = 1;
+     |               ~~~~~~
+   4 |         if (!item) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-10 - 1]
+Diagnostic 1: no-declarations-before-early-exit (3:9 - 3:14)
+Message: Move this declaration after the early exit.
+   2 |     for (const item of items) {
+   3 |         const result = 1;
+     |               ~~~~~~
+   4 |         if (!item) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-11 - 1]
+Diagnostic 1: no-declarations-before-early-exit (4:10 - 4:15)
+Message: Move this declaration after the early exit.
+   3 |         case 1: {
+   4 |             const result = 1;
+     |                   ~~~~~~
+   5 |             if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-12 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar) {
+   2 |     const result = 1;
+     |           ~~~~~~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-13 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar) {
+   2 |     const result = 1;
+     |           ~~~~~~
+   3 |     if (bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-14 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar) {
+   2 |     const result = 1, other = 2;
+     |           ~~~~~~
+   3 |     if (!bar) {
+
+Diagnostic 2: no-declarations-before-early-exit (2:20 - 2:24)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar) {
+   2 |     const result = 1, other = 2;
+     |                       ~~~~~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-15 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar) {
+   2 |     const result = object.result;
+     |           ~~~~~~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-16 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar) {
+   2 |     const result = new Result();
+     |           ~~~~~~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-17 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar, items) {
+   2 |     const result = [...items];
+     |           ~~~~~~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-18 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar, object) {
+   2 |     const result = {...object};
+     |           ~~~~~~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-19 - 1]
+Diagnostic 1: no-declarations-before-early-exit (3:8 - 3:13)
+Message: Move this declaration after the early exit.
+   2 |     let source;
+   3 |     const result = source = 1;
+     |           ~~~~~~
+   4 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-20 - 1]
+Diagnostic 1: no-declarations-before-early-exit (3:8 - 3:13)
+Message: Move this declaration after the early exit.
+   2 |     let index = 0;
+   3 |     const result = index++;
+     |           ~~~~~~
+   4 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-21 - 1]
+Diagnostic 1: no-declarations-before-early-exit (3:8 - 3:13)
+Message: Move this declaration after the early exit.
+   2 |     // Keep this comment.
+   3 |     const result = 1;
+     |           ~~~~~~
+   4 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-22 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar) {
+   2 |     const result = 1; // Keep this comment.
+     |           ~~~~~~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-23 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar) {
+   2 |     const result = 1;
+     |           ~~~~~~
+   3 |     if (!bar) return; // Keep this comment.
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-24 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar) {
+   2 |     const result = 1;
+     |           ~~~~~~
+   3 |     // Keep this comment.
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-25 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar) {
+   2 |     const result = 1;
+     |           ~~~~~~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-26 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:11)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar, parts) {
+   2 |     const last = parts.pop();
+     |           ~~~~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-27 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:11)
+Message: Move this declaration after the early exit.
+   1 | function foo(config) {
+   2 |     const name = config.name;
+     |           ~~~~
+   3 |     if (config.enabled) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-28 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function foo(items) {
+   2 |     const result = 1;
+     |           ~~~~~~
+   3 |     if (items.pop()) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-29 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:25 - 2:25)
+Message: Move this declaration after the early exit.
+   1 | function foo(array) {
+   2 |     const a = array.pop(), b = 1;
+     |                            ~
+   3 |     if (array.length > 0) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-30 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:10)
+Message: Move this declaration after the early exit.
+   1 | function foo(array) {
+   2 |     const pop = () => array.pop();
+     |           ~~~
+   3 |     if (array.length > 0) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-31 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:12)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar) {
+   2 |     const value = useless();
+     |           ~~~~~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-32 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:12)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar) {
+   2 |     const value = React.compute();
+     |           ~~~~~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-33 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar, type) {
+   2 |     const result = 1;
+     |           ~~~~~~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-34 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar, type) {
+   2 |     const result = 1;
+     |           ~~~~~~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-35 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar) {
+   2 |     const result = 1;
+     |           ~~~~~~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-36 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar) {
+   2 |     const result = 1;
+     |           ~~~~~~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-37 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar, type) {
+   2 |     const result = 1;
+     |           ~~~~~~
+   3 |     if (bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-38 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar, baz) {
+   2 |     const result = 1;
+     |           ~~~~~~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-39 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar) {
+   2 |     const result = 1;
+     |           ~~~~~~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-40 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function foo(bar) {
+   2 |     const result = 1;
+     |           ~~~~~~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-41 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | async function foo(bar) {
+   2 |     const result = async () => await getResult();
+     |           ~~~~~~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-42 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function * foo(bar) {
+   2 |     const result = function * () { yield getResult(); };
+     |           ~~~~~~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-43 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:13)
+Message: Move this declaration after the early exit.
+   1 | function * foo(bar) {
+   2 |     const result = function * () { yield * getResults(); };
+     |           ~~~~~~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-44 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:31 - 2:31)
+Message: Move this declaration after the early exit.
+   1 | async function foo(bar) {
+   2 |     const a = await getResult(), b = 1;
+     |                                  ~
+   3 |     if (!bar) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-45 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:12)
+Message: Move this declaration after the early exit.
+   1 | function runOriginal(isReady) {
+   2 |     const value = 1;
+     |           ~~~~~
+   3 |     if (isReady) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-46 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:12)
+Message: Move this declaration after the early exit.
+   1 | function runOriginal(isReady) {
+   2 |     const value = 1;
+     |           ~~~~~
+   3 |     log();
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-47 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:12)
+Message: Move this declaration after the early exit.
+   1 | function runOriginal(items, input) {
+   2 |     const value = 1;
+     |           ~~~~~
+   3 |     if (!isValid(input)) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExit/invalid-48 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:8 - 2:12)
+Message: Move this declaration after the early exit.
+   1 | function runOriginal(isReady) {
+   2 |     const value = 1;
+     |           ~~~~~
+   3 |     if (isReady) {
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExitRegression/invalid-0 - 1]
+Diagnostic 1: no-declarations-before-early-exit (3:9 - 3:9)
+Message: Move this declaration after the early exit.
+   2 | function f(a: boolean) {
+   3 |   const x = 1;
+     |         ~
+   4 |   if (a) { if (DEBUG) return; }
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExitRegression/invalid-1 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:9 - 2:9)
+Message: Move this declaration after the early exit.
+   1 | function f(a: boolean, n: number) {
+   2 |   const x = 1;
+     |         ~
+   3 |   if (a) { do { return; } while (n > 0); }
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExitRegression/invalid-2 - 1]
+Diagnostic 1: no-declarations-before-early-exit (1:7 - 1:7)
+Message: Move this declaration after the early exit.
+   1 | const x = 1;
+     |       ~
+   2 | if (Math.random()) throw new Error();
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExitRegression/invalid-3 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:9 - 2:9)
+Message: Move this declaration after the early exit.
+   1 | function f(a: boolean) {
+   2 |   const x = 1;
+     |         ~
+   3 |   if (a) { for (; true; ) { console.log(); } }
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExitRegression/invalid-4 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:9 - 2:9)
+Message: Move this declaration after the early exit.
+   1 | function f(a: boolean) {
+   2 |   const x = 1;
+     |         ~
+   3 |   if (a) { if (false) { console.log(); } else { return; } }
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExitRegression/invalid-5 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:9 - 2:9)
+Message: Move this declaration after the early exit.
+   1 | function f(a: boolean) {
+   2 |   const x = 1;
+     |         ~
+   3 |   if (a) { lbl: { return; } }
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExitRegression/invalid-6 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:9 - 2:9)
+Message: Move this declaration after the early exit.
+   1 | function f(a: {size(): number}, b: {size: number}) {
+   2 |   const x = a.size();
+     |         ~
+   3 |   if (b.size) return;
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExitRegression/invalid-7 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:9 - 2:9)
+Message: Move this declaration after the early exit.
+   1 | function f(a: boolean) {
+   2 |   const x = 1;
+     |         ~
+   3 |   if (a) { if (true) return; }
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExitRegression/invalid-8 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:9 - 2:9)
+Message: Move this declaration after the early exit.
+   1 | function f(a: boolean, k: number) {
+   2 |   const x = 1;
+     |         ~
+   3 |   if (a) { switch (k) { case 1: console.log(k); case 2: return 1; default: return 2; } }
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExitRegression/invalid-9 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:9 - 2:9)
+Message: Move this declaration after the early exit.
+   1 | function f(a: boolean) {
+   2 |   const x = 1;
+     |         ~
+   3 |   if (a) { try { return 1; } catch { console.log(); } }
+---
+
+[TestUnicornNoDeclarationsBeforeEarlyExitRegression/invalid-10 - 1]
+Diagnostic 1: no-declarations-before-early-exit (2:9 - 2:9)
+Message: Move this declaration after the early exit.
+   1 | function f(a: boolean, xs: number[]) {
+   2 |   const x = 1;
+     |         ~
+   3 |   if (a) { while (true) { for (const y of xs) { if (y) break; } } }
+---

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "unicorn_prefer_combined_guards_options": {
+      "type": "object",
+      "properties": {
+        "checkCompoundConditions": {
+          "description": "Check guards with compound conditions.",
+          "type": "boolean"
+        },
+        "checkMultiStatementBodies": {
+          "description": "Check guards whose bodies run the same statements before the exit.",
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

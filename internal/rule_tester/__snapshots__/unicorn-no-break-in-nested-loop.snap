@@ -1,0 +1,81 @@
+
+[TestUnicornNoBreakInNestedLoop/invalid-0 - 1]
+Diagnostic 1: no-break-in-nested-loop (3:3 - 3:8)
+Message: Move this nested loop or switch into a function instead of using `break` here.
+   2 |     for (const child of item.children) {
+   3 |         break;
+     |         ~~~~~~
+   4 |     }
+---
+
+[TestUnicornNoBreakInNestedLoop/invalid-1 - 1]
+Diagnostic 1: no-break-in-nested-loop (3:3 - 3:11)
+Message: Move this nested loop or switch into a function instead of using `continue` here.
+   2 |     while (item.children.pop()) {
+   3 |         continue;
+     |         ~~~~~~~~~
+   4 |     }
+---
+
+[TestUnicornNoBreakInNestedLoop/invalid-2 - 1]
+Diagnostic 1: no-break-in-nested-loop (4:4 - 4:9)
+Message: Move this nested loop or switch into a function instead of using `break` here.
+   3 |         case 'child':
+   4 |             break;
+     |             ~~~~~~
+   5 |     }
+---
+
+[TestUnicornNoBreakInNestedLoop/invalid-3 - 1]
+Diagnostic 1: switch-continue (4:4 - 4:12)
+Message: An unlabeled `continue` inside a `switch` continues the surrounding loop, not the next `case`. Use a labeled `continue` if that is intentional.
+   3 |         case 'child':
+   4 |             continue;
+     |             ~~~~~~~~~
+   5 |     }
+---
+
+[TestUnicornNoBreakInNestedLoop/invalid-4 - 1]
+Diagnostic 1: switch-continue (5:5 - 5:13)
+Message: An unlabeled `continue` inside a `switch` continues the surrounding loop, not the next `case`. Use a labeled `continue` if that is intentional.
+   4 |             case 'child':
+   5 |                 continue;
+     |                 ~~~~~~~~~
+   6 |         }
+---
+
+[TestUnicornNoBreakInNestedLoop/invalid-5 - 1]
+Diagnostic 1: no-break-in-nested-loop (5:5 - 5:13)
+Message: Move this nested loop or switch into a function instead of using `continue` here.
+   4 |             while (item.pending) {
+   5 |                 continue;
+     |                 ~~~~~~~~~
+   6 |             }
+---
+
+[TestUnicornNoBreakInNestedLoop/invalid-6 - 1]
+Diagnostic 1: no-break-in-nested-loop (3:3 - 3:8)
+Message: Move this nested loop or switch into a function instead of using `break` here.
+   2 |     for (const child of items[index].children) {
+   3 |         break;
+     |         ~~~~~~
+   4 |     }
+---
+
+[TestUnicornNoBreakInNestedLoop/invalid-7 - 1]
+Diagnostic 1: no-break-in-nested-loop (3:3 - 3:11)
+Message: Move this nested loop or switch into a function instead of using `continue` here.
+   2 |     do {
+   3 |         continue;
+     |         ~~~~~~~~~
+   4 |     } while (items[key].pending);
+---
+
+[TestUnicornNoBreakInNestedLoop/invalid-8 - 1]
+Diagnostic 1: no-break-in-nested-loop (5:5 - 5:10)
+Message: Move this nested loop or switch into a function instead of using `break` here.
+   4 |             for (const c of d) {
+   5 |                 break;
+     |                 ~~~~~~
+   6 |             }
+---

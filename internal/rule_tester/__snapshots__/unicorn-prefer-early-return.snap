@@ -1,0 +1,2476 @@
+
+[TestUnicornPreferEarlyReturn/invalid-0 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-1 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | const foo = function() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | };
+---
+
+[TestUnicornPreferEarlyReturn/invalid-2 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | const foo = () => {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | };
+---
+
+[TestUnicornPreferEarlyReturn/invalid-3 - 1]
+Diagnostic 1: prefer-early-return (3:3 - 6:3)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   2 |     foo() {
+   3 |         if (condition) {
+     |         ~~~~~~~~~~~~~~~~
+   4 |             doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |             doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |         }
+     | ~~~~~~~~~
+   7 |     },
+---
+
+[TestUnicornPreferEarlyReturn/invalid-4 - 1]
+Diagnostic 1: prefer-early-return (3:3 - 6:3)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   2 |     bar() {
+   3 |         if (condition) {
+     |         ~~~~~~~~~~~~~~~~
+   4 |             doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |             doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |         }
+     | ~~~~~~~~~
+   7 |     }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-5 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | callback(function() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | });
+---
+
+[TestUnicornPreferEarlyReturn/invalid-6 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (!condition) {
+     |     ~~~~~~~~~~~~~~~~~
+   3 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-7 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (! /* Keep this comment with the condition. */ condition) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         const value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-8 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (!/* Keep this comment with the condition. */ condition) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         const value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-9 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (foo || bar) {
+     |     ~~~~~~~~~~~~~~~~~
+   3 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-10 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (foo === bar) {
+     |     ~~~~~~~~~~~~~~~~~~
+   3 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-11 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (foo as boolean) {
+     |     ~~~~~~~~~~~~~~~~~~~~~
+   3 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-12 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (foo!) {
+     |     ~~~~~~~~~~~
+   3 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-13 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (<boolean>foo) {
+     |     ~~~~~~~~~~~~~~~~~~~
+   3 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-14 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (foo satisfies boolean) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-15 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 6:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         // Keep this comment.
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   5 |         doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |     }
+     | ~~~~~
+   7 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-16 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) /* no autofix */ {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-17 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         const value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-18 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 6:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         let value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         value = updateValue(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |         doSomething(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |     }
+     | ~~~~~
+   7 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-19 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         var value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-20 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         const {value} = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-21 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 6:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         const value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         const result = transform(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |         doSomething(result);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |     }
+     | ~~~~~
+   7 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-22 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 6:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         const [first, second] = getValues();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         let total = first + second;
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |         doSomething(total);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |     }
+     | ~~~~~
+   7 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-23 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo(object) {
+   2 |     if (object.value) {
+     |     ~~~~~~~~~~~~~~~~~~~
+   3 |         const value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-24 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function value() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         const value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-25 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | const foo = function value() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         const value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | };
+---
+
+[TestUnicornPreferEarlyReturn/invalid-26 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo(items) {
+   2 |     if (items.some(value => value.enabled)) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         const value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-27 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         const element = <div />;
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(element);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-28 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 8:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo(event) {
+   2 |     if (
+     |     ~~~~
+   3 |         event.key === 'Escape'
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         && event.isTrusted
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     ) {
+     | ~~~~~~~
+   6 |         const value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   7 |         doSomething(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   8 |     }
+     | ~~~~~
+   9 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-29 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 9:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo(event) {
+   2 |     if (
+     |     ~~~~
+   3 |         // Keep this comment with the condition.
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         event.altKey
+     | ~~~~~~~~~~~~~~~~~~~~
+   5 |         && event.isTrusted
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |     ) {
+     | ~~~~~~~
+   7 |         const value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   8 |         doSomething(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   9 |     }
+     | ~~~~~
+  10 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-30 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo(event) {
+   2 |     if (event.altKey /* Keep this comment with the condition. */ && event.isTrusted) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         const value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-31 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo(event) {
+   2 |     if (event.altKey /* Keep this trailing condition comment. */) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         const value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-32 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 6:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo(event) {
+   2 |     if (event.altKey // Keep this trailing condition comment.
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |     ) {
+     | ~~~~~~~
+   4 |         const value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |         doSomething(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |     }
+     | ~~~~~
+   7 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-33 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 9:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | export default mem((selector: string | ((clickedItem: HTMLElement) => string)): EventHandler => event => {
+   2 |     if (event.altKey && event.isTrusted) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         const clickedItem = event.delegateTarget;
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 | 
+   5 |         // `parentElement` is the anchor because `clickedItem` might be hidden/replaced after the click
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |         const resetScroll = preserveScroll(clickedItem.parentElement!);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   7 |         clickAllExcept(typeof selector === 'string' ? selector : selector(clickedItem), clickedItem);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   8 |         resetScroll();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   9 |     }
+     | ~~~~~
+  10 | });
+---
+
+[TestUnicornPreferEarlyReturn/invalid-34 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (value) {
+     |     ~~~~~~~~~~~~
+   3 |         const value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-35 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (getCondition(() => value)) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         const value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-36 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 7:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (getCondition(function() {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         return value;
+     | ~~~~~~~~~~~~~~~~~~~~~
+   4 |     })) {
+     | ~~~~~~~~~
+   5 |         const value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |         doSomething(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   7 |     }
+     | ~~~~~
+   8 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-37 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo(object) {
+   2 |     if (object[value]) {
+     |     ~~~~~~~~~~~~~~~~~~~~
+   3 |         const value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-38 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo(value) {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         const value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-39 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo({value}) {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         const value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-40 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | const foo = function value(parameter) {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         const parameter = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(parameter);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | };
+---
+
+[TestUnicornPreferEarlyReturn/invalid-41 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (eval('typeof value === "undefined"')) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         const value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-42 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (eval('condition')) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-43 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         function getValue() {}
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(getValue);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-44 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         class Value {}
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(Value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-45 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         type Value = string;
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething<Value>();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-46 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 7:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         interface Value {
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |             key: string;
+     | ~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |         }
+     | ~~~~~~~~~
+   6 |         doSomething<Value>();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   7 |     }
+     | ~~~~~
+   8 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-47 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 7:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         enum Value {
+     | ~~~~~~~~~~~~~~~~~~~~
+   4 |             Key,
+     | ~~~~~~~~~~~~~~~~
+   5 |         }
+     | ~~~~~~~~~
+   6 |         doSomething(Value.Key);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   7 |     }
+     | ~~~~~
+   8 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-48 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 7:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         namespace Value {
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |             export const key = 'value';
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |         }
+     | ~~~~~~~~~
+   6 |         doSomething(Value.key);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   7 |     }
+     | ~~~~~
+   8 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-49 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 7:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         module Value {
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |             export const key = 'value';
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |         }
+     | ~~~~~~~~~
+   6 |         doSomething(Value.key);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   7 |     }
+     | ~~~~~
+   8 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-50 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         using resource = getResource();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(resource);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-51 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | async function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         await using resource = getResource();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(resource);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-52 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 7:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         doSomething(`
+     | ~~~~~~~~~~~~~~~~~~~~~
+   4 |             value
+     | ~~~~~~~~~~~~~~~~~
+   5 |         `);
+     | ~~~~~~~~~~~
+   6 |         doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   7 |     }
+     | ~~~~~
+   8 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-53 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 6:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         doSomething('value\
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |             value');
+     | ~~~~~~~~~~~~~~~~~~~~
+   5 |         doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |     }
+     | ~~~~~
+   7 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-54 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 7:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         doSomething(<div>
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |             value
+     | ~~~~~~~~~~~~~~~~~
+   5 |         </div>);
+     | ~~~~~~~~~~~~~~~~
+   6 |         doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   7 |     }
+     | ~~~~~
+   8 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-55 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     } // Trailing comment.
+     | ~~~~~
+   6 | }
+  Suggestion 1: [prefer-early-return/suggestion] Rewrite to an early return.
+---
+
+[TestUnicornPreferEarlyReturn/invalid-56 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 |     // Following comment.
+  Suggestion 1: [prefer-early-return/suggestion] Rewrite to an early return.
+---
+
+[TestUnicornPreferEarlyReturn/invalid-57 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 4:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |     }
+     | ~~~~~
+   5 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-58 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 3:16)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition)
+     |     ~~~~~~~~~~~~~~
+   3 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-59 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 3:16)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition)
+     |     ~~~~~~~~~~~~~~
+   3 |         doSomething(); // Trailing comment.
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 | }
+  Suggestion 1: [prefer-early-return/suggestion] Rewrite to an early return.
+---
+
+[TestUnicornPreferEarlyReturn/invalid-60 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:4)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition)
+     |     ~~~~~~~~~~~~~~
+   3 |         doSomething(
+     | ~~~~~~~~~~~~~~~~~~~~
+   4 |             value,
+     | ~~~~~~~~~~~~~~~~~~
+   5 |         );
+     | ~~~~~~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-61 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 4:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         ;(event.target as HTMLInputElement).blur();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |     }
+     | ~~~~~
+   5 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-62 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (!eval('typeof value === "undefined"')) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         const value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-63 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if ([, eval('typeof value === "undefined"')].length > 0) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         const value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-64 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if ((function () {})()) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         const value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-65 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if ((eval as any)('typeof value === "undefined"')) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         const value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-66 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (eval!('typeof value === "undefined"')) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         const value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomething(value);
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-67 - 1]
+Diagnostic 1: prefer-early-return (3:2 - 6:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   2 |     doSomethingBefore();
+   3 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   4 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   5 |         doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |     }
+     | ~~~~~
+   7 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-68 - 1]
+Diagnostic 1: prefer-early-return (3:2 - 6:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   2 |     before();
+   3 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   4 |         var value = getValue();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |         use(value);
+     | ~~~~~~~~~~~~~~~~~~~
+   6 |     }
+     | ~~~~~
+   7 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-69 - 1]
+Diagnostic 1: prefer-early-return (1:36 - 1:72)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | const foo = function() { before(); if (condition) { first(); second(); } };
+     |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-70 - 1]
+Diagnostic 1: prefer-early-return (1:31 - 1:67)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | const foo = () => { before(); if (condition) { first(); second(); } };
+     |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-71 - 1]
+Diagnostic 1: prefer-early-return (1:35 - 1:71)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | const object = {foo() { before(); if (condition) { first(); second(); } }};
+     |                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-72 - 1]
+Diagnostic 1: prefer-early-return (1:34 - 1:70)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | class Foo { method() { before(); if (condition) { first(); second(); } } }
+     |                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-73 - 1]
+Diagnostic 1: prefer-early-return (1:34 - 1:70)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | async function foo() { before(); if (condition) { first(); second(); } }
+     |                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-74 - 1]
+Diagnostic 1: prefer-early-return (1:29 - 1:65)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function* foo() { before(); if (condition) { first(); second(); } }
+     |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-75 - 1]
+Diagnostic 1: prefer-early-return (1:28 - 1:54)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() { before(); if (condition) { first(); } }
+     |                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-76 - 1]
+Diagnostic 1: prefer-early-return (1:28 - 1:50)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() { before(); if (condition) first(); }
+     |                            ~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-77 - 1]
+Diagnostic 1: prefer-early-return (1:28 - 1:73)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() { before(); if (condition) { first(); second(); third(); } }
+     |                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-78 - 1]
+Diagnostic 1: prefer-early-return (1:28 - 1:75)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() { before(); if (condition as boolean) { first(); second(); } }
+     |                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-79 - 1]
+Diagnostic 1: prefer-early-return (4:2 - 8:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   3 |     // Keep this comment before the guard.
+   4 |     if (ready) {
+     |     ~~~~~~~~~~~~
+   5 |         // Keep this comment with the moved body.
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |         first();
+     | ~~~~~~~~~~~~~~~~
+   7 |         second();
+     | ~~~~~~~~~~~~~~~~~
+   8 |     }
+     | ~~~~~
+   9 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-80 - 1]
+Diagnostic 1: prefer-early-return (1:28 - 1:81)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() { before(); if (condition) { let value = getValue(); use(value); } }
+     |                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-81 - 1]
+Diagnostic 1: prefer-early-return (1:28 - 1:83)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() { before(); if (condition) { const value = getValue(); use(value); } }
+     |                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-82 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:44)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!condition) { return; } return 5; }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-83 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:44)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!condition) { return; } work(); }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-84 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:43)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (condition) { return; } work(); }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-85 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:40)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!condition) return; work(); }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-86 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:61)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!condition) { return; } else { work(); } }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-87 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:53)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!condition) return; else work(); }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-88 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:44)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!condition) { return; } work(); finish(); }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-89 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:71)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!condition) { return; } else { work(); finish(); } }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-90 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:44)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!condition) { return; } ;work(); }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-91 - 1]
+Diagnostic 1: prefer-early-return (1:46 - 1:77)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() { if (!condition) { return; } if (other) { work(); finish(); } }
+     |                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-92 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:55)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!(condition && other)) { return; } work(); }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-93 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:45)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if ((condition)) { return; } (work)(); }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-94 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:47)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (value?.active) { return; } work?.(); }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-95 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:44)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!condition) { return; } const value = work(); }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-96 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:44)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!condition) { return; } function work() {} }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-97 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:75)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!condition) { return; } else { const value = work(); } }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-98 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:55)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!condition) { /* keep */ return; } work(); }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-99 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:44)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!condition) { return; } /* keep */ work(); }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-100 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:44)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!condition) { return; } work(/* keep */); }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-101 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:54)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (condition as boolean) { return; } work(); }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-102 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:44)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (condition!) { return; } work(); }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-103 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:61)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (condition satisfies boolean) { return; } work(); }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-104 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:52)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (<boolean>condition) { return; } work(); }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-105 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:29 - 1:55)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { prepare(); if (!condition) { return; } work(); }
+     |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-106 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:29 - 1:72)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { prepare(); if (!condition) { return; } else { work(); } }
+     |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-107 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:43 - 1:65)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { const value = prepare(); if (!value) { return; } work(value); }
+     |                                           ~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-108 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:53 - 1:76)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!first) { return; } prepare(); if (!second) { return; } work(); }
+     |                                                     ~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-109 - 1]
+Diagnostic 1: prefer-early-return (1:57 - 1:88)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() { prepare(); if (!condition) { return; } if (other) { work(); finish(); } }
+     |                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-110 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:40 - 1:66)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { /* keep */ prepare(); if (!condition) { return; } work(); }
+     |                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-111 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:32 - 1:58)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { 'use strict'; if (!condition) { return; } work(); }
+     |                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-112 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:40 - 1:66)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { prepare(); /* keep */ if (!condition) { return; } work(); }
+     |                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-113 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:30 - 1:56)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { prepare();; if (!condition) { return; } work(); }
+     |                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-114 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:62 - 1:85)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!first) { throw new Error('Missing'); } if (!second) { return; } work(); }
+     |                                                              ~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-115 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:49 - 1:72)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!first) { log(); return; } if (!second) { return; } work(); }
+     |                                                 ~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-116 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:48 - 1:71)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!first) { return value; } if (!second) { return; } work(); }
+     |                                                ~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-117 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:35 - 1:61)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | class Foo { method() { prepare(); if (!condition) { return; } work(); } }
+     |                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-118 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:29 - 1:51)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { prepare(); if (!condition) return; work(); }
+     |                             ~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-119 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:29 - 1:64)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { prepare(); if (!condition) return; else work(); }
+     |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-120 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:29 - 1:55)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { prepare(); if (!condition) { return; } work(); finish(); }
+     |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-121 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:29 - 1:55)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { prepare(); if (!condition) { return; } const value = work(); }
+     |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-122 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:29 - 1:55)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { prepare(); if (!condition) { return; } if (other) { work(); } }
+     |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-123 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:39 - 1:65)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { function helper() {} if (!condition) { return; } helper(); }
+     |                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-124 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:29 - 1:55)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { prepare(); if (!condition) { return; } function helper() {} }
+     |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-125 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:29 - 1:51)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { prepare(); if (a || b) { return; } work(); }
+     |                             ~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-126 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:29 - 1:55)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { prepare(); if (!condition) { return; } work(); // keep
+     |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   2 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-127 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:53 - 1:75)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { const value = getValue() as Value; if (!value) { return; } use(value!); }
+     |                                                     ~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-128 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:42 - 1:63)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function Foo() { const data = useData(); if (!data) { return; } render(<div>{data}</div>); }
+     |                                          ~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-129 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:69 - 1:92)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!first) { return; } else if (other) { log(); } if (!second) { return; } work(); }
+     |                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-130 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:40)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!first) { return; } prepare(); if (second) { work(); } }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-131 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:29 - 1:55)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { prepare(); if (!condition) { return; } if (other) { work(); finish(); } else { log(); } }
+     |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-132 - 1]
+Diagnostic 1: prefer-early-return/short-body (2:2 - 4:2)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() {
+   2 |     if (!condition) {
+     |     ~~~~~~~~~~~~~~~~~
+   3 |         return;
+     | ~~~~~~~~~~~~~~~
+   4 |     }
+     | ~~~~~
+   5 | 
+---
+
+[TestUnicornPreferEarlyReturn/invalid-133 - 1]
+Diagnostic 1: prefer-early-return/short-body (2:2 - 2:27)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() {
+   2 |     if (condition) { return; }
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |     performWork(
+---
+
+[TestUnicornPreferEarlyReturn/invalid-134 - 1]
+Diagnostic 1: prefer-early-return/short-body (2:2 - 2:27)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() {
+   2 |     if (condition) { return; }
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |     performWork(); // keep here
+---
+
+[TestUnicornPreferEarlyReturn/invalid-135 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:59)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (/* condition */ condition) { return; } performWork(); }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-136 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:79)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!condition) { return; } else { /* keep */ performWork(); } }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-137 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:44)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!condition) { return; } const {value} = source; }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-138 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:44)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!condition) { return; } class Example {} }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-139 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:44)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!condition) { return; } var value = performWork(); }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-140 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:44)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!condition) { return; } { const value = performWork(); } }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-141 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:44)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!condition) { return; } performWork(`first
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   2 | second`); }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-142 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 2:11)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!condition) { return; } else { performWork(`first
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   2 | second`); } }
+     | ~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-143 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:44)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!condition) { return; } performWork(<Component value={value} />); }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-144 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:44)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!condition) { return; } performWork(<div>first
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   2 | second</div>); }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-145 - 1]
+Diagnostic 1: prefer-early-return/short-body (3:2 - 5:2)
+Message: Prefer conditional wrapping over an early return for a short body.
+   2 |     prepare();
+   3 |     if (!condition) {
+     |     ~~~~~~~~~~~~~~~~~
+   4 |         return;
+     | ~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | 
+---
+
+[TestUnicornPreferEarlyReturn/invalid-146 - 1]
+Diagnostic 1: prefer-early-return/short-body (3:3 - 5:3)
+Message: Prefer conditional wrapping over an early return for a short body.
+   2 |   prepare();
+   3 |   if (!condition) {
+     |   ~~~~~~~~~~~~~~~~~
+   4 |     return;
+     | ~~~~~~~~~~~
+   5 |   }
+     | ~~~
+   6 | 
+---
+
+[TestUnicornPreferEarlyReturn/invalid-147 - 1]
+Diagnostic 1: prefer-early-return/short-body (4:3 - 6:3)
+Message: Prefer conditional wrapping over an early return for a short body.
+   3 |         prepare();
+   4 |         if (!condition) {
+     |         ~~~~~~~~~~~~~~~~~
+   5 |             return;
+     | ~~~~~~~~~~~~~~~~~~~
+   6 |         }
+     | ~~~~~~~~~
+   7 | 
+---
+
+[TestUnicornPreferEarlyReturn/invalid-148 - 1]
+Diagnostic 1: prefer-early-return/short-body (3:2 - 5:2)
+Message: Prefer conditional wrapping over an early return for a short body.
+   2 |     prepare();
+   3 |     if (!condition) {
+     |     ~~~~~~~~~~~~~~~~~
+   4 |         return;
+     | ~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | 
+---
+
+[TestUnicornPreferEarlyReturn/invalid-149 - 1]
+Diagnostic 1: prefer-early-return/short-body (3:2 - 7:2)
+Message: Prefer conditional wrapping over an early return for a short body.
+   2 |     prepare();
+   3 |     if (!condition) {
+     |     ~~~~~~~~~~~~~~~~~
+   4 |         return;
+     | ~~~~~~~~~~~~~~~
+   5 |     } else {
+     | ~~~~~~~~~~~~
+   6 |         performWork();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   7 |     }
+     | ~~~~~
+   8 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-150 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:21 - 1:51)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function run(log) { if (record(log, g)) { return; } outer: inner: function g() {} }
+     |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-151 - 1]
+Diagnostic 1: prefer-early-return/short-body (1:18 - 1:44)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function foo() { if (!condition) { return; } declare function work(): void; }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-152 - 1]
+Diagnostic 1: prefer-early-return (1:18 - 1:81)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() { if (condition) { declare function work(): void; performWork(); } }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-153 - 1]
+Diagnostic 1: prefer-early-return (2:3 - 5:3)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function run(item) {
+   2 |   if (item.isActive) {
+     |   ~~~~~~~~~~~~~~~~~~~~
+   3 |     process(item);
+     | ~~~~~~~~~~~~~~~~~~
+   4 |     save(item);
+     | ~~~~~~~~~~~~~~~
+   5 |   }
+     | ~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-154 - 1]
+Diagnostic 1: prefer-early-return (2:5 - 5:5)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function run(item) {
+   2 |     if (item.isActive) {
+     |     ~~~~~~~~~~~~~~~~~~~~
+   3 |         process(item);
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |         save(item);
+     | ~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-155 - 1]
+Diagnostic 1: prefer-early-return (2:3 - 7:3)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | const run = item => {
+   2 |   if (item.isActive) {
+     |   ~~~~~~~~~~~~~~~~~~~~
+   3 |     if (item.isReady) {
+     | ~~~~~~~~~~~~~~~~~~~~~~~
+   4 |       process(item);
+     | ~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 |     save(item);
+     | ~~~~~~~~~~~~~~~
+   7 |   }
+     | ~~~
+   8 | };
+---
+
+[TestUnicornPreferEarlyReturn/invalid-156 - 1]
+Diagnostic 1: prefer-early-return/short-body (2:3 - 4:3)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function run(item) {
+   2 |   if (!item.isActive) {
+     |   ~~~~~~~~~~~~~~~~~~~~~
+   3 |     return;
+     | ~~~~~~~~~~~
+   4 |   }
+     | ~~~
+   5 | 
+---
+
+[TestUnicornPreferEarlyReturn/invalid-157 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function run(item) {
+   2 |     if (item.isActive) {
+     |     ~~~~~~~~~~~~~~~~~~~~~
+   3 |         process(item);
+     | ~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         save(item);
+     | ~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-158 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (a < b) {
+     |     ~~~~~~~~~~~~~
+   3 |         work();
+     | ~~~~~~~~~~~~~~~~
+   4 |         finish();
+     | ~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+  Suggestion 1: [prefer-early-return/opposite-comparison] Rewrite to an early return using the opposite comparison (changes behavior for NaN and values coerced to NaN).
+---
+
+[TestUnicornPreferEarlyReturn/invalid-159 - 1]
+Diagnostic 1: prefer-early-return/short-body (2:2 - 4:2)
+Message: Prefer conditional wrapping over an early return for a short body.
+   1 | function run(item) {
+   2 |     if (!item.isActive) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~
+   3 |         return;
+     | ~~~~~~~~~~~~~~~~
+   4 |     }
+     | ~~~~~
+   5 | 
+---
+
+[TestUnicornPreferEarlyReturn/invalid-160 - 1]
+Diagnostic 1: prefer-early-return/short-body (3:2 - 5:2)
+Message: Prefer conditional wrapping over an early return for a short body.
+   2 |     prepare(item);
+   3 |     if (!item.isActive) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~
+   4 |         return;
+     | ~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | 
+---
+
+[TestUnicornPreferEarlyReturn/invalid-161 - 1]
+Diagnostic 1: prefer-early-return (2:3 - 8:3)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function run(item) {
+   2 |   if (item.isActive) {
+     |   ~~~~~~~~~~~~~~~~~~~~
+   3 |     if (item.isReady) {
+     | ~~~~~~~~~~~~~~~~~~~~~~~
+   4 |       process(item);
+     | ~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | 
+   7 |     save(item);
+     | ~~~~~~~~~~~~~~~
+   8 |   }
+     | ~~~
+   9 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-162 - 1]
+Diagnostic 1: prefer-early-return (2:3 - 6:3)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function run(item) {
+   2 |   if (item.isActive) {
+     |   ~~~~~~~~~~~~~~~~~~~~
+   3 |     handle(item);
+     | ~~~~~~~~~~~~~~~~~
+   4 |     
+     | ~~~~
+   5 |     store(item);
+     | ~~~~~~~~~~~~~~~~
+   6 |   }
+     | ~~~
+   7 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-163 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomethingElse(); // Trailing comment.
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-164 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 6:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomethingElse(); // Trailing comment.
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 | 
+   6 |     }
+     | ~~~~~
+   7 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-165 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 6:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |         // Trailing comment.
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |     }
+     | ~~~~~
+   7 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-166 - 1]
+Diagnostic 1: prefer-early-return (3:3 - 7:3)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   2 |     bar() {
+   3 |         if (condition) {
+     |         ~~~~~~~~~~~~~~~~
+   4 |             doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |             doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |             // Trailing comment.
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   7 |         }
+     | ~~~~~~~~~
+   8 |     }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-167 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         doSomething(); // Note.
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-168 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 6:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |         // Note.
+     | ~~~~~~~~~~~~~~~~
+   5 |         doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |     }
+     | ~~~~~
+   7 | }
+---
+
+[TestUnicornPreferEarlyReturn/invalid-169 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }}
+     | ~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-170 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomethingElse(); // Trailing comment.
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     }}
+     | ~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-171 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 6:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |         // Trailing comment.
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |     }}
+     | ~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-172 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 6:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | const foo = () => {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |         // Trailing comment.
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |     }};
+     | ~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-173 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 6:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (condition) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         doSomething();
+     | ~~~~~~~~~~~~~~~~~~~~~~
+   4 |         doSomethingElse();
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |         // Trailing comment.
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |     } /* After. */ }
+     | ~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-174 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 2:19)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (a < b) work();
+     |     ~~~~~~~~~~~~~~~~~~
+   3 | }
+  Suggestion 1: [prefer-early-return/opposite-comparison] Rewrite to an early return using the opposite comparison (changes behavior for NaN and values coerced to NaN).
+---
+
+[TestUnicornPreferEarlyReturn/invalid-175 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (a < b) {
+     |     ~~~~~~~~~~~~
+   3 |         work();
+     | ~~~~~~~~~~~~~~~
+   4 |         finish();
+     | ~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+  Suggestion 1: [prefer-early-return/opposite-comparison] Rewrite to an early return using the opposite comparison (changes behavior for NaN and values coerced to NaN).
+---
+
+[TestUnicornPreferEarlyReturn/invalid-176 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (a <= b) {
+     |     ~~~~~~~~~~~~~
+   3 |         work();
+     | ~~~~~~~~~~~~~~~
+   4 |         finish();
+     | ~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+  Suggestion 1: [prefer-early-return/opposite-comparison] Rewrite to an early return using the opposite comparison (changes behavior for NaN and values coerced to NaN).
+---
+
+[TestUnicornPreferEarlyReturn/invalid-177 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (a > b) {
+     |     ~~~~~~~~~~~~
+   3 |         work();
+     | ~~~~~~~~~~~~~~~
+   4 |         finish();
+     | ~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+  Suggestion 1: [prefer-early-return/opposite-comparison] Rewrite to an early return using the opposite comparison (changes behavior for NaN and values coerced to NaN).
+---
+
+[TestUnicornPreferEarlyReturn/invalid-178 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (a >= b) {
+     |     ~~~~~~~~~~~~~
+   3 |         work();
+     | ~~~~~~~~~~~~~~~
+   4 |         finish();
+     | ~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+  Suggestion 1: [prefer-early-return/opposite-comparison] Rewrite to an early return using the opposite comparison (changes behavior for NaN and values coerced to NaN).
+---
+
+[TestUnicornPreferEarlyReturn/invalid-179 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (((a < b))) {
+     |     ~~~~~~~~~~~~~~~~
+   3 |         work();
+     | ~~~~~~~~~~~~~~~
+   4 |         finish();
+     | ~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+  Suggestion 1: [prefer-early-return/opposite-comparison] Rewrite to an early return using the opposite comparison (changes behavior for NaN and values coerced to NaN).
+---
+
+[TestUnicornPreferEarlyReturn/invalid-180 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if ((a + b) < (c ?? d)) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         work();
+     | ~~~~~~~~~~~~~~~
+   4 |         finish();
+     | ~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+  Suggestion 1: [prefer-early-return/opposite-comparison] Rewrite to an early return using the opposite comparison (changes behavior for NaN and values coerced to NaN).
+---
+
+[TestUnicornPreferEarlyReturn/invalid-181 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (a?.value < b) {
+     |     ~~~~~~~~~~~~~~~~~~~
+   3 |         work();
+     | ~~~~~~~~~~~~~~~
+   4 |         finish();
+     | ~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+  Suggestion 1: [prefer-early-return/opposite-comparison] Rewrite to an early return using the opposite comparison (changes behavior for NaN and values coerced to NaN).
+---
+
+[TestUnicornPreferEarlyReturn/invalid-182 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (getValue() < getLimit()) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         work();
+     | ~~~~~~~~~~~~~~~
+   4 |         finish();
+     | ~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+  Suggestion 1: [prefer-early-return/opposite-comparison] Rewrite to an early return using the opposite comparison (changes behavior for NaN and values coerced to NaN).
+---
+
+[TestUnicornPreferEarlyReturn/invalid-183 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (/* before */ a < b /* after */) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         work();
+     | ~~~~~~~~~~~~~~~
+   4 |         finish();
+     | ~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+  Suggestion 1: [prefer-early-return/opposite-comparison] Rewrite to an early return using the opposite comparison (changes behavior for NaN and values coerced to NaN).
+---
+
+[TestUnicornPreferEarlyReturn/invalid-184 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if ((/* before */ a < b /* after */)) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         work();
+     | ~~~~~~~~~~~~~~~
+   4 |         finish();
+     | ~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+  Suggestion 1: [prefer-early-return/opposite-comparison] Rewrite to an early return using the opposite comparison (changes behavior for NaN and values coerced to NaN).
+---
+
+[TestUnicornPreferEarlyReturn/invalid-185 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (a /* left */ < /* right */ b) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         work();
+     | ~~~~~~~~~~~~~~~
+   4 |         finish();
+     | ~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+  Suggestion 1: [prefer-early-return/opposite-comparison] Rewrite to an early return using the opposite comparison (changes behavior for NaN and values coerced to NaN).
+---
+
+[TestUnicornPreferEarlyReturn/invalid-186 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 6:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (a < b // keep
+     |     ~~~~~~~~~~~~~~~~~
+   3 |     ) {
+     | ~~~~~~~
+   4 |         work();
+     | ~~~~~~~~~~~~~~~
+   5 |         finish();
+     | ~~~~~~~~~~~~~~~~~
+   6 |     }
+     | ~~~~~
+   7 | }
+  Suggestion 1: [prefer-early-return/opposite-comparison] Rewrite to an early return using the opposite comparison (changes behavior for NaN and values coerced to NaN).
+---
+
+[TestUnicornPreferEarlyReturn/invalid-187 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if ((a < b) as boolean) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         work();
+     | ~~~~~~~~~~~~~~~
+   4 |         finish();
+     | ~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+  Suggestion 1: [prefer-early-return/opposite-comparison] Rewrite to an early return using the opposite comparison (changes behavior for NaN and values coerced to NaN).
+---
+
+[TestUnicornPreferEarlyReturn/invalid-188 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if ((a < b) satisfies boolean) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         work();
+     | ~~~~~~~~~~~~~~~
+   4 |         finish();
+     | ~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+  Suggestion 1: [prefer-early-return/opposite-comparison] Rewrite to an early return using the opposite comparison (changes behavior for NaN and values coerced to NaN).
+---
+
+[TestUnicornPreferEarlyReturn/invalid-189 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if ((a < b)!) {
+     |     ~~~~~~~~~~~~~~~
+   3 |         work();
+     | ~~~~~~~~~~~~~~~
+   4 |         finish();
+     | ~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+  Suggestion 1: [prefer-early-return/opposite-comparison] Rewrite to an early return using the opposite comparison (changes behavior for NaN and values coerced to NaN).
+---
+
+[TestUnicornPreferEarlyReturn/invalid-190 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (<boolean>(a < b)) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         work();
+     | ~~~~~~~~~~~~~~~
+   4 |         finish();
+     | ~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+  Suggestion 1: [prefer-early-return/opposite-comparison] Rewrite to an early return using the opposite comparison (changes behavior for NaN and values coerced to NaN).
+---
+
+[TestUnicornPreferEarlyReturn/invalid-191 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (((a < b) as boolean)!) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         work();
+     | ~~~~~~~~~~~~~~~
+   4 |         finish();
+     | ~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+  Suggestion 1: [prefer-early-return/opposite-comparison] Rewrite to an early return using the opposite comparison (changes behavior for NaN and values coerced to NaN).
+---
+
+[TestUnicornPreferEarlyReturn/invalid-192 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if ((a as number) < b!) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         work();
+     | ~~~~~~~~~~~~~~~
+   4 |         finish();
+     | ~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+  Suggestion 1: [prefer-early-return/opposite-comparison] Rewrite to an early return using the opposite comparison (changes behavior for NaN and values coerced to NaN).
+---
+
+[TestUnicornPreferEarlyReturn/invalid-193 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (getValue<Value>() < limit) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         work();
+     | ~~~~~~~~~~~~~~~
+   4 |         finish();
+     | ~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+  Suggestion 1: [prefer-early-return/opposite-comparison] Rewrite to an early return using the opposite comparison (changes behavior for NaN and values coerced to NaN).
+---
+
+[TestUnicornPreferEarlyReturn/invalid-194 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if ((getValue<Value>) < limit) {
+     |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |         work();
+     | ~~~~~~~~~~~~~~~
+   4 |         finish();
+     | ~~~~~~~~~~~~~~~~~
+   5 |     }
+     | ~~~~~
+   6 | }
+  Suggestion 1: [prefer-early-return/opposite-comparison] Rewrite to an early return using the opposite comparison (changes behavior for NaN and values coerced to NaN).
+---
+
+[TestUnicornPreferEarlyReturn/invalid-195 - 1]
+Diagnostic 1: prefer-early-return (2:3 - 5:3)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |   if (a < b) {
+     |   ~~~~~~~~~~~~
+   3 |     work();
+     | ~~~~~~~~~~~
+   4 |     finish();
+     | ~~~~~~~~~~~~~
+   5 |   }
+     | ~~~
+   6 | }
+  Suggestion 1: [prefer-early-return/opposite-comparison] Rewrite to an early return using the opposite comparison (changes behavior for NaN and values coerced to NaN).
+---
+
+[TestUnicornPreferEarlyReturn/invalid-196 - 1]
+Diagnostic 1: prefer-early-return (2:2 - 5:2)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() {
+   2 |     if (a < b) {
+     |     ~~~~~~~~~~~~
+   3 |         work();
+     | ~~~~~~~~~~~~~~~
+   4 |         finish();
+     | ~~~~~~~~~~~~~~~~~
+   5 |     } // keep
+     | ~~~~~
+   6 | }
+  Suggestion 1: [prefer-early-return/suggestion] Rewrite to an early return.
+---
+
+[TestUnicornPreferEarlyReturn/invalid-197 - 1]
+Diagnostic 1: prefer-early-return (1:18 - 1:58)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() { if (a < b && ready) { work(); finish(); } }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-198 - 1]
+Diagnostic 1: prefer-early-return (1:18 - 1:58)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() { if (a < b || ready) { work(); finish(); } }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-199 - 1]
+Diagnostic 1: prefer-early-return (1:18 - 1:52)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() { if (!(a < b)) { work(); finish(); } }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-200 - 1]
+Diagnostic 1: prefer-early-return (1:18 - 1:51)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() { if (a === b) { work(); finish(); } }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-201 - 1]
+Diagnostic 1: prefer-early-return (1:28 - 1:78)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() { before(); if (a < b) { const value = work(); finish(value); } }
+     |                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-202 - 1]
+Diagnostic 1: prefer-early-return (1:18 - 1:60)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() { if (a < b) /* keep */ { work(); finish(); } }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestUnicornPreferEarlyReturn/invalid-203 - 1]
+Diagnostic 1: prefer-early-return (1:18 - 1:56)
+Message: Prefer an early return over wrapping the remainder of the function body in an `if` statement.
+   1 | function foo() { if (a < b) { class Value {} finish(); } }
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---

@@ -23,6 +23,12 @@ import (
 	"github.com/typescript-eslint/tsgolint/internal/rules/solid_prefer_show"
 	"github.com/typescript-eslint/tsgolint/internal/rules/solid_reactivity"
 	"github.com/typescript-eslint/tsgolint/internal/rules/solid_validate_jsx_nesting"
+	"github.com/typescript-eslint/tsgolint/internal/rules/unicorn_name_replacements"
+	"github.com/typescript-eslint/tsgolint/internal/rules/unicorn_no_break_in_nested_loop"
+	"github.com/typescript-eslint/tsgolint/internal/rules/unicorn_no_declarations_before_early_exit"
+	"github.com/typescript-eslint/tsgolint/internal/rules/unicorn_no_unreadable_for_of_expression"
+	"github.com/typescript-eslint/tsgolint/internal/rules/unicorn_prefer_combined_guards"
+	"github.com/typescript-eslint/tsgolint/internal/rules/unicorn_prefer_early_return"
 )
 
 // J-OS rules, kept out of main.go so upstream merges never conflict.
@@ -49,6 +55,12 @@ func init() {
 		boundaries_dependencies.BoundariesDependenciesRule,
 		boundaries_no_unknown_files.BoundariesNoUnknownFilesRule,
 		compat.CompatRule,
+		unicorn_name_replacements.UnicornNameReplacementsRule,
+		unicorn_no_break_in_nested_loop.UnicornNoBreakInNestedLoopRule,
+		unicorn_no_declarations_before_early_exit.UnicornNoDeclarationsBeforeEarlyExitRule,
+		unicorn_no_unreadable_for_of_expression.UnicornNoUnreadableForOfExpressionRule,
+		unicorn_prefer_combined_guards.UnicornPreferCombinedGuardsRule,
+		unicorn_prefer_early_return.UnicornPreferEarlyReturnRule,
 		solid_validate_jsx_nesting.SolidValidateJsxNestingRule,
 	}
 	for _, r := range josRules {
