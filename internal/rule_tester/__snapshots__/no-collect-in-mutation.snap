@@ -1,0 +1,77 @@
+
+[TestNoCollectInMutation/invalid-0 - 1]
+Diagnostic 1: unbounded (1:51 - 1:75)
+Message: Never .collect() an unbounded table in a mutation: transactions have read limits. Read through an index with .take(N) and let a cron or cursor converge (convex/AGENTS.md).
+   1 | forBoard.mutation({ handler: async (c) => { await c.db.query("t").collect(); } });
+     |                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoCollectInMutation/invalid-1 - 1]
+Diagnostic 1: unbounded (1:73 - 1:103)
+Message: Never .collect() an unbounded table in a mutation: transactions have read limits. Read through an index with .take(N) and let a cron or cursor converge (convex/AGENTS.md).
+   1 | mutation({ handler: async (ctx) => { const job = { handler: async () => ctx.db.query("perks").collect() }; return job.handler(); } });
+     |                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoCollectInMutation/invalid-2 - 1]
+Diagnostic 1: unbounded (1:46 - 1:76)
+Message: Never .collect() an unbounded table in a mutation: transactions have read limits. Read through an index with .take(N) and let a cron or cursor converge (convex/AGENTS.md).
+   1 | mutation({ args: {}, handler: async (ctx) => ctx.db.query("perks").collect() });
+     |                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoCollectInMutation/invalid-3 - 1]
+Diagnostic 1: unbounded (1:65 - 1:95)
+Message: Never .collect() an unbounded table in a mutation: transactions have read limits. Read through an index with .take(N) and let a cron or cursor converge (convex/AGENTS.md).
+   1 | internalMutation({ handler: async (ctx) => { const rows = await ctx.db.query("perks").collect(); return rows; } });
+     |                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoCollectInMutation/invalid-4 - 1]
+Diagnostic 1: unbounded (1:85 - 1:115)
+Message: Never .collect() an unbounded table in a mutation: transactions have read limits. Read through an index with .take(N) and let a cron or cursor converge (convex/AGENTS.md).
+   1 | internalMutation({ handler: async (ctx, { ids }) => Promise.all(ids.map(async () => ctx.db.query("perks").collect())) });
+     |                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoCollectInMutation/invalid-5 - 1]
+Diagnostic 1: unbounded (1:35 - 1:45)
+Message: Never .collect() an unbounded table in a mutation: transactions have read limits. Read through an index with .take(N) and let a cron or cursor converge (convex/AGENTS.md).
+   1 | mutation({ get handler() { return x.collect(); } });
+     |                                   ~~~~~~~~~~~
+---
+
+[TestNoCollectInMutation/invalid-6 - 1]
+Diagnostic 1: unbounded (1:29 - 1:53)
+Message: Never .collect() an unbounded table in a mutation: transactions have read limits. Read through an index with .take(N) and let a cron or cursor converge (convex/AGENTS.md).
+   1 | mutation({ set handler(v) { x.db.query("t").collect(); } });
+     |                             ~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoCollectInMutation/invalid-7 - 1]
+Diagnostic 1: unbounded (1:38 - 1:64)
+Message: Never .collect() an unbounded table in a mutation: transactions have read limits. Read through an index with .take(N) and let a cron or cursor converge (convex/AGENTS.md).
+   1 | mutation({ [handler]: async (ctx) => ctx.db.query("t").collect() });
+     |                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoCollectInMutation/invalid-8 - 1]
+Diagnostic 1: unbounded (1:39 - 1:65)
+Message: Never .collect() an unbounded table in a mutation: transactions have read limits. Read through an index with .take(N) and let a cron or cursor converge (convex/AGENTS.md).
+   1 | mutation({ get ["handler"]() { return ctx.db.query("t").collect(); } });
+     |                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoCollectInMutation/invalid-9 - 1]
+Diagnostic 1: unbounded (1:44 - 1:70)
+Message: Never .collect() an unbounded table in a mutation: transactions have read limits. Read through an index with .take(N) and let a cron or cursor converge (convex/AGENTS.md).
+   1 | mutation({ async ["handler"](ctx) { return ctx.db.query("t").collect(); } });
+     |                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestNoCollectInMutation/invalid-10 - 1]
+Diagnostic 1: unbounded (1:40 - 1:66)
+Message: Never .collect() an unbounded table in a mutation: transactions have read limits. Read through an index with .take(N) and let a cron or cursor converge (convex/AGENTS.md).
+   1 | mutation({ ["handler"]: async (ctx) => ctx.db.query("t").collect() });
+     |                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---

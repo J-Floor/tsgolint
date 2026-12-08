@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "solid_no_innerhtml_options": {
+      "type": "object",
+      "properties": {
+        "allowStatic": {
+          "description": "if the innerHTML value is guaranteed to be a static HTML string (i.e. no user input), allow it",
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

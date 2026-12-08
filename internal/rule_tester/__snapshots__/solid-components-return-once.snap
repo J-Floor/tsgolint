@@ -1,0 +1,141 @@
+
+[TestSolidComponentsReturnOnce/invalid-0 - 1]
+Diagnostic 1: noEarlyReturn (3:11 - 3:25)
+Message: Solid components run once, so an early return breaks reactivity. Move the condition inside a JSX element, such as a fragment or <Show />.
+   2 |         if (condition) {
+   3 |           return <div />;
+     |           ~~~~~~~~~~~~~~~
+   4 |         };
+---
+
+[TestSolidComponentsReturnOnce/invalid-1 - 1]
+Diagnostic 1: noEarlyReturn (3:11 - 3:25)
+Message: Solid components run once, so an early return breaks reactivity. Move the condition inside a JSX element, such as a fragment or <Show />.
+   2 |         if (condition) {
+   3 |           return <div />;
+     |           ~~~~~~~~~~~~~~~
+   4 |         }
+---
+
+[TestSolidComponentsReturnOnce/invalid-2 - 1]
+Diagnostic 1: noEarlyReturn (3:11 - 3:25)
+Message: Solid components run once, so an early return breaks reactivity. Move the condition inside a JSX element, such as a fragment or <Show />.
+   2 |         if (condition) {
+   3 |           return <div />;
+     |           ~~~~~~~~~~~~~~~
+   4 |         }
+---
+
+[TestSolidComponentsReturnOnce/invalid-3 - 1]
+Diagnostic 1: noConditionalReturn (2:3 - 2:67)
+Message: Solid components run once, so a conditional return breaks reactivity. Move the condition inside a JSX element, such as a fragment or <Show />.
+   1 | function Component() {
+   2 |   return Math.random() > 0.5 ? <div>Big!</div> : <div>Small!</div>;
+     |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 | }
+---
+
+[TestSolidComponentsReturnOnce/invalid-4 - 1]
+Diagnostic 1: noConditionalReturn (2:3 - 2:58)
+Message: Solid components run once, so a conditional return breaks reactivity. Move the condition inside a JSX element, such as a fragment or <Show />.
+   1 | function Component() {
+   2 |   return Math.random() > 0.5 ? <div>Big!</div> : "Small!";
+     |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 | }
+---
+
+[TestSolidComponentsReturnOnce/invalid-5 - 1]
+Diagnostic 1: noConditionalReturn (2:3 - 7:24)
+Message: Solid components run once, so a conditional return breaks reactivity. Move the condition inside a JSX element, such as a fragment or <Show />.
+   1 | function Component() {
+   2 |   return Math.random() > 0.5 ? (
+     |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 |     <div>
+     | ~~~~~~~~~
+   4 |       Big!
+     | ~~~~~~~~~~
+   5 |       No, really big!
+     | ~~~~~~~~~~~~~~~~~~~~~
+   6 |     </div>
+     | ~~~~~~~~~~
+   7 |   ) : <div>Small!</div>;
+     | ~~~~~~~~~~~~~~~~~~~~~~~~
+   8 | }
+---
+
+[TestSolidComponentsReturnOnce/invalid-6 - 1]
+Diagnostic 1: noConditionalReturn (2:3 - 8:4)
+Message: Solid components run once, so a conditional return breaks reactivity. Move the condition inside a JSX element, such as a fragment or <Show />.
+   1 | function Component(props) {
+   2 |   return props.cond1 ? (
+     |   ~~~~~~~~~~~~~~~~~~~~~~
+   3 |     <div>Condition 1</div>
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |   ) : Boolean(props.cond2) ? (
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |     <div>Not condition 1, but condition 2</div>
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |   ) : (
+     | ~~~~~~~
+   7 |     <div>Neither condition 1 or 2</div>
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   8 |   );
+     | ~~~~
+   9 | }
+---
+
+[TestSolidComponentsReturnOnce/invalid-7 - 1]
+Diagnostic 1: noConditionalReturn (2:10 - 2:47)
+Message: Solid components run once, so a conditional return breaks reactivity. Move the condition inside a JSX element, such as a fragment or <Show />.
+   1 | function Component(props) {
+   2 |   return !!props.cond && <div>Conditional</div>;
+     |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 | }
+---
+
+[TestSolidComponentsReturnOnce/invalid-8 - 1]
+Diagnostic 1: noConditionalReturn (2:10 - 2:58)
+Message: Solid components run once, so a conditional return breaks reactivity. Move the condition inside a JSX element, such as a fragment or <Show />.
+   1 | function Component(props) {
+   2 |   return props.primary || <div>{props.secondaryText}</div>;
+     |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   3 | }
+---
+
+[TestSolidComponentsReturnOnce/invalid-9 - 1]
+Diagnostic 1: noEarlyReturn (3:11 - 3:25)
+Message: Solid components run once, so an early return breaks reactivity. Move the condition inside a JSX element, such as a fragment or <Show />.
+   2 |         if (condition) {
+   3 |           return <div />;
+     |           ~~~~~~~~~~~~~~~
+   4 |         }
+---
+
+[TestSolidComponentsReturnOnce/invalid-10 - 1]
+Diagnostic 1: noEarlyReturn (1:31 - 1:42)
+Message: Solid components run once, so an early return breaks reactivity. Move the condition inside a JSX element, such as a fragment or <Show />.
+   1 | const o = { Render() { if (x) return null; return <div/>; } };
+     |                               ~~~~~~~~~~~~
+---
+
+[TestSolidComponentsReturnOnce/invalid-11 - 1]
+Diagnostic 1: noEarlyReturn (1:29 - 1:40)
+Message: Solid components run once, so an early return breaks reactivity. Move the condition inside a JSX element, such as a fragment or <Show />.
+   1 | class K { render() { if (x) return null; return <div/> } }
+     |                             ~~~~~~~~~~~~
+---
+
+[TestSolidComponentsReturnOnce/invalid-12 - 1]
+Diagnostic 1: noConditionalReturn (2:3 - 5:7)
+Message: Solid components run once, so a conditional return breaks reactivity. Move the condition inside a JSX element, such as a fragment or <Show />.
+   1 | function Component(cond: boolean) {
+   2 |   return cond ? (
+     |   ~~~~~~~~~~~~~~~
+   3 |  <a />
+     | ~~~~~~
+   4 |  ) : <b>
+     | ~~~~~~~~
+   5 |  x</b>;
+     | ~~~~~~~
+   6 | }
+---

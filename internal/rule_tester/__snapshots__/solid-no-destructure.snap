@@ -1,0 +1,332 @@
+
+[TestSolidNoDestructure/invalid-0 - 1]
+Diagnostic 1: noDestructure (1:19 - 1:36)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | export const A = ({ user: { name } }) => <div>{name}</div>;
+     |                   ~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-1 - 1]
+Diagnostic 1: noDestructure (1:19 - 1:36)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | export const A = ({ items: [first] }) => <div>{first}</div>;
+     |                   ~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-2 - 1]
+Diagnostic 1: noDestructure (2:18 - 2:26)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | export const Outer = (props) => {
+   2 |   const Inner = ({ label }) => <div>{label}: {props.title}</div>;
+     |                  ~~~~~~~~~
+   3 |   return <Inner label="hi" />;
+---
+
+[TestSolidNoDestructure/invalid-3 - 1]
+Diagnostic 1: noDestructure (1:19 - 1:23)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | export const C = ({ a }) => {
+     |                   ~~~~~
+   2 |   const props = { b: 1 };
+---
+
+[TestSolidNoDestructure/invalid-4 - 1]
+Diagnostic 1: noDestructure (1:19 - 1:23)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | export const C = ({ a }) => {
+     |                   ~~~~~
+   2 |   const f = (props) => props.x + a;
+---
+
+[TestSolidNoDestructure/invalid-5 - 1]
+Diagnostic 1: noDestructure (1:19 - 1:30)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | export const D = ({ a, b = a }) => <div>{b}</div>;
+     |                   ~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-6 - 1]
+Diagnostic 1: noDestructure (1:19 - 1:33)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | export const D = ({ a: x, b = x }) => <div>{b}</div>;
+     |                   ~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-7 - 1]
+Diagnostic 1: noDestructure (1:19 - 1:27)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | export const P = ({ props }) => <div>{props}</div>;
+     |                   ~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-8 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:19)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({}) => <div />
+     |                  ~~
+---
+
+[TestSolidNoDestructure/invalid-9 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:22)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({ a }) => <div a={a} />
+     |                  ~~~~~
+---
+
+[TestSolidNoDestructure/invalid-10 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:22)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({ a }) => (<div a={a} />)
+     |                  ~~~~~
+---
+
+[TestSolidNoDestructure/invalid-11 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:25)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({ a: A }) => <div a={A} />
+     |                  ~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-12 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:27)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({ 'a': A }) => <div a={A} />
+     |                  ~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-13 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:34)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({ ['a' + '']: a }) => <div a={a} />
+     |                  ~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-14 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:37)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({ ['a' + '']: a, b }) => <div a={a} b={b} />
+     |                  ~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-15 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:26)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({ a = 5 }) => <div a={a} />
+     |                  ~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-16 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:26)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({ a = 5 }) => (<div a={a} />)
+     |                  ~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-17 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:29)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({ a: A = 5 }) => <div a={A} />
+     |                  ~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-18 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:31)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({ 'a': A = 5 }) => <div a={A} />
+     |                  ~~~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-19 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:38)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({ ['a' + '']: a = 5 }) => <div a={a} />
+     |                  ~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-20 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:49)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({ ['a' + '']: a = 5, b = 10, c }) => <div a={a} b={b} c={c} />
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-21 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:26)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({ a = 5 }) => { 
+     |                  ~~~~~~~~~
+   2 |         return <div a={a} />; 
+---
+
+[TestSolidNoDestructure/invalid-22 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:26)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({ a = 5 }) => { 
+     |                  ~~~~~~~~~
+   2 |         various();
+---
+
+[TestSolidNoDestructure/invalid-23 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:28)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({ ...rest }) => <div a={rest.a} />
+     |                  ~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-24 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:31)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({ a, ...rest }) => <div a={a} />
+     |                  ~~~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-25 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:31)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({ a, ...rest }) => (<div a={a} />)
+     |                  ~~~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-26 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:32)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({ a, ...other }) => <div a={a} />
+     |                  ~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-27 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:31)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({ a, ...rest }) => <div a={a} b={rest.b} />
+     |                  ~~~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-28 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:34)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({ a: A, ...rest }) => <div a={A} />
+     |                  ~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-29 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:36)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({ 'a': A, ...rest }) => <div a={A} />
+     |                  ~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-30 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:43)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({ ['a' + '']: A, ...rest }) => <div a={A} />
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-31 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:43)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({ ['a' + '']: A, ...rest }) => <div a={A} b={rest.b} />
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-32 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:35)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({ a = 5, ...rest }) => { 
+     |                  ~~~~~~~~~~~~~~~~~~
+   2 |         return <div a={a} b={rest.b} />; 
+---
+
+[TestSolidNoDestructure/invalid-33 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:35)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({ a = 5, ...rest }) => (<div a={a} b={rest.b} />)
+     |                  ~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-34 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:47)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({ ['a' + '']: A = 5, ...rest }) => <div a={A} b={rest.b} />
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-35 - 1]
+Diagnostic 1: noDestructure (1:18 - 1:40)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = ({ prop1, prop2 }: Props) => <div p1={prop1} p2={prop2} />;
+     |                  ~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-36 - 1]
+Diagnostic 1: noDestructure (1:26 - 1:30)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | let Component = Memoize(({ a }) => <div a={a} />);
+     |                          ~~~~~
+---
+
+[TestSolidNoDestructure/invalid-37 - 1]
+Diagnostic 1: noDestructure (1:21 - 1:44)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | export const Btn = ({ size = "md", ...rest }) => <button class={size} {...rest} />;
+     |                     ~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-38 - 1]
+Diagnostic 1: noDestructure (1:21 - 1:35)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | export const Btn = ({ size = "md" }) => <button class={size} />;
+     |                     ~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-39 - 1]
+Diagnostic 1: noDestructure (2:21 - 2:37)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | import { createSignal } from "solid-js";
+   2 | export const Btn = ({ size, ...rest }) => <button class={size} {...rest} />;
+     |                     ~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-40 - 1]
+Diagnostic 1: noDestructure (2:21 - 2:33)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | import { omit } from "solid-js";
+   2 | export const Btn = ({ ...others }) => <button {...others} />;
+     |                     ~~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-41 - 1]
+Diagnostic 1: noDestructure (2:21 - 2:35)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | import "./styles.css";
+   2 | export const Btn = ({ size = "md" }) => <button class={size} />;
+     |                     ~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-42 - 1]
+Diagnostic 1: noDestructure (1:21 - 1:37)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | export const Pre = ({ a }: {a:number}) => <div>{++a}</div>;
+     |                     ~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-43 - 1]
+Diagnostic 1: noDestructure (1:21 - 1:44)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | export const Neg = ({ show }: {show:boolean}) => <div>{!show && "x"}</div>;
+     |                     ~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-44 - 1]
+Diagnostic 1: noDestructure (1:22 - 1:38)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | export const Neg2 = ({ a }: {a:number}) => <div>{-a}</div>;
+     |                      ~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoDestructure/invalid-45 - 1]
+Diagnostic 1: noDestructure (1:19 - 1:28)
+Message: Destructuring component props breaks Solid's reactivity; use property access instead.
+   1 | export const T = ({ a }: any) => <div>{a}</div>;
+     |                   ~~~~~~~~~~
+---

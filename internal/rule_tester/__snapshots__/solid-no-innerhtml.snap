@@ -1,0 +1,126 @@
+
+[TestSolidNoInnerhtml/invalid-0 - 1]
+Diagnostic 1: dangerous (1:31 - 1:66)
+Message: The innerHTML attribute is dangerous; passing unsanitized input can lead to security vulnerabilities.
+   1 | let el = <div prop1 prop2={2} innerHTML="<p>Hello</><p>world!</p>" />
+     |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoInnerhtml/invalid-1 - 1]
+Diagnostic 1: dangerous (1:15 - 1:53)
+Message: The innerHTML attribute is dangerous; passing unsanitized input can lead to security vulnerabilities.
+   1 | let el = <div innerHTML={"<p>Hello</p><p>world!</p>"} />
+     |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoInnerhtml/invalid-2 - 1]
+Diagnostic 1: dangerous (1:31 - 1:74)
+Message: The innerHTML attribute is dangerous; passing unsanitized input can lead to security vulnerabilities.
+   1 | let el = <div prop1 prop2={2} innerHTML={"<p>Hello</p>" + "<p>world!</p>"} />
+     |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoInnerhtml/invalid-3 - 1]
+Diagnostic 1: dangerous (1:31 - 1:55)
+Message: The innerHTML attribute is dangerous; passing unsanitized input can lead to security vulnerabilities.
+   1 | let el = <div prop1 prop2={2} innerHTML={Math.random()} />
+     |                               ~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoInnerhtml/invalid-4 - 1]
+Diagnostic 1: notHtml (1:31 - 1:54)
+Message: The string passed to innerHTML does not appear to be valid HTML.
+   1 | let el = <div prop1 prop2={2} innerHTML="Hello world!" />
+     |                               ~~~~~~~~~~~~~~~~~~~~~~~~
+  Suggestion 1: [useInnerText] For text content, using innerText is clearer and safer.
+---
+
+[TestSolidNoInnerhtml/invalid-5 - 1]
+Diagnostic 1: conflict (3:11 - 5:16)
+Message: The innerHTML attribute should not be used on an element with child elements; they will be overwritten.
+   2 |         let el = (
+   3 |           <div prop1 prop2={2} innerHTML="<p>Hello</p><p>world!</p>">
+     |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |             <p>Child element content</p>
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |           </div>
+     | ~~~~~~~~~~~~~~~~
+   6 |         );
+---
+
+[TestSolidNoInnerhtml/invalid-6 - 1]
+Diagnostic 1: conflict (3:11 - 6:16)
+Message: The innerHTML attribute should not be used on an element with child elements; they will be overwritten.
+   2 |         let el = (
+   3 |           <div prop1 prop2={2} innerHTML="<p>Hello</p><p>world!</p>">
+     |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |             <p>Child element content 1</p>
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |             <p>Child element context 2</p>
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   6 |           </div>
+     | ~~~~~~~~~~~~~~~~
+   7 |         );
+---
+
+[TestSolidNoInnerhtml/invalid-7 - 1]
+Diagnostic 1: conflict (3:11 - 5:16)
+Message: The innerHTML attribute should not be used on an element with child elements; they will be overwritten.
+   2 |         let el = (
+   3 |           <div prop1 prop2={2} innerHTML="<p>Hello</p><p>world!</p>">
+     |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |             {"Child text content"}
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |           </div>
+     | ~~~~~~~~~~~~~~~~
+   6 |         );
+---
+
+[TestSolidNoInnerhtml/invalid-8 - 1]
+Diagnostic 1: conflict (3:11 - 5:16)
+Message: The innerHTML attribute should not be used on an element with child elements; they will be overwritten.
+   2 |         let el = (
+   3 |           <div prop1 prop2={2} innerHTML="<p>Hello</p><p>world!</p>">
+     |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   4 |             {identifier}
+     | ~~~~~~~~~~~~~~~~~~~~~~~~
+   5 |           </div>
+     | ~~~~~~~~~~~~~~~~
+   6 |         );
+---
+
+[TestSolidNoInnerhtml/invalid-9 - 1]
+Diagnostic 1: dangerouslySetInnerHTML (1:15 - 1:79)
+Message: The dangerouslySetInnerHTML prop is not supported; use innerHTML instead.
+   1 | let el = <div dangerouslySetInnerHTML={{ __html: "<p>Hello</p><p>world!</p>" }} />
+     |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoInnerhtml/invalid-10 - 1]
+Diagnostic 1: dangerouslySetInnerHTML (1:15 - 1:58)
+Message: The dangerouslySetInnerHTML prop is not supported; use innerHTML instead.
+   1 | let el = <div dangerouslySetInnerHTML={{ __html: (html) }} />
+     |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoInnerhtml/invalid-11 - 1]
+Diagnostic 1: notHtml (1:15 - 1:31)
+Message: The string passed to innerHTML does not appear to be valid HTML.
+   1 | let el = <div innerHTML={1 + 2} />
+     |               ~~~~~~~~~~~~~~~~~
+  Suggestion 1: [useInnerText] For text content, using innerText is clearer and safer.
+---
+
+[TestSolidNoInnerhtml/invalid-12 - 1]
+Diagnostic 1: dangerouslySetInnerHTML (1:15 - 1:43)
+Message: The dangerouslySetInnerHTML prop is not supported; use innerHTML instead.
+   1 | let el = <div dangerouslySetInnerHTML={foo} />
+     |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestSolidNoInnerhtml/invalid-13 - 1]
+Diagnostic 1: dangerouslySetInnerHTML (1:15 - 1:42)
+Message: The dangerouslySetInnerHTML prop is not supported; use innerHTML instead.
+   1 | let el = <div dangerouslySetInnerHTML={{}} />
+     |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---

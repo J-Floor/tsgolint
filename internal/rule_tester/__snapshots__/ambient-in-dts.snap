@@ -1,0 +1,15 @@
+
+[TestAmbientInDts/invalid-0 - 1]
+Diagnostic 1: moveToDts (2:1 - 2:50)
+Message: Move this ambient declaration to a .d.ts file: the convex lint task in turbo.json hashes src/**/*.d.ts and no other src file.
+   1 | export {};
+   2 | declare global { interface Window { x?: number } }
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+[TestAmbientInDts/invalid-1 - 1]
+Diagnostic 1: moveToDts (1:1 - 1:83)
+Message: Move this ambient declaration to a .d.ts file: the convex lint task in turbo.json hashes src/**/*.d.ts and no other src file.
+   1 | declare module "solid-js" { namespace JSX { interface Directives { d: unknown } } }
+     | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---

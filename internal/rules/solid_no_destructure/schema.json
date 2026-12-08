@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "solid_no_destructure_options": {
+      "type": "object",
+      "properties": {
+        "solidVersion": {
+          "description": "the targeted Solid major version (settings.solid.version in eslint-plugin-solid); 2 selects merge and omit",
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
