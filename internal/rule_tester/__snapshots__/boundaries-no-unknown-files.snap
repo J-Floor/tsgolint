@@ -1,0 +1,7 @@
+
+[TestBoundariesNoUnknownFiles/invalid-0 - 1]
+Diagnostic 1: File does not match any file pattern and does not belong to any known element (1:1 - 1:19)
+Message: File does not match any file pattern and does not belong to any known element
+   1 | export const a = 1;
+     | ~~~~~~~~~~~~~~~~~~~
+---

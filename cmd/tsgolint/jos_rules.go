@@ -3,6 +3,8 @@ package main
 import (
 	"github.com/typescript-eslint/tsgolint/internal/rule"
 	"github.com/typescript-eslint/tsgolint/internal/rules/ambient_in_dts"
+	"github.com/typescript-eslint/tsgolint/internal/rules/boundaries_dependencies"
+	"github.com/typescript-eslint/tsgolint/internal/rules/boundaries_no_unknown_files"
 	"github.com/typescript-eslint/tsgolint/internal/rules/must_use_result"
 	"github.com/typescript-eslint/tsgolint/internal/rules/no_backend_id_access"
 	"github.com/typescript-eslint/tsgolint/internal/rules/no_cast_to_object"
@@ -43,6 +45,8 @@ func init() {
 		no_promise_reject.NoPromiseRejectRule,
 		no_data_morph_attribute.NoDataMorphAttributeRule,
 		no_backend_id_access.NoBackendIDAccessRule,
+		boundaries_dependencies.BoundariesDependenciesRule,
+		boundaries_no_unknown_files.BoundariesNoUnknownFilesRule,
 		solid_validate_jsx_nesting.SolidValidateJsxNestingRule,
 	}
 	for _, r := range josRules {
