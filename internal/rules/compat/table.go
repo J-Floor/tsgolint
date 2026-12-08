@@ -2,7 +2,7 @@
 
 // Data from eslint-plugin-compat's providers, as installed:
 //   eslint-plugin-compat 7.0.2, ast-metadata-inferer 0.8.1,
-//   caniuse-lite 1.0.30001816, globals 15.15.0.
+//   caniuse-lite 1.0.30001829, globals 15.15.0.
 //
 // Browser compatibility: MDN browser-compat-data (via ast-metadata-inferer),
 // licensed CC0 1.0 Universal, https://github.com/mdn/browser-compat-data.
