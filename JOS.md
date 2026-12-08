@@ -91,7 +91,7 @@ The watch also checks the data packages, which compat's table depends on.
 App token. The app is named after the watch, is installed on
 `J-Floor/tsgolint` only, and has these permissions: Contents read and write,
 Pull requests read and write, Workflows read and write, Metadata read. Its app
-ID is in the repository variable `JOS_WATCH_APP_ID`, and its private key is in
+ID is in the repository variable `JOS_WATCH_CLIENT_ID` (the app's Client ID), and its private key is in
 the secret `JOS_WATCH_APP_KEY`. The app's pushes and PRs trigger `jos-ci.yml`.
 
 `jos-ci.yml` runs on every PR and push to `jos`: the build, `go vet`, the

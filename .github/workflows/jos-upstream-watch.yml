@@ -25,7 +25,7 @@ jobs:
         id: app
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
-          app-id: ${{ vars.JOS_WATCH_APP_ID }} # deprecated input; switch to client-id with the app's Client ID
+          client-id: ${{ vars.JOS_WATCH_CLIENT_ID }}
           private-key: ${{ secrets.JOS_WATCH_APP_KEY }}
           owner: J-Floor
           repositories: tsgolint
