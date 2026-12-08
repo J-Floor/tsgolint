@@ -1,0 +1,59 @@
+# J-Floor fork CI: builds the J-OS rules and runs the tests of every ported
+# rule package (the list is jos/ports.json) on pull requests and pushes to jos.
+name: J-OS CI
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    branches: [jos]
+  push:
+    branches: [jos]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
+          persist-credentials: false
+
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: "1.4.2"
+
+      # The same steps as upstream's `just init`, without fetching `just`.
+      - name: Apply typescript-go patches
+        run: |
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions"
+          cd typescript-go && git am --3way --no-gpg-sign ../patches/*.patch
+
+      - name: Expose typescript-go collections package
+        run: |
+          mkdir -p internal/collections
+          find ./typescript-go/internal/collections -type f ! -name '*_test.go' -exec cp {} internal/collections/ \;
+
+      - name: Build
+        run: go build -o tsgolint ./cmd/tsgolint
+
+      - name: Vet
+        run: go vet ./cmd/... ./internal/rules/... ./internal/sonar/...
+
+      - name: Test ported rules and shared utils
+        run: |
+          # ports.json may list ports still in progress; test the ones present.
+          packages=$(jq -r '.rules[].goPackage' jos/ports.json | sort -u | while read -r p; do [ -d "$p" ] && echo "./$p"; done)
+          go test $packages ./internal/utils/
+
+      - name: Watch script tests
+        run: bun test jos/

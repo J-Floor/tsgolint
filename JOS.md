@@ -43,3 +43,56 @@ the tag. Then update the tag and the sha256 values in J-OS's pin file.
 Only when J-OS moves to a new TypeScript, or needs a checker fix: merge the
 upstream tag that matches the oxlint version J-OS uses, run `just init`, build,
 run the tests above, then release.
+
+## Keeping ports current
+
+Most J-OS rules are Go ports of third-party rules. `jos/ports.json` lists each
+ported rule with its upstream package, pinned version and the upstream source
+files it follows. `jos/watch.ts` compares those pins with npm and with the
+upstream tsgolint tags.
+
+The `jos-upstream-watch.yml` workflow runs on the first Monday of each month
+and on demand. It only considers releases at least 7 days old. It opens:
+
+- **One PR per upstream package** (`chore(port): <pkg> <old> -> <new>`, branch
+  `jos-watch/<pkg>-<new>`), when a listed source file changed. The PR bumps the
+  pin. Read the diff in the PR body and port the change into the Go package
+  named in the body. Run the package's tests, then update the pin only if the
+  port matches. The PR bumps the pin only, so the port itself is the work.
+- **One compat data PR** (`chore(port): refresh compat data tables`). The
+  workflow regenerates `internal/rules/compat/table.go` with
+  `internal/rules/compat/tools/gen.ts`, and runs `go test` on the compat
+  package. Data moves only within the major version it is pinned to. A new
+  major is listed in the PR body and not applied.
+- **One tsgolint merge PR** (`chore(port): record tsgolint base`) when
+  upstream has a newer `v*` tag. The workflow merges the tag into a branch
+  from `jos`. If the merge conflicts, the PR is a draft with the conflict list.
+
+A PR is skipped when an open PR already uses its branch. A PR is also drafted
+when the compat test fails.
+
+Handle each kind:
+
+- **agent-port** (MIT/ISC: solid, unicorn, boundaries, eslint-comments,
+  compat, must-use-result, validate-html-nesting): the PR body has the full
+  upstream diff. Port it by hand, keep the rule's Go tests green, then merge.
+- **owner-port** (`eslint-plugin-sonarjs`, SONAR Source-Available licence):
+  the PR lists the changed upstream file names and nothing else. Never paste
+  Sonar source into a PR, a commit message or a comment. Read the upstream
+  change locally and port it by hand. The watch never writes a diff for these
+  packages.
+- **jos** rules have no upstream and never appear in the watch.
+
+The watch also checks the data packages, which compat's table depends on.
+
+### GitHub App for the watch
+
+`GITHUB_TOKEN` cannot create PRs in this org, so the workflow uses a GitHub
+App token. The app is named after the watch, is installed on
+`J-Floor/tsgolint` only, and has these permissions: Contents read and write,
+Pull requests read and write, Workflows read and write, Metadata read. Its app
+ID is in the repository variable `JOS_WATCH_APP_ID`, and its private key is in
+the secret `JOS_WATCH_APP_KEY`. The app's pushes and PRs trigger `jos-ci.yml`.
+
+`jos-ci.yml` runs on every PR and push to `jos`: the build, `go vet`, the
+tests of every package in `jos/ports.json`, and `bun test jos/`.

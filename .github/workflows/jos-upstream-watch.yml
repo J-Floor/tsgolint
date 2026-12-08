@@ -1,0 +1,122 @@
+# J-Floor fork: once a month, checks every ported rule's upstream package and
+# the tsgolint base tag. Opens one PR per package with a change, one for the
+# compat data tables, and one for a new upstream tag. See JOS.md, "Keeping
+# ports current".
+#
+# GITHUB_TOKEN may not create PRs in this org, so the job uses a GitHub App
+# token (J-Floor/tsgolint only). The app's pushes and PRs trigger jos-ci.yml.
+name: J-OS upstream watch
+
+permissions: {}
+
+on:
+  schedule:
+    - cron: "0 6 1-7 * 1" # first Monday of the month, 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Create GitHub App token
+        id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ vars.JOS_WATCH_APP_ID }}
+          private-key: ${{ secrets.JOS_WATCH_APP_KEY }}
+          owner: J-Floor
+          repositories: tsgolint
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: jos
+          fetch-depth: 0 # branches come from origin/jos, merges need history
+          submodules: true # compat data gate runs go test, which needs typescript-go
+          token: ${{ steps.app.outputs.token }}
+          persist-credentials: true
+
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: "1.4.2"
+
+      # The same steps as upstream's `just init`, without fetching `just`.
+      - name: Apply typescript-go patches
+        run: |
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+          cd typescript-go && git am --3way --no-gpg-sign ../patches/*.patch
+
+      - name: Expose typescript-go collections package
+        run: |
+          mkdir -p internal/collections
+          find ./typescript-go/internal/collections -type f ! -name '*_test.go' -exec cp {} internal/collections/ \;
+
+      - name: Check upstream packages and tags
+        run: bun jos/watch.ts --out "$RUNNER_TEMP/watch"
+
+      - name: Open PRs
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          OUT: ${{ runner.temp }}/watch
+        run: |
+          set -euo pipefail
+          git fetch origin jos
+          for key in $(jq -r '.units[] | select(.status == "update") | .key' "$OUT/summary.json"); do
+            unit=$(jq -c --arg k "$key" '.units[] | select(.key == $k)' "$OUT/summary.json")
+            kind=$(jq -r '.kind' <<<"$unit")
+            branch=$(jq -r '.branch' <<<"$unit")
+            title=$(jq -r '.title' <<<"$unit")
+            body="$OUT/$key.body.md"
+            if [ "$(gh pr list --head "$branch" --state open --json number --jq 'length')" != "0" ]; then
+              echo "skip $branch: an open PR already exists"
+              continue
+            fi
+            git switch -C "$branch" origin/jos
+            draft=""
+            if [ "$kind" = "tsgolint" ]; then
+              tag=$(jq -r '.to' <<<"$unit")
+              git fetch --no-tags https://github.com/oxc-project/tsgolint "refs/tags/$tag:refs/tags/$tag"
+              if git merge --no-edit "$tag"; then
+                bun jos/watch.ts --apply --only tsgolint --out "$OUT"
+                git add jos/ports.json
+                git commit -m "chore(port): record tsgolint base $tag"
+              else
+                draft="--draft"
+                git diff --name-only --diff-filter=U | sed 's/^/- `/; s/$/`/' > "$OUT/conflicts.md"
+                printf '\nConflicts, resolve by hand before merging:\n' >> "$body"
+                cat "$OUT/conflicts.md" >> "$body"
+                git add -u
+                git commit -m "WIP: merge tsgolint $tag (conflicts)"
+              fi
+            else
+              bun jos/watch.ts --apply --only "$key" --out "$OUT"
+              if [ "$kind" = "data" ]; then
+                if go test ./internal/rules/compat/; then :; else
+                  draft="--draft"
+                  printf '\nWARNING: go test ./internal/rules/compat/ failed on the regenerated table. Fix before merging.\n' >> "$body"
+                fi
+                git add jos/ports.json internal/rules/compat/table.go
+              else
+                git add jos/ports.json
+              fi
+              git commit -m "$title"
+            fi
+            git push --force origin "HEAD:refs/heads/$branch"
+            gh pr create --base jos --head "$branch" --title "$title" --body-file "$body" $draft
+            git switch --detach origin/jos
+          done
+
+      - name: Keep the watch output
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: jos-upstream-watch
+          path: ${{ runner.temp }}/watch
+          if-no-files-found: ignore

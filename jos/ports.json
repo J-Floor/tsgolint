@@ -1,0 +1,2206 @@
+{
+  "tsgolint": {
+    "upstream": "https://github.com/oxc-project/tsgolint",
+    "base": "v7.0.2009"
+  },
+  "sources": {
+    "sonarjs": "Go ports of SonarJS master @ 7d097df4 (see header comments in internal/rules/*); npm version recorded is the installed one"
+  },
+  "rules": [
+    {
+      "goRule": "must-use-result",
+      "goPackage": "internal/rules/must_use_result",
+      "kind": "agent-port",
+      "upstream": [
+        {
+          "package": "@ninoseki/eslint-plugin-neverthrow",
+          "version": "0.4.0",
+          "kind": "agent-port",
+          "files": [
+            "dist/index.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-collect-in-mutation",
+      "goPackage": "internal/rules/no_collect_in_mutation",
+      "kind": "jos",
+      "upstream": []
+    },
+    {
+      "goRule": "ambient-in-dts",
+      "goPackage": "internal/rules/ambient_in_dts",
+      "kind": "jos",
+      "upstream": []
+    },
+    {
+      "goRule": "solid-no-innerhtml",
+      "goPackage": "internal/rules/solid_no_innerhtml",
+      "kind": "agent-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-solid",
+          "version": "0.20.1",
+          "kind": "agent-port",
+          "files": [
+            "src/rules/no-innerhtml.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "solid-no-destructure",
+      "goPackage": "internal/rules/solid_no_destructure",
+      "kind": "agent-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-solid",
+          "version": "0.20.1",
+          "kind": "agent-port",
+          "files": [
+            "src/rules/no-destructure.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "solid-components-return-once",
+      "goPackage": "internal/rules/solid_components_return_once",
+      "kind": "agent-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-solid",
+          "version": "0.20.1",
+          "kind": "agent-port",
+          "files": [
+            "src/rules/components-return-once.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "require-disable-reason",
+      "goPackage": "internal/rules/require_disable_reason",
+      "kind": "jos",
+      "upstream": []
+    },
+    {
+      "goRule": "solid-prefer-for",
+      "goPackage": "internal/rules/solid_prefer_for",
+      "kind": "agent-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-solid",
+          "version": "0.20.1",
+          "kind": "agent-port",
+          "files": [
+            "src/rules/prefer-for.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "solid-prefer-show",
+      "goPackage": "internal/rules/solid_prefer_show",
+      "kind": "agent-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-solid",
+          "version": "0.20.1",
+          "kind": "agent-port",
+          "files": [
+            "src/rules/prefer-show.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "solid-reactivity",
+      "goPackage": "internal/rules/solid_reactivity",
+      "kind": "agent-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-solid",
+          "version": "0.20.1",
+          "kind": "agent-port",
+          "files": [
+            "src/rules/reactivity.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-inline-style",
+      "goPackage": "internal/rules/no_inline_style",
+      "kind": "jos",
+      "upstream": []
+    },
+    {
+      "goRule": "no-cast-to-object",
+      "goPackage": "internal/rules/no_cast_to_object",
+      "kind": "jos",
+      "upstream": []
+    },
+    {
+      "goRule": "no-try",
+      "goPackage": "internal/rules/no_try",
+      "kind": "jos",
+      "upstream": []
+    },
+    {
+      "goRule": "no-throw",
+      "goPackage": "internal/rules/no_throw",
+      "kind": "jos",
+      "upstream": []
+    },
+    {
+      "goRule": "no-promise-reject",
+      "goPackage": "internal/rules/no_promise_reject",
+      "kind": "jos",
+      "upstream": []
+    },
+    {
+      "goRule": "no-data-morph-attribute",
+      "goPackage": "internal/rules/no_data_morph_attribute",
+      "kind": "jos",
+      "upstream": []
+    },
+    {
+      "goRule": "no-backend-id-access",
+      "goPackage": "internal/rules/no_backend_id_access",
+      "kind": "jos",
+      "upstream": []
+    },
+    {
+      "goRule": "boundaries-dependencies",
+      "goPackage": "internal/rules/boundaries_dependencies",
+      "kind": "agent-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-boundaries",
+          "version": "7.4.5",
+          "kind": "agent-port",
+          "files": [
+            "dist/Rules/Dependencies.js",
+            "dist/Rules/Support/DependencyRule.js",
+            "dist/Rules/Support/Helpers.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "boundaries-no-unknown-files",
+      "goPackage": "internal/rules/boundaries_no_unknown_files",
+      "kind": "agent-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-boundaries",
+          "version": "7.4.5",
+          "kind": "agent-port",
+          "files": [
+            "dist/Rules/NoUnknownFiles.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "compat",
+      "goPackage": "internal/rules/compat",
+      "kind": "agent-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-compat",
+          "version": "7.0.2",
+          "kind": "agent-port",
+          "files": [
+            "lib/esm/src/rules/compat.js",
+            "lib/esm/src/providers/caniuse-provider.js",
+            "lib/esm/src/providers/mdn-provider.js"
+          ]
+        },
+        {
+          "package": "ast-metadata-inferer",
+          "version": "0.8.1",
+          "kind": "data",
+          "files": []
+        },
+        {
+          "package": "@mdn/browser-compat-data",
+          "version": "5.7.6",
+          "kind": "data",
+          "files": []
+        },
+        {
+          "package": "caniuse-lite",
+          "version": "1.0.30001816",
+          "kind": "data",
+          "files": []
+        },
+        {
+          "package": "globals",
+          "version": "15.15.0",
+          "kind": "data",
+          "files": []
+        }
+      ]
+    },
+    {
+      "goRule": "disable-enable-pair",
+      "goPackage": "internal/rules/disable_enable_pair",
+      "kind": "agent-port",
+      "upstream": [
+        {
+          "package": "@eslint-community/eslint-plugin-eslint-comments",
+          "version": "4.8.1",
+          "kind": "agent-port",
+          "files": [
+            "lib/rules/disable-enable-pair.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "unicorn-consistent-boolean-name",
+      "goPackage": "internal/rules/unicorn_consistent_boolean_name",
+      "kind": "agent-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-unicorn",
+          "version": "80.0.0",
+          "kind": "agent-port",
+          "files": [
+            "rules/consistent-boolean-name.js",
+            "rules/utils/is-boolean.js",
+            "rules/utils/get-boolean-wrapper-variable-state.js",
+            "rules/utils/get-jsdoc-boolean-state.js",
+            "rules/utils/get-type-boolean-state.js",
+            "rules/utils/get-available-variable-name.js",
+            "rules/utils/is-react-hook-name.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "unicorn-name-replacements",
+      "goPackage": "internal/rules/unicorn_name_replacements",
+      "kind": "agent-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-unicorn",
+          "version": "80.0.0",
+          "kind": "agent-port",
+          "files": [
+            "rules/name-replacements.js",
+            "rules/shared/name-replacements.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "unicorn-no-break-in-nested-loop",
+      "goPackage": "internal/rules/unicorn_no_break_in_nested_loop",
+      "kind": "agent-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-unicorn",
+          "version": "80.0.0",
+          "kind": "agent-port",
+          "files": [
+            "rules/no-break-in-nested-loop.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "unicorn-no-declarations-before-early-exit",
+      "goPackage": "internal/rules/unicorn_no_declarations_before_early_exit",
+      "kind": "agent-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-unicorn",
+          "version": "80.0.0",
+          "kind": "agent-port",
+          "files": [
+            "rules/no-declarations-before-early-exit.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "unicorn-no-unreadable-for-of-expression",
+      "goPackage": "internal/rules/unicorn_no_unreadable_for_of_expression",
+      "kind": "agent-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-unicorn",
+          "version": "80.0.0",
+          "kind": "agent-port",
+          "files": [
+            "rules/no-unreadable-for-of-expression.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "unicorn-prefer-combined-guards",
+      "goPackage": "internal/rules/unicorn_prefer_combined_guards",
+      "kind": "agent-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-unicorn",
+          "version": "80.0.0",
+          "kind": "agent-port",
+          "files": [
+            "rules/prefer-combined-guards.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "unicorn-prefer-early-return",
+      "goPackage": "internal/rules/unicorn_prefer_early_return",
+      "kind": "agent-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-unicorn",
+          "version": "80.0.0",
+          "kind": "agent-port",
+          "files": [
+            "rules/prefer-early-return.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "solid-validate-jsx-nesting",
+      "goPackage": "internal/rules/solid_validate_jsx_nesting",
+      "kind": "agent-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-solid",
+          "version": "0.20.1",
+          "kind": "agent-port",
+          "files": [
+            "src/rules/validate-jsx-nesting.ts"
+          ]
+        },
+        {
+          "package": "validate-html-nesting",
+          "version": "1.2.4",
+          "kind": "agent-port",
+          "files": [
+            "src/index.js",
+            "src/mapping.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-ignored-return",
+      "goPackage": "internal/rules/no_ignored_return",
+      "sonarCode": "S2201",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S2201/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "arguments-order",
+      "goPackage": "internal/rules/arguments_order",
+      "sonarCode": "S2234",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S2234/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-in-misuse",
+      "goPackage": "internal/rules/no_in_misuse",
+      "sonarCode": "S4619",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S4619/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "existing-groups",
+      "goPackage": "internal/rules/existing_groups",
+      "sonarCode": "S6328",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S6328/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "unused-named-groups",
+      "goPackage": "internal/rules/unused_named_groups",
+      "sonarCode": "S5860",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S5860/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "reduce-initial-value",
+      "goPackage": "internal/rules/reduce_initial_value",
+      "sonarCode": "S6959",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S6959/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "jsx-no-leaked-render",
+      "goPackage": "internal/rules/jsx_no_leaked_render",
+      "sonarCode": "S6439",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S6439/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "synchronous-exception-assertions",
+      "goPackage": "internal/rules/synchronous_exception_assertions",
+      "sonarCode": "S9072",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S9072/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-incompatible-assertion-types",
+      "goPackage": "internal/rules/no_incompatible_assertion_types",
+      "sonarCode": "S5845",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S5845/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "array-callback-without-return",
+      "goPackage": "internal/rules/array_callback_without_return",
+      "sonarCode": "S3796",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S3796/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "index-of-compare-to-positive-number",
+      "goPackage": "internal/rules/index_of_compare_to_positive_number",
+      "sonarCode": "S2692",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S2692/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-async-constructor",
+      "goPackage": "internal/rules/no_async_constructor",
+      "sonarCode": "S7059",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S7059/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-collection-size-mischeck",
+      "goPackage": "internal/rules/no_collection_size_mischeck",
+      "sonarCode": "S3981",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S3981/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "sql-queries",
+      "goPackage": "internal/rules/sql_queries",
+      "sonarCode": "S2077",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S2077/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "disabled-resource-integrity",
+      "goPackage": "internal/rules/disabled_resource_integrity",
+      "sonarCode": "S5725",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S5725/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "post-message",
+      "goPackage": "internal/rules/post_message",
+      "sonarCode": "S2819",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S2819/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "publicly-writable-directories",
+      "goPackage": "internal/rules/publicly_writable_directories",
+      "sonarCode": "S5443",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S5443/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-hardcoded-ip",
+      "goPackage": "internal/rules/no_hardcoded_ip",
+      "sonarCode": "S1313",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S1313/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-selector-parameter",
+      "goPackage": "internal/rules/no_selector_parameter",
+      "sonarCode": "S2301",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S2301/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-redundant-optional",
+      "goPackage": "internal/rules/no_redundant_optional",
+      "sonarCode": "S4782",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S4782/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "function-return-type",
+      "goPackage": "internal/rules/function_return_type",
+      "sonarCode": "S3800",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S3800/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-inverted-boolean-check",
+      "goPackage": "internal/rules/no_inverted_boolean_check",
+      "sonarCode": "S1940",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S1940/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "prefer-single-boolean-return",
+      "goPackage": "internal/rules/prefer_single_boolean_return",
+      "sonarCode": "S1126",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S1126/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "prefer-while",
+      "goPackage": "internal/rules/prefer_while",
+      "sonarCode": "S1264",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S1264/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "public-static-readonly",
+      "goPackage": "internal/rules/public_static_readonly",
+      "sonarCode": "S1444",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S1444/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "use-type-alias",
+      "goPackage": "internal/rules/use_type_alias",
+      "sonarCode": "S4323",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S4323/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "addListener",
+      "goPackage": "internal/rules/no_clear_text_protocols",
+      "sonarCode": "S5332",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S5332/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-invariant-returns",
+      "goPackage": "internal/rules/no_invariant_returns",
+      "sonarCode": "S3516",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S3516/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "super-linear-regex",
+      "goPackage": "internal/rules/super_linear_regex",
+      "sonarCode": "S8786",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S8786/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "updated-loop-counter",
+      "goPackage": "internal/rules/updated_loop_counter",
+      "sonarCode": "S2310",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S2310/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "empty-string-repetition",
+      "goPackage": "internal/rules/empty_string_repetition",
+      "sonarCode": "S5842",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S5842/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "hardcoded-secret-signatures",
+      "goPackage": "internal/rules/hardcoded_secret_signatures",
+      "sonarCode": "S6437",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S6437/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-all-duplicated-branches",
+      "goPackage": "internal/rules/no_all_duplicated_branches",
+      "sonarCode": "S3923",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S3923/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-duplicated-branches",
+      "goPackage": "internal/rules/no_duplicated_branches",
+      "sonarCode": "S1871",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S1871/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-element-overwrite",
+      "goPackage": "internal/rules/no_element_overwrite",
+      "sonarCode": "S4143",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S4143/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-hardcoded-passwords",
+      "goPackage": "internal/rules/no_hardcoded_passwords",
+      "sonarCode": "S2068",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S2068/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-hardcoded-secrets",
+      "goPackage": "internal/rules/no_hardcoded_secrets",
+      "sonarCode": "S6418",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S6418/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "pseudo-random",
+      "goPackage": "internal/rules/pseudo_random",
+      "sonarCode": "S2245",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S2245/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "stateful-regex",
+      "goPackage": "internal/rules/stateful_regex",
+      "sonarCode": "S6351",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S6351/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "slow-regex",
+      "goPackage": "internal/rules/slow_regex",
+      "sonarCode": "S5852",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S5852/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "encryption-secure-mode",
+      "goPackage": "internal/rules/encryption_secure_mode",
+      "sonarCode": "S5542",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S5542/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "file-permissions",
+      "goPackage": "internal/rules/file_permissions",
+      "sonarCode": "S2612",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S2612/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "hashing",
+      "goPackage": "internal/rules/hashing",
+      "sonarCode": "S4790",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S4790/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "links-identical-texts-different-targets",
+      "goPackage": "internal/rules/links_identical_texts_different_targets",
+      "sonarCode": "S1101",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S1101/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-empty-collection",
+      "goPackage": "internal/rules/no_empty_collection",
+      "sonarCode": "S4158",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S4158/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-table-as-layout",
+      "goPackage": "internal/rules/no_table_as_layout",
+      "sonarCode": "S5257",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S5257/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-unused-collection",
+      "goPackage": "internal/rules/no_unused_collection",
+      "sonarCode": "S4030",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S4030/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-weak-cipher",
+      "goPackage": "internal/rules/no_weak_cipher",
+      "sonarCode": "S5547",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S5547/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-weak-keys",
+      "goPackage": "internal/rules/no_weak_keys",
+      "sonarCode": "S4426",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S4426/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "table-header",
+      "goPackage": "internal/rules/table_header",
+      "sonarCode": "S5256",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S5256/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "table-header-reference",
+      "goPackage": "internal/rules/table_header_reference",
+      "sonarCode": "S5260",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S5260/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "testing-library-prefer-query-by-disappearance",
+      "goPackage": "internal/rules/testing_library_prefer_query_by_disappearance",
+      "sonarCode": "S9153",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S9153/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "testing-library-query-assertion",
+      "goPackage": "internal/rules/testing_library_query_assertion",
+      "sonarCode": "S9027",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S9027/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "unverified-certificate",
+      "goPackage": "internal/rules/unverified_certificate",
+      "sonarCode": "S4830",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S4830/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "unverified-hostname",
+      "goPackage": "internal/rules/unverified_hostname",
+      "sonarCode": "S5527",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S5527/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "weak-ssl",
+      "goPackage": "internal/rules/weak_ssl",
+      "sonarCode": "S4423",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S4423/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "anchor-precedence",
+      "goPackage": "internal/rules/anchor_precedence",
+      "sonarCode": "S5850",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S5850/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "class-name",
+      "goPackage": "internal/rules/class_name",
+      "sonarCode": "S101",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S101/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "concise-regex",
+      "goPackage": "internal/rules/concise_regex",
+      "sonarCode": "S6353",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S6353/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "duplicates-in-character-class",
+      "goPackage": "internal/rules/duplicates_in_character_class",
+      "sonarCode": "S5869",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S5869/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "explicit-test-skip",
+      "goPackage": "internal/rules/explicit_test_skip",
+      "sonarCode": "S8968",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S8968/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "link-with-target-blank",
+      "goPackage": "internal/rules/link_with_target_blank",
+      "sonarCode": "S5148",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S5148/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "max-switch-cases",
+      "goPackage": "internal/rules/max_switch_cases",
+      "sonarCode": "S1479",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S1479/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-duplicate-parameterized-test-case",
+      "goPackage": "internal/rules/no_duplicate_parameterized_test_case",
+      "sonarCode": "S9078",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S9078/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-empty-after-reluctant",
+      "goPackage": "internal/rules/no_empty_after_reluctant",
+      "sonarCode": "S6019",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S6019/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-empty-alternatives",
+      "goPackage": "internal/rules/no_empty_alternatives",
+      "sonarCode": "S6323",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S6323/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-empty-group",
+      "goPackage": "internal/rules/no_empty_group",
+      "sonarCode": "S6331",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S6331/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-empty-parameterized-test-dataset",
+      "goPackage": "internal/rules/no_empty_parameterized_test_dataset",
+      "sonarCode": "S8998",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S8998/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-equals-in-for-termination",
+      "goPackage": "internal/rules/no_equals_in_for_termination",
+      "sonarCode": "S888",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S888/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-floating-point-equality",
+      "goPackage": "internal/rules/no_floating_point_equality",
+      "sonarCode": "S1244",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S1244/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-identical-functions",
+      "goPackage": "internal/rules/no_identical_functions",
+      "sonarCode": "S4144",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S4144/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-internal-api-use",
+      "goPackage": "internal/rules/no_internal_api_use",
+      "sonarCode": "S6627",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S6627/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-nested-functions",
+      "goPackage": "internal/rules/no_nested_functions",
+      "sonarCode": "S2004",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S2004/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-nested-template-literals",
+      "goPackage": "internal/rules/no_nested_template_literals",
+      "sonarCode": "S4624",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S4624/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-os-command-from-path",
+      "goPackage": "internal/rules/no_os_command_from_path",
+      "sonarCode": "S4036",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S4036/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-small-switch",
+      "goPackage": "internal/rules/no_small_switch",
+      "sonarCode": "S1301",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S1301/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "no-trivial-assertions",
+      "goPackage": "internal/rules/no_trivial_assertions",
+      "sonarCode": "S5914",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S5914/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "parameterized-tests",
+      "goPackage": "internal/rules/parameterized_tests",
+      "sonarCode": "S5976",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S5976/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "prefer-promise-shorthand",
+      "goPackage": "internal/rules/prefer_promise_shorthand",
+      "sonarCode": "S4634",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S4634/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "prefer-type-guard",
+      "goPackage": "internal/rules/prefer_type_guard",
+      "sonarCode": "S4322",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S4322/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "redundant-type-aliases",
+      "goPackage": "internal/rules/redundant_type_aliases",
+      "sonarCode": "S6564",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S6564/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "regex-complexity",
+      "goPackage": "internal/rules/regex_complexity",
+      "sonarCode": "S5843",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S5843/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "review-blockchain-mnemonic",
+      "goPackage": "internal/rules/review_blockchain_mnemonic",
+      "sonarCode": "S7639",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S7639/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "single-char-in-character-classes",
+      "goPackage": "internal/rules/single_char_in_character_classes",
+      "sonarCode": "S6397",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S6397/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "single-character-alternation",
+      "goPackage": "internal/rules/single_character_alternation",
+      "sonarCode": "S6035",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S6035/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    },
+    {
+      "goRule": "synchronous-suite-callback",
+      "goPackage": "internal/rules/synchronous_suite_callback",
+      "sonarCode": "S8785",
+      "kind": "owner-port",
+      "upstream": [
+        {
+          "package": "eslint-plugin-sonarjs",
+          "version": "4.2.3",
+          "kind": "owner-port",
+          "files": [
+            "cjs/S8785/rule.js",
+            "cjs/helpers/ancestor.js",
+            "cjs/helpers/ast.js",
+            "cjs/helpers/collection.js",
+            "cjs/helpers/module.js",
+            "cjs/helpers/type.js"
+          ]
+        }
+      ]
+    }
+  ]
+}
