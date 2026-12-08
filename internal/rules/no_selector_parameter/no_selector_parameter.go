@@ -239,8 +239,8 @@ func parameterIdentifierRange(file *ast.SourceFile, name *ast.Node) core.TextRan
 	if param != nil && param.Kind == ast.KindParameter && param.Name() == name {
 		p := param.AsParameterDeclaration()
 		if p.DotDotDotToken == nil {
-			if p.Type != nil {
-				return r.WithEnd(p.Type.End())
+			if typeNode := sonar.ESTreeTypeAnnotation(p.Type); typeNode != nil {
+				return r.WithEnd(typeNode.End())
 			}
 			if p.QuestionToken != nil {
 				return r.WithEnd(p.QuestionToken.End())

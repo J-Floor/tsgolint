@@ -53,6 +53,7 @@ ESTree accessors that implement this rule (file `estree.go`):
 | `node.parent` (and the last of `getAncestors`) | `sonar.GetParent(ctx, node)` = `sonar.ESTreeParent(node)`, which skips parentheses |
 | `n.type === 'ChainExpression'` parent, or a child slot holding a `ChainExpression` | `sonar.HasChainExpressionParent(n)` on the unparenthesised node (see the `ChainExpression` row in section 2) |
 | strip parentheses | `sonar.Unparen(n)`, which is nil-safe |
+| ESTree `typeAnnotation` of a declaration / parameter / return type | `sonar.ESTreeTypeAnnotation(decl.Type)`: nil for a JSDoc type that typescript-go reparsed into `Type` in a JS file (`NodeFlagsReparsed`; it lies in the comment, before the name). Never extend a range to, or test the kind of, a raw `.Type` |
 
 ## 2. ESTree to typescript-go mapping table
 

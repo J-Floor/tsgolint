@@ -225,5 +225,9 @@ func TestNoUnusedCollection(t *testing.T) {
 		{Code: `let top = [];
 top.push(1);
 export {};`, Errors: []rule_tester.InvalidTestCaseError{{MessageId: "unusedCollection", Line: 1, Column: 5, EndLine: 1, EndColumn: 8}}},
+		// Go-only: a JSDoc @type in a JS file is reparsed into the declaration's
+		// Type (before the name); the reported range must stay on the name.
+		{Code: "function f() {\n  /** @type {number[]} */\n  const arr = [];\n  arr.push(1);\n}\n", FileName: "repro.js", TSConfig: "./tsconfig.checkJs.json",
+			Errors: []rule_tester.InvalidTestCaseError{{MessageId: "unusedCollection", Line: 3, Column: 9, EndLine: 3, EndColumn: 12}}},
 	})
 }

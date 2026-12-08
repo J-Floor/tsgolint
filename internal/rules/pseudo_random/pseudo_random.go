@@ -489,7 +489,7 @@ var PseudoRandomRule = rule.Rule{
 		nameRange := func(target *ast.Node) span {
 			end := target.End()
 			if parent := target.Parent; parent != nil && parent.Kind == ast.KindVariableDeclaration &&
-				parent.Name() == target && parent.Type() != nil {
+				parent.Name() == target && sonar.ESTreeTypeAnnotation(parent.Type()) != nil {
 				end = parent.Type().End()
 			}
 			return span{startOf(target), end}

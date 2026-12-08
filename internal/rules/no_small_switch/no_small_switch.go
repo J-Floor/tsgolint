@@ -128,7 +128,7 @@ func hasNeverTypeAnnotation(stmt *ast.Node, discriminant *ast.Node) bool {
 		if decl.Name().Kind != ast.KindIdentifier {
 			continue
 		}
-		if decl.Type == nil || decl.Type.Kind != ast.KindNeverKeyword {
+		if typeNode := sonar.ESTreeTypeAnnotation(decl.Type); typeNode == nil || typeNode.Kind != ast.KindNeverKeyword {
 			continue
 		}
 		// The init must be the switch discriminant itself, not any other never-typed expression.

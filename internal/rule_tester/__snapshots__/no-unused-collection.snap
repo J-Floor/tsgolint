@@ -96,3 +96,12 @@ Message: Either use this collection's contents or remove the collection.
      |     ~~~
    2 | top.push(1);
 ---
+
+[TestNoUnusedCollection/invalid-11 - 1]
+Diagnostic 1: unusedCollection (3:9 - 3:11)
+Message: Either use this collection's contents or remove the collection.
+   2 |   /** @type {number[]} */
+   3 |   const arr = [];
+     |         ~~~
+   4 |   arr.push(1);
+---

@@ -48,6 +48,18 @@ func Unparen(node *ast.Node) *ast.Node {
 	return ast.SkipParentheses(node)
 }
 
+// ESTreeTypeAnnotation returns typeNode when ESTree has it as a type annotation,
+// nil otherwise. In JS files typescript-go reparses a JSDoc `@type` / `@param`
+// type into the declaration's Type field (flag NodeFlagsReparsed); that node lies
+// in the comment, before the name, and ESTree has no annotation for it. Use it
+// before extending a binding identifier's range to its type annotation.
+func ESTreeTypeAnnotation(typeNode *ast.Node) *ast.Node {
+	if typeNode == nil || typeNode.Flags&ast.NodeFlagsReparsed != 0 {
+		return nil
+	}
+	return typeNode
+}
+
 // ESTreeParent returns the ESTree-equivalent parent: the first ancestor that is
 // not a ParenthesizedExpression. nil for the SourceFile.
 func ESTreeParent(node *ast.Node) *ast.Node {

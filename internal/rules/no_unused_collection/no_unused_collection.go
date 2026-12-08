@@ -89,8 +89,8 @@ func identifierRange(file *ast.SourceFile, name *ast.Node) core.TextRange {
 	decl := name.Parent
 	if decl != nil && decl.Kind == ast.KindVariableDeclaration && decl.Name() == name {
 		d := decl.AsVariableDeclaration()
-		if d.Type != nil {
-			return r.WithEnd(d.Type.End())
+		if typeNode := sonar.ESTreeTypeAnnotation(d.Type); typeNode != nil {
+			return r.WithEnd(typeNode.End())
 		}
 		if d.ExclamationToken != nil {
 			return r.WithEnd(d.ExclamationToken.End())

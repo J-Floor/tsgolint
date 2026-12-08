@@ -224,6 +224,16 @@ func TestNoHardcodedPasswords(t *testing.T) {
 		},
 		// Go-only: the value is searched from the match index; the second `=` is used.
 		invalid(`let url = "a=b?password=hl2OAIXXZ60&x=1";`),
+		// Go-only: in a JS file typescript-go reparses a JSDoc @type into the
+		// declaration's Type (before the name); ESTree has no annotation there.
+		// This used to slice the source with end < pos and panic.
+		{
+			Code:     "/** @type {string} */\nconst password = 'hl2OAIXXZ60';\n",
+			FileName: "repro.js",
+			TSConfig: "./tsconfig.checkJs.json",
+			Options:  opts(defaultOpts),
+			Errors:   []rule_tester.InvalidTestCaseError{{MessageId: "reviewPassword", Line: 2}},
+		},
 	})
 }
 

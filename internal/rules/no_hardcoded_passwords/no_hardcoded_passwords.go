@@ -210,8 +210,8 @@ func bindingNameRange(ctx rule.RuleContext, declarator *ast.Node) string {
 	name := declaration.Name()
 	r := utils.TrimNodeTextRange(ctx.SourceFile, name)
 	end := r.End()
-	if declaration.Type != nil {
-		end = declaration.Type.End()
+	if typeNode := sonar.ESTreeTypeAnnotation(declaration.Type); typeNode != nil {
+		end = typeNode.End()
 	}
 	return ctx.SourceFile.Text()[r.Pos():end]
 }

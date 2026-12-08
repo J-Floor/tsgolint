@@ -161,8 +161,8 @@ var NoRedundantOptionalRule = rule.Rule{
 			}
 			optionalToken, hasOptionalToken := getFirstQuestionToken(ctx.SourceFile, node)
 			var rootType *ast.Node
-			if node.Type() != nil {
-				rootType = ast.SkipTypeParentheses(node.Type())
+			if typeNode := sonar.ESTreeTypeAnnotation(node.Type()); typeNode != nil {
+				rootType = ast.SkipTypeParentheses(typeNode)
 			}
 			postfixToken := node.PostfixToken()
 			optional := postfixToken != nil && postfixToken.Kind == ast.KindQuestionToken

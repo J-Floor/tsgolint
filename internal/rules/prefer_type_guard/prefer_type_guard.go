@@ -119,7 +119,7 @@ var PreferTypeGuardRule = rule.Rule{
 }
 
 func checkFunctionLikeDeclaration(functionDeclaration *ast.Node, ctx rule.RuleContext) {
-	if returnType := functionDeclaration.Type(); returnType != nil && returnType.Kind == ast.KindTypePredicate {
+	if returnType := sonar.ESTreeTypeAnnotation(functionDeclaration.Type()); returnType != nil && returnType.Kind == ast.KindTypePredicate {
 		return
 	}
 
@@ -183,7 +183,7 @@ func nodeText(ctx rule.RuleContext, node *ast.Node) string {
 
 func getTypePredicateSuggestion(node *ast.Node, ctx rule.RuleContext, predicate string) []rule.RuleSuggestion {
 	var fix rule.RuleFix
-	if returnType := node.Type(); returnType != nil {
+	if returnType := sonar.ESTreeTypeAnnotation(node.Type()); returnType != nil {
 		// ESTree returnType is a TSTypeAnnotation: it starts at the colon.
 		fix = rule.RuleFixReplaceRange(core.NewTextRange(returnType.Pos()-1, returnType.End()), predicate)
 	} else {
