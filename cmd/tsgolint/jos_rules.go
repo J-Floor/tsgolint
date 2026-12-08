@@ -24,6 +24,7 @@ import (
 	"github.com/typescript-eslint/tsgolint/internal/rules/solid_prefer_show"
 	"github.com/typescript-eslint/tsgolint/internal/rules/solid_reactivity"
 	"github.com/typescript-eslint/tsgolint/internal/rules/solid_validate_jsx_nesting"
+	"github.com/typescript-eslint/tsgolint/internal/rules/unicorn_consistent_boolean_name"
 	"github.com/typescript-eslint/tsgolint/internal/rules/unicorn_name_replacements"
 	"github.com/typescript-eslint/tsgolint/internal/rules/unicorn_no_break_in_nested_loop"
 	"github.com/typescript-eslint/tsgolint/internal/rules/unicorn_no_declarations_before_early_exit"
@@ -57,6 +58,7 @@ func init() {
 		boundaries_no_unknown_files.BoundariesNoUnknownFilesRule,
 		compat.CompatRule,
 		disable_enable_pair.DisableEnablePairRule,
+		unicorn_consistent_boolean_name.UnicornConsistentBooleanNameRule,
 		unicorn_name_replacements.UnicornNameReplacementsRule,
 		unicorn_no_break_in_nested_loop.UnicornNoBreakInNestedLoopRule,
 		unicorn_no_declarations_before_early_exit.UnicornNoDeclarationsBeforeEarlyExitRule,
