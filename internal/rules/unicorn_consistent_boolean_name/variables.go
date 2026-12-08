@@ -38,6 +38,12 @@ type reference struct {
 	init       bool
 }
 
+// variableKey identifies a variable: the symbol plus the name it is read under.
+type variableKey struct {
+	symbol *ast.Symbol
+	name   string
+}
+
 type scopeVariable struct {
 	name   string
 	symbol *ast.Symbol
@@ -53,7 +59,15 @@ func (r *runner) variableOf(identifier *ast.Node) *scopeVariable {
 	if symbol == nil {
 		return nil
 	}
+	key := variableKey{symbol: symbol, name: identifier.Text()}
+	if cached, ok := r.variables[key]; ok {
+		return cached
+	}
+	if r.variables == nil {
+		r.variables = map[variableKey]*scopeVariable{}
+	}
 	variable := &scopeVariable{name: identifier.Text(), symbol: symbol}
+	r.variables[key] = variable
 	for _, declaration := range symbol.Declarations {
 		if def, ok := definitionOf(declaration, identifier.Text()); ok {
 			variable.defs = append(variable.defs, def)

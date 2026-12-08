@@ -10,6 +10,7 @@ package unicorn_consistent_boolean_name
 import (
 	"encoding/json"
 	"regexp"
+	"sort"
 	"strings"
 	"unicode"
 
@@ -227,6 +228,9 @@ type runner struct {
 	c      *checker.Checker
 	opts   Options
 	byName map[string][]*ast.Node
+	// refIndex and variables are per-file caches: the reference index and the variables built from it.
+	refIndex  *referenceIndex
+	variables map[variableKey]*scopeVariable
 }
 
 func (r *runner) typeOf(node *ast.Node) *checker.Type {
@@ -364,8 +368,29 @@ func identifiersByName(file *ast.SourceFile) map[string][]*ast.Node {
 }
 
 // references lists the identifiers that resolve to the symbol, the declaration included. A JSX tag
-// name counts too, so JSX use blocks the rename; a JSX attribute name never does.
+// name counts too, so JSX use blocks the rename; a JSX attribute name never does. Answers come from
+// the per-file reference index, built by one walk of the file on first use.
 func (r *runner) references(symbol *ast.Symbol) []*ast.Node {
+	if symbol == nil {
+		return r.referencesByWalk(symbol)
+	}
+	index := r.referenceIndexOf()
+	var found []*ast.Node
+	seen := map[*ast.Node]bool{}
+	for _, candidates := range [][]*ast.Node{index.bySymbol[symbol], index.jsxTagsByName[symbol.Name]} {
+		for _, candidate := range candidates {
+			if !seen[candidate] {
+				seen[candidate] = true
+				found = append(found, candidate)
+			}
+		}
+	}
+	sort.Slice(found, func(i, j int) bool { return index.order[found[i]] < index.order[found[j]] })
+	return found
+}
+
+// referencesByWalk is the uncached walk behind references, kept for the symbol-less case.
+func (r *runner) referencesByWalk(symbol *ast.Symbol) []*ast.Node {
 	var found []*ast.Node
 	var visit func(*ast.Node)
 	visit = func(node *ast.Node) {
@@ -381,16 +406,56 @@ func (r *runner) references(symbol *ast.Symbol) []*ast.Node {
 	return found
 }
 
+// referenceIndex maps each identifier of the file to the symbol it resolves to. order is the
+// source order of the walk, so merged answers keep the order a file walk gives.
+type referenceIndex struct {
+	order         map[*ast.Node]int
+	bySymbol      map[*ast.Symbol][]*ast.Node
+	jsxTagsByName map[string][]*ast.Node
+}
+
+func (r *runner) referenceIndexOf() *referenceIndex {
+	if r.refIndex != nil {
+		return r.refIndex
+	}
+	index := &referenceIndex{order: map[*ast.Node]int{}, bySymbol: map[*ast.Symbol][]*ast.Node{}, jsxTagsByName: map[string][]*ast.Node{}}
+	var visit func(*ast.Node)
+	visit = func(node *ast.Node) {
+		if node.Kind == ast.KindIdentifier && !isJSXAttributeName(node) {
+			index.order[node] = len(index.order)
+			if resolved := r.resolvedSymbol(node); resolved != nil {
+				index.bySymbol[resolved] = append(index.bySymbol[resolved], node)
+			}
+			if isJSXTagName(node) {
+				index.jsxTagsByName[node.Text()] = append(index.jsxTagsByName[node.Text()], node)
+			}
+		}
+		node.ForEachChild(func(child *ast.Node) bool {
+			visit(child)
+			return false
+		})
+	}
+	visit(r.file.AsNode())
+	r.refIndex = index
+	return index
+}
+
+// resolvedSymbol is the symbol an identifier resolves to, following local export specifiers.
+func (r *runner) resolvedSymbol(node *ast.Node) *ast.Symbol {
+	resolved := unicorn_shared.SymbolOfIdentifier(r.c, node)
+	if parent := node.Parent; parent != nil && parent.Kind == ast.KindExportSpecifier && parent.PropertyName() == nil {
+		resolved = r.c.GetExportSpecifierLocalTargetSymbol(parent)
+	}
+	return resolved
+}
+
 // identifierIsReference: the identifier names the symbol. An unresolved JSX tag with the same name
 // still counts, since the checker may not resolve JSX tags to the local binding.
 func (r *runner) identifierIsReference(node *ast.Node, symbol *ast.Symbol) bool {
 	if isJSXAttributeName(node) {
 		return false
 	}
-	resolved := unicorn_shared.SymbolOfIdentifier(r.c, node)
-	if parent := node.Parent; parent != nil && parent.Kind == ast.KindExportSpecifier && parent.PropertyName() == nil {
-		resolved = r.c.GetExportSpecifierLocalTargetSymbol(parent)
-	}
+	resolved := r.resolvedSymbol(node)
 	if isJSXTagName(node) {
 		return resolved == symbol || node.Text() == symbol.Name
 	}
