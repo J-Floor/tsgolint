@@ -3,8 +3,8 @@
 // .collect() over a table that keeps growing works until the day it crosses
 // them, then aborts the whole mutation every time. Syntactic only: it reports
 // .collect() anywhere inside the handler of mutation(...), internalMutation(...),
-// or a permission builder's can(...).the(...).mutation(...), or
-// gatedInHandler.mutation(...) / publicEndpoint.mutation(...), callbacks
+// or a permission builder's can(...).the(...).asMutation(...), or
+// gatedInHandler.asMutation(...) / publicEndpoint.asMutation(...), callbacks
 // included. The nearest enclosing Convex builder decides.
 //
 // The builder names come from options (J-OS's functionBuilders.js values are
@@ -12,6 +12,9 @@
 package no_collect_in_mutation
 
 import (
+	"fmt"
+	"sort"
+
 	"github.com/microsoft/typescript-go/shim/ast"
 	"github.com/typescript-eslint/tsgolint/internal/rule"
 	"github.com/typescript-eslint/tsgolint/internal/utils"
@@ -24,12 +27,13 @@ var otherBuilders = []string{"query", "internalQuery", "action", "internalAction
 
 // NoCollectInMutationOptions mirrors schema.json. Empty fields take J-OS's values.
 type NoCollectInMutationOptions struct {
-	// PermissionBuilder is the name of the permission builder: can(...).the(...).mutation.
+	// PermissionBuilder is the name of the permission builder: can(...).the(...).asMutation.
 	PermissionBuilder string `json:"permissionBuilder,omitempty"`
-	// KindBuilders are the builders whose chain is a member: gatedInHandler.mutation.
+	// KindBuilders are the builders whose chain is a member: gatedInHandler.asMutation.
 	KindBuilders []string `json:"kindBuilders,omitempty"`
-	// ChainMethods are the methods that end a builder chain.
-	ChainMethods []string `json:"chainMethods,omitempty"`
+	// ChainMethods maps each Convex kind ("query", "mutation", "action") to the
+	// method that ends a builder chain of that kind.
+	ChainMethods map[string]string `json:"chainMethods,omitempty"`
 }
 
 // The J-OS values, from apps/web/eslint/functionBuilders.js.
@@ -39,26 +43,59 @@ const (
 
 var (
 	defaultKindBuilders = []string{"gatedInHandler", "publicEndpoint"}
-	defaultChainMethods = []string{"query", "mutation", "action"}
+	defaultChainMethods = map[string]string{"query": "asQuery", "mutation": "asMutation", "action": "asAction"}
 )
 
-// builders is the option set once defaults are applied.
+// builders is the option set once defaults are applied. kindOf maps a chain
+// method back to its Convex kind.
 type builders struct {
 	permission string
 	kinds      []string
-	chain      []string
+	kindOf     map[string]string
 }
 
+// chainKinds is the fixed order the chain methods are checked in, so a
+// duplicate panics with the same message every run.
+var chainKinds = []string{"query", "mutation", "action"}
+
+// builderNames applies the defaults and checks the options. A bad chainMethods
+// panics: a silently ignored method would turn the rule off for that kind.
 func builderNames(opts NoCollectInMutationOptions) builders {
-	b := builders{permission: opts.PermissionBuilder, kinds: opts.KindBuilders, chain: opts.ChainMethods}
+	b := builders{permission: opts.PermissionBuilder, kinds: opts.KindBuilders}
 	if b.permission == "" {
 		b.permission = defaultPermissionBuilder
 	}
 	if b.kinds == nil {
 		b.kinds = defaultKindBuilders
 	}
-	if b.chain == nil {
-		b.chain = defaultChainMethods
+	var unknown []string
+	for kind := range opts.ChainMethods {
+		if !contains(chainKinds, kind) {
+			unknown = append(unknown, kind)
+		}
+	}
+	if len(unknown) > 0 {
+		sort.Strings(unknown)
+		panic(fmt.Sprintf("no-collect-in-mutation: unknown chainMethods kind %q", unknown[0]))
+	}
+	// Each configured kind overrides its own default; the others keep theirs.
+	chain := make(map[string]string, len(chainKinds))
+	for _, kind := range chainKinds {
+		chain[kind] = defaultChainMethods[kind]
+		if method, ok := opts.ChainMethods[kind]; ok {
+			if method == "" {
+				panic(fmt.Sprintf("no-collect-in-mutation: chainMethods kind %q has an empty method", kind))
+			}
+			chain[kind] = method
+		}
+	}
+	b.kindOf = make(map[string]string, len(chainKinds))
+	for _, kind := range chainKinds {
+		method := chain[kind]
+		if _, taken := b.kindOf[method]; taken {
+			panic(fmt.Sprintf("no-collect-in-mutation: chainMethods maps %q to two kinds", method))
+		}
+		b.kindOf[method] = kind
 	}
 	return b
 }
@@ -143,15 +180,19 @@ func isCanChain(node *ast.Node, permission string) bool {
 func chainBuilderName(callee *ast.Node, b builders) (string, bool) {
 	access := callee.AsPropertyAccessExpression()
 	method, ok := identifierText(access.Name())
-	if !ok || !contains(b.chain, method) {
+	if !ok {
+		return "", false
+	}
+	kind, ok := b.kindOf[method]
+	if !ok {
 		return "", false
 	}
 	object := unparen(access.Expression)
 	if name, ok := identifierText(object); ok && contains(b.kinds, name) {
-		return method, true
+		return kind, true
 	}
 	if isCanChain(object, b.permission) {
-		return method, true
+		return kind, true
 	}
 	return "", false
 }
