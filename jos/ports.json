@@ -267,7 +267,7 @@
       "upstream": [
         {
           "package": "eslint-plugin-unicorn",
-          "version": "80.0.0",
+          "version": "81.0.2",
           "kind": "agent-port",
           "files": [
             "rules/consistent-boolean-name.js",
@@ -288,7 +288,7 @@
       "upstream": [
         {
           "package": "eslint-plugin-unicorn",
-          "version": "80.0.0",
+          "version": "81.0.2",
           "kind": "agent-port",
           "files": [
             "rules/name-replacements.js",
@@ -304,7 +304,7 @@
       "upstream": [
         {
           "package": "eslint-plugin-unicorn",
-          "version": "80.0.0",
+          "version": "81.0.2",
           "kind": "agent-port",
           "files": [
             "rules/no-break-in-nested-loop.js"
@@ -319,7 +319,7 @@
       "upstream": [
         {
           "package": "eslint-plugin-unicorn",
-          "version": "80.0.0",
+          "version": "81.0.2",
           "kind": "agent-port",
           "files": [
             "rules/no-declarations-before-early-exit.js"
@@ -334,7 +334,7 @@
       "upstream": [
         {
           "package": "eslint-plugin-unicorn",
-          "version": "80.0.0",
+          "version": "81.0.2",
           "kind": "agent-port",
           "files": [
             "rules/no-unreadable-for-of-expression.js"
@@ -349,7 +349,7 @@
       "upstream": [
         {
           "package": "eslint-plugin-unicorn",
-          "version": "80.0.0",
+          "version": "81.0.2",
           "kind": "agent-port",
           "files": [
             "rules/prefer-combined-guards.js"
@@ -364,7 +364,7 @@
       "upstream": [
         {
           "package": "eslint-plugin-unicorn",
-          "version": "80.0.0",
+          "version": "81.0.2",
           "kind": "agent-port",
           "files": [
             "rules/prefer-early-return.js"
