@@ -6,10 +6,10 @@ import (
 	"slices"
 	"sort"
 
-	"github.com/microsoft/typescript-go/shim/ast"
-	"github.com/microsoft/typescript-go/shim/checker"
-	"github.com/microsoft/typescript-go/shim/core"
-	"github.com/microsoft/typescript-go/shim/scanner"
+	"github.com/microsoft/TypeScript/tsc/shim/ast"
+	"github.com/microsoft/TypeScript/tsc/shim/checker"
+	"github.com/microsoft/TypeScript/tsc/shim/core"
+	"github.com/microsoft/TypeScript/tsc/shim/scanner"
 	"github.com/typescript-eslint/tsgolint/internal/rule"
 	"github.com/typescript-eslint/tsgolint/internal/utils"
 )
@@ -345,6 +345,25 @@ func isTypeParameterRepeatedInAST(ctx rule.RuleContext, typeParameter *ast.Node,
 	return false
 }
 
+func getDeclaredConstraintType(ctx rule.RuleContext, typeParameter *checker.Type) *checker.Type {
+	if typeParameter == nil {
+		return nil
+	}
+	symbol := checker.Type_symbol(typeParameter)
+	if symbol == nil {
+		return nil
+	}
+	for _, declaration := range symbol.Declarations() {
+		if ast.IsTypeParameterDeclaration(declaration) {
+			if constraint := declaration.AsTypeParameterDeclaration().Constraint; constraint != nil {
+				return ctx.TypeChecker.GetTypeAtLocation(constraint)
+			}
+			return nil
+		}
+	}
+	return nil
+}
+
 func collectTypeParameterUsageCounts(
 	ctx rule.RuleContext,
 	node *ast.Node,
@@ -450,8 +469,8 @@ func collectTypeParameterUsageCounts(
 
 		if utils.IsTypeParameter(typeNode) {
 			typeParameterSymbol := checker.Type_symbol(typeNode)
-			if typeParameterSymbol != nil && len(typeParameterSymbol.Declarations) != 0 {
-				declaration := typeParameterSymbol.Declarations[0]
+			if typeParameterSymbol != nil && len(typeParameterSymbol.Declarations()) != 0 {
+				declaration := typeParameterSymbol.Declarations()[0]
 				if ast.IsTypeParameterDeclaration(declaration) {
 					incrementIdentifierCount(typeParameterSymbol, assumeMultipleUses)
 
@@ -500,7 +519,7 @@ func collectTypeParameterUsageCounts(
 					} else if checker.Checker_isArrayType(ctx.TypeChecker, target) {
 						symbolName := ""
 						if typeSymbol := checker.Type_symbol(typeNode); typeSymbol != nil {
-							symbolName = typeSymbol.Name
+							symbolName = typeSymbol.Name()
 						}
 						thisAssumeMultipleUses = thisAssumeMultipleUses || (isReturnType && symbolName == "Array")
 					} else {
@@ -529,16 +548,18 @@ func collectTypeParameterUsageCounts(
 			visitSymbolsList(properties, false)
 
 			if checker.Type_objectFlags(typeNode)&checker.ObjectFlagsMapped != 0 {
-				mappedType := typeNode.AsMappedType()
-				visitType(checker.MappedType_typeParameter(mappedType), false, false)
+				typeParameter := checker.MappedType_typeParameter(typeNode.AsMappedType())
+				visitType(typeParameter, false, false)
 				if len(properties) == 0 {
-					templateType := checker.MappedType_templateType(mappedType)
-					if templateType != nil {
-						visitType(templateType, false, false)
-					} else {
-						visitType(checker.MappedType_constraintType(mappedType), false, false)
+					visitType(checker.Checker_getTemplateTypeFromMappedType(ctx.TypeChecker, typeNode), false, false)
+
+					// An instantiated mapped type's constraint isn't reachable from its type parameter's declaration.
+					constraintType := checker.Checker_getConstraintTypeFromMappedType(ctx.TypeChecker, typeNode)
+					if constraintType != getDeclaredConstraintType(ctx, typeParameter) {
+						visitType(constraintType, false, false)
 					}
 				}
+				visitType(checker.Checker_getNameTypeFromMappedType(ctx.TypeChecker, typeNode), false, false)
 			}
 
 			visitType(ctx.TypeChecker.GetNumberIndexType(typeNode), true, false)

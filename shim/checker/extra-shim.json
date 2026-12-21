@@ -6,6 +6,7 @@
   "ExtraMethods": {
     "Checker": [
       "getBaseConstraintOfType",
+      "getGlobalType",
       "getAssignmentReducedType",
       "getUnionTypeEx",
       "getTypeWithDefault",
@@ -24,6 +25,9 @@
       "getSignaturesOfType",
       "getPropertyNameForKnownSymbolName",
       "getTypeFromTypeNode",
+      "getConstraintTypeFromMappedType",
+      "getNameTypeFromMappedType",
+      "getTemplateTypeFromMappedType",
       "getAccessedPropertyName",
       "isArrayOrTupleType",
       "isArrayType",
@@ -52,8 +56,10 @@
       "GetNonNullableType",
       "IsNullableType",
       "getIndexInfosOfType",
+      "getApplicableIndexInfoForName",
       "isReadonlySymbol",
-      "getContextFreeTypeOfExpression"
+      "getContextFreeTypeOfExpression",
+      "isGenericMappedType"
     ]
   },
   "ExtraFields": {
@@ -70,14 +76,7 @@
     ],
     "Signature": [
       "parameters",
-      "declaration",
-      "resolvedTypePredicate"
-    ],
-    "Checker": [
-      "numberType",
-      "stringType",
-      "booleanType",
-      "globalRegExpType"
+      "declaration"
     ],
     "InterfaceType": [
       "thisType"

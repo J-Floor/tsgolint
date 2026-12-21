@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/microsoft/typescript-go/shim/ast"
-	"github.com/microsoft/typescript-go/shim/checker"
-	"github.com/microsoft/typescript-go/shim/core"
+	"github.com/microsoft/TypeScript/tsc/shim/ast"
+	"github.com/microsoft/TypeScript/tsc/shim/checker"
+	"github.com/microsoft/TypeScript/tsc/shim/core"
 	"github.com/typescript-eslint/tsgolint/internal/rule"
 	"github.com/typescript-eslint/tsgolint/internal/utils"
 )
@@ -137,8 +137,27 @@ func getDefaultAssignmentStart(node *ast.Node) int {
 			return name.End()
 		}
 	}
+	if ast.IsShorthandPropertyAssignment(node) {
+		return node.Name().End()
+	}
+	if ast.IsBinaryExpression(node) {
+		return node.AsBinaryExpression().Left.End()
+	}
 
 	return node.Pos()
+}
+
+func getDefaultInitializer(node *ast.Node) *ast.Node {
+	switch node.Kind {
+	case ast.KindShorthandPropertyAssignment:
+		return node.AsShorthandPropertyAssignment().ObjectAssignmentInitializer
+	case ast.KindBinaryExpression:
+		if ast.IsAssignmentExpression(node, true) {
+			return node.AsBinaryExpression().Right
+		}
+		return nil
+	}
+	return node.Initializer()
 }
 
 func isSimpleTypeForMessage(t *checker.Type) bool {
@@ -155,7 +174,7 @@ func isSimpleTypeForMessage(t *checker.Type) bool {
 	}
 
 	symbol := checker.Type_symbol(t)
-	return symbol != nil && symbol.Name != ""
+	return symbol != nil && symbol.Name() != ""
 }
 
 func getPluralAssignmentType(assignmentType string) string {
@@ -392,7 +411,7 @@ var NoUselessDefaultAssignmentRule = rule.Rule{
 		}
 
 		reportUselessUndefined := func(node *ast.Node, assignmentType string) {
-			initializer := node.Initializer()
+			initializer := getDefaultInitializer(node)
 			if initializer == nil {
 				return
 			}
@@ -449,30 +468,43 @@ var NoUselessDefaultAssignmentRule = rule.Rule{
 				return
 			}
 
-			parameters := checker.Signature_parameters(signatures[0])
-			if paramIndex >= len(parameters) {
-				return
-			}
-
-			paramSymbol := parameters[paramIndex]
-			if paramSymbol == nil {
-				return
-			}
-
-			if paramSymbol.ValueDeclaration != nil && ast.IsParameterDeclaration(paramSymbol.ValueDeclaration) && paramSymbol.ValueDeclaration.AsParameterDeclaration().DotDotDotToken != nil {
-				return
-			}
-
-			if !utils.IsSymbolFlagSet(paramSymbol, ast.SymbolFlagsOptional) {
-				paramType := checker.Checker_getTypeOfSymbol(ctx.TypeChecker, paramSymbol)
-				if !utils.IsTypeParameter(paramType) && !canBeUndefined(paramType) {
-					reportUselessDefaultAssignment(node, "parameter", paramType)
+			var reportType *checker.Type
+			defaultCanBeUsed := slices.ContainsFunc(signatures, func(signature *checker.Signature) bool {
+				parameters := checker.Signature_parameters(signature)
+				if paramIndex >= len(parameters) {
+					return true
 				}
+
+				paramSymbol := parameters[paramIndex]
+				if paramSymbol == nil {
+					return true
+				}
+
+				if paramSymbol.ValueDeclaration() != nil && ast.IsParameterDeclaration(paramSymbol.ValueDeclaration()) {
+					parameter := paramSymbol.ValueDeclaration().AsParameterDeclaration()
+					if parameter.DotDotDotToken != nil || parameter.Initializer != nil {
+						return true
+					}
+				}
+
+				if utils.IsSymbolFlagSet(paramSymbol, ast.SymbolFlagsOptional) {
+					return true
+				}
+
+				paramType := checker.Checker_getTypeOfSymbol(ctx.TypeChecker, paramSymbol)
+				if reportType == nil {
+					reportType = paramType
+				}
+				return utils.IsTypeParameter(paramType) || canBeUndefined(paramType)
+			})
+
+			if !defaultCanBeUsed {
+				reportUselessDefaultAssignment(node, "parameter", reportType)
 			}
 		}
 
 		checkAssignmentPattern := func(node *ast.Node) {
-			initializer := node.Initializer()
+			initializer := getDefaultInitializer(node)
 			if initializer == nil {
 				return
 			}
@@ -552,6 +584,8 @@ var NoUselessDefaultAssignmentRule = rule.Rule{
 		return rule.RuleListeners{
 			ast.KindBindingElement: checkAssignmentPattern,
 			ast.KindParameter:      checkAssignmentPattern,
+			rule.ListenerOnAllowPattern(ast.KindShorthandPropertyAssignment): checkAssignmentPattern,
+			rule.ListenerOnAllowPattern(ast.KindBinaryExpression):            checkAssignmentPattern,
 		}
 	},
 }

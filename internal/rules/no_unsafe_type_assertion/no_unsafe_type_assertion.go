@@ -3,9 +3,9 @@ package no_unsafe_type_assertion
 import (
 	"fmt"
 
-	"github.com/microsoft/typescript-go/shim/ast"
-	"github.com/microsoft/typescript-go/shim/checker"
-	"github.com/microsoft/typescript-go/shim/core"
+	"github.com/microsoft/TypeScript/tsc/shim/ast"
+	"github.com/microsoft/TypeScript/tsc/shim/checker"
+	"github.com/microsoft/TypeScript/tsc/shim/core"
 	"github.com/typescript-eslint/tsgolint/internal/rule"
 	"github.com/typescript-eslint/tsgolint/internal/utils"
 )
@@ -81,6 +81,10 @@ var NoUnsafeTypeAssertionRule = rule.Rule{
 	Name: "no-unsafe-type-assertion",
 	Run: func(ctx rule.RuleContext, options any) rule.RuleListeners {
 		checkExpression := func(node *ast.Node) {
+			if node.Type().Flags&ast.NodeFlagsReparsed != 0 {
+				return
+			}
+
 			expression := node.Expression()
 			typeAnnotation := node.Type()
 			expressionType := ctx.TypeChecker.GetTypeAtLocation(expression)

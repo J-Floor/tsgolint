@@ -1,9 +1,9 @@
 package no_confusing_void_expression
 
 import (
-	"github.com/microsoft/typescript-go/shim/ast"
-	"github.com/microsoft/typescript-go/shim/checker"
-	"github.com/microsoft/typescript-go/shim/scanner"
+	"github.com/microsoft/TypeScript/tsc/shim/ast"
+	"github.com/microsoft/TypeScript/tsc/shim/checker"
+	"github.com/microsoft/TypeScript/tsc/shim/scanner"
 	"github.com/typescript-eslint/tsgolint/internal/rule"
 	"github.com/typescript-eslint/tsgolint/internal/utils"
 )
@@ -154,7 +154,7 @@ var NoConfusingVoidExpressionRule = rule.Rule{
 				return false
 			}
 			return utils.Some(utils.UnionTypeParts(functionType), func(t *checker.Type) bool {
-				callSignatures := utils.GetCallSignatures(ctx.TypeChecker, t)
+				callSignatures := utils.CollectAllCallSignatures(ctx.TypeChecker, t)
 
 				return utils.Some(callSignatures, func(s *checker.Signature) bool {
 					returnType := checker.Checker_getReturnTypeOfSignature(ctx.TypeChecker, s)
