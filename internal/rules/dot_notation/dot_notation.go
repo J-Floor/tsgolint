@@ -7,10 +7,10 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/microsoft/typescript-go/shim/ast"
-	"github.com/microsoft/typescript-go/shim/checker"
-	"github.com/microsoft/typescript-go/shim/core"
-	"github.com/microsoft/typescript-go/shim/scanner"
+	"github.com/microsoft/TypeScript/tsc/shim/ast"
+	"github.com/microsoft/TypeScript/tsc/shim/checker"
+	"github.com/microsoft/TypeScript/tsc/shim/core"
+	"github.com/microsoft/TypeScript/tsc/shim/scanner"
 	"github.com/typescript-eslint/tsgolint/internal/rule"
 	"github.com/typescript-eslint/tsgolint/internal/utils"
 )
@@ -135,12 +135,12 @@ func needsSpaceAfterIdentifier(sourceText string, memberExprEnd int) bool {
 // getRelevantDeclaration returns the property declaration whose visibility
 // modifiers should be consulted for the given element-access expression.
 func getRelevantDeclaration(symbol *ast.Symbol, accessNode *ast.Node) *ast.Node {
-	if symbol == nil || len(symbol.Declarations) == 0 {
+	if symbol == nil || len(symbol.Declarations()) == 0 {
 		return nil
 	}
 
 	var getter, setter *ast.Node
-	for _, declaration := range symbol.Declarations {
+	for _, declaration := range symbol.Declarations() {
 		switch {
 		case getter == nil && ast.IsGetAccessorDeclaration(declaration):
 			getter = declaration
@@ -150,7 +150,7 @@ func getRelevantDeclaration(symbol *ast.Symbol, accessNode *ast.Node) *ast.Node 
 	}
 
 	if getter == nil && setter == nil {
-		return symbol.Declarations[0]
+		return symbol.Declarations()[0]
 	}
 
 	// For a get/set accessor pair, consult the accessor actually involved in the
@@ -190,7 +190,7 @@ var DotNotationRule = rule.Rule{
 
 		reportComputedProperty := func(node *ast.Node) {
 			elementAccess := node.AsElementAccessExpression()
-			property := elementAccess.ArgumentExpression
+			property := ast.SkipParentheses(elementAccess.ArgumentExpression)
 			value, formatted, ok := getComputedPropertyValue(property)
 			if !ok {
 				return
@@ -212,10 +212,10 @@ var DotNotationRule = rule.Rule{
 
 			ctx.ReportNodeWithFixes(property, msg, func() []rule.RuleFix {
 				objectRange := utils.TrimNodeTextRange(ctx.SourceFile, node.Expression())
-				propertyRange := utils.TrimNodeTextRange(ctx.SourceFile, property)
+				argumentRange := utils.TrimNodeTextRange(ctx.SourceFile, elementAccess.ArgumentExpression)
 
 				leftBracketRange := scanner.GetRangeOfTokenAtPosition(ctx.SourceFile, objectRange.End())
-				rightBracketRange := scanner.GetRangeOfTokenAtPosition(ctx.SourceFile, propertyRange.End())
+				rightBracketRange := scanner.GetRangeOfTokenAtPosition(ctx.SourceFile, argumentRange.End())
 
 				replaceStart := leftBracketRange.Pos()
 				fixes := make([]rule.RuleFix, 0, 3)
@@ -279,7 +279,7 @@ var DotNotationRule = rule.Rule{
 			}
 
 			elementAccess := node.AsElementAccessExpression()
-			property := elementAccess.ArgumentExpression
+			property := ast.SkipParentheses(elementAccess.ArgumentExpression)
 
 			propertySymbol := ctx.TypeChecker.GetSymbolAtLocation(property)
 			propertyName, hasStaticPropertyName := getStaticPropertyName(property)
@@ -287,7 +287,7 @@ var DotNotationRule = rule.Rule{
 				objectType := utils.GetNonNullableType(ctx.TypeChecker, ctx.TypeChecker.GetTypeAtLocation(node.Expression()))
 				if objectType != nil {
 					for _, candidate := range checker.Checker_getPropertiesOfType(ctx.TypeChecker, objectType) {
-						if candidate.Name == propertyName {
+						if candidate.Name() == propertyName {
 							propertySymbol = candidate
 							break
 						}
@@ -308,20 +308,13 @@ var DotNotationRule = rule.Rule{
 				}
 			}
 
-			if (propertySymbol == nil || len(propertySymbol.Declarations) == 0) && allowIndexSignaturePropertyAccess {
-				if ctx.Program.Options().NoPropertyAccessFromIndexSignature.IsTrue() {
-					return true
-				}
-
+			if propertySymbol == nil && allowIndexSignaturePropertyAccess {
+				// `x.name` is TS4111 exactly when an index signature applies to `name`;
+				// a key-type flag check misses keys such as `string & {}`.
+				name, _, ok := getComputedPropertyValue(property)
 				objectType := utils.GetNonNullableType(ctx.TypeChecker, ctx.TypeChecker.GetTypeAtLocation(node.Expression()))
-				if objectType != nil {
-					objectType = checker.Checker_getApparentType(ctx.TypeChecker, objectType)
-					keyType := ctx.TypeChecker.GetTypeAtLocation(property)
-					baseKeyType := checker.Checker_getBaseTypeOfLiteralType(ctx.TypeChecker, keyType)
-					if checker.Checker_getIndexTypeOfType(ctx.TypeChecker, objectType, keyType) != nil ||
-						(baseKeyType != nil && checker.Checker_getIndexTypeOfType(ctx.TypeChecker, objectType, baseKeyType) != nil) {
-						return true
-					}
+				if ok && objectType != nil && checker.Checker_getApplicableIndexInfoForName(ctx.TypeChecker, objectType, name) != nil {
+					return true
 				}
 			}
 

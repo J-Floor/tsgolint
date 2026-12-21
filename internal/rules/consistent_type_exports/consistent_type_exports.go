@@ -5,10 +5,10 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/microsoft/typescript-go/shim/ast"
-	"github.com/microsoft/typescript-go/shim/checker"
-	"github.com/microsoft/typescript-go/shim/core"
-	"github.com/microsoft/typescript-go/shim/scanner"
+	"github.com/microsoft/TypeScript/tsc/shim/ast"
+	"github.com/microsoft/TypeScript/tsc/shim/checker"
+	"github.com/microsoft/TypeScript/tsc/shim/core"
+	"github.com/microsoft/TypeScript/tsc/shim/scanner"
 	"github.com/typescript-eslint/tsgolint/internal/rule"
 	"github.com/typescript-eslint/tsgolint/internal/utils"
 )
@@ -50,15 +50,15 @@ func isSymbolTypeBased(typeChecker *checker.Checker, symbol *ast.Symbol) (bool, 
 	for symbol != nil && !visited[symbol] {
 		visited[symbol] = true
 
-		if slices.ContainsFunc(symbol.Declarations, ast.IsTypeOnlyImportOrExportDeclaration) {
+		if slices.ContainsFunc(symbol.Declarations(), ast.IsTypeOnlyImportOrExportDeclaration) {
 			return true, true
 		}
 
-		if symbol.Flags&ast.SymbolFlagsValue != 0 {
+		if symbol.Flags()&ast.SymbolFlagsValue != 0 {
 			return false, true
 		}
 
-		if symbol.Flags&ast.SymbolFlagsAlias != 0 {
+		if symbol.Flags()&ast.SymbolFlagsAlias != 0 {
 			next := checker.Checker_getImmediateAliasedSymbol(typeChecker, symbol)
 			if next == nil {
 				return false, false
@@ -168,7 +168,15 @@ var ConsistentTypeExportsRule = rule.Rule{
 				return
 			}
 
-			moduleSymbol := ctx.TypeChecker.GetSymbolAtLocation(exportDecl.ModuleSpecifier.AsNode())
+			resolvedModule := ctx.Program.GetResolvedModuleFromModuleSpecifier(ctx.SourceFile, exportDecl.ModuleSpecifier)
+			if !resolvedModule.IsResolved() {
+				return
+			}
+			moduleSourceFile := ctx.Program.GetSourceFile(resolvedModule.ResolvedFileName)
+			if moduleSourceFile == nil {
+				return
+			}
+			moduleSymbol := ctx.TypeChecker.GetSymbolAtLocation(moduleSourceFile.AsNode())
 			if moduleSymbol == nil {
 				return
 			}
@@ -180,7 +188,7 @@ var ConsistentTypeExportsRule = rule.Rule{
 			isThereAnyExportedValue := false
 
 			for _, propertyTypeSymbol := range checker.Checker_getPropertiesOfType(ctx.TypeChecker, sourceFileType) {
-				if checker.Checker_getPropertyOfType(ctx.TypeChecker, sourceFileType, propertyTypeSymbol.Name) != nil {
+				if checker.Checker_getPropertyOfType(ctx.TypeChecker, sourceFileType, propertyTypeSymbol.Name()) != nil {
 					isThereAnyExportedValue = true
 					break
 				}

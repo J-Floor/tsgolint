@@ -6,9 +6,9 @@ import (
 	"unicode/utf8"
 
 	"github.com/dlclark/regexp2/v2"
-	"github.com/microsoft/typescript-go/shim/ast"
-	"github.com/microsoft/typescript-go/shim/checker"
-	"github.com/microsoft/typescript-go/shim/core"
+	"github.com/microsoft/TypeScript/tsc/shim/ast"
+	"github.com/microsoft/TypeScript/tsc/shim/checker"
+	"github.com/microsoft/TypeScript/tsc/shim/core"
 	"github.com/typescript-eslint/tsgolint/internal/rule"
 	"github.com/typescript-eslint/tsgolint/internal/utils"
 )
@@ -174,6 +174,10 @@ var PreferIncludesRule = rule.Rule{
 				return ""
 			}
 
+			if len(args) > 1 && (args[1].Kind != ast.KindStringLiteral || args[1].AsStringLiteral().Text != "") {
+				return ""
+			}
+
 			pattern := args[0].AsStringLiteral().Text
 
 			// Reject non-literal patterns before compiling them.
@@ -190,32 +194,18 @@ var PreferIncludesRule = rule.Rule{
 
 		// Resolve pattern from variable: const p = /bar/; p.test(...) -> "bar"
 		resolveVariablePattern := func(node *ast.Node) string {
-			if !ast.IsIdentifier(node) {
-				return ""
-			}
-
-			symbol := ctx.TypeChecker.GetSymbolAtLocation(node)
-			if symbol == nil || symbol.ValueDeclaration == nil {
-				return ""
-			}
-
-			valueDecl := symbol.ValueDeclaration
-			if valueDecl.Kind != ast.KindVariableDeclaration {
-				return ""
-			}
-
-			varDecl := valueDecl.AsVariableDeclaration()
-			if varDecl.Initializer == nil {
+			initializer := utils.GetConstantVariableInitializer(ctx.TypeChecker, node)
+			if initializer == nil {
 				return ""
 			}
 
 			// Try regex literal: const p = /bar/
-			if pattern := extractRegexLiteralPattern(varDecl.Initializer); pattern != "" {
+			if pattern := extractRegexLiteralPattern(initializer); pattern != "" {
 				return pattern
 			}
 
 			// Try RegExp constructor: const p = new RegExp('bar')
-			return extractRegExpConstructorPattern(varDecl.Initializer)
+			return extractRegExpConstructorPattern(initializer)
 		}
 
 		// Resolve a regex pattern from a node, handling:
@@ -275,12 +265,12 @@ var PreferIncludesRule = rule.Rule{
 		// Verifies that for every indexOf declaration, there exists an includes
 		// declaration on the same type with matching parameters
 		indexOfHasCompatibleIncludes := func(indexOfSymbol *ast.Symbol) bool {
-			if indexOfSymbol == nil || len(indexOfSymbol.Declarations) == 0 {
+			if indexOfSymbol == nil || len(indexOfSymbol.Declarations()) == 0 {
 				return false
 			}
 
 			// Check every declaration of indexOf to ensure it has a compatible includes
-			for _, indexOfDecl := range indexOfSymbol.Declarations {
+			for _, indexOfDecl := range indexOfSymbol.Declarations() {
 				// Get the type that contains this indexOf declaration
 				typeDecl := indexOfDecl.Parent
 				if typeDecl == nil {
@@ -295,13 +285,13 @@ var PreferIncludesRule = rule.Rule{
 
 				// Check if this type has an includes method
 				includesSymbol := checker.Checker_getPropertyOfType(ctx.TypeChecker, t, "includes")
-				if includesSymbol == nil || includesSymbol.Declarations == nil {
+				if includesSymbol == nil || includesSymbol.Declarations() == nil {
 					return false
 				}
 
 				// Check if any includes declaration has the same parameters as this indexOf
 				hasMatchingIncludes := false
-				for _, includesDecl := range includesSymbol.Declarations {
+				for _, includesDecl := range includesSymbol.Declarations() {
 					if hasSameParameters(indexOfDecl, includesDecl) {
 						hasMatchingIncludes = true
 						break
@@ -408,7 +398,7 @@ var PreferIncludesRule = rule.Rule{
 				}
 
 				includesSymbol := checker.Checker_getPropertyOfType(ctx.TypeChecker, argType, "includes")
-				if includesSymbol == nil || includesSymbol.Declarations == nil {
+				if includesSymbol == nil || includesSymbol.Declarations() == nil {
 					return
 				}
 

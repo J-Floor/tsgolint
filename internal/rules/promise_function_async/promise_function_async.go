@@ -1,8 +1,8 @@
 package promise_function_async
 
 import (
-	"github.com/microsoft/typescript-go/shim/ast"
-	"github.com/microsoft/typescript-go/shim/checker"
+	"github.com/microsoft/TypeScript/tsc/shim/ast"
+	"github.com/microsoft/TypeScript/tsc/shim/checker"
 	"github.com/typescript-eslint/tsgolint/internal/rule"
 	"github.com/typescript-eslint/tsgolint/internal/utils"
 )
@@ -51,7 +51,7 @@ var PromiseFunctionAsyncRule = rule.Rule{
 			}
 
 			symbol := checker.Type_symbol(t)
-			if symbol != nil && allAllowedPromiseNames.Has(symbol.Name) {
+			if symbol != nil && allAllowedPromiseNames.Has(symbol.Name()) {
 				return true
 			}
 
@@ -61,9 +61,9 @@ var PromiseFunctionAsyncRule = rule.Rule{
 
 			if utils.IsUnionType(t) || utils.IsIntersectionType(t) {
 				if matchAnyInstead {
-					return utils.Every(t.Types(), predicate)
+					return utils.Some(t.Types(), predicate)
 				}
-				return utils.Some(t.Types(), predicate)
+				return utils.Every(t.Types(), predicate)
 			}
 
 			if checker.Type_objectFlags(t)&checker.ObjectFlagsClassOrInterface == 0 {
@@ -106,7 +106,7 @@ var PromiseFunctionAsyncRule = rule.Rule{
 				everySignatureReturnsPromise = everySignatureReturnsPromise && containsAllTypesByName(
 					returnType,
 					// If no return type is explicitly set, we check if any parts of the return type match a Promise (instead of requiring all to match).
-					hasExplicitReturnType,
+					!hasExplicitReturnType,
 				)
 			}
 
@@ -179,14 +179,17 @@ var PromiseFunctionAsyncRule = rule.Rule{
 			listeners[ast.KindFunctionExpression] = validateNode
 		}
 
-		if opts.CheckMethodDeclarations {
-			listeners[ast.KindMethodDeclaration] = func(node *ast.Node) {
-				if utils.IncludesModifier(node, ast.KindAbstractKeyword) {
-					// Abstract method can't be async
-					return
+		listeners[ast.KindMethodDeclaration] = func(node *ast.Node) {
+			if ast.IsObjectLiteralExpression(node.Parent) {
+				if opts.CheckFunctionExpressions {
+					validateNode(node)
 				}
-				validateNode(node)
+				return
 			}
+			if !opts.CheckMethodDeclarations || utils.IncludesModifier(node, ast.KindAbstractKeyword) {
+				return
+			}
+			validateNode(node)
 		}
 
 		return listeners

@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/microsoft/typescript-go/shim/ast"
-	"github.com/microsoft/typescript-go/shim/checker"
+	"github.com/microsoft/TypeScript/tsc/shim/ast"
+	"github.com/microsoft/TypeScript/tsc/shim/checker"
 	"github.com/typescript-eslint/tsgolint/internal/rule"
 	"github.com/typescript-eslint/tsgolint/internal/utils"
 )
@@ -63,7 +63,7 @@ func newFunctionSignature(
 	var restParam *ast.Symbol
 
 	for i, param := range parameters {
-		if param.Declarations != nil && len(param.Declarations) != 0 && utils.IsRestParameterDeclaration(param.Declarations[0]) {
+		if param.Declarations() != nil && len(param.Declarations()) != 0 && utils.IsRestParameterDeclaration(param.Declarations()[0]) {
 			// is a rest param
 			restParam = param
 			parameters = parameters[:i]
@@ -111,12 +111,15 @@ func (s *functionSignature) getRestType() *restType {
 	restT := restType{Index: len(s.parameters), Kind: restTypeKindOther}
 	if s.restParam != nil {
 		t := s.typeChecker.GetTypeOfSymbolAtLocation(s.restParam, s.node)
-		if checker.Checker_isArrayType(s.typeChecker, t) {
-			restT.Kind = restTypeKindArray
-			restT.Type = checker.Checker_getTypeArguments(s.typeChecker, t)[0]
-		} else if checker.IsTupleType(t) {
+		if constraint := checker.Checker_getBaseConstraintOfType(s.typeChecker, t); constraint != nil {
+			t = constraint
+		}
+		if checker.IsTupleType(t) {
 			restT.Kind = restTypeKindTuple
 			restT.TypeArguments = checker.Checker_getTypeArguments(s.typeChecker, t)
+		} else if elementType := s.typeChecker.GetNumberIndexType(t); elementType != nil {
+			restT.Kind = restTypeKindArray
+			restT.Type = elementType
 		} else {
 			restT.Type = t
 		}
@@ -246,6 +249,7 @@ var NoUnsafeArgumentRule = rule.Rule{
 			}
 
 			for _, argument := range args {
+				argument = ast.SkipParentheses(argument)
 				switch argument.Kind {
 				// spreads consume
 				case ast.KindSpreadElement:

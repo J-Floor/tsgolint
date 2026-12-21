@@ -5,11 +5,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/microsoft/typescript-go/shim/ast"
-	"github.com/microsoft/typescript-go/shim/bundled"
-	"github.com/microsoft/typescript-go/shim/tspath"
-	"github.com/microsoft/typescript-go/shim/vfs/cachedvfs"
-	"github.com/microsoft/typescript-go/shim/vfs/osvfs"
+	"github.com/microsoft/TypeScript/tsc/shim/ast"
+	"github.com/microsoft/TypeScript/tsc/shim/bundled"
+	"github.com/microsoft/TypeScript/tsc/shim/tspath"
+	"github.com/microsoft/TypeScript/tsc/shim/vfs/cachedvfs"
+	"github.com/microsoft/TypeScript/tsc/shim/vfs/osvfs"
 	"github.com/typescript-eslint/tsgolint/internal/diagnostic"
 	"github.com/typescript-eslint/tsgolint/internal/rule"
 	"github.com/typescript-eslint/tsgolint/internal/rules/fixtures"
@@ -35,12 +35,12 @@ function greet(name: string): string {
 		cachedBaseFS,
 		map[string]string{filePath: code},
 	)
-	host := utils.CreateCompilerHost(rootDir, fs)
+	host := utils.CreateCompilerHost(fs)
 
 	program, _, err := utils.CreateProgram(true, fs, rootDir, "tsconfig.minimal.json", host, false)
 	assert.NilError(t, err, "couldn't create program")
 
-	sourceFiles := []*ast.SourceFile{program.GetSourceFile(filePath)}
+	sourceFiles := []*ast.SourceFile{program.GetSourceFile(tspath.RootedFilePathFromAbsolute(filePath))}
 
 	const ruleName = "multi-listener-rule"
 	funcMessage := rule.RuleMessage{
@@ -94,7 +94,7 @@ function greet(name: string): string {
 	for i, d := range diagnostics {
 		assert.Equal(t, d.RuleName, ruleName, "diagnostic %d should have the correct rule name", i)
 		assert.Assert(t, d.SourceFile != nil, "diagnostic %d should have a non-nil source file", i)
-		assert.Equal(t, d.SourceFile.FileName(), filePath, "diagnostic %d source file should match the input file", i)
+		assert.Equal(t, d.SourceFile.FileName().AsString(), filePath, "diagnostic %d source file should match the input file", i)
 	}
 
 	// Verify each listener produced the expected diagnostic (order matches AST traversal)
@@ -117,12 +117,12 @@ function add(a: number, b: number): number {
 		cachedBaseFS,
 		map[string]string{filePath: code},
 	)
-	host := utils.CreateCompilerHost(rootDir, fs)
+	host := utils.CreateCompilerHost(fs)
 
 	program, _, err := utils.CreateProgram(true, fs, rootDir, "tsconfig.minimal.json", host, false)
 	assert.NilError(t, err, "couldn't create program")
 
-	sourceFiles := []*ast.SourceFile{program.GetSourceFile(filePath)}
+	sourceFiles := []*ast.SourceFile{program.GetSourceFile(tspath.RootedFilePathFromAbsolute(filePath))}
 
 	const ruleA = "no-variables"
 	const ruleB = "no-functions"
@@ -183,7 +183,7 @@ function add(a: number, b: number): number {
 	// All diagnostics should reference the correct source file
 	for i, d := range diagnostics {
 		assert.Assert(t, d.SourceFile != nil, "diagnostic %d should have a non-nil source file", i)
-		assert.Equal(t, d.SourceFile.FileName(), filePath, "diagnostic %d source file should match the input file", i)
+		assert.Equal(t, d.SourceFile.FileName().AsString(), filePath, "diagnostic %d source file should match the input file", i)
 	}
 
 	// Each diagnostic should be attributed to the correct rule.
@@ -206,12 +206,12 @@ func TestRunLinterOnProgram_DiagnosticsEmittedInRun(t *testing.T) {
 		cachedBaseFS,
 		map[string]string{filePath: code},
 	)
-	host := utils.CreateCompilerHost(rootDir, fs)
+	host := utils.CreateCompilerHost(fs)
 
 	program, _, err := utils.CreateProgram(true, fs, rootDir, "tsconfig.minimal.json", host, false)
 	assert.NilError(t, err, "couldn't create program")
 
-	sourceFiles := []*ast.SourceFile{program.GetSourceFile(filePath)}
+	sourceFiles := []*ast.SourceFile{program.GetSourceFile(tspath.RootedFilePathFromAbsolute(filePath))}
 
 	const ruleA = "file-checker-a"
 	const ruleB = "file-checker-b"
@@ -272,7 +272,7 @@ func TestRunLinterOnProgram_DiagnosticsEmittedInRun(t *testing.T) {
 	// Both diagnostics should have the correct source file set by the linter
 	for i, d := range diagnostics {
 		assert.Assert(t, d.SourceFile != nil, "diagnostic %d should have a non-nil source file", i)
-		assert.Equal(t, d.SourceFile.FileName(), filePath, "diagnostic %d source file should match the input file", i)
+		assert.Equal(t, d.SourceFile.FileName().AsString(), filePath, "diagnostic %d source file should match the input file", i)
 	}
 
 	// Verify each diagnostic is attributed to the correct rule
@@ -298,12 +298,12 @@ function greet() {
 		cachedBaseFS,
 		map[string]string{filePath: code},
 	)
-	host := utils.CreateCompilerHost(rootDir, fs)
+	host := utils.CreateCompilerHost(fs)
 
 	program, _, err := utils.CreateProgram(true, fs, rootDir, "tsconfig.minimal.json", host, false)
 	assert.NilError(t, err, "couldn't create program")
 
-	sourceFiles := []*ast.SourceFile{program.GetSourceFile(filePath)}
+	sourceFiles := []*ast.SourceFile{program.GetSourceFile(tspath.RootedFilePathFromAbsolute(filePath))}
 
 	const ruleA = "timed-variable-rule"
 	const ruleB = "timed-function-rule"
@@ -367,4 +367,94 @@ function greet() {
 	assert.Equal(t, recordsByRule[ruleA].Calls, uint64(2), "rule A should count Run plus its variable listener")
 	assert.Equal(t, recordsByRule[ruleB].Calls, uint64(2), "rule B should count Run plus its function listener")
 	assert.Equal(t, recordsByRule[ruleC].Calls, uint64(1), "rule C should count its Run call")
+}
+
+func TestVisitLintNodes_DestructuringAssignmentKeys(t *testing.T) {
+	rootDir := fixtures.GetRootDir()
+	filePath := tspath.ResolvePath(rootDir, "file.ts")
+	fs := utils.NewOverlayVFS(
+		cachedBaseFS,
+		map[string]string{filePath: `({ [k]: x, a: y } = o);`},
+	)
+	host := utils.CreateCompilerHost(fs)
+
+	program, _, err := utils.CreateProgram(true, fs, rootDir, "tsconfig.minimal.json", host, false)
+	assert.NilError(t, err, "couldn't create program")
+
+	var identifiers []string
+	visitLintNodes(program.GetSourceFile(tspath.RootedFilePathFromAbsolute(filePath)), func(kind ast.Kind, node *ast.Node) {
+		if kind == ast.KindIdentifier {
+			identifiers = append(identifiers, node.Text())
+		}
+	})
+
+	assert.DeepEqual(t, identifiers, []string{"k", "x", "a", "y", "o"})
+}
+
+func TestVisitLintNodes_DestructuringDefaultTargets(t *testing.T) {
+	rootDir := fixtures.GetRootDir()
+	filePath := tspath.ResolvePath(rootDir, "file.ts")
+	fs := utils.NewOverlayVFS(
+		cachedBaseFS,
+		map[string]string{filePath: `[[a] = [b]] = c;`},
+	)
+	host := utils.CreateCompilerHost(fs)
+
+	program, _, err := utils.CreateProgram(true, fs, rootDir, "tsconfig.minimal.json", host, false)
+	assert.NilError(t, err, "couldn't create program")
+
+	sourceFile := program.GetSourceFile(tspath.RootedFilePathFromAbsolute(filePath))
+	nodeText := func(node *ast.Node) string {
+		textRange := utils.TrimNodeTextRange(sourceFile, node)
+		return sourceFile.Text()[textRange.Pos():textRange.End()]
+	}
+
+	var patterns, expressions []string
+	visitLintNodes(sourceFile, func(kind ast.Kind, node *ast.Node) {
+		switch kind {
+		case rule.ListenerOnAllowPattern(ast.KindArrayLiteralExpression):
+			patterns = append(patterns, nodeText(node))
+		case rule.ListenerOnNotAllowPattern(ast.KindArrayLiteralExpression):
+			expressions = append(expressions, nodeText(node))
+		}
+	})
+
+	assert.DeepEqual(t, patterns, []string{"[[a] = [b]]", "[a]"})
+	assert.DeepEqual(t, expressions, []string{"[b]"})
+}
+
+func TestVisitLintNodes_ForInOfTargets(t *testing.T) {
+	rootDir := fixtures.GetRootDir()
+	filePath := tspath.ResolvePath(rootDir, "file.ts")
+	fs := utils.NewOverlayVFS(
+		cachedBaseFS,
+		map[string]string{filePath: `for ([a] of [[b]]) {}
+for ({ c } in { d }) {}
+for (const [e] of [[f]]) {}`},
+	)
+	host := utils.CreateCompilerHost(fs)
+
+	program, _, err := utils.CreateProgram(true, fs, rootDir, "tsconfig.minimal.json", host, false)
+	assert.NilError(t, err, "couldn't create program")
+
+	sourceFile := program.GetSourceFile(tspath.RootedFilePathFromAbsolute(filePath))
+	nodeText := func(node *ast.Node) string {
+		textRange := utils.TrimNodeTextRange(sourceFile, node)
+		return sourceFile.Text()[textRange.Pos():textRange.End()]
+	}
+
+	var patterns, expressions []string
+	visitLintNodes(sourceFile, func(kind ast.Kind, node *ast.Node) {
+		switch kind {
+		case rule.ListenerOnAllowPattern(ast.KindArrayLiteralExpression),
+			rule.ListenerOnAllowPattern(ast.KindObjectLiteralExpression):
+			patterns = append(patterns, nodeText(node))
+		case rule.ListenerOnNotAllowPattern(ast.KindArrayLiteralExpression),
+			rule.ListenerOnNotAllowPattern(ast.KindObjectLiteralExpression):
+			expressions = append(expressions, nodeText(node))
+		}
+	})
+
+	assert.DeepEqual(t, patterns, []string{"[a]", "{ c }"})
+	assert.DeepEqual(t, expressions, []string{"[[b]]", "[b]", "{ d }", "[[f]]", "[f]"})
 }

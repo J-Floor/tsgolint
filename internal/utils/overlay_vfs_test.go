@@ -3,7 +3,12 @@ package utils
 import (
 	"testing"
 
+<<<<<<< HEAD
 	"github.com/microsoft/typescript-go/shim/vfs"
+=======
+	"github.com/microsoft/TypeScript/tsc/shim/tspath"
+	"github.com/microsoft/TypeScript/tsc/shim/vfs"
+>>>>>>> v7.1.2000
 	"gotest.tools/v3/assert"
 )
 
@@ -12,7 +17,11 @@ type sharedEntriesFS struct {
 	entries vfs.Entries
 }
 
+<<<<<<< HEAD
 func (fs sharedEntriesFS) GetAccessibleEntries(string) vfs.Entries {
+=======
+func (fs sharedEntriesFS) GetAccessibleEntries(tspath.RootedDirectoryPath) vfs.Entries {
+>>>>>>> v7.1.2000
 	return fs.entries
 }
 

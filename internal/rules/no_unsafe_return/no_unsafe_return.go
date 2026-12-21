@@ -3,9 +3,9 @@ package no_unsafe_return
 import (
 	"fmt"
 
-	"github.com/microsoft/typescript-go/shim/ast"
-	"github.com/microsoft/typescript-go/shim/checker"
-	"github.com/microsoft/typescript-go/shim/core"
+	"github.com/microsoft/TypeScript/tsc/shim/ast"
+	"github.com/microsoft/TypeScript/tsc/shim/checker"
+	"github.com/microsoft/TypeScript/tsc/shim/core"
 	"github.com/typescript-eslint/tsgolint/internal/rule"
 	"github.com/typescript-eslint/tsgolint/internal/utils"
 )
@@ -100,11 +100,15 @@ var NoUnsafeReturnRule = rule.Rule{
 				functionType = ctx.TypeChecker.GetTypeAtLocation(functionNode)
 			}
 			callSignatures := utils.CollectAllCallSignatures(ctx.TypeChecker, functionType)
+			var expectedSignature *checker.Signature
+			if len(callSignatures) > 0 {
+				expectedSignature = callSignatures[0]
+			}
 			report := func(message rule.RuleMessage) {
 				var expectedType string
 				if functionNode.Type() != nil || usesContextualType {
-					if len(callSignatures) > 0 {
-						expectedType = renderReturnType(ctx.TypeChecker, checker.Checker_getReturnTypeOfSignature(ctx.TypeChecker, callSignatures[0]))
+					if expectedSignature != nil {
+						expectedType = renderReturnType(ctx.TypeChecker, checker.Checker_getReturnTypeOfSignature(ctx.TypeChecker, expectedSignature))
 					}
 				}
 				ctx.ReportDiagnostic(buildUnsafeReturnDiagnostic(
@@ -186,12 +190,13 @@ var NoUnsafeReturnRule = rule.Rule{
 				return
 			}
 
-			if len(callSignatures) < 1 {
+			signatures := utils.GetCallSignatures(ctx.TypeChecker, functionType)
+			if len(signatures) < 1 {
 				return
 			}
 
-			signature := callSignatures[0]
-			functionReturnType := checker.Checker_getReturnTypeOfSignature(ctx.TypeChecker, signature)
+			expectedSignature = signatures[0]
+			functionReturnType := checker.Checker_getReturnTypeOfSignature(ctx.TypeChecker, expectedSignature)
 
 			receiver, sender, unsafe := utils.IsUnsafeAssignment(
 				returnNodeType,

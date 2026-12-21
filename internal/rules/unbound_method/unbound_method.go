@@ -1,8 +1,8 @@
 package unbound_method
 
 import (
-	"github.com/microsoft/typescript-go/shim/ast"
-	"github.com/microsoft/typescript-go/shim/checker"
+	"github.com/microsoft/TypeScript/tsc/shim/ast"
+	"github.com/microsoft/TypeScript/tsc/shim/checker"
 	"github.com/typescript-eslint/tsgolint/internal/rule"
 	"github.com/typescript-eslint/tsgolint/internal/utils"
 )
@@ -117,7 +117,7 @@ func isSafeUse(node *ast.Node) bool {
 			case ast.KindExclamationEqualsToken, ast.KindExclamationEqualsEqualsToken, ast.KindEqualsEqualsToken, ast.KindEqualsEqualsEqualsToken, ast.KindInstanceOfKeyword:
 				return true
 			}
-			if ast.IsLogicalBinaryOperator(operatorKind) {
+			if ast.IsLogicalOrCoalescingBinaryOperator(operatorKind) {
 				continue
 			}
 			if ast.IsAssignmentExpression(parent, true) {
@@ -135,7 +135,7 @@ func isSafeUse(node *ast.Node) bool {
 }
 
 func isNotImported(symbol *ast.Symbol, currentSourceFile *ast.SourceFile) bool {
-	decl := symbol.ValueDeclaration
+	decl := symbol.ValueDeclaration()
 	if decl == nil {
 		// working around https://github.com/microsoft/TypeScript/issues/31294
 		return false
@@ -164,7 +164,7 @@ func checkMethod(valueDeclaration *ast.Node, ignoreStatic bool) ( /* dangerous *
 
 	firstParamIsThis := len(params) > 0 && ast.IsParameterDeclaration(params[0]) && ast.IsIdentifier(params[0].Name()) && params[0].Name().Text() == "this"
 
-	thisArgIsVoid := firstParamIsThis && params[0].Type().Kind == ast.KindVoidKeyword
+	thisArgIsVoid := firstParamIsThis && params[0].Type() != nil && params[0].Type().Kind == ast.KindVoidKeyword
 
 	dangerous := !thisArgIsVoid && (!ignoreStatic || !utils.IncludesModifier(valueDeclaration, ast.KindStaticKeyword))
 
@@ -172,7 +172,7 @@ func checkMethod(valueDeclaration *ast.Node, ignoreStatic bool) ( /* dangerous *
 }
 
 func checkIfMethod(symbol *ast.Symbol, ignoreStatic bool) ( /* dangerous */ bool /* firstParamIsThis */, bool) {
-	valueDeclaration := symbol.ValueDeclaration
+	valueDeclaration := symbol.ValueDeclaration()
 	if valueDeclaration == nil {
 		// working around https://github.com/microsoft/TypeScript/issues/31294
 		return false, false
@@ -207,10 +207,10 @@ var UnboundMethodRule = rule.Rule{
 				return false
 			}
 			symbol := checker.Checker_getPropertyOfType(ctx.TypeChecker, objectType, property.Text())
-			if symbol == nil || len(symbol.Declarations) == 0 {
+			if symbol == nil || len(symbol.Declarations()) == 0 {
 				return false
 			}
-			for _, declaration := range symbol.Declarations {
+			for _, declaration := range symbol.Declarations() {
 				owner := declaration.Parent
 				if owner == nil || !ast.IsInterfaceDeclaration(owner) || owner.Name().Text() != "Collator" || !utils.IsSourceFileDefaultLibrary(ctx.Program, ast.GetSourceFileOfNode(declaration)) {
 					return false

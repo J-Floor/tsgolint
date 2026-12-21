@@ -4,8 +4,8 @@ import (
 	"slices"
 	"strconv"
 
-	"github.com/microsoft/typescript-go/shim/ast"
-	"github.com/microsoft/typescript-go/shim/checker"
+	"github.com/microsoft/TypeScript/tsc/shim/ast"
+	"github.com/microsoft/TypeScript/tsc/shim/checker"
 	"github.com/typescript-eslint/tsgolint/internal/rule"
 	"github.com/typescript-eslint/tsgolint/internal/utils"
 )
@@ -129,15 +129,21 @@ func isInNarrowingAssignment(ctx rule.RuleContext, node *ast.Node, uncastType, c
 				castType = checker.Checker_getUnionTypeEx(ctx.TypeChecker, []*checker.Type{castType, otherType}, checker.UnionReductionSubtype, nil, nil)
 			}
 		}
-		if !inLiteral && ast.IsBinaryExpression(parent) && parent.AsBinaryExpression().Left == current &&
-			(parent.AsBinaryExpression().OperatorToken.Kind == ast.KindBarBarToken || parent.AsBinaryExpression().OperatorToken.Kind == ast.KindQuestionQuestionToken) {
-			// These operators already discard nullish values from their left
-			// operand, so a purely non-nullable assertion cannot change narrowing.
-			uncastNonNullable := checker.Checker_GetNonNullableType(ctx.TypeChecker, uncastType)
-			castNonNullable := checker.Checker_GetNonNullableType(ctx.TypeChecker, castType)
-			if checker.Checker_isTypeIdenticalTo(ctx.TypeChecker, uncastNonNullable, castNonNullable) {
-				return false
+		if !inLiteral && ast.IsLogicalOrCoalescingBinaryExpression(parent) && parent.AsBinaryExpression().Left == current {
+			binary := parent.AsBinaryExpression()
+			if binary.OperatorToken.Kind == ast.KindBarBarToken || binary.OperatorToken.Kind == ast.KindQuestionQuestionToken {
+				// These operators already discard nullish values from their left
+				// operand, so a purely non-nullable assertion cannot change narrowing.
+				uncastNonNullable := checker.Checker_GetNonNullableType(ctx.TypeChecker, uncastType)
+				castNonNullable := checker.Checker_GetNonNullableType(ctx.TypeChecker, castType)
+				if checker.Checker_isTypeIdenticalTo(ctx.TypeChecker, uncastNonNullable, castNonNullable) {
+					return false
+				}
 			}
+			// The right operand can also supply the value assigned to the receiver.
+			rightType := ctx.TypeChecker.GetTypeAtLocation(binary.Right)
+			uncastType = getLogicalResultType(ctx, binary.OperatorToken.Kind, uncastType, rightType)
+			castType = getLogicalResultType(ctx, binary.OperatorToken.Kind, castType, rightType)
 		}
 		if ast.IsParenthesizedExpression(parent) || ast.IsLogicalOrCoalescingBinaryExpression(parent) ||
 			(ast.IsConditionalExpression(parent) && parent.AsConditionalExpression().Condition != current) ||
@@ -165,7 +171,7 @@ func isInNarrowingAssignment(ctx rule.RuleContext, node *ast.Node, uncastType, c
 					if ast.IsSpreadAssignment(property) {
 						spreadType := ctx.TypeChecker.GetTypeAtLocation(property.Expression())
 						overwriting := checker.Checker_getPropertyOfType(ctx.TypeChecker, spreadType, propertyPath[len(propertyPath)-1])
-						if overwriting != nil && overwriting.Flags&ast.SymbolFlagsOptional == 0 && overwriting.CheckFlags&ast.CheckFlagsPartial == 0 &&
+						if overwriting != nil && overwriting.Flags()&ast.SymbolFlagsOptional == 0 && overwriting.CheckFlags()&ast.CheckFlagsPartial == 0 &&
 							checker.GetDeclarationModifierFlagsFromSymbol(overwriting)&(ast.ModifierFlagsPrivate|ast.ModifierFlagsProtected) == 0 &&
 							checker.Checker_isSpreadableProperty(ctx.TypeChecker, overwriting) {
 							return false
